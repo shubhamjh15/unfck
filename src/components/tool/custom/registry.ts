@@ -3,3 +3,4 @@ import { registerCustom } from "./index";
 
 registerCustom("screenshot-studio", () => import("@/components/studio/screenshot/ScreenshotStudio"));
 registerCustom("photo-editor", () => import("@/components/studio/photo/PhotoEditor"));
+registerCustom("pdf-organizer", () => import("@/components/studio/pdf/PdfOrganizer"));

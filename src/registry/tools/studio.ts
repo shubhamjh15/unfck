@@ -50,4 +50,22 @@ export const studioTools: ToolDef[] = [
     ],
     limitations: ["EXIF metadata (camera, GPS) is not copied to the exported file, deliberately, for privacy.", "RAW camera files aren't supported; export them to JPG or PNG first."],
   }),
+  studio({
+    id: "pdf-organizer",
+    name: "PDF Organizer",
+    description: "See every page, then drag to reorder, rotate, delete, duplicate, insert blanks, merge files, split and extract.",
+    category: "pdf",
+    kind: "custom",
+    engine: "pdf",
+    component: "pdf-organizer",
+    keywords: ["organize pdf", "rearrange pdf pages", "reorder pages", "rotate pdf pages", "delete pdf pages", "merge pdf", "split pdf", "extract pages", "insert blank page", "pdf to images"],
+    aliases: ["organize pdf", "pdf page organizer", "rearrange pdf", "sort pdf pages", "pdf arranger", "ilovepdf organize alternative"],
+    inputFormats: ["pdf", "jpg", "png", "webp"],
+    outputFormats: ["pdf", "zip"],
+    related: ["merge-pdf", "split-pdf", "pdf-editor", "compress-pdf", "reorder-pdf-pages"],
+    about:
+      "A visual page organizer. Drop one or more PDFs (and images, which become pages) and every page appears as a thumbnail rendered by PDF.js in your tab. Drag pages to reorder them, select several with Shift or Ctrl and move, rotate, duplicate or delete them together, insert blank pages, reverse the order, then save one clean PDF. You can also extract the selection, split into a ZIP of PDFs every N pages, or export pages as JPG or PNG images at the resolution you choose. Text, links and quality are preserved because pages are copied, not re-rendered.",
+    how: ["Drop PDFs or images, or open them with Ctrl+O. Add more files at any time.", "Drag thumbnails to reorder. Click, Shift-click and Ctrl-click to select.", "Use R to rotate, Del to delete and Ctrl+D to duplicate, or the buttons on each page.", "Save PDF, or split, extract or export images from the panel."],
+    limitations: ["Password-protected PDFs must be unlocked first.", "Form fields and bookmarks from the source files are not carried over when pages are rearranged."],
+  }),
 ];
