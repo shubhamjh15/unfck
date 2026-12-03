@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { StarButton } from "@/components/shell/ToolHeader";
 import type { ToolDef } from "@/registry/types";
 import { takeHandoff } from "@/runtime/handoff";
@@ -27,9 +27,11 @@ export interface StudioProps {
   actions?: React.ReactNode;
   /** whether the inspector is visible (e.g. hidden until a file is open) */
   ready?: boolean;
+  /** wider inspector for form-heavy studios */
+  wide?: boolean;
 }
 
-export function Studio({ tool, rail, inspector, children, status, center, actions, ready = true }: StudioProps) {
+export function Studio({ tool, rail, inspector, children, status, center, actions, ready = true, wide = false }: StudioProps) {
   const [panel, setPanel] = useState(false);
   // give the canvas the room: ask the app shell to tuck its sidebar away while a studio is open
   useEffect(() => {
@@ -37,7 +39,7 @@ export function Studio({ tool, rail, inspector, children, status, center, action
     return () => void dispatchEvent(new CustomEvent("unfck:studio", { detail: false }));
   }, []);
   return (
-    <div className="st" data-ready={ready} data-panel={panel}>
+    <div className="st" data-ready={ready} data-panel={panel} data-wide={wide}>
       <div className="st-top">
         <div className="st-top__title">
           <Link href={`/categories/${tool.category}`} className="st-top__cat">
@@ -679,12 +681,16 @@ export function useToast() {
     clearTimeout(timer.current);
     timer.current = setTimeout(() => setT(""), 2600);
   }, []);
-  const node = t ? (
-    <div className="st-toast" role="status">
-      {t}
-    </div>
-  ) : null;
-  return { show, node };
+  const node = useMemo(
+    () =>
+      t ? (
+        <div className="st-toast" role="status">
+          {t}
+        </div>
+      ) : null,
+    [t],
+  );
+  return useMemo(() => ({ show, node }), [show, node]);
 }
 
 /** Load a File into an HTMLImageElement (decoded, ready to draw). */
