@@ -15,3 +15,24 @@ declare module "@breezystack/lamejs" {
     flush(): Uint8Array;
   }
 }
+declare module "utif" {
+  interface IFD {
+    width: number;
+    height: number;
+    [k: string]: unknown;
+  }
+  const UTIF: {
+    decode(buf: ArrayBuffer): IFD[];
+    decodeImage(buf: ArrayBuffer, ifd: IFD): void;
+    toRGBA8(ifd: IFD): Uint8Array;
+    encodeImage(rgba: ArrayBuffer | Uint8Array, w: number, h: number): ArrayBuffer;
+  };
+  export default UTIF;
+}
+declare module "upng-js" {
+  const UPNG: {
+    encode(frames: ArrayBuffer[], w: number, h: number, cnum: number, dels?: number[]): ArrayBuffer;
+    decode(buf: ArrayBuffer): { width: number; height: number };
+  };
+  export default UPNG;
+}
