@@ -7,7 +7,7 @@ export default {
     check("sample renders", await k.canvasNonBlank());
     await k.shot("01-sample");
     // looks
-    for (const look of ["Sunset tilt", "Isometric", "Brutal", "Phone", "Mint mesh"]) {
+    for (const look of ["Sunset tilt", "Isometric", "Brutal", "Phone", "Blood mesh"]) {
       await page.getByRole("button", { name: look, exact: true }).click();
       await page.waitForTimeout(150);
     }

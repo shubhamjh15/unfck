@@ -4,17 +4,23 @@
 
 :root {
   /* colour (DESIGN-PLAN §5) */
-  --ink: #0b0b0c;
-  --ink-2: #151513;
-  --ink-3: #1f1f1c;
-  --ink-4: #282825;
-  --line: #2c2c28;
-  --line-2: #3a3a35;
-  --bone: #f1eee6;
-  --bone-2: #a7a398;
-  --bone-3: #8a867c;
-  --acid: #7cffc4;
-  --acid-ink: #04140c;
+  /* Blood & Bone: warm matte black, bone paper, blood red */
+  --ink: #0c0a0a;
+  --ink-2: #161213;
+  --ink-3: #201a1b;
+  --ink-4: #2a2223;
+  --line: #2f2728;
+  --line-2: #413637;
+  --bone: #f2ebe1;
+  --bone-2: #b4a99d;
+  --bone-3: #8f8479;
+  --acid: #e11d2a;
+  --acid-ink: #fff4ef;
+  --blood: #e11d2a;
+  --blood-hi: #ff4b3e;
+  --blood-deep: #7a0a12;
+  --blood-dark: #3b0408;
+  --paper: #efe6d8;
   --danger: #ff6b5a;
   --ok: #9be36d;
 

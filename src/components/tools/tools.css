@@ -144,7 +144,7 @@
   color: #ffb3a8;
 }
 .tk-note--ok {
-  border-color: rgba(124, 255, 196, 0.4);
+  border-color: rgba(225, 29, 42, 0.4);
   color: var(--acid);
 }
 .tk-select {
@@ -226,7 +226,7 @@
   font: 500 11.5px var(--f-mono);
 }
 .rl-badge.is-ok {
-  border-color: rgba(124, 255, 196, 0.4);
+  border-color: rgba(225, 29, 42, 0.4);
   color: var(--acid);
 }
 .rl-diag {
@@ -306,7 +306,7 @@
   position: relative;
   border-radius: 3.2mm;
   border: 2px solid var(--acid);
-  background: linear-gradient(135deg, rgba(124, 255, 196, 0.12), rgba(124, 255, 196, 0.02));
+  background: linear-gradient(135deg, rgba(225, 29, 42, 0.12), rgba(225, 29, 42, 0.02));
 }
 .rl-card__chip {
   position: absolute;
@@ -315,7 +315,7 @@
   width: 14%;
   height: 22%;
   border-radius: 4px;
-  background: rgba(124, 255, 196, 0.35);
+  background: rgba(225, 29, 42, 0.35);
 }
 .rl-card__label {
   position: absolute;
@@ -408,9 +408,9 @@
   visibility: hidden;
 }
 .kb-key[data-tested="true"] {
-  border-color: rgba(124, 255, 196, 0.6);
+  border-color: rgba(225, 29, 42, 0.6);
   color: var(--acid);
-  background: rgba(124, 255, 196, 0.08);
+  background: rgba(225, 29, 42, 0.08);
 }
 .kb-key[data-down="true"] {
   background: var(--acid);
@@ -483,7 +483,7 @@
   transition: fill 0.08s;
 }
 .ms-btn[data-done="true"] {
-  fill: rgba(124, 255, 196, 0.15);
+  fill: rgba(225, 29, 42, 0.15);
 }
 .ms-btn[data-on="true"] {
   fill: var(--acid);
@@ -778,7 +778,7 @@
 .sp-spk[data-on="true"] {
   border-color: var(--acid);
   color: var(--acid);
-  box-shadow: 0 0 0 6px rgba(124, 255, 196, 0.12);
+  box-shadow: 0 0 0 6px rgba(225, 29, 42, 0.12);
 }
 .sp-you {
   color: var(--bone-3);
@@ -810,7 +810,7 @@
 }
 .sp-btn[aria-pressed="true"] {
   border-color: var(--acid);
-  background: rgba(124, 255, 196, 0.08);
+  background: rgba(225, 29, 42, 0.08);
 }
 .mn-beats {
   display: flex;
@@ -953,7 +953,7 @@
   color: var(--acid);
 }
 .bt-pad[data-flash="true"] {
-  background: rgba(124, 255, 196, 0.12);
+  background: rgba(225, 29, 42, 0.12);
   border-color: var(--acid);
 }
 

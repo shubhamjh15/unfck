@@ -157,7 +157,7 @@ export default function AudioEditor({ tool }: { tool: ToolDef }) {
       x.moveTo(0, mid + 0.5);
       x.lineTo(W, mid + 0.5);
       x.stroke();
-      x.fillStyle = "#7cffc4";
+      x.fillStyle = "#e11d2a";
       const py = pyramids[ci];
       for (let px = 0; px < W; px++) {
         const s0 = Math.floor(view.start + px * view.spp);

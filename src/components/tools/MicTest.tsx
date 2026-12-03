@@ -63,7 +63,7 @@ export default function MicTest() {
         x.moveTo(0, H / 2);
         x.lineTo(W, H / 2);
         x.stroke();
-        x.strokeStyle = "#7cffc4";
+        x.strokeStyle = "#e11d2a";
         x.lineWidth = 2.5;
         x.beginPath();
         for (let i = 0; i < td.length; i++) {
@@ -91,7 +91,7 @@ export default function MicTest() {
           let m = 0;
           for (let i = i0; i < i1 && i < fd.length; i++) m = Math.max(m, fd[i]);
           const h = (m / 255) * H;
-          x.fillStyle = `rgba(124,255,196,${0.35 + (m / 255) * 0.65})`;
+          x.fillStyle = `rgba(225, 29, 42,${0.35 + (m / 255) * 0.65})`;
           x.fillRect((b / bars) * W + 1, H - h, W / bars - 2, h);
         }
         x.fillStyle = "#8a867c";

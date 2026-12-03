@@ -29,7 +29,7 @@ interface Board {
   bg: string;
 }
 
-const COLORS = ["#111111", "#f1eee6", "#ff3b30", "#ff9500", "#ffcc00", "#34c759", "#7cffc4", "#0a84ff", "#5e5ce6", "#ff2d92"];
+const COLORS = ["#111111", "#f1eee6", "#ff3b30", "#ff9500", "#ffcc00", "#34c759", "#e11d2a", "#0a84ff", "#5e5ce6", "#ff2d92"];
 const NOTES = ["#fff3a3", "#ffd6e0", "#cdeffd", "#d7f8d0", "#e9ddff", "#ffe2c4"];
 const KEY = "unfck:whiteboard";
 let n = 0;

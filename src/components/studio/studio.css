@@ -107,7 +107,7 @@
   color: var(--acid-ink);
 }
 .sbtn--primary:hover:not(:disabled) {
-  background: #95ffd0;
+  background: #ff3341;
 }
 .sbtn--danger {
   color: var(--danger);
@@ -988,7 +988,7 @@
   border-color: var(--bone-3);
 }
 .pg-card[aria-selected="true"] {
-  background: rgba(124, 255, 196, 0.08);
+  background: rgba(225, 29, 42, 0.08);
   border-color: var(--acid);
 }
 .pg-card[data-dragging="true"] {
@@ -1003,7 +1003,7 @@
   width: 3px;
   border-radius: 3px;
   background: var(--acid);
-  box-shadow: 0 0 0 3px rgba(124, 255, 196, 0.2);
+  box-shadow: 0 0 0 3px rgba(225, 29, 42, 0.2);
 }
 .pg-card[data-drop-before="true"]::before {
   left: -11px;
@@ -1206,7 +1206,7 @@
 .pe-text--edit {
   border: 1px dashed var(--acid);
   outline: none;
-  background: rgba(124, 255, 196, 0.08);
+  background: rgba(225, 29, 42, 0.08);
   resize: none;
   overflow: hidden;
   margin: -2px 0 0 -2px;
@@ -1666,7 +1666,7 @@
   position: absolute;
   top: 0;
   bottom: 0;
-  background: rgba(124, 255, 196, 0.16);
+  background: rgba(225, 29, 42, 0.16);
   border-left: 1px solid var(--acid);
   border-right: 1px solid var(--acid);
   pointer-events: none;

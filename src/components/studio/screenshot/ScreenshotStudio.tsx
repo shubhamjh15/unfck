@@ -33,7 +33,7 @@ type Img = HTMLImageElement | HTMLCanvasElement;
 
 /** One-click looks: background + frame + layout + perspective. */
 const LOOKS: { name: string; doc: (d: SSDoc) => SSDoc }[] = [
-  { name: "Mint mesh", doc: (d) => ({ ...d, bg: { ...d.bg, type: "mesh", mesh: 0, grain: 12 }, frame: { ...d.frame, type: "mac", theme: "dark" }, layout: { ...d.layout, shadow: "large", pad: 10, radius: 14 }, persp: { ...d.persp, rx: 0, ry: 0, rz: 0 } }) },
+  { name: "Blood mesh", doc: (d) => ({ ...d, bg: { ...d.bg, type: "mesh", mesh: 0, grain: 12 }, frame: { ...d.frame, type: "mac", theme: "dark" }, layout: { ...d.layout, shadow: "large", pad: 10, radius: 14 }, persp: { ...d.persp, rx: 0, ry: 0, rz: 0 } }) },
   { name: "Sunset tilt", doc: (d) => ({ ...d, bg: { ...d.bg, type: "mesh", mesh: 1, grain: 8 }, frame: { ...d.frame, type: "browser", theme: "light" }, layout: { ...d.layout, shadow: "float", pad: 12, radius: 12 }, persp: { ...d.persp, rx: 14, ry: -18, rz: 4, dist: 3 } }) },
   { name: "Paper", doc: (d) => ({ ...d, bg: { ...d.bg, type: "solid", solid: "#f1eee6", grain: 20 }, frame: { ...d.frame, type: "outline", theme: "light" }, layout: { ...d.layout, shadow: "soft", pad: 9, radius: 18 }, persp: { ...d.persp, rx: 0, ry: 0, rz: 0 } }) },
   { name: "Brutal", doc: (d) => ({ ...d, bg: { ...d.bg, type: "solid", solid: "#ffd60a", grain: 0 }, frame: { ...d.frame, type: "windows", theme: "light" }, layout: { ...d.layout, shadow: "hard", pad: 8, radius: 0 }, persp: { ...d.persp, rx: 0, ry: 0, rz: 0 } }) },
@@ -63,7 +63,7 @@ function sample(): HTMLCanvasElement {
   x.fillStyle = "#151513";
   x.fillRect(0, 0, 260, 900);
   for (let i = 0; i < 9; i++) {
-    x.fillStyle = i === 1 ? "#7cffc4" : "#2c2c28";
+    x.fillStyle = i === 1 ? "#e11d2a" : "#2c2c28";
     x.beginPath();
     x.roundRect(24, 90 + i * 52, i === 1 ? 210 : 150 + ((i * 37) % 60), 30, 8);
     x.fill();
@@ -80,7 +80,7 @@ function sample(): HTMLCanvasElement {
   x.roundRect(320, 320, 1060, 220, 20);
   x.stroke();
   x.setLineDash([]);
-  x.fillStyle = "#7cffc4";
+  x.fillStyle = "#e11d2a";
   x.beginPath();
   x.roundRect(370, 380, 100, 100, 22);
   x.fill();

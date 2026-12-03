@@ -40,7 +40,7 @@ export interface PageRef {
   h: number;
 }
 
-const COLORS = ["#7cffc4", "#ffd60a", "#ff8a5c", "#8fb8ff", "#ff6bd5", "#b8f2a0", "#c4a7ff", "#ffb4a2"];
+const COLORS = ["#e11d2a", "#ffd60a", "#ff8a5c", "#8fb8ff", "#ff6bd5", "#b8f2a0", "#c4a7ff", "#ffb4a2"];
 let n = 0;
 export const pageKey = () => `p${Date.now().toString(36)}${(n++).toString(36)}`;
 

@@ -26,7 +26,7 @@ export interface Anno {
   dash?: boolean;
 }
 
-export const ANNO_COLORS = ["#ff3b30", "#ff9500", "#ffcc00", "#34c759", "#7cffc4", "#0a84ff", "#5e5ce6", "#ff2d92", "#ffffff", "#111111"];
+export const ANNO_COLORS = ["#ff3b30", "#ff9500", "#ffcc00", "#34c759", "#e11d2a", "#0a84ff", "#5e5ce6", "#ff2d92", "#ffffff", "#111111"];
 
 let seq = 0;
 export const annoId = () => `a${Date.now().toString(36)}${(seq++).toString(36)}`;

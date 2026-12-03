@@ -74,7 +74,7 @@ export default function RefreshRate() {
     x.setLineDash([]);
     hist.forEach((v, i) => {
       const h = (v / max) * H;
-      x.fillStyle = v > (1000 / Math.max(hz, 1)) * 1.5 ? "#ff6b5a" : "#7cffc4";
+      x.fillStyle = v > (1000 / Math.max(hz, 1)) * 1.5 ? "#ff6b5a" : "#e11d2a";
       x.fillRect((i / hist.length) * W, H - h, W / hist.length - 1, h);
     });
   }, [hist, hz]);

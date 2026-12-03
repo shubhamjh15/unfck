@@ -19,7 +19,7 @@ export interface SSDoc {
 }
 
 export const DEFAULT_DOC: SSDoc = {
-  bg: { type: "mesh", solid: "#f1eee6", g1: "#7cffc4", g2: "#0b6e4f", angle: 135, mesh: 0, blur: 60, grain: 0, dim: 0 },
+  bg: { type: "mesh", solid: "#f1eee6", g1: "#ff4b3e", g2: "#5a0610", angle: 135, mesh: 0, blur: 60, grain: 0, dim: 0 },
   frame: { type: "mac", theme: "dark", title: "", url: "unfck.site", showTitle: false },
   layout: { pad: 10, radius: 14, shadow: "large", shadowOpacity: 100, size: "auto", align: "c", inset: 100 },
   persp: { rx: 0, ry: 0, rz: 0, dist: 3 },
@@ -49,7 +49,7 @@ export const SIZES: { id: string; label: string; w?: number; h?: number; ratio?:
 ];
 
 export const GRADIENTS: [string, string, number][] = [
-  ["#7cffc4", "#0b6e4f", 135],
+  ["#ff4b3e", "#5a0610", 135],
   ["#ffb199", "#ff0844", 135],
   ["#f6d365", "#fda085", 120],
   ["#a1c4fd", "#c2e9fb", 120],
@@ -69,11 +69,11 @@ export const GRADIENTS: [string, string, number][] = [
   ["#1d1d1f", "#0b0b0c", 180],
 ];
 
-export const SOLIDS = ["#f1eee6", "#ffffff", "#0b0b0c", "#1c1c1e", "#7cffc4", "#ffd60a", "#ff6b5a", "#0a84ff", "#e8e1d4", "#d8e2dc", "#2b2d42", "#ffccd5"];
+export const SOLIDS = ["#f1eee6", "#ffffff", "#0b0b0c", "#1c1c1e", "#e11d2a", "#ffd60a", "#ff6b5a", "#0a84ff", "#e8e1d4", "#d8e2dc", "#2b2d42", "#ffccd5"];
 
 /** Mesh backgrounds: base colour + soft radial blobs (x, y, r as fractions). */
 export const MESHES: { base: string; blobs: [number, number, number, string][] }[] = [
-  { base: "#0d1f17", blobs: [[0.15, 0.2, 0.7, "#7cffc4"], [0.85, 0.15, 0.6, "#1a7f5a"], [0.7, 0.9, 0.7, "#c7ffe6"], [0.1, 0.95, 0.5, "#0b3d2c"]] },
+  { base: "#1a0306", blobs: [[0.15, 0.2, 0.7, "#e11d2a"], [0.85, 0.15, 0.6, "#7a0a12"], [0.7, 0.9, 0.7, "#ff7a5c"], [0.1, 0.95, 0.5, "#3b0408"]] },
   { base: "#ffd6c0", blobs: [[0.1, 0.1, 0.7, "#ff8a5c"], [0.9, 0.2, 0.6, "#ffcf6e"], [0.6, 0.95, 0.7, "#ff5e7e"], [0.05, 0.9, 0.5, "#ffe8d6"]] },
   { base: "#cfe3ff", blobs: [[0.1, 0.2, 0.7, "#8fb8ff"], [0.9, 0.1, 0.6, "#d9c6ff"], [0.75, 0.9, 0.7, "#9fe6ff"], [0.2, 0.95, 0.5, "#ffffff"]] },
   { base: "#17111f", blobs: [[0.2, 0.15, 0.6, "#ff4d8d"], [0.85, 0.3, 0.6, "#7a5cff"], [0.5, 1, 0.7, "#ff9b54"], [0.05, 0.8, 0.4, "#2d1b4e"]] },

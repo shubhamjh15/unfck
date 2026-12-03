@@ -78,7 +78,7 @@ export function blank(): InvDoc {
     paid: 0,
     notes: "Thank you for your business.",
     payment: "Bank transfer\nIBAN: XX00 0000 0000 0000\nReference: invoice number",
-    accent: "#0b6e4f",
+    accent: "#b3121c",
     page: "A4",
     template: "clean",
   };

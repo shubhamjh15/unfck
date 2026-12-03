@@ -61,7 +61,7 @@ kbd {
 }
 .ud[data-over="true"] {
   border-color: var(--acid);
-  background-color: #0f1a15;
+  background-color: #1c0d0e;
 }
 .ud__glyph {
   flex: none;
@@ -491,7 +491,7 @@ kbd {
   border-radius: 14px;
   background:
     linear-gradient(var(--ink-2), var(--ink-2)) padding-box,
-    linear-gradient(135deg, rgba(124, 255, 196, 0.45), transparent 50%) border-box;
+    linear-gradient(135deg, rgba(225, 29, 42, 0.45), transparent 50%) border-box;
   border-color: transparent;
   color: var(--bone);
   text-decoration: none;

@@ -30,8 +30,8 @@ const DOC0: CodeDoc = {
   frame: "mac",
   title: "debounce.ts",
   bg: "gradient",
-  g1: "#7cffc4",
-  g2: "#0b6e4f",
+  g1: "#ff4b3e",
+  g2: "#5a0610",
   angle: 135,
   solid: "#f1eee6",
   pad: 64,
@@ -125,7 +125,7 @@ export default function CodeImage({ tool }: { tool: ToolDef }) {
             <Slider label="Angle" value={d.angle} min={0} max={360} unit="°" onChange={(angle) => set({ angle }, "angle")} />
           </>
         )}
-        {d.bg === "solid" && <ColorField label="Color" value={d.solid} onChange={(solid) => set({ solid }, "solid")} swatches={["#f1eee6", "#ffffff", "#0b0b0c", "#7cffc4", "#ffd60a", "#ff6b5a", "#0a84ff", "#e8e1d4", "#2b2d42", "#ffccd5"]} />}
+        {d.bg === "solid" && <ColorField label="Color" value={d.solid} onChange={(solid) => set({ solid }, "solid")} swatches={["#f1eee6", "#ffffff", "#0b0b0c", "#e11d2a", "#ffd60a", "#ff6b5a", "#0a84ff", "#e8e1d4", "#2b2d42", "#ffccd5"]} />}
         {d.bg !== "none" && <Slider label="Padding" value={d.pad} min={0} max={200} unit="px" onChange={(pad) => set({ pad }, "pad")} />}
       </Section>
     </>

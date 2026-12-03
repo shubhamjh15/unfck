@@ -380,7 +380,7 @@ export default function MemeStudio({ tool }: { tool: ToolDef }) {
             <Slider label="Caption size" value={Math.round(d.captionSize * 1000)} min={25} max={110} onChange={(v) => h.set((s) => ({ ...s, captionSize: v / 1000 }), "capsize")} />
           </>
         )}
-        {(d.layout === "blank" || d.layout === "stack" || d.layout === "side" || d.layout === "grid") && <ColorField label={d.layout === "blank" ? "Background" : "Gap color"} value={d.bg} onChange={(bg) => h.set((s) => ({ ...s, bg }), "bg")} swatches={["#ffffff", "#0b0b0c", "#ffd60a", "#7cffc4", "#ff6b5a", "#0a84ff", "#f1eee6", "#ff6bd5", "#a5f3a1", "#c4a7ff"]} />}
+        {(d.layout === "blank" || d.layout === "stack" || d.layout === "side" || d.layout === "grid") && <ColorField label={d.layout === "blank" ? "Background" : "Gap color"} value={d.bg} onChange={(bg) => h.set((s) => ({ ...s, bg }), "bg")} swatches={["#ffffff", "#0b0b0c", "#ffd60a", "#e11d2a", "#ff6b5a", "#0a84ff", "#f1eee6", "#ff6bd5", "#a5f3a1", "#c4a7ff"]} />}
         {d.layout !== "classic" && d.layout !== "caption" && (
           <div className="srow">
             <Slider label="Width" value={d.W} min={400} max={2400} step={10} unit="px" onChange={(W) => h.set((s) => ({ ...s, W }), "W")} />
@@ -420,7 +420,7 @@ export default function MemeStudio({ tool }: { tool: ToolDef }) {
           <Slider label="Wrap width" value={Math.round(selT.w * 100)} min={15} max={100} unit="%" onChange={(v) => setText(selT.id, { w: v / 100 }, `w-${selT.id}`)} />
           <Slider label="Rotate" value={selT.rot} min={-45} max={45} unit="°" onChange={(rot) => setText(selT.id, { rot }, `r-${selT.id}`)} />
           <Seg<CanvasTextAlign> name="Align" value={selT.align} options={[{ value: "left", label: "Left" }, { value: "center", label: "Center" }, { value: "right", label: "Right" }]} onChange={(align) => setText(selT.id, { align })} />
-          <ColorField label="Fill" value={selT.color} swatches={["#ffffff", "#0b0b0c", "#ffd60a", "#7cffc4", "#ff3b30", "#0a84ff"]} onChange={(color) => setText(selT.id, { color }, `c-${selT.id}`)} />
+          <ColorField label="Fill" value={selT.color} swatches={["#ffffff", "#0b0b0c", "#ffd60a", "#e11d2a", "#ff3b30", "#0a84ff"]} onChange={(color) => setText(selT.id, { color }, `c-${selT.id}`)} />
           <Slider label="Outline" value={Math.round(selT.sw * 100)} min={0} max={30} onChange={(v) => setText(selT.id, { sw: v / 100 }, `sw-${selT.id}`)} />
           {selT.sw > 0 && <ColorField label="Outline color" value={selT.stroke} swatches={["#000000", "#ffffff", "#ff3b30", "#0a84ff"]} onChange={(stroke) => setText(selT.id, { stroke }, `st-${selT.id}`)} />}
           <Toggle label="ALL CAPS" checked={selT.caps} onChange={(caps) => setText(selT.id, { caps })} />
