@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/config/seo";
 import { InfoPage } from "@/components/shell/InfoPage";
 import { SITE } from "@/config/site";
 
-export const metadata: Metadata = { title: "Contact", description: "Report a bug, suggest a tool or ask about sponsorship.", alternates: { canonical: "/contact" } };
+export const metadata: Metadata = pageMeta({ title: "Contact UNFCK: bugs, tool ideas and sponsorship", description: "Report a bug, suggest a new tool or ask about sponsoring UNFCK. Every message is read by a person, and every tool comes with a template.", path: "/contact" });
 
 const bug = `mailto:${SITE.email}?subject=${encodeURIComponent("Bug report")}&body=${encodeURIComponent("Tool:\nWhat I did:\nWhat happened:\nWhat I expected:\nBrowser and device:\n\n(Please don't attach private files.)")}`;
 const idea = `mailto:${SITE.email}?subject=${encodeURIComponent("Tool suggestion")}&body=${encodeURIComponent("The tool I want:\nWhat I'd use it for:\nWhere I currently pay for it (if anywhere):")}`;
@@ -30,6 +31,17 @@ export default function Contact() {
           </a>
         )}
       </div>
+      <h2>What makes a bug report easy to fix</h2>
+      <ul>
+        <li>The tool&apos;s name or link, and the browser and device you used (for example Chrome on Windows, or Safari on iPhone).</li>
+        <li>What you did, step by step, what happened, and what you expected instead.</li>
+        <li>The file type and roughly how big it was. Describe it rather than attaching it: a similar public file is just as useful.</li>
+        <li>Any error message the tool showed, copied word for word.</li>
+      </ul>
+      <h2>How tool requests are chosen</h2>
+      <p>
+        Requests for things people currently pay for, or that sites lock behind sign-ups, come first. A tool is only added when it can run entirely in the browser, so suggestions that would need a server to process your files are noted but not built.
+      </p>
       <p>
         Or write to <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. Please never email private files: we don&apos;t need them, and tools work without them leaving your device.
       </p>

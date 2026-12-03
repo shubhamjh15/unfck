@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/config/seo";
 import { ClearData } from "@/components/shell/ClearData";
 import { InfoPage } from "@/components/shell/InfoPage";
 
-export const metadata: Metadata = { title: "Privacy", description: "Your files never leave your device. Here's exactly what UNFCK stores and why.", alternates: { canonical: "/privacy" } };
+export const metadata: Metadata = pageMeta({ title: "Privacy policy: your files never leave your device", description: "UNFCK processes files inside your browser, so nothing is uploaded or stored on a server. Here's exactly what is kept on your device, and why.", path: "/privacy" });
 
 const STORED: [string, string][] = [
   ["Favorites and recently used tools", "Tool names only, so the sidebar and dashboard can show them."],

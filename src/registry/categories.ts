@@ -197,9 +197,14 @@ export const CATEGORIES: CategoryDef[] = [
     nav: "Productivity",
     name: "Productivity",
     short: "Focus",
-    description: "Pomodoro, timers, pickers, word counts, note helpers and everyday utilities.",
-    intro: "Small everyday helpers that run on this page and remember nothing after you leave.",
-    faq: [{ q: "Do you save anything?", a: "No. Close the tab and it's gone." }],
+    description: "Invoices, a private whiteboard, Pomodoro and countdown timers, a stopwatch and everyday helpers, all in your browser.",
+    intro:
+      "Everyday work tools that run on this page. Make a real PDF invoice with tax and discounts, sketch on an infinite private whiteboard, keep focus with a Pomodoro timer, time things with a stopwatch or countdown, convert cooking measurements, or settle a decision with a dice roll or coin flip. Drafts that need to survive a refresh, like invoices and whiteboards, are saved in your own browser's storage; nothing is sent to a server.",
+    faq: [
+      { q: "Do you save anything?", a: "Only what a tool needs to survive a refresh, such as an invoice draft or a whiteboard, and only in your own browser's storage. Clearing site data removes it. Nothing is sent to a server." },
+      { q: "Are the invoices real PDFs?", a: "Yes. The Invoice Generator writes a proper PDF with selectable text, line items, per-line tax, discounts and any currency, ready to send to a client." },
+      { q: "Do the timers keep running in the background?", a: "Yes. Timers measure real elapsed time, so they stay accurate even if the tab is in the background, and they can play a sound or show a notification when they finish." },
+    ],
     related: ["datetime", "text"],
   },
   {

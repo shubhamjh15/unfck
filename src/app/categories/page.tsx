@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/config/seo";
 import Link from "next/link";
 import { CategoryRail } from "@/components/app/CategoryRail";
 import { Footer } from "@/components/app/Footer";
@@ -7,7 +8,7 @@ import { CAT_ICON } from "@/components/icons";
 import { ACTIVE_CATEGORIES, TOOLS, toolsByCategory } from "@/registry";
 import "../app.css";
 
-export const metadata: Metadata = { title: "Categories", description: `Browse ${TOOLS.length} free browser tools by category.`, alternates: { canonical: "/categories" } };
+export const metadata: Metadata = pageMeta({ title: `All tool categories: ${TOOLS.length} free browser tools`, description: `Browse ${TOOLS.length} free tools in ${ACTIVE_CATEGORIES.length} categories: PDF, images, video, audio, text, developer, data and more. No account, nothing uploaded.`, path: "/categories" });
 
 export default function CategoriesPage() {
   return (

@@ -45,7 +45,7 @@ export function Studio({ tool, rail, inspector, children, status, center, action
           <Link href={`/categories/${tool.category}`} className="st-top__cat">
             {tool.category}
           </Link>
-          <h1>{tool.name}</h1>
+          <span className="st-top__name">{tool.name}</span>
           <StarButton id={tool.id} />
         </div>
         <div className="st-top__center">{center}</div>

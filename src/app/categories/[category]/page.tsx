@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { fitDescription, fitTitle, pageMeta } from "@/config/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { DashboardSearch } from "@/components/app/DashboardSearch";
@@ -18,7 +19,12 @@ export async function generateMetadata({ params }: { params: Promise<{ category:
   const c = CATEGORY_MAP[category as CategoryId];
   if (!c) return {};
   const n = toolsByCategory(c.id).length;
-  return { title: `${c.name}: ${n} free tools`, description: `${c.description} ${n} tools, free, no account, nothing uploaded.`, alternates: { canonical: `/categories/${c.id}` } };
+  return pageMeta({
+    title: fitTitle([`${c.name}: ${n} free online tools, no upload`, `${c.name}: ${n} free tools, no upload`, `${c.name}: ${n} free tools`, c.name]),
+    description: fitDescription(`${c.description} ${n} tools, free, no account, nothing uploaded.`),
+    path: `/categories/${c.id}`,
+    image: `/og/${c.id}.png`,
+  });
 }
 
 export default async function CategoryPage({ params }: { params: Promise<{ category: string }> }) {

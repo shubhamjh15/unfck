@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/config/seo";
 import { CoffeeCup } from "@/components/brand/CoffeeCup";
 import { Ink } from "@/components/brand/Ink";
 import { InfoPage } from "@/components/shell/InfoPage";
 import { SITE, supportExternal, supportHref } from "@/config/site";
 import { SPONSOR_SLOTS } from "@/config/sponsors";
 
-export const metadata: Metadata = { title: "Support UNFCK", description: "Keep UNFCK free: buy a coffee or sponsor a quiet, clearly labelled slot.", alternates: { canonical: "/support" } };
+export const metadata: Metadata = pageMeta({ title: "Support UNFCK: keep 759 free tools free", description: "Keep UNFCK free for everyone: buy a coffee, or sponsor one quiet, clearly labelled slot that never tracks visitors.", path: "/support" });
 
 export default function Support() {
   const open = SPONSOR_SLOTS.filter((s) => !s).length;

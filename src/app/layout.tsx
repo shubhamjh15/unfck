@@ -38,7 +38,7 @@ export const metadata: Metadata = {
   title: { default: `${SITE.name} — Free online tools. No accounts. No paywalls.`, template: `%s · ${SITE.name}` },
   description: SITE.description,
   applicationName: SITE.name,
-  openGraph: { type: "website", siteName: SITE.name, url: SITE.url, images: [{ url: "/og.png", width: 1200, height: 630, alt: "UNFCK — the internet, unfcked." }] },
+  openGraph: { type: "website", siteName: SITE.name, images: [{ url: "/og.png", width: 1200, height: 630, alt: "UNFCK: the internet, unfcked." }] },
   twitter: { card: "summary_large_image", images: ["/og.png"] },
   icons: { icon: [{ url: "/favicon.svg", type: "image/svg+xml" }, { url: "/favicon.ico", sizes: "32x32" }], apple: "/apple-touch-icon.png" },
   manifest: "/manifest.webmanifest",

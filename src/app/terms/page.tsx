@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/config/seo";
 import { InfoPage } from "@/components/shell/InfoPage";
 
-export const metadata: Metadata = { title: "Terms", description: "Simple terms for using UNFCK's free tools.", alternates: { canonical: "/terms" } };
+export const metadata: Metadata = pageMeta({ title: "Terms of use: simple, fair and free", description: "Plain-language terms for using UNFCK's free browser tools: what you can do, what we promise, and what we never do with your files.", path: "/terms" });
 
 export default function Terms() {
   return (

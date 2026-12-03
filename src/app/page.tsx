@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/config/seo";
 import { Footer } from "@/components/app/Footer";
 import { Misprint } from "@/components/brand/Misprint";
 import { Ink } from "@/components/brand/Ink";
@@ -14,11 +15,12 @@ import { ACTIVE_CATEGORIES, TOOLS, toolsByCategory } from "@/registry";
 import "./app.css";
 import "./home.css";
 
-export const metadata: Metadata = {
-  title: { absolute: `${SITE.name}: The internet, unfcked. Stop paying for basic tools.` },
-  description: `${TOOLS.length} free tools for PDFs, images, text, code, data and more. No accounts, no paywalls, no uploads: everything runs in your browser.`,
-  alternates: { canonical: "/" },
-};
+export const metadata: Metadata = pageMeta({
+  title: `${SITE.name}: ${TOOLS.length} free online tools. No uploads, no paywalls.`,
+  absoluteTitle: true,
+  description: `${TOOLS.length} free tools for PDFs, images, video, audio, text, code and data. No accounts, no paywalls, no uploads: everything runs in your browser.`,
+  path: "/",
+});
 
 export default function Home() {
   const total = TOOLS.length;
@@ -30,11 +32,26 @@ export default function Home() {
   }).sort((a, b) => b.count - a.count);
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "WebSite",
-    name: SITE.name,
-    url: SITE.url,
-    description: SITE.description,
-    potentialAction: { "@type": "SearchAction", target: `${SITE.url}/tools?q={search_term_string}`, "query-input": "required name=search_term_string" },
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": `${SITE.url}/#org`,
+        name: SITE.name,
+        url: SITE.url,
+        logo: { "@type": "ImageObject", url: `${SITE.url}/icon-512.png`, width: 512, height: 512 },
+        email: SITE.email,
+        ...(SITE.repoUrl ? { sameAs: [SITE.repoUrl] } : {}),
+      },
+      {
+        "@type": "WebSite",
+        "@id": `${SITE.url}/#website`,
+        name: SITE.name,
+        url: SITE.url,
+        description: SITE.description,
+        publisher: { "@id": `${SITE.url}/#org` },
+        potentialAction: { "@type": "SearchAction", target: `${SITE.url}/tools?q={search_term_string}`, "query-input": "required name=search_term_string" },
+      },
+    ],
   };
   return (
     <div className="hm">

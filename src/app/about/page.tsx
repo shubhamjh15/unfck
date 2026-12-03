@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/config/seo";
 import Link from "next/link";
 import { InfoPage } from "@/components/shell/InfoPage";
 import { SITE } from "@/config/site";
 import { ACTIVE_CATEGORIES, TOOLS } from "@/registry";
 
-export const metadata: Metadata = { title: "About", description: "Why UNFCK exists, how it works, and how it stays free.", alternates: { canonical: "/about" } };
+export const metadata: Metadata = pageMeta({ title: "About UNFCK: free tools that never upload your files", description: "Why UNFCK exists, how 759 browser tools work without servers or uploads, and how the site stays free without ads tracking you.", path: "/about" });
 
 export default function About() {
   const studios = TOOLS.filter((t) => t.layout === "studio").length;

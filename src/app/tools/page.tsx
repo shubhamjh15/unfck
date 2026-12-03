@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/config/seo";
 import Link from "next/link";
 import { CAT_ICON } from "@/components/icons";
 import { AppShell } from "@/components/shell/AppShell";
@@ -8,11 +9,11 @@ import { UniversalDrop } from "@/components/shell/UniversalDrop";
 import { MOST_NEEDED } from "@/config/sponsors";
 import { ACTIVE_CATEGORIES, TOOLS, TOOL_MAP, toolsByCategory } from "@/registry";
 
-export const metadata: Metadata = {
-  title: "All tools",
+export const metadata: Metadata = pageMeta({
+  title: `All ${TOOLS.length} free online tools, no upload`,
   description: `${TOOLS.length} free tools for PDFs, images, text, code, data and more. No account, no uploads: everything runs in your browser.`,
-  alternates: { canonical: "/tools" },
-};
+  path: "/tools",
+});
 
 /** real captures of each studio (public/showcase, made by scripts/showcase.mjs) */
 const SHOT: Record<string, string> = {

@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/config/seo";
 import { AppShell } from "@/components/shell/AppShell";
 import { MyTools } from "@/components/shell/MyTools";
 
-export const metadata: Metadata = { title: "Favorite tools", robots: { index: false }, alternates: { canonical: "/tools/favorites" } };
+export const metadata: Metadata = pageMeta({ title: "Favorite tools", description: "The tools you starred, remembered only in this browser. Nothing is stored on a server.", path: "/tools/favorites", noindex: true });
 
 export default function FavoritesPage() {
   return (

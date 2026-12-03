@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/config/seo";
 import { AppShell } from "@/components/shell/AppShell";
 import { MyTools } from "@/components/shell/MyTools";
 
-export const metadata: Metadata = { title: "Recent tools", robots: { index: false }, alternates: { canonical: "/tools/recent" } };
+export const metadata: Metadata = pageMeta({ title: "Recently used tools", description: "The tools you used lately, remembered only in this browser. Nothing is stored on a server.", path: "/tools/recent", noindex: true });
 
 export default function RecentPage() {
   return (

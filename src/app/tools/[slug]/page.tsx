@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { fitDescription, fitTitle, pageMeta } from "@/config/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ToolCard } from "@/components/app/ToolCard";
@@ -19,12 +20,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const t = TOOL_MAP[slug];
   if (!t) return {};
-  const title = `${t.name}: free, online, no upload`;
+  const title = fitTitle([`${t.name}: free, online, no upload`, `${t.name}: free, no upload`, `${t.name}, free online`, t.name]);
+  const description = fitDescription(`${t.description} Free, no sign-up, and it runs in your browser so your ${t.kind === "file" ? "files never leave" : "data never leaves"} your device.`);
   return {
-    title,
-    description: `${t.description} Free, no sign-up, runs in your browser so your ${t.kind === "file" ? "files never leave" : "data never leaves"} your device.`,
-    alternates: { canonical: `/tools/${t.id}` },
-    openGraph: { title: `${t.name} · ${SITE.name}`, description: t.description, url: `/tools/${t.id}` },
+    ...pageMeta({ title, description, path: `/tools/${t.id}`, image: `/og/${t.category}.png`, imageAlt: `${t.name} on UNFCK` }),
     keywords: [...t.keywords, ...t.aliases].slice(0, 20),
   };
 }
@@ -73,6 +72,8 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       {studio && (
         <div className="studio-host" id="main">
+          {/* studios render client-side; the page heading must exist in the static HTML */}
+          <h1 className="sr-only">{t.name}</h1>
           <ToolRunner tool={t} />
         </div>
       )}
