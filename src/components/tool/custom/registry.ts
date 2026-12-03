@@ -28,3 +28,5 @@ registerCustom("pomodoro-timer", () => import("@/components/tools/Pomodoro"));
 registerCustom("audio-editor", () => import("@/components/studio/audio/AudioEditor"));
 registerCustom("recorder", () => import("@/components/tools/Recorder"));
 registerCustom("whiteboard", () => import("@/components/studio/whiteboard/Whiteboard"));
+registerCustom("image-compare", () => import("@/components/tools/ImageCompare"));
+registerCustom("signature-maker", () => import("@/components/tools/SignatureMaker"));
