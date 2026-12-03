@@ -88,12 +88,12 @@ const scenarios = {};
 const files = fs.readdirSync(path.resolve("scripts/e2e")).filter((f) => f.endsWith(".mjs"));
 for (const f of files) Object.assign(scenarios, (await import(new URL(`./e2e/${f}`, import.meta.url))).default);
 
-const b = await chromium.launch();
+const b = await chromium.launch({ args: ["--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream", "--autoplay-policy=no-user-gesture-required"] });
 const results = [];
 for (const [id, fn] of Object.entries(scenarios)) {
   if (ONLY && !ONLY.split(",").includes(id)) continue;
   console.log(`\n▶ ${id}`);
-  const ctx = await b.newContext({ viewport: { width: 1440, height: 900 }, acceptDownloads: true, permissions: ["clipboard-read", "clipboard-write"] });
+  const ctx = await b.newContext({ viewport: { width: 1440, height: 900 }, acceptDownloads: true, permissions: ["clipboard-read", "clipboard-write", "microphone", "camera"] });
   const page = await ctx.newPage();
   const errs = [];
   page.on("pageerror", (e) => errs.push(String(e)));
