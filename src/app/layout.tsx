@@ -3,19 +3,25 @@ import localFont from "next/font/local";
 import { SITE } from "@/config/site";
 import "./globals.css";
 
-const bricolage = localFont({
-  src: "../fonts/bricolage.woff2",
-  variable: "--font-bricolage",
-  weight: "200 800",
+const clash = localFont({
+  src: "../fonts/clash-display.woff2",
+  variable: "--font-clash",
+  weight: "200 700",
   display: "swap",
   adjustFontFallback: "Arial",
 });
-const hanken = localFont({
-  src: "../fonts/hanken.woff2",
-  variable: "--font-hanken",
-  weight: "100 900",
+const satoshi = localFont({
+  src: "../fonts/satoshi.woff2",
+  variable: "--font-satoshi",
+  weight: "300 900",
   display: "swap",
   adjustFontFallback: "Arial",
+});
+const plex = localFont({
+  src: "../fonts/plex-mono-500.woff2",
+  variable: "--font-plex",
+  weight: "500",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -30,7 +36,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0c0c0b",
+  themeColor: "#0b0b0c",
   colorScheme: "dark",
   width: "device-width",
   initialScale: 1,
@@ -38,7 +44,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${bricolage.variable} ${hanken.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${clash.variable} ${satoshi.variable} ${plex.variable}`} suppressHydrationWarning>
       <body>
         <a className="skip" href="#main">
           Skip to content
