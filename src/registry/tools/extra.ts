@@ -6,6 +6,7 @@ import { mathTools } from "./math";
 import { imageTools } from "./image";
 import { pdfTools } from "./pdf";
 import { generatorTools } from "./generators";
+import { studioTools } from "./studio";
 
 /** Remaining categories are appended here as their engines land. */
-export const extraTools: ToolDef[] = [...pdfTools, ...imageTools, ...dataTools, ...calculatorTools, ...unitTools, ...mathTools, ...generatorTools];
+export const extraTools: ToolDef[] = [...studioTools, ...pdfTools, ...imageTools, ...dataTools, ...calculatorTools, ...unitTools, ...mathTools, ...generatorTools];
