@@ -21,7 +21,7 @@ export interface ToolResult {
   category: string;
   engine: string;
   published: boolean;
-  status: "pass" | "fail" | "missing-tests";
+  status: "pass" | "fail" | "missing-tests" | "e2e";
   cases: CaseResult[];
 }
 
@@ -92,7 +92,9 @@ export async function runAll(filter?: (t: ToolDef) => boolean, onTool?: (r: Tool
   for (const tool of tools) {
     const explicit = suites[tool.id] ?? [];
     let res: ToolResult;
-    if (!explicit.length) res = { id: tool.id, category: tool.category, engine: tool.engine, published: tool.isPublished, status: "missing-tests", cases: [] };
+    // custom (interactive) tools are exercised by the Playwright suite in scripts/e2e
+    if (!explicit.length && tool.kind === "custom") res = { id: tool.id, category: tool.category, engine: tool.engine, published: tool.isPublished, status: "e2e", cases: [] };
+    else if (!explicit.length) res = { id: tool.id, category: tool.category, engine: tool.engine, published: tool.isPublished, status: "missing-tests", cases: [] };
     else {
       const cases: CaseResult[] = [];
       for (const c of [...explicit, ...contractCases(tool)]) {
