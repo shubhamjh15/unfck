@@ -1,0 +1,34 @@
+import { CATEGORIES, CATEGORY_MAP } from "./categories";
+import type { CategoryId, ToolDef } from "./types";
+import { textTools } from "./tools/text";
+import { securityTools } from "./tools/security";
+import { developerTools } from "./tools/developer";
+import { extraTools } from "./tools/extra";
+
+/** Every registered tool (published or not). Order = display order inside a category. */
+export const ALL_TOOLS: ToolDef[] = [...textTools, ...securityTools, ...developerTools, ...extraTools];
+
+/** Live catalogue: only tools whose processor + tests exist and pass are published. */
+export const TOOLS: ToolDef[] = ALL_TOOLS.filter((t) => t.isPublished);
+
+export const TOOL_MAP: Record<string, ToolDef> = Object.fromEntries(TOOLS.map((t) => [t.id, t]));
+
+export const toolsByCategory = (c: CategoryId) => TOOLS.filter((t) => t.category === c);
+
+/** Categories that have at least one live tool (PRD 3.3: only publish meaningful categories). */
+export const ACTIVE_CATEGORIES = CATEGORIES.filter((c) => TOOLS.some((t) => t.category === c.id));
+
+export const categoryCount = (c: CategoryId) => TOOLS.filter((t) => t.category === c).length;
+
+export const relatedTools = (t: ToolDef, n = 6): ToolDef[] => {
+  const picked = t.related.map((id) => TOOL_MAP[id]).filter(Boolean);
+  if (picked.length < n) {
+    for (const x of TOOLS) {
+      if (picked.length >= n) break;
+      if (x.category === t.category && x.id !== t.id && !picked.includes(x)) picked.push(x);
+    }
+  }
+  return picked.slice(0, n);
+};
+
+export { CATEGORIES, CATEGORY_MAP };
