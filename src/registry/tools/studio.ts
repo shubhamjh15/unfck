@@ -27,4 +27,27 @@ export const studioTools: ToolDef[] = [
     how: ["Paste a screenshot (Ctrl+V), drop it, or open a file.", "Pick a Look, or set background, frame, layout and perspective in the panel on the right.", "Use the tools on the left to add arrows, boxes, text, steps or redaction. Shift snaps angles.", "Export as PNG, JPG or WebP, or copy straight to your clipboard."],
     limitations: ["Very large exports (over ~16,000 px per side) can exceed what your browser can allocate; pick a smaller scale."],
   }),
+  studio({
+    id: "photo-editor",
+    name: "Photo Editor",
+    description: "Edit photos at full resolution: light, color, 14 filters, auto-enhance, crop, straighten, text, arrows and redaction.",
+    category: "image",
+    kind: "custom",
+    engine: "image",
+    component: "photo-editor",
+    keywords: ["photo editor", "image editor", "adjust brightness", "contrast", "saturation", "crop photo", "straighten", "filters", "vignette", "grain", "histogram", "lightroom alternative"],
+    aliases: ["online photo editor", "edit photo", "picture editor", "photoshop alternative", "lightroom online", "image adjustments"],
+    inputFormats: ["jpg", "png", "webp", "avif", "gif"],
+    outputFormats: ["jpg", "png", "webp"],
+    related: ["screenshot-studio", "image-compressor", "image-resizer"],
+    about:
+      "A real photo editor in your browser. Adjust exposure, contrast, highlights, shadows, whites and blacks; set temperature, tint, vibrance, saturation and hue; sharpen with an unsharp mask, soften, add vignette, film grain and fade. Pick one of 14 filters with live thumbnails, or let Auto enhance stretch the levels and correct colour casts. Crop to any ratio, rotate, flip and straighten with automatic zoom so no empty corners appear. Add text, arrows, boxes and pixelation. Edits preview live and are applied to the full-resolution original on export.",
+    how: [
+      "Open, drop or paste a photo.",
+      "Start with Auto enhance or a filter, then fine-tune Light, Color and Effects. Double-click a slider to reset it.",
+      "Press C to crop and straighten; Enter applies.",
+      "Hold Before (or press the backslash key) to compare with the original, then export at full or reduced size.",
+    ],
+    limitations: ["EXIF metadata (camera, GPS) is not copied to the exported file, deliberately, for privacy.", "RAW camera files aren't supported; export them to JPG or PNG first."],
+  }),
 ];
