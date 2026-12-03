@@ -18,10 +18,10 @@ export async function validateFiles(tool: ToolDef, files: File[]): Promise<void>
   if (files.length < min) throw new ToolError(min === 1 ? "Choose a file first." : `Choose at least ${min} files.`);
   if (!tool.multiple && files.length > 1) throw new ToolError("This tool takes one file at a time.");
   for (const f of files) {
-    if (f.size === 0) throw new ToolError(`“${f.name}” is empty (0 bytes).`);
+    if (f.size === 0) throw new ToolError(`\u201c${f.name}\u201d is empty (0 bytes).`);
     const s = await sniff(f);
     const r = signatureAllowed(tool.accept, s, f.name);
-    if (!r.ok) throw new ToolError(`“${f.name}”: ${r.reason}`);
+    if (!r.ok) throw new ToolError(`\u201c${f.name}\u201d: ${r.reason}`);
   }
 }
 

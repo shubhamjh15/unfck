@@ -78,5 +78,5 @@ export const fn = (name: string, input: Case["input"], check: Case["check"], opt
 export function approx(actual: string | undefined, expected: number, tol = 1e-6): string | void {
   const n = Number(String(actual ?? "").replace(/[^0-9eE.+-]/g, ""));
   if (!Number.isFinite(n)) return `not a number: ${actual}`;
-  if (Math.abs(n - expected) > Math.max(tol, Math.abs(expected) * tol)) return `expected ≈${expected} got ${actual}`;
+  if (Math.abs(n - expected) > Math.max(tol, Math.abs(expected) * tol)) return `expected \u2248${expected} got ${actual}`;
 }

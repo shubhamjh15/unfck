@@ -1,6 +1,6 @@
 /**
  * In-browser tool test runner. Runs every published tool's explicit cases plus
- * the generic contract (PRD §10.2) in a real browser, and returns a report.
+ * the generic contract (PRD \u00a710.2) in a real browser, and returns a report.
  */
 import { ALL_TOOLS } from "@/registry";
 import { ToolError, type ToolDef, type ToolOutput } from "@/registry/types";

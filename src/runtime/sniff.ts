@@ -1,5 +1,5 @@
 /**
- * File signature ("magic bytes") detection. Never trust the extension alone (PRD §6.1).
+ * File signature ("magic bytes") detection. Never trust the extension alone (PRD \u00a76.1).
  */
 export interface Sniffed {
   ext: string;
@@ -87,7 +87,7 @@ const ACCEPT_ALIASES: Record<string, string[]> = {
 
 /**
  * Checks a sniffed signature against the tool's accept list. Text-like formats
- * (csv, txt, md…) have no reliable signature and are accepted when no binary
+ * (csv, txt, md\u2026) have no reliable signature and are accepted when no binary
  * signature contradicts them.
  */
 export function signatureAllowed(accept: string | undefined, sniffed: Sniffed | null, fileName: string): { ok: boolean; reason?: string } {

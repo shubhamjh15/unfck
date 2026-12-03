@@ -1,5 +1,5 @@
 /**
- * UNFCK tool registry — type contracts.
+ * UNFCK tool registry \u2014 type contracts.
  * The registry is LIGHT data (no processing code). Processing lives in
  * src/processors/<engine>.ts and is lazy-loaded when a tool runs.
  */

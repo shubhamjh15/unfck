@@ -12,7 +12,7 @@ export function bytesToB64(b: Uint8Array) {
 export function b64ToBytes(s: string) {
   let t = s.replace(/\s+/g, "").replace(/-/g, "+").replace(/_/g, "/");
   if (/^data:[^,]*;base64,/.test(t)) t = t.slice(t.indexOf(",") + 1);
-  if (!/^[A-Za-z0-9+/]*={0,2}$/.test(t)) throw new ToolError("That isn't valid Base64: it contains characters outside A–Z, a–z, 0–9, + / (or - _ for URL-safe).");
+  if (!/^[A-Za-z0-9+/]*={0,2}$/.test(t)) throw new ToolError("That isn't valid Base64: it contains characters outside A\u2013Z, a\u2013z, 0\u20139, + / (or - _ for URL-safe).");
   while (t.length % 4) t += "=";
   let bin: string;
   try {
@@ -28,13 +28,13 @@ const utf8 = (b: Uint8Array, what = "decoded bytes") => {
   try {
     return decStrict.decode(b);
   } catch {
-    throw new ToolError(`The ${what} aren't valid UTF-8 text. If this is a file (an image, a PDF), use “Base64 to File” instead.`);
+    throw new ToolError(`The ${what} aren't valid UTF-8 text. If this is a file (an image, a PDF), use \u201cBase64 to File\u201d instead.`);
   }
 };
 export const toHex = (b: Uint8Array, sep = "") => Array.from(b, (x) => x.toString(16).padStart(2, "0")).join(sep);
 export function hexToBytes(s: string) {
   const t = s.replace(/0x/gi, "").replace(/[\s:,-]/g, "");
-  if (!/^[0-9a-fA-F]*$/.test(t)) throw new ToolError("Hex can only contain 0–9 and A–F (spaces, colons and 0x prefixes are ignored).");
+  if (!/^[0-9a-fA-F]*$/.test(t)) throw new ToolError("Hex can only contain 0\u20139 and A\u2013F (spaces, colons and 0x prefixes are ignored).");
   if (t.length % 2) throw new ToolError("Hex needs an even number of digits: each byte is two characters.");
   const out = new Uint8Array(t.length / 2);
   for (let i = 0; i < out.length; i++) out[i] = parseInt(t.slice(i * 2, i * 2 + 2), 16);
@@ -63,7 +63,7 @@ export function base32Decode(s: string) {
   const out: number[] = [];
   for (const c of t) {
     const i = B32.indexOf(c);
-    if (i < 0) throw new ToolError(`“${c}” isn't a Base32 character (A–Z and 2–7).`);
+    if (i < 0) throw new ToolError(`\u201c${c}\u201d isn't a Base32 character (A\u2013Z and 2\u20137).`);
     val = (val << 5) | i;
     bits += 5;
     if (bits >= 8) {
@@ -94,7 +94,7 @@ function base58Decode(s: string) {
   const t = s.trim();
   for (const c of t) {
     const i = B58.indexOf(c);
-    if (i < 0) throw new ToolError(`“${c}” isn't a Base58 character (0, O, I and l are not used).`);
+    if (i < 0) throw new ToolError(`\u201c${c}\u201d isn't a Base58 character (0, O, I and l are not used).`);
     n = n * 58n + BigInt(i);
   }
   const bytes: number[] = [];
@@ -110,7 +110,7 @@ function base58Decode(s: string) {
 }
 
 /* html entities */
-const NAMED: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: "\u00a0", copy: "©", reg: "®", trade: "™", hellip: "…", mdash: "—", ndash: "–", lsquo: "‘", rsquo: "’", ldquo: "“", rdquo: "”", euro: "€", pound: "£", yen: "¥", cent: "¢", deg: "°", times: "×", divide: "÷", middot: "·", bull: "•", sect: "§", para: "¶", laquo: "«", raquo: "»", larr: "←", rarr: "→", uarr: "↑", darr: "↓", hearts: "♥", frac12: "½", frac14: "¼", frac34: "¾", plusmn: "±", micro: "µ", iexcl: "¡", iquest: "¿", eacute: "é", egrave: "è", aacute: "á", agrave: "à", ntilde: "ñ", ouml: "ö", uuml: "ü", auml: "ä", szlig: "ß", ccedil: "ç" };
+const NAMED: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: "\u00a0", copy: "\u00a9", reg: "\u00ae", trade: "\u2122", hellip: "\u2026", mdash: "\u2014", ndash: "\u2013", lsquo: "\u2018", rsquo: "\u2019", ldquo: "\u201c", rdquo: "\u201d", euro: "\u20ac", pound: "\u00a3", yen: "\u00a5", cent: "\u00a2", deg: "\u00b0", times: "\u00d7", divide: "\u00f7", middot: "\u00b7", bull: "\u2022", sect: "\u00a7", para: "\u00b6", laquo: "\u00ab", raquo: "\u00bb", larr: "\u2190", rarr: "\u2192", uarr: "\u2191", darr: "\u2193", hearts: "\u2665", frac12: "\u00bd", frac14: "\u00bc", frac34: "\u00be", plusmn: "\u00b1", micro: "\u00b5", iexcl: "\u00a1", iquest: "\u00bf", eacute: "\u00e9", egrave: "\u00e8", aacute: "\u00e1", agrave: "\u00e0", ntilde: "\u00f1", ouml: "\u00f6", uuml: "\u00fc", auml: "\u00e4", szlig: "\u00df", ccedil: "\u00e7" };
 export function decodeEntities(s: string) {
   if (typeof document !== "undefined") {
     const ta = document.createElement("textarea");
@@ -273,7 +273,7 @@ export const processors: EngineModule = {
       const s = o.plusAsSpace !== false ? T(i).replace(/\+/g, " ") : T(i);
       return { text: decodeURIComponent(s) };
     } catch {
-      throw new ToolError("This text has a broken percent-escape (like “%E0%A4” cut short). Check that it was copied completely.");
+      throw new ToolError("This text has a broken percent-escape (like \u201c%E0%A4\u201d cut short). Check that it was copied completely.");
     }
   },
   "html-entity-encoder": (i, o) => ({ text: encodeEntities(T(i), String(o.mode || "basic")) }),
@@ -303,7 +303,7 @@ export const processors: EngineModule = {
     return {
       text: parts.map((p) => {
         const n = parseInt(p, base);
-        if (!Number.isFinite(n) || n < 0 || n > 0x10ffff) throw new ToolError(`“${p}” isn't a valid character code in base ${base}.`);
+        if (!Number.isFinite(n) || n < 0 || n > 0x10ffff) throw new ToolError(`\u201c${p}\u201d isn't a valid character code in base ${base}.`);
         return String.fromCodePoint(n);
       }).join(""),
     };
@@ -333,7 +333,7 @@ export const processors: EngineModule = {
     const s = T(i);
     const rows = Array.from(s).slice(0, 2000).map((c) => {
       const cp = c.codePointAt(0)!;
-      return [c === " " ? "␠" : c === "\n" ? "↵" : c, `U+${cp.toString(16).toUpperCase().padStart(4, "0")}`, cp, toHex(enc.encode(c), " ").toUpperCase(), cp > 0xffff ? "2" : "1", /\p{L}/u.test(c) ? "Letter" : /\p{N}/u.test(c) ? "Number" : /\p{P}/u.test(c) ? "Punctuation" : /\p{Z}|\s/u.test(c) ? "Space" : /\p{M}/u.test(c) ? "Mark" : /\p{S}/u.test(c) ? "Symbol" : /\p{C}/u.test(c) ? "Control/format" : "Other"];
+      return [c === " " ? "\u2420" : c === "\n" ? "\u21b5" : c, `U+${cp.toString(16).toUpperCase().padStart(4, "0")}`, cp, toHex(enc.encode(c), " ").toUpperCase(), cp > 0xffff ? "2" : "1", /\p{L}/u.test(c) ? "Letter" : /\p{N}/u.test(c) ? "Number" : /\p{P}/u.test(c) ? "Punctuation" : /\p{Z}|\s/u.test(c) ? "Space" : /\p{M}/u.test(c) ? "Mark" : /\p{S}/u.test(c) ? "Symbol" : /\p{C}/u.test(c) ? "Control/format" : "Other"];
     });
     return { table: { columns: ["Char", "Code point", "Decimal", "UTF-8 bytes", "UTF-16 units", "Type"], rows }, notes: Array.from(s).length > 2000 ? ["Showing the first 2,000 characters."] : [] };
   },
@@ -345,7 +345,7 @@ export const processors: EngineModule = {
   },
   "vigenere-cipher": (i, o) => {
     const key = String(o.key ?? "").toUpperCase().replace(/[^A-Z]/g, "");
-    if (!key) throw new ToolError("Enter a key made of letters (A–Z).");
+    if (!key) throw new ToolError("Enter a key made of letters (A\u2013Z).");
     let j = 0;
     const dir = o.mode === "decode" ? -1 : 1;
     return {
@@ -380,7 +380,7 @@ export const processors: EngineModule = {
     const mode = o.mode === "auto" || !o.mode ? (looksMorse ? "decode" : "encode") : o.mode;
     if (mode === "decode") {
       return {
-        text: s.split(/\s*(?:\/|\|)\s*|\s{3,}/).map((w) => w.trim().split(/\s+/).map((c) => MORSE_REV[c] ?? (c ? "�" : "")).join("")).join(" "),
+        text: s.split(/\s*(?:\/|\|)\s*|\s{3,}/).map((w) => w.trim().split(/\s+/).map((c) => MORSE_REV[c] ?? (c ? "\ufffd" : "")).join("")).join(" "),
       };
     }
     return { text: s.toUpperCase().split(/\s+/).map((w) => Array.from(w).map((c) => MORSE[c] ?? "").filter(Boolean).join(" ")).join(" / ") };

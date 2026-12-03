@@ -1,9 +1,9 @@
 /**
- * Product events (PRD §13.1). Only safe metadata: tool ids, timings, counts.
+ * Product events (PRD \u00a713.1). Only safe metadata: tool ids, timings, counts.
  * NEVER file names, file contents, text, passwords or URLs entered into tools.
  *
  * No analytics provider is wired by default. To enable one (e.g. PostHog or
- * Cloudflare Web Analytics), set window.__UNFCK_ANALYTICS__ = (event, props) => …
+ * Cloudflare Web Analytics), set window.__UNFCK_ANALYTICS__ = (event, props) => \u2026
  * in a script you control. Events are dropped silently otherwise.
  */
 export type EventName =

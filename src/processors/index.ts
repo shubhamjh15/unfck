@@ -2,7 +2,7 @@ import type { EngineId, EngineModule, Processor, ToolDef } from "@/registry/type
 
 /**
  * Lazy engine loaders. Each engine is its own chunk, so opening the JSON
- * formatter never downloads pdf.js or FFmpeg (PRD §15.1).
+ * formatter never downloads pdf.js or FFmpeg (PRD \u00a715.1).
  */
 const LOADERS: Record<EngineId, () => Promise<{ processors: EngineModule }>> = {
   text: () => import("./text"),
@@ -28,7 +28,7 @@ export async function loadProcessor(tool: ToolDef): Promise<Processor> {
   const mod = await LOADERS[tool.engine]();
   const key = tool.processor ?? tool.id;
   const p = mod.processors[key];
-  if (!p) throw new Error(`Processor “${key}” is missing from engine “${tool.engine}”.`);
+  if (!p) throw new Error(`Processor \u201c${key}\u201d is missing from engine \u201c${tool.engine}\u201d.`);
   return p;
 }
 

@@ -14,12 +14,12 @@ export function words(s: string): string[] {
     for (const p of seg.segment(s)) if (p.isWordLike) r.push(p.segment);
     return r;
   }
-  return s.match(/[\p{L}\p{N}'’_-]+/gu) ?? [];
+  return s.match(/[\p{L}\p{N}'\u2019_-]+/gu) ?? [];
 }
 const sentences = (s: string) => {
   const t = s.trim();
   if (!t) return [];
-  return t.split(/(?<=[.!?…])\s+(?=[^\s])/u).filter((x) => /[\p{L}\p{N}]/u.test(x));
+  return t.split(/(?<=[.!?\u2026])\s+(?=[^\s])/u).filter((x) => /[\p{L}\p{N}]/u.test(x));
 };
 const paragraphs = (s: string) => s.split(/(?:\r?\n\s*){2,}/).filter((p) => p.trim());
 const chars = (s: string) => Array.from(s);
@@ -38,17 +38,17 @@ const dur = (minutes: number) => {
 const capFirst = (w: string) => (w ? w.charAt(0).toLocaleUpperCase() + w.slice(1) : w);
 const SMALL = new Set("a an and as at but by en for if in nor of on or per the to v vs via with".split(" "));
 function titleCase(s: string) {
-  return s.replace(/[\p{L}\p{N}'’]+/gu, (w, idx: number) => {
+  return s.replace(/[\p{L}\p{N}'\u2019]+/gu, (w, idx: number) => {
     const lw = w.toLocaleLowerCase();
     const prev = s.slice(0, idx).trimEnd();
-    const first = idx === 0 || /[:.!?—–-]$/.test(prev) || prev === "";
+    const first = idx === 0 || /[:.!?\u2014\u2013-]$/.test(prev) || prev === "";
     if (!first && SMALL.has(lw)) return lw;
     return capFirst(lw);
   });
 }
 function sentenceCase(s: string) {
   const lower = s.toLocaleLowerCase();
-  return lower.replace(/(^\s*|[.!?…]\s+)(\p{L})/gu, (_m, p, c) => p + c.toLocaleUpperCase()).replace(/\bi\b/g, "I");
+  return lower.replace(/(^\s*|[.!?\u2026]\s+)(\p{L})/gu, (_m, p, c) => p + c.toLocaleUpperCase()).replace(/\bi\b/g, "I");
 }
 function splitIdent(s: string): string[] {
   return s
@@ -64,14 +64,14 @@ function stripDiacritics(s: string) {
   return s
     .normalize("NFD")
     .replace(/\p{M}+/gu, "")
-    .replace(/ß/g, "ss")
-    .replace(/[Øø]/g, (c) => (c === "Ø" ? "O" : "o"))
-    .replace(/[Łł]/g, (c) => (c === "Ł" ? "L" : "l"))
-    .replace(/[Ææ]/g, (c) => (c === "Æ" ? "AE" : "ae"))
-    .replace(/Œ/g, "OE")
-    .replace(/œ/g, "oe")
-    .replace(/Đ/g, "D")
-    .replace(/đ/g, "d")
+    .replace(/\u00df/g, "ss")
+    .replace(/[\u00d8\u00f8]/g, (c) => (c === "\u00d8" ? "O" : "o"))
+    .replace(/[\u0141\u0142]/g, (c) => (c === "\u0141" ? "L" : "l"))
+    .replace(/[\u00c6\u00e6]/g, (c) => (c === "\u00c6" ? "AE" : "ae"))
+    .replace(/\u0152/g, "OE")
+    .replace(/\u0153/g, "oe")
+    .replace(/\u0110/g, "D")
+    .replace(/\u0111/g, "d")
     .normalize("NFC");
 }
 
@@ -116,12 +116,12 @@ function mapAlpha(s: string, upperStart: number, lowerStart: number, digitStart?
     .join("");
 }
 const UPSIDE: Record<string, string> = {
-  a: "ɐ", b: "q", c: "ɔ", d: "p", e: "ǝ", f: "ɟ", g: "ƃ", h: "ɥ", i: "ᴉ", j: "ɾ", k: "ʞ", l: "l", m: "ɯ", n: "u", o: "o", p: "d", q: "b", r: "ɹ", s: "s", t: "ʇ", u: "n", v: "ʌ", w: "ʍ", x: "x", y: "ʎ", z: "z",
-  A: "∀", B: "ᗺ", C: "Ɔ", D: "ᗡ", E: "Ǝ", F: "Ⅎ", G: "⅁", H: "H", I: "I", J: "ſ", K: "ʞ", L: "˥", M: "W", N: "N", O: "O", P: "Ԁ", Q: "Ό", R: "ᴚ", S: "S", T: "⊥", U: "∩", V: "Λ", W: "M", X: "X", Y: "⅄", Z: "Z",
-  "1": "Ɩ", "2": "ᄅ", "3": "Ɛ", "4": "ㄣ", "5": "ϛ", "6": "9", "7": "ㄥ", "8": "8", "9": "6", "0": "0",
-  ".": "˙", ",": "'", "'": ",", '"': "„", "?": "¿", "!": "¡", "(": ")", ")": "(", "[": "]", "]": "[", "{": "}", "}": "{", "<": ">", ">": "<", _: "‾", "&": "⅋",
+  a: "\u0250", b: "q", c: "\u0254", d: "p", e: "\u01dd", f: "\u025f", g: "\u0183", h: "\u0265", i: "\u1d09", j: "\u027e", k: "\u029e", l: "l", m: "\u026f", n: "u", o: "o", p: "d", q: "b", r: "\u0279", s: "s", t: "\u0287", u: "n", v: "\u028c", w: "\u028d", x: "x", y: "\u028e", z: "z",
+  A: "\u2200", B: "\u15fa", C: "\u0186", D: "\u15e1", E: "\u018e", F: "\u2132", G: "\u2141", H: "H", I: "I", J: "\u017f", K: "\u029e", L: "\u02e5", M: "W", N: "N", O: "O", P: "\u0500", Q: "\u038c", R: "\u1d1a", S: "S", T: "\u22a5", U: "\u2229", V: "\u039b", W: "M", X: "X", Y: "\u2144", Z: "Z",
+  "1": "\u0196", "2": "\u1105", "3": "\u0190", "4": "\u3123", "5": "\u03db", "6": "9", "7": "\u3125", "8": "8", "9": "6", "0": "0",
+  ".": "\u02d9", ",": "'", "'": ",", '"': "\u201e", "?": "\u00bf", "!": "\u00a1", "(": ")", ")": "(", "[": "]", "]": "[", "{": "}", "}": "{", "<": ">", ">": "<", _: "\u203e", "&": "\u214b",
 };
-const SMALLCAPS: Record<string, string> = { a: "ᴀ", b: "ʙ", c: "ᴄ", d: "ᴅ", e: "ᴇ", f: "ꜰ", g: "ɢ", h: "ʜ", i: "ɪ", j: "ᴊ", k: "ᴋ", l: "ʟ", m: "ᴍ", n: "ɴ", o: "ᴏ", p: "ᴘ", q: "ǫ", r: "ʀ", s: "ꜱ", t: "ᴛ", u: "ᴜ", v: "ᴠ", w: "ᴡ", x: "x", y: "ʏ", z: "ᴢ" };
+const SMALLCAPS: Record<string, string> = { a: "\u1d00", b: "\u0299", c: "\u1d04", d: "\u1d05", e: "\u1d07", f: "\ua730", g: "\u0262", h: "\u029c", i: "\u026a", j: "\u1d0a", k: "\u1d0b", l: "\u029f", m: "\u1d0d", n: "\u0274", o: "\u1d0f", p: "\u1d18", q: "\u01eb", r: "\u0280", s: "\ua731", t: "\u1d1b", u: "\u1d1c", v: "\u1d20", w: "\u1d21", x: "x", y: "\u028f", z: "\u1d22" };
 
 /* ---------- processors ---------- */
 export const processors: EngineModule = {
@@ -219,10 +219,10 @@ export const processors: EngineModule = {
   "count-occurrences": (i, o) => {
     const s = T(i);
     const needle = String(o.find ?? "");
-    if (!needle) throw new ToolError("Type the word or phrase to count in the “Find” box.");
+    if (!needle) throw new ToolError("Type the word or phrase to count in the \u201cFind\u201d box.");
     const flags = o.caseSensitive ? "g" : "gi";
     const re = o.wholeWord ? new RegExp(`(?<![\\p{L}\\p{N}_])${escapeRe(needle)}(?![\\p{L}\\p{N}_])`, flags + "u") : new RegExp(escapeRe(needle), flags + "u");
-    return { stats: [{ label: `Occurrences of “${needle}”`, value: fmt((s.match(re) ?? []).length) }] };
+    return { stats: [{ label: `Occurrences of \u201c${needle}\u201d`, value: fmt((s.match(re) ?? []).length) }] };
   },
 
   /* case */
@@ -235,7 +235,7 @@ export const processors: EngineModule = {
       title: titleCase,
       sentence: sentenceCase,
       toggle: (x) => Array.from(x).map((c) => (c === c.toLocaleUpperCase() ? c.toLocaleLowerCase() : c.toLocaleUpperCase())).join(""),
-      capitalize: (x) => x.replace(/[\p{L}\p{N}'’]+/gu, (w) => capFirst(w.toLocaleLowerCase())),
+      capitalize: (x) => x.replace(/[\p{L}\p{N}'\u2019]+/gu, (w) => capFirst(w.toLocaleLowerCase())),
     };
     return out((map[m] ?? map.upper)(s));
   },
@@ -244,7 +244,7 @@ export const processors: EngineModule = {
   "title-case-converter": (i) => out(titleCase(T(i))),
   "sentence-case-converter": (i) => out(sentenceCase(T(i))),
   "toggle-case-converter": (i) => out(Array.from(T(i)).map((c) => (c === c.toLocaleUpperCase() ? c.toLocaleLowerCase() : c.toLocaleUpperCase())).join("")),
-  "capitalize-words": (i) => out(T(i).replace(/[\p{L}\p{N}'’]+/gu, (w) => capFirst(w.toLocaleLowerCase()))),
+  "capitalize-words": (i) => out(T(i).replace(/[\p{L}\p{N}'\u2019]+/gu, (w) => capFirst(w.toLocaleLowerCase()))),
   "alternating-case": (i) => {
     let k = 0;
     return out(Array.from(T(i)).map((c) => (/\p{L}/u.test(c) ? (k++ % 2 ? c.toLocaleUpperCase() : c.toLocaleLowerCase()) : c)).join(""));
@@ -284,16 +284,16 @@ export const processors: EngineModule = {
   "reverse-lines": (i) => out(lines(T(i)).reverse().join(nl(T(i)))),
   "shuffle-lines": (i) => out(shuffle(lines(T(i))).join(nl(T(i)))),
   "remove-empty-lines": (i, o) => out(lines(T(i)).filter((l) => (o.whitespaceOnly === false ? l !== "" : l.trim() !== "")).join(nl(T(i)))),
-  "remove-extra-spaces": (i) => out(lines(T(i)).map((l) => l.replace(/[ \t ]{2,}/g, " ").trim()).join(nl(T(i)))),
+  "remove-extra-spaces": (i) => out(lines(T(i)).map((l) => l.replace(/[ \t\u00a0]{2,}/g, " ").trim()).join(nl(T(i)))),
   "remove-line-breaks": (i, o) => {
     const s = T(i);
     if (o.keepParagraphs) return out(paragraphs(s).map((p) => p.replace(/\s*\r?\n\s*/g, " ").trim()).join("\n\n"));
     return out(s.replace(/\s*(\r\n|\r|\n)\s*/g, String(o.joiner ?? " ")).trim());
   },
-  "remove-leading-spaces": (i) => out(lines(T(i)).map((l) => l.replace(/^[ \t ]+/, "")).join(nl(T(i)))),
-  "remove-trailing-spaces": (i) => out(lines(T(i)).map((l) => l.replace(/[ \t ]+$/, "")).join(nl(T(i)))),
+  "remove-leading-spaces": (i) => out(lines(T(i)).map((l) => l.replace(/^[ \t\u00a0]+/, "")).join(nl(T(i)))),
+  "remove-trailing-spaces": (i) => out(lines(T(i)).map((l) => l.replace(/[ \t\u00a0]+$/, "")).join(nl(T(i)))),
   "trim-lines": (i) => out(lines(T(i)).map((l) => l.trim()).join(nl(T(i)))),
-  "remove-all-spaces": (i, o) => out(o.allWhitespace ? T(i).replace(/\s+/g, "") : T(i).replace(/[  ]+/g, "")),
+  "remove-all-spaces": (i, o) => out(o.allWhitespace ? T(i).replace(/\s+/g, "") : T(i).replace(/[ \u00a0]+/g, "")),
   "add-line-numbers": (i, o) => {
     const l = lines(T(i));
     const start = Number(o.start ?? 1);
@@ -301,7 +301,7 @@ export const processors: EngineModule = {
     const width = String(start + l.length - 1).length;
     return out(l.map((x, k) => `${o.pad ? String(start + k).padStart(width, "0") : start + k}${sep}${x}`).join(nl(T(i))));
   },
-  "remove-line-numbers": (i) => out(lines(T(i)).map((l) => l.replace(/^\s*\d+[.):\]\-–]?\s?/, "")).join(nl(T(i)))),
+  "remove-line-numbers": (i) => out(lines(T(i)).map((l) => l.replace(/^\s*\d+[.):\]\-\u2013]?\s?/, "")).join(nl(T(i)))),
   "text-reverser": (i, o) => {
     const s = T(i);
     const m = String(o.mode || "chars");
@@ -327,7 +327,7 @@ export const processors: EngineModule = {
   "find-and-replace": (i, o) => {
     const s = T(i);
     const find = String(o.find ?? "");
-    if (!find) throw new ToolError("Type what to find in the “Find” box.");
+    if (!find) throw new ToolError("Type what to find in the \u201cFind\u201d box.");
     let re: RegExp;
     try {
       const flags = "g" + (o.caseSensitive ? "" : "i") + "u" + (o.regex ? "m" : "");
@@ -351,9 +351,9 @@ export const processors: EngineModule = {
   },
   "duplicate-word-remover": (i, o) => {
     const seen = new Set<string>();
-    if (o.mode === "adjacent") return out(T(i).replace(/\b([\p{L}\p{N}'’]+)(\s+\1\b)+/giu, "$1"));
+    if (o.mode === "adjacent") return out(T(i).replace(/\b([\p{L}\p{N}'\u2019]+)(\s+\1\b)+/giu, "$1"));
     return out(
-      T(i).replace(/([\p{L}\p{N}'’]+)(\s*)/gu, (m, w, sp) => {
+      T(i).replace(/([\p{L}\p{N}'\u2019]+)(\s*)/gu, (m, w, sp) => {
         const k = o.caseSensitive ? w : w.toLocaleLowerCase();
         if (seen.has(k)) return "";
         seen.add(k);
@@ -378,8 +378,8 @@ export const processors: EngineModule = {
   },
   "unique-words": (i) => out(uniq(words(T(i)), (w) => w.toLocaleLowerCase()).join("\n")),
   "diacritics-remover": (i) => out(stripDiacritics(T(i))),
-  "punctuation-remover": (i, o) => out(o.keepApostrophes ? T(i).replace(/(?!['’])\p{P}/gu, "") : T(i).replace(/\p{P}/gu, "")),
-  "remove-emoji": (i) => out(T(i).replace(/(\p{Extended_Pictographic}|\p{Regional_Indicator})(‍\p{Extended_Pictographic}|️|\p{Emoji_Modifier}|\p{Regional_Indicator})*/gu, "").replace(/[ \t]{2,}/g, " ")),
+  "punctuation-remover": (i, o) => out(o.keepApostrophes ? T(i).replace(/(?!['\u2019])\p{P}/gu, "") : T(i).replace(/\p{P}/gu, "")),
+  "remove-emoji": (i) => out(T(i).replace(/(\p{Extended_Pictographic}|\p{Regional_Indicator})(\u200d\p{Extended_Pictographic}|\ufe0f|\p{Emoji_Modifier}|\p{Regional_Indicator})*/gu, "").replace(/[ \t]{2,}/g, " ")),
   "remove-html-tags": (i) => {
     const s = T(i).replace(/<(script|style)[\s\S]*?<\/\1>/gi, "").replace(/<br\s*\/?>/gi, "\n").replace(/<\/(p|div|li|h[1-6]|tr)>/gi, "\n").replace(/<[^>]+>/g, "");
     const ta = typeof document !== "undefined" ? document.createElement("textarea") : null;
@@ -394,7 +394,7 @@ export const processors: EngineModule = {
     return out(m.join("\n"), { stats: [{ label: "Numbers found", value: fmt(m.length) }] });
   },
   "email-extractor": (i, o) => {
-    let m = T(i).match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi) ?? [];
+    let m: string[] = [...(T(i).match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi) ?? [])];
     if (o.unique !== false) m = uniq(m, (x) => x.toLowerCase());
     return out(m.join("\n"), { stats: [{ label: "Emails found", value: fmt(m.length) }] });
   },
@@ -408,7 +408,7 @@ export const processors: EngineModule = {
     return out(m.join("\n"), { stats: [{ label: "Hashtags found", value: fmt(m.length) }] });
   },
   "mention-extractor": (i) => {
-    const m = uniq(T(i).match(/(?<![\p{L}\p{N}_.@])@[A-Za-z0-9_](?:[A-Za-z0-9_.]*[A-Za-z0-9_])?/g) ?? [], (x) => x.toLowerCase());
+    const m = uniq(T(i).match(/(?<![\p{L}\p{N}_.@])@[A-Za-z0-9_](?:[A-Za-z0-9_.]*[A-Za-z0-9_])?/gu) ?? [], (x) => x.toLowerCase());
     return out(m.join("\n"), { stats: [{ label: "Mentions found", value: fmt(m.length) }] });
   },
   "phone-number-extractor": (i) => {
@@ -417,11 +417,11 @@ export const processors: EngineModule = {
   },
   "text-cleaner": (i) => {
     const s = T(i)
-      .replace(/[​-‍﻿­]/g, "")
+      .replace(/[\u200b-\u200d\ufeff\u00ad]/g, "")
       .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, "")
-      .replace(/ /g, " ")
-      .replace(/[“”]/g, '"')
-      .replace(/[‘’]/g, "'")
+      .replace(/\u00a0/g, " ")
+      .replace(/[\u201c\u201d]/g, '"')
+      .replace(/[\u2018\u2019]/g, "'")
       .replace(/[ \t]+/g, " ")
       .replace(/ *(\r\n|\r|\n) */g, "\n")
       .replace(/\n{3,}/g, "\n\n")
@@ -429,7 +429,7 @@ export const processors: EngineModule = {
     return out(s);
   },
   "unicode-normalizer": (i, o) => out(T(i).normalize((String(o.form || "NFC") as "NFC"))),
-  "whitespace-normalizer": (i) => out(T(i).replace(/[\t   -   　]/g, " ").replace(/[  ]/g, "\n").replace(/ {2,}/g, " ")),
+  "whitespace-normalizer": (i) => out(T(i).replace(/[\t\u00a0\u1680\u2000-\u200a\u202f\u205f\u3000]/g, " ").replace(/[\u2028\u2029]/g, "\n").replace(/ {2,}/g, " ")),
   "line-break-converter": (i, o) => {
     const to = o.to === "crlf" ? "\r\n" : o.to === "cr" ? "\r" : "\n";
     return out(T(i).replace(/\r\n|\r|\n/g, to));
@@ -456,15 +456,15 @@ export const processors: EngineModule = {
   "smart-quotes": (i) =>
     out(
       T(i)
-        .replace(/(^|[\s(\[{<—–-])"/g, "$1“")
-        .replace(/"/g, "”")
-        .replace(/(\p{L})'(\p{L})/gu, "$1’$2")
-        .replace(/(^|[\s(\[{<—–-])'/g, "$1‘")
-        .replace(/'/g, "’")
-        .replace(/\.\.\./g, "…")
-        .replace(/ -- /g, " – "),
+        .replace(/(^|[\s(\[{<\u2014\u2013-])"/g, "$1\u201c")
+        .replace(/"/g, "\u201d")
+        .replace(/(\p{L})'(\p{L})/gu, "$1\u2019$2")
+        .replace(/(^|[\s(\[{<\u2014\u2013-])'/g, "$1\u2018")
+        .replace(/'/g, "\u2019")
+        .replace(/\.\.\./g, "\u2026")
+        .replace(/ -- /g, " \u2013 "),
     ),
-  "straight-quotes": (i) => out(T(i).replace(/[“”„‟″]/g, '"').replace(/[‘’‚‛′]/g, "'").replace(/…/g, "...")),
+  "straight-quotes": (i) => out(T(i).replace(/[\u201c\u201d\u201e\u201f\u2033]/g, '"').replace(/[\u2018\u2019\u201a\u201b\u2032]/g, "'").replace(/\u2026/g, "...")),
   "add-prefix-suffix": (i, o) => {
     const l = lines(T(i));
     return out(l.map((x) => (o.skipEmpty && !x.trim() ? x : `${o.prefix ?? ""}${x}${o.suffix ?? ""}`)).join(nl(T(i))));
@@ -554,16 +554,16 @@ export const processors: EngineModule = {
   "upside-down-text": (i) => out(Array.from(T(i)).reverse().map((c) => UPSIDE[c] ?? c).join("")),
   "small-caps-text": (i) => out(Array.from(T(i).toLowerCase()).map((c) => SMALLCAPS[c] ?? c).join("")),
   "bold-text-generator": (i) => out(mapAlpha(T(i), 0x1d400, 0x1d41a, 0x1d7ce)),
-  "italic-text-generator": (i) => out(mapAlpha(T(i), 0x1d434, 0x1d44e, undefined, { h: "ℎ" })),
+  "italic-text-generator": (i) => out(mapAlpha(T(i), 0x1d434, 0x1d44e, undefined, { h: "\u210e" })),
   "cursive-text-generator": (i) => out(mapAlpha(T(i), 0x1d4d0, 0x1d4ea)),
   "monospace-text-generator": (i) => out(mapAlpha(T(i), 0x1d670, 0x1d68a, 0x1d7f6)),
-  "double-struck-text-generator": (i) => out(mapAlpha(T(i), 0x1d538, 0x1d552, 0x1d7d8, { C: "ℂ", H: "ℍ", N: "ℕ", P: "ℙ", Q: "ℚ", R: "ℝ", Z: "ℤ" })),
-  "strikethrough-text-generator": (i) => out(Array.from(T(i)).map((c) => (c === "\n" ? c : c + "̶")).join("")),
-  "underline-text-generator": (i) => out(Array.from(T(i)).map((c) => (c === "\n" ? c : c + "̲")).join("")),
+  "double-struck-text-generator": (i) => out(mapAlpha(T(i), 0x1d538, 0x1d552, 0x1d7d8, { C: "\u2102", H: "\u210d", N: "\u2115", P: "\u2119", Q: "\u211a", R: "\u211d", Z: "\u2124" })),
+  "strikethrough-text-generator": (i) => out(Array.from(T(i)).map((c) => (c === "\n" ? c : c + "\u0336")).join("")),
+  "underline-text-generator": (i) => out(Array.from(T(i)).map((c) => (c === "\n" ? c : c + "\u0332")).join("")),
   "text-template-replacer": (i) => {
     const tpl = T(i);
     const raw = (i.text2 ?? "").trim();
-    if (!raw) throw new ToolError("Add values in the second box: one “name = value” per line, or a JSON object.");
+    if (!raw) throw new ToolError("Add values in the second box: one \u201cname = value\u201d per line, or a JSON object.");
     let vars: Record<string, string> = {};
     if (raw.startsWith("{")) {
       try {

@@ -146,9 +146,9 @@ export const processors: EngineModule = {
     if (!cands.length) throw new ToolError(`A ${expected.length}-character checksum doesn't match a known algorithm. Pick the algorithm manually.`);
     for (let k = 0; k < cands.length; k++) {
       const h = await hashFile(cands[k], f, ctx, [k / cands.length, (k + 1) / cands.length]);
-      if (h === expected) return { stats: [{ label: "Result", value: "Match ✓" }, { label: "Algorithm", value: ALGOS.find((x) => x.id === cands[k])!.label }, { label: "Checksum", value: h }] };
+      if (h === expected) return { stats: [{ label: "Result", value: "Match \u2713" }, { label: "Algorithm", value: ALGOS.find((x) => x.id === cands[k])!.label }, { label: "Checksum", value: h }] };
     }
-    return { stats: [{ label: "Result", value: "No match ✗" }, { label: "Algorithms tried", value: cands.map((c) => ALGOS.find((x) => x.id === c)!.label).join(", ") }], warnings: ["The file differs from the one the checksum was made for, or the checksum uses another algorithm."] };
+    return { stats: [{ label: "Result", value: "No match \u2717" }, { label: "Algorithms tried", value: cands.map((c) => ALGOS.find((x) => x.id === c)!.label).join(", ") }], warnings: ["The file differs from the one the checksum was made for, or the checksum uses another algorithm."] };
   },
   "file-hash-comparator": async (i, o, ctx) => {
     const fs = files(i, 2);
@@ -182,7 +182,7 @@ export const processors: EngineModule = {
     const a = T(i).trim().toLowerCase();
     const b = (i.text2 ?? "").trim().toLowerCase();
     if (!a || !b) throw new ToolError("Paste a hash in each box.");
-    return { stats: [{ label: "Match", value: a === b ? "Yes ✓" : "No ✗" }] };
+    return { stats: [{ label: "Match", value: a === b ? "Yes \u2713" : "No \u2717" }] };
   },
   "hmac-generator": async (i, o) => {
     const key = String(o.key ?? "");
@@ -190,7 +190,10 @@ export const processors: EngineModule = {
     const hash = String(o.algo || "SHA-256");
     if (hash === "MD5") {
       const hw = await import("hash-wasm");
-      return { text: await hw.hmac(hw.createMD5(), enc.encode(key)).then((h) => { h.init(); h.update(enc.encode(T(i))); return h.digest("hex") as string; }), warnings: ["HMAC-MD5 is legacy. Prefer HMAC-SHA-256."] };
+      const hm = await hw.createHMAC(hw.createMD5(), enc.encode(key));
+      hm.init();
+      hm.update(enc.encode(T(i)));
+      return { text: hm.digest("hex") as string, warnings: ["HMAC-MD5 is legacy. Prefer HMAC-SHA-256."] };
     }
     const k = await crypto.subtle.importKey("raw", enc.encode(key), { name: "HMAC", hash }, false, ["sign"]);
     const sig = await crypto.subtle.sign("HMAC", k, enc.encode(T(i)));
@@ -210,7 +213,7 @@ export const processors: EngineModule = {
     const hash = (i.text2 ?? "").trim();
     if (!/^\$2[abxy]?\$\d{2}\$[./A-Za-z0-9]{53}$/.test(hash)) throw new ToolError("That doesn't look like a bcrypt hash (it should start with $2a$, $2b$ or $2y$ and be 60 characters).");
     const ok = await bcryptVerify({ password: T(i), hash });
-    return { stats: [{ label: "Password matches", value: ok ? "Yes ✓" : "No ✗" }] };
+    return { stats: [{ label: "Password matches", value: ok ? "Yes \u2713" : "No \u2717" }] };
   },
   "argon2-generator": async (i, o) => {
     const pw = T(i);
@@ -225,7 +228,7 @@ export const processors: EngineModule = {
     const hash = (i.text2 ?? "").trim();
     if (!hash.startsWith("$argon2")) throw new ToolError("That doesn't look like an Argon2 hash (it should start with $argon2id$, $argon2i$ or $argon2d$).");
     try {
-      return { stats: [{ label: "Password matches", value: (await argon2Verify({ password: T(i), hash })) ? "Yes ✓" : "No ✗" }] };
+      return { stats: [{ label: "Password matches", value: (await argon2Verify({ password: T(i), hash })) ? "Yes \u2713" : "No \u2717" }] };
     } catch {
       throw new ToolError("The Argon2 hash is malformed.");
     }
@@ -242,7 +245,7 @@ export const processors: EngineModule = {
   },
   "password-strength-checker": async (i) => {
     const pw = T(i);
-    if (!pw) return { stats: [{ label: "Strength", value: "—" }] };
+    if (!pw) return { stats: [{ label: "Strength", value: "\u2014" }] };
     const sets = [/[a-z]/, /[A-Z]/, /[0-9]/, /[^a-zA-Z0-9]/];
     let pool = 0;
     if (sets[0].test(pw)) pool += 26;
@@ -277,7 +280,7 @@ export const processors: EngineModule = {
         { label: "Strength", value: label },
         { label: "Estimated entropy", value: `${Math.round(bits)} bits` },
         { label: "Length", value: String(len) },
-        { label: "Offline crack time (10¹⁰ guesses/s)", value: human(secs) },
+        { label: "Offline crack time (10\u00b9\u2070 guesses/s)", value: human(secs) },
       ],
       warnings,
       notes: ["This is a pattern-based estimate. It can't know if the password was leaked in a breach, and it never leaves this page."],

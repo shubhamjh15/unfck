@@ -78,7 +78,7 @@ export async function gifFile(frames = 3, w = 16, h = 16): Promise<File> {
     gif.writeFrame(applyPalette(data, pal), w, h, { palette: pal, delay: 100 });
   }
   gif.finish();
-  return new File([gif.bytes()], "fixture.gif", { type: "image/gif" });
+  return new File([gif.bytes() as BlobPart], "fixture.gif", { type: "image/gif" });
 }
 
 export async function pdfFile(pages = 3, name = "fixture.pdf", text = "Page"): Promise<File> {
