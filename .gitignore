@@ -8,3 +8,4 @@ next-env.d.ts
 dev.log
 scripts/*.tmp.mjs
 AGENTS.md
+shots/
