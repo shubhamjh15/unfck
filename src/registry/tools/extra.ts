@@ -8,6 +8,7 @@ import { pdfTools } from "./pdf";
 import { generatorTools } from "./generators";
 import { studioTools } from "./studio";
 import { deviceTools } from "./device";
+import { audioTools } from "./audio";
 
 /** Remaining categories are appended here as their engines land. */
-export const extraTools: ToolDef[] = [...studioTools, ...deviceTools, ...pdfTools, ...imageTools, ...dataTools, ...calculatorTools, ...unitTools, ...mathTools, ...generatorTools];
+export const extraTools: ToolDef[] = [...studioTools, ...deviceTools, ...audioTools, ...pdfTools, ...imageTools, ...dataTools, ...calculatorTools, ...unitTools, ...mathTools, ...generatorTools];
