@@ -7,6 +7,9 @@ const copies = [
   ["node_modules/@fontsource/anton/files/anton-latin-400-normal.woff2", "public/fonts/anton-400.woff2"],
   ["node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2", "public/fonts/plex-mono-400.woff2"],
   ["node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-500-normal.woff2", "public/fonts/plex-mono-500.woff2"],
+  // FFmpeg's small ESM wrapper + worker, imported at runtime outside the bundler
+  // (the 31 MB wasm core itself loads from a CDN on first use)
+  ...fs.readdirSync("node_modules/@ffmpeg/ffmpeg/dist/esm").filter((f) => f.endsWith(".js")).map((f) => [`node_modules/@ffmpeg/ffmpeg/dist/esm/${f}`, `public/vendor/ffmpeg/${f}`]),
   ["node_modules/@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff2", "public/fonts/instrument-serif-400.woff2"],
 ];
 for (const [from, to] of copies) {
