@@ -309,13 +309,20 @@ export function Viewport({
   useLayoutEffect(() => {
     const el = box.current;
     if (!el) return;
-    const ro = new ResizeObserver(() => setSize({ w: el.clientWidth, h: el.clientHeight }));
+    // Ignore 1-2px jitter (fractional display scaling) so fit can't feed back into itself.
+    const ro = new ResizeObserver(() =>
+      setSize((s) => {
+        const w = el.clientWidth, h = el.clientHeight;
+        return Math.abs(s.w - w) < 3 && Math.abs(s.h - h) < 3 ? s : { w, h };
+      }),
+    );
     ro.observe(el);
     setSize({ w: el.clientWidth, h: el.clientHeight });
     return () => ro.disconnect();
   }, []);
   const pad = 48;
-  const fit = Math.max(0.02, Math.min((size.w - pad * 2) / docW, (size.h - pad * 2) / docH, 4));
+  // floor + 1px slack: a fitted document can never be bigger than its box
+  const fit = Math.max(0.02, Math.min((size.w - pad * 2 - 1) / docW, (size.h - pad * 2 - 1) / docH, 4));
   const scale = zoom === "fit" ? fit : zoom;
   useEffect(() => onScale?.(scale), [scale, onScale]);
 
@@ -348,13 +355,15 @@ export function Viewport({
   }, []);
   const drag = useRef<{ x: number; y: number; sl: number; st: number } | null>(null);
   const panning = space || panTool;
-  const w = Math.round(docW * scale);
-  const h = Math.round(docH * scale);
+  const fitting = zoom === "fit";
+  const w = fitting ? Math.floor(docW * scale) : Math.round(docW * scale);
+  const h = fitting ? Math.floor(docH * scale) : Math.round(docH * scale);
   return (
     <div
       ref={box}
       className="st-vp"
       data-pan={panning}
+      data-fit={fitting}
       onPointerDownCapture={(e) => {
         if (!(panning || e.button === 1)) return;
         e.preventDefault();
