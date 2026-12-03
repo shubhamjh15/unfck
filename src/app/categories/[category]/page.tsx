@@ -1,15 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { CategoryRail, MobileCategories } from "@/components/app/CategoryRail";
 import { DashboardSearch } from "@/components/app/DashboardSearch";
-import { Footer } from "@/components/app/Footer";
-import { SponsorRail } from "@/components/app/SponsorRail";
 import { ToolCard } from "@/components/app/ToolCard";
-import { Topbar } from "@/components/app/Topbar";
+import { CAT_ICON } from "@/components/icons";
+import { AppShell } from "@/components/shell/AppShell";
 import { ACTIVE_CATEGORIES, CATEGORY_MAP, toolsByCategory } from "@/registry";
 import type { CategoryId } from "@/registry/types";
-import "../../app.css";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -29,6 +26,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
   const c = CATEGORY_MAP[category as CategoryId];
   if (!c || !ACTIVE_CATEGORIES.includes(c)) notFound();
   const list = toolsByCategory(c.id);
+  const Icon = CAT_ICON[c.id];
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -38,23 +36,18 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
     ],
   };
   return (
-    <>
-      <Topbar current="tools" />
-      <div className="dash">
-        <CategoryRail current={c.id} />
-        <main id="main" className="dash__main">
+    <AppShell crumb={c.name}>
+        <main id="main" className="dash2 dash2--cat">
           <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-          <ol className="crumbs" aria-label="Breadcrumb">
-            <li>
-              <Link href="/tools">Tools</Link>
-            </li>
-            <li aria-current="page">{c.name}</li>
-          </ol>
-          <header className="dash__head" style={{ marginTop: 12 }}>
-            <h1>{c.name}</h1>
-            <p style={{ maxWidth: "70ch" }}>{c.intro}</p>
+          <header className="dhero dhero--sm dhero--cat">
+            <span className="qa__icon" data-cat={c.id}>
+              <Icon size={22} />
+            </span>
+            <div>
+              <h1>{c.name}</h1>
+              <p>{c.intro}</p>
+            </div>
           </header>
-          <MobileCategories current={c.id} />
           <DashboardSearch category={c.id} placeholder={`Search ${list.length} ${c.short.toLowerCase()} tools…`} categories={[]}>
             <section className="section" aria-label={`${c.name} list`}>
               <div className="section__head">
@@ -97,9 +90,6 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
             </div>
           </section>
         </main>
-        <SponsorRail />
-      </div>
-      <Footer />
-    </>
+    </AppShell>
   );
 }
