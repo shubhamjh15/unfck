@@ -1,0 +1,14 @@
+import type { Suite } from "./types";
+
+/** Test suites per registry file. Every published tool must have an entry. */
+export const SUITES: Record<string, () => Promise<{ suite: Suite }>> = {
+  text: () => import("./cases/text"),
+  security: () => import("./cases/security"),
+  developer: () => import("./cases/developer"),
+};
+
+export async function allCases(): Promise<Suite> {
+  const out: Suite = {};
+  for (const load of Object.values(SUITES)) Object.assign(out, (await load()).suite);
+  return out;
+}
