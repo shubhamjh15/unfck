@@ -14,6 +14,7 @@ import { colorTools } from "./color";
 import { datetimeTools } from "./datetime";
 import { archiveTools } from "./archive";
 import { documentTools } from "./document";
+import { webTools } from "./web";
 
 /** Remaining categories are appended here as their engines land. */
-export const extraTools: ToolDef[] = [...studioTools, ...deviceTools, ...audioTools, ...videoTools, ...colorTools, ...datetimeTools, ...archiveTools, ...documentTools, ...pdfTools, ...imageTools, ...dataTools, ...calculatorTools, ...unitTools, ...mathTools, ...generatorTools];
+export const extraTools: ToolDef[] = [...studioTools, ...deviceTools, ...audioTools, ...videoTools, ...colorTools, ...datetimeTools, ...archiveTools, ...documentTools, ...webTools, ...pdfTools, ...imageTools, ...dataTools, ...calculatorTools, ...unitTools, ...mathTools, ...generatorTools];
