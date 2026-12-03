@@ -7,9 +7,9 @@ import type { ReactNode } from "react";
  * stamp. Pure SVG + CSS, same in every browser. Styles live in brand.css.
  *
  *   <Ink href="/tools">Open the toolbox</Ink>
- *   <Ink variant="bone" size="lg" onClick={...}>Buy me a coffee</Ink>
+ *   <Ink variant="ghost" size="lg" onClick={...}>Buy me a coffee</Ink>
  */
-type Variant = "blood" | "bone" | "ghost";
+type Variant = "solid" | "ghost" | "dark";
 type Size = "sm" | "md" | "lg";
 
 // A hand-cut slab: almost a rectangle, never quite (viewBox 0 0 200 64).
@@ -32,7 +32,7 @@ export function Ink({
   href,
   onClick,
   children,
-  variant = "blood",
+  variant = "solid",
   size = "md",
   external,
   type = "button",

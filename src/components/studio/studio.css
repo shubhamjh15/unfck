@@ -107,7 +107,7 @@
   color: var(--acid-ink);
 }
 .sbtn--primary:hover:not(:disabled) {
-  background: #ff3341;
+  background: #fff6ea;
 }
 .sbtn--danger {
   color: var(--danger);
@@ -235,6 +235,10 @@
   overflow: auto;
   scrollbar-width: thin;
   scrollbar-color: #2a2a2d transparent;
+}
+/* fitted documents never scroll, so scrollbars can't shrink the box and re-trigger fit */
+.st-vp[data-fit="true"] {
+  overflow: hidden;
 }
 .st-vp[data-pan="true"] {
   cursor: grab;
@@ -988,7 +992,7 @@
   border-color: var(--bone-3);
 }
 .pg-card[aria-selected="true"] {
-  background: rgba(225, 29, 42, 0.08);
+  background: rgba(242, 235, 225, 0.08);
   border-color: var(--acid);
 }
 .pg-card[data-dragging="true"] {
@@ -1003,7 +1007,7 @@
   width: 3px;
   border-radius: 3px;
   background: var(--acid);
-  box-shadow: 0 0 0 3px rgba(225, 29, 42, 0.2);
+  box-shadow: 0 0 0 3px rgba(242, 235, 225, 0.2);
 }
 .pg-card[data-drop-before="true"]::before {
   left: -11px;
@@ -1206,7 +1210,7 @@
 .pe-text--edit {
   border: 1px dashed var(--acid);
   outline: none;
-  background: rgba(225, 29, 42, 0.08);
+  background: rgba(242, 235, 225, 0.08);
   resize: none;
   overflow: hidden;
   margin: -2px 0 0 -2px;
@@ -1666,7 +1670,7 @@
   position: absolute;
   top: 0;
   bottom: 0;
-  background: rgba(225, 29, 42, 0.16);
+  background: rgba(242, 235, 225, 0.16);
   border-left: 1px solid var(--acid);
   border-right: 1px solid var(--acid);
   pointer-events: none;

@@ -26,9 +26,9 @@
 
 /* ---------- Ink button: slab over an off-register plate ---------- */
 .ink {
-  --fill: #e11d2a;
-  --plate: #f2ebe1;
-  --fg: #fff4ef;
+  --fill: #efe6d8;
+  --plate: rgba(239, 230, 216, 0.55);
+  --fg: #140d0e;
   --off: 6px;
   position: relative;
   isolation: isolate;
@@ -69,10 +69,13 @@
 .ink:active .ink__slab,
 .ink:active .ink__label { transform: translate(var(--off), var(--off)); transition-duration: 0.08s; }
 .ink:focus-visible { outline: none; }
-.ink:focus-visible .ink__plate path { stroke: #ff4b3e; stroke-width: 2.5px; stroke-dasharray: 5 4; }
+.ink:focus-visible .ink__plate path { stroke: #efe6d8; stroke-width: 2.5px; stroke-dasharray: 5 4; }
 
-.ink--bone { --fill: #efe6d8; --plate: #e11d2a; --fg: #170c0d; }
-.ink--ghost { --fill: transparent; --plate: #e11d2a; --fg: #f2ebe1; }
+.ink--solid:hover .ink__slab path { fill: #fff8ee; stroke: #fff8ee; }
+/* for use on bone paper */
+.ink--dark { --fill: #140d0e; --plate: rgba(20, 13, 14, 0.45); --fg: #f6efe4; }
+.ink--dark:hover .ink__slab path { fill: #2a1b1c; stroke: #2a1b1c; }
+.ink--ghost { --fill: transparent; --plate: rgba(239, 230, 216, 0.3); --fg: #f2ebe1; }
 .ink--ghost .ink__slab path { stroke: rgba(242, 235, 225, 0.7); stroke-width: 1.5px; }
 .ink--ghost:hover .ink__slab path { fill: rgba(242, 235, 225, 0.06); stroke: #f2ebe1; }
 
@@ -154,16 +157,39 @@
   transform: translate(0.05em, 0.045em);
   white-space: nowrap;
 }
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .mp__plate {
-      animation: mp-register linear both;
-      animation-timeline: view();
-      animation-range: entry 10% cover 50%;
-    }
-  }
+@media (prefers-reduced-motion: no-preference) {
+  .mp__plate { transition: transform 0.9s var(--ease-stamp), opacity 0.5s; }
+  .mp[data-in="false"] .mp__plate { transform: translate(0.2em, 0.16em); opacity: 0.2; }
 }
-@keyframes mp-register {
-  from { transform: translate(0.2em, 0.16em); opacity: 0.2; }
-  to { transform: translate(0.05em, 0.045em); opacity: 1; }
+
+/* ---------- Coffee cup (ink line art, steam loops) ---------- */
+.cup { overflow: visible; }
+.cup__paper { fill: #fbf6ee; stroke: #140d0e; stroke-width: 3; stroke-linejoin: round; }
+.cup__sleeve { fill: #e11d2a; stroke: #140d0e; stroke-width: 3; stroke-linejoin: round; }
+.cup__brand { fill: #fbf6ee; font: 700 15px var(--f-display); letter-spacing: 0.06em; }
+.cup__hi { fill: none; stroke: rgba(20, 13, 14, 0.22); stroke-width: 3; stroke-linecap: round; }
+.cup__lid { fill: #2a1d1e; stroke: #140d0e; stroke-width: 3; stroke-linejoin: round; }
+.cup__lidtop { fill: none; stroke: #140d0e; stroke-width: 3; stroke-linecap: round; }
+.cup__sip { fill: #140d0e; }
+.cup__shadow { fill: rgba(20, 13, 14, 0.18); }
+.cup__body { transform-origin: 80px 188px; transition: transform 0.5s var(--ease-stamp); }
+.cup__steam path {
+  fill: none;
+  stroke: #140d0e;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 30 90;
+  opacity: 0;
+  animation: cup-steam 3.4s linear infinite;
+}
+.cup__steam path:nth-child(2) { animation-delay: -1.15s; }
+.cup__steam path:nth-child(3) { animation-delay: -2.3s; }
+@keyframes cup-steam {
+  0% { stroke-dashoffset: 120; opacity: 0; }
+  20% { opacity: 0.55; }
+  75% { opacity: 0.45; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cup__steam path { animation: none; opacity: 0.4; stroke-dasharray: none; }
 }
