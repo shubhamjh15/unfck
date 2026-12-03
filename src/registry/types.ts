@@ -151,6 +151,7 @@ export interface CategoryDef {
   id: CategoryId;
   name: string;
   short: string; // short label for chips
+  nav: string; // sidebar label
   description: string;
   intro: string;
   faq: { q: string; a: string }[];

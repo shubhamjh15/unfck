@@ -3,6 +3,7 @@ import type { CategoryDef, CategoryId } from "./types";
 export const CATEGORIES: CategoryDef[] = [
   {
     id: "pdf",
+    nav: "PDF",
     name: "PDF Tools",
     short: "PDF",
     description: "Merge, split, compress, rotate, convert and edit PDFs in your browser.",
@@ -17,6 +18,7 @@ export const CATEGORIES: CategoryDef[] = [
   },
   {
     id: "image",
+    nav: "Images",
     name: "Image Tools",
     short: "Images",
     description: "Convert, compress, resize, crop and edit JPG, PNG, WebP, AVIF, GIF and more.",
@@ -30,6 +32,7 @@ export const CATEGORIES: CategoryDef[] = [
   },
   {
     id: "document",
+    nav: "Documents",
     name: "Document Tools",
     short: "Docs",
     description: "Convert DOCX, Markdown, HTML, RTF, EPUB, XML and plain text.",
@@ -42,6 +45,7 @@ export const CATEGORIES: CategoryDef[] = [
   },
   {
     id: "audio",
+    nav: "Audio",
     name: "Audio Tools",
     short: "Audio",
     description: "Convert, trim, merge, normalise and change MP3, WAV, OGG, FLAC, M4A and more.",
@@ -54,6 +58,7 @@ export const CATEGORIES: CategoryDef[] = [
   },
   {
     id: "video",
+    nav: "Video",
     name: "Video Tools",
     short: "Video",
     description: "Convert, trim, compress, mute and turn videos into GIFs, frames and audio.",
@@ -66,6 +71,7 @@ export const CATEGORIES: CategoryDef[] = [
   },
   {
     id: "developer",
+    nav: "Developer",
     name: "Developer Tools",
     short: "Dev",
     description: "Format, validate, minify and convert JSON, YAML, XML, SQL, CSS, JS, JWTs and more.",
@@ -78,6 +84,7 @@ export const CATEGORIES: CategoryDef[] = [
   },
   {
     id: "text",
+    nav: "Text",
     name: "Text Tools",
     short: "Text",
     description: "Count, clean, convert case, sort, dedupe, extract and transform text.",
@@ -87,6 +94,7 @@ export const CATEGORIES: CategoryDef[] = [
   },
   {
     id: "data",
+    nav: "Data & Sheets",
     name: "Data & Spreadsheets",
     short: "Data",
     description: "CSV, TSV, JSON and Excel: convert, view, merge, split, filter, sort and clean.",
@@ -96,6 +104,7 @@ export const CATEGORIES: CategoryDef[] = [
   },
   {
     id: "generators",
+    nav: "Generators",
     name: "Generators",
     short: "Generate",
     description: "QR codes, barcodes, passwords, UUIDs, sample data, config files and boilerplate.",
@@ -105,6 +114,7 @@ export const CATEGORIES: CategoryDef[] = [
   },
   {
     id: "calculators",
+    nav: "Calculators",
     name: "Calculators",
     short: "Calc",
     description: "Percentages, discounts, GST/VAT, loans, EMI, interest, salary, ROI, BMI and more.",
@@ -114,6 +124,7 @@ export const CATEGORIES: CategoryDef[] = [
   },
   {
     id: "units",
+    nav: "Unit Converters",
     name: "Unit Converters",
     short: "Units",
     description: "Length, weight, temperature, area, volume, speed, data, time and cooking units.",
@@ -123,6 +134,7 @@ export const CATEGORIES: CategoryDef[] = [
   },
   {
     id: "web",
+    nav: "Web & SEO",
     name: "Web & SEO",
     short: "Web",
     description: "Meta tags, Open Graph, robots.txt, sitemaps, schema, UTM links and slugs.",
@@ -132,6 +144,7 @@ export const CATEGORIES: CategoryDef[] = [
   },
   {
     id: "files",
+    nav: "Files & Archives",
     name: "Files & Archives",
     short: "Files",
     description: "ZIP, GZIP, checksums, file types, hex viewer, Base64 and batch renaming.",
@@ -141,6 +154,7 @@ export const CATEGORIES: CategoryDef[] = [
   },
   {
     id: "security",
+    nav: "Security",
     name: "Security & Encoding",
     short: "Security",
     description: "Hashes, HMAC, bcrypt, Base64, ciphers, password strength and checksums.",
@@ -150,6 +164,7 @@ export const CATEGORIES: CategoryDef[] = [
   },
   {
     id: "color",
+    nav: "Color & Design",
     name: "Color & Design",
     short: "Color",
     description: "Convert colours, check contrast, build gradients, shadows and CSS snippets.",
@@ -159,6 +174,7 @@ export const CATEGORIES: CategoryDef[] = [
   },
   {
     id: "datetime",
+    nav: "Date & Time",
     name: "Date & Time",
     short: "Time",
     description: "Timestamps, date differences, time zones, calendars, timers and stopwatches.",
@@ -168,6 +184,7 @@ export const CATEGORIES: CategoryDef[] = [
   },
   {
     id: "math",
+    nav: "Math",
     name: "Math & Education",
     short: "Math",
     description: "Statistics, fractions, primes, matrices, geometry, number bases and more.",
@@ -177,6 +194,7 @@ export const CATEGORIES: CategoryDef[] = [
   },
   {
     id: "productivity",
+    nav: "Productivity",
     name: "Productivity",
     short: "Focus",
     description: "Pomodoro, timers, pickers, word counts, note helpers and everyday utilities.",
