@@ -1,0 +1,3539 @@
+# UNFCK — MASTER PRODUCT & ENGINEERING BLUEPRINT
+## The 500–1,000+ Tool Ecosystem
+
+**Product:** UNFCK  
+**Domain:** https://unfck.site  
+**Tagline:** The internet, unfcked.  
+**Product type:** Free, browser-based online utility ecosystem  
+**Primary target:** 500–1,000+ useful tools  
+**Hosting:** Cloudflare Free infrastructure  
+**Processing:** Client-side, inside the user's browser  
+**Accounts:** None  
+**Subscriptions:** None  
+**File uploads to UNFCK servers:** None for tool processing  
+**Monetisation:** Voluntary support and optional sponsorships  
+**Engineering standard:** Production-ready, tested, reliable and maintainable
+
+---
+
+# 0. THE MISSION — READ THIS BEFORE WRITING ANY CODE
+
+We are not building another small online tools website.
+
+We are building UNFCK: an independent internet utility platform containing hundreds of useful tools for PDFs, images, documents, audio, video, text, developers, data, generators, calculators, and everyday digital tasks.
+
+The long-term target is **500–1,000+ genuinely useful tool experiences**.
+
+Every tool must actually work.
+
+Every tool must be tested.
+
+Every tool must produce a valid output.
+
+Every tool must have its own accessible page.
+
+Every tool must respect the user's privacy.
+
+The product must remain free to use without accounts, subscriptions or paywalls.
+
+We do not want 1,000 buttons that point to 20 generic tools. We want a properly engineered system in which individual tools are real, independently usable workflows powered by reliable shared processing engines.
+
+The architecture must make it possible to add hundreds of tools without rewriting the entire application.
+
+## 0.1 The fundamental product promise
+
+- No signup.
+- No login.
+- No email collection.
+- No subscriptions.
+- No paywalls.
+- No artificial daily usage limits.
+- No forced upgrades.
+- No AdSense.
+- No conventional intrusive display advertising.
+- No unnecessary file uploads.
+- No storing users' files.
+- No sending user files to UNFCK servers for processing.
+- No fake processing.
+- No fake compression savings.
+- No broken download buttons.
+- No placeholder tools presented as finished products.
+
+A user should be able to open UNFCK, select a tool, process their content in their own browser and download the result.
+
+**The user's device does the work. UNFCK provides the tools.**
+
+## 0.2 The most important engineering rule
+
+Do not confuse a large tool catalogue with a large amount of duplicated code.
+
+We need:
+
+1. A universal application shell.
+2. A central tool registry.
+3. Reusable processing engines.
+4. Reusable input and output components.
+5. Dedicated processors for individual operations.
+6. A reliable browser-side execution system.
+7. An automated testing system.
+8. A capability and compatibility registry.
+9. A deployment and verification pipeline.
+
+A single image-processing engine can power many different image tools, but every advertised operation must be independently implemented, configured, tested and documented.
+
+The same principle applies to PDF, document, text, audio, video and developer utilities.
+
+---
+
+# 1. THE COMPLETE PRODUCT STRUCTURE
+
+The website must contain the following major areas.
+
+## 1.1 Public website
+
+- Homepage.
+- Tools directory.
+- Category directories.
+- Individual tool pages.
+- Search.
+- Popular tools.
+- Recently added tools.
+- Related tools.
+- About.
+- Privacy.
+- Terms.
+- Contact.
+- Support UNFCK.
+
+## 1.2 Tool ecosystem
+
+The initial architecture must accommodate at least 1,000 tool definitions without becoming difficult to maintain.
+
+Categories should be expandable.
+
+Initial categories:
+
+1. PDF Tools.
+2. Image Tools.
+3. Document Tools.
+4. Audio Tools.
+5. Video Tools.
+6. Developer Tools.
+7. Text Tools.
+8. Data and Spreadsheet Tools.
+9. Generators.
+10. Calculators.
+11. Web and SEO Tools.
+12. File and Archive Tools.
+13. Security and Encoding Utilities.
+14. Color and Design Utilities.
+15. Productivity Tools.
+16. Date and Time Tools.
+17. Education and Mathematics Tools.
+18. Miscellaneous Utilities.
+
+## 1.3 Internal engineering system
+
+The project must contain:
+
+- Tool registry.
+- Processor registry.
+- File validation system.
+- Processing engine.
+- Worker management.
+- Browser capability detection.
+- Download manager.
+- Error handling.
+- Test fixtures.
+- Automated test runner.
+- Tool health reports.
+- Build verification.
+- Deployment verification.
+- SEO metadata generation.
+- Analytics event system.
+
+This is essential. Do not attempt to manage 1,000 tools through manually maintained pages.
+
+---
+
+# 2. LANDING PAGE — COMPLETE REQUIREMENTS
+
+Route: `/`
+
+The homepage must explain the product immediately and help people reach their tools.
+
+The homepage is a discovery and conversion surface, not a conventional company website.
+
+## 2.1 Hero
+
+The hero must communicate:
+
+- UNFCK provides free online tools.
+- No registration is required.
+- Users can process their content directly in their browser.
+- The tool collection covers many everyday tasks.
+
+Suggested headline directions:
+
+**THE INTERNET IS FULL OF UNNECESSARY BULLSHIT. LET'S UNFCK IT.**
+
+Or:
+
+**FREE ONLINE TOOLS. NO ACCOUNTS. NO PAYWALLS. NO BULLSHIT.**
+
+Supporting copy:
+
+"Compress PDFs, convert images, edit documents, process videos, format code, generate things and get everyday digital tasks done. Free to use, right in your browser."
+
+Primary interaction:
+
+A global search field.
+
+Placeholder:
+
+"What do you need to unfck today?"
+
+Search examples:
+- Compress a PDF.
+- Convert PNG to WebP.
+- Remove background from an image.
+- Extract audio from a video.
+- Convert DOCX to PDF.
+- Format JSON.
+- Generate a QR code.
+- Calculate percentage.
+- Resize an image.
+- Merge documents.
+
+Search must understand user intent, synonyms and common alternative names.
+
+## 2.2 Homepage search
+
+Implement a centralized tool search system.
+
+It must support:
+- Partial matching.
+- Case-insensitive matching.
+- Synonyms.
+- Alternative names.
+- Input and output formats.
+- Category keywords.
+- Common user phrases.
+- Typographical tolerance where practical.
+
+Example mappings:
+
+| User search | Relevant tool |
+|---|---|
+| Make PDF smaller | Compress PDF |
+| Combine PDF files | Merge PDF |
+| Turn image into WebP | Image to WebP |
+| Remove image background | Background Remover |
+| Extract sound from video | Video to Audio |
+| Make video smaller | Compress Video |
+| JSON beautifier | JSON Formatter |
+| Create barcode | Barcode Generator |
+| Convert Excel to CSV | Excel to CSV |
+
+Results should show tool name, category and a short description.
+
+Support keyboard navigation and accessible controls.
+
+If there is no exact match, suggest related tools and show an appropriate empty state.
+
+Do not invent a tool result that does not exist.
+
+## 2.3 Popular tools
+
+Create a configurable popular tools section.
+
+Initially feature:
+- Merge PDF.
+- Compress PDF.
+- Split PDF.
+- JPG to PNG.
+- Image Compressor.
+- Image Resizer.
+- Background Remover.
+- PDF to JPG.
+- DOCX to PDF.
+- Video Compressor.
+- Audio Converter.
+- JSON Formatter.
+- QR Code Generator.
+- Word Counter.
+- Password Generator.
+
+Popularity must be based on actual usage data or an explicitly curated list.
+
+Never fabricate visitor counts or download numbers.
+
+## 2.4 Category discovery
+
+Provide links to all active categories.
+
+Category cards must be generated from the category registry.
+
+When a category is added, it should automatically become available in the relevant directory and navigation systems.
+
+## 2.5 Trust and privacy section
+
+Communicate:
+
+- Browser-first processing.
+- No account requirement.
+- No mandatory payment.
+- No unnecessary storage.
+- No uploading user files to UNFCK servers for local tools.
+
+Be exact about what happens on the user's device.
+
+Do not make absolute security claims such as "100% secure" or "impossible to access" without proof.
+
+## 2.6 How it works
+
+Explain:
+
+1. Find a tool.
+2. Select a file or enter content.
+3. Configure the operation.
+4. Process it in the browser.
+5. Download the result.
+
+## 2.7 Support UNFCK
+
+UNFCK is independently maintained.
+
+Allow voluntary contributions through a configurable Buy Me a Coffee link or another chosen support platform.
+
+No donation requirement.
+
+No blocking downloads.
+
+No forced contribution prompts.
+
+## 2.8 Homepage footer
+
+Include:
+- All tools.
+- Categories.
+- About.
+- Privacy.
+- Terms.
+- Contact.
+- Support.
+- Copyright.
+- Relevant navigation links.
+
+---
+
+# 3. THE MAIN TOOLS DASHBOARD
+
+Route: `/tools`
+
+This is the main directory of the entire platform.
+
+The directory must scale from 30 tools to 1,000+ without requiring a redesign of its data architecture.
+
+## 3.1 Main dashboard requirements
+
+Include:
+
+- Global tool search.
+- Category navigation.
+- All tools.
+- Popular tools.
+- Recently added tools.
+- Recommended tools.
+- Category filters.
+- Format filters where relevant.
+- Sorting.
+- Search result count.
+- Empty states.
+- Pagination or efficient progressive loading.
+- Direct tool navigation.
+
+Every tool must have a unique permanent route.
+
+Example:
+
+`/tools/merge-pdf`
+
+`/tools/compress-image`
+
+`/tools/video-to-gif`
+
+`/tools/json-formatter`
+
+`/tools/docx-to-pdf`
+
+Do not create hundreds of pages manually.
+
+Generate category and tool pages from the central registry.
+
+## 3.2 Search indexing
+
+Each tool must contain:
+
+- Name.
+- Slug.
+- Category.
+- Description.
+- Keywords.
+- Aliases.
+- Input formats.
+- Output formats.
+- Processing engine.
+- Supported browser capabilities.
+- Tags.
+- Related tools.
+
+Search must return actual registered tools only.
+
+## 3.3 Category pages
+
+Each category must have:
+
+- Category introduction.
+- Search within category.
+- Tool list.
+- Tool descriptions.
+- Related categories.
+- Relevant FAQs.
+- Internal links.
+
+Only publish categories containing meaningful available tools.
+
+## 3.4 Popularity
+
+Track actual usage.
+
+Initially use a manually curated popular list.
+
+Later rank tools based on:
+- Successful processing.
+- Successful downloads where measurable.
+- Repeat usage.
+- Search demand.
+
+Do not rank tools based solely on page views if the tool is failing.
+
+---
+
+# 4. THE 1,000-TOOL EXPANSION PLAN
+
+The following catalogue is the target scope for the product ecosystem.
+
+Important distinction:
+
+A tool can be a unique operation, a format-specific conversion, a specialized workflow or a meaningful preset built on a shared processor.
+
+It cannot be a meaningless duplicate page with a different title.
+
+Every listed tool must have a defined input, operation and output.
+
+Claude must validate the feasibility of each one before marking it implemented.
+
+The following catalogue is a product backlog, not a claim that every format or transformation can be supported equally well in every browser.
+
+## 4.1 PDF TOOLS
+
+Target: 40+ tools.
+
+1. Merge PDF.
+2. Split PDF.
+3. Compress PDF.
+4. Rotate PDF.
+5. PDF to JPG.
+6. PDF to PNG.
+7. PDF to WebP.
+8. JPG to PDF.
+9. PNG to PDF.
+10. WebP to PDF.
+11. Extract PDF Pages.
+12. Delete PDF Pages.
+13. Reorder PDF Pages.
+14. Duplicate PDF Pages.
+15. Add PDF Watermark.
+16. Add Text to PDF.
+17. Add Page Numbers to PDF.
+18. Add Blank PDF Pages.
+19. Extract Images from PDF.
+20. Extract Text from PDF.
+21. PDF Metadata Viewer.
+22. Edit PDF Metadata.
+23. PDF Page Size Checker.
+24. PDF Page Counter.
+25. PDF to Grayscale.
+26. PDF to Black and White.
+27. PDF Page Preview.
+28. PDF to HTML, where fidelity permits.
+29. PDF to Plain Text.
+30. PDF to Markdown, where extraction quality permits.
+31. Compare Two PDFs.
+32. Repair PDF, only where recoverable.
+33. PDF Password Protection.
+34. Remove PDF Password, only when the user is authorized and the file is accessible.
+35. PDF to ZIP of Images.
+36. Crop PDF Pages.
+37. Change PDF Page Size.
+38. Flatten PDF Forms, where supported.
+39. Create PDF from Text.
+40. Create PDF from HTML, within browser-supported capabilities.
+41. PDF Form Field Viewer.
+42. PDF Image Optimizer.
+43. PDF Page Range Extractor.
+44. PDF Document Information.
+45. PDF Print Preparation.
+
+Do not advertise password removal, repair or conversion capabilities that cannot be implemented safely and reliably.
+
+## 4.2 IMAGE TOOLS
+
+Target: 70+ tools.
+
+### Image format conversion
+
+46. JPG to PNG.
+47. PNG to JPG.
+48. JPG to WebP.
+49. PNG to WebP.
+50. WebP to JPG.
+51. WebP to PNG.
+52. JPG to AVIF.
+53. PNG to AVIF.
+54. WebP to AVIF.
+55. AVIF to JPG.
+56. AVIF to PNG.
+57. AVIF to WebP.
+58. BMP to PNG.
+59. BMP to JPG.
+60. TIFF to PNG, subject to browser/library support.
+61. TIFF to JPG, subject to browser/library support.
+62. GIF to PNG Frames.
+63. GIF to JPG Frames.
+64. ICO to PNG.
+65. PNG to ICO.
+66. SVG to PNG.
+67. SVG to JPG.
+68. SVG to WebP.
+69. HEIC to JPG, subject to decoder support.
+70. HEIC to PNG, subject to decoder support.
+
+### Image optimization
+
+71. Image Compressor.
+72. JPG Compressor.
+73. PNG Compressor.
+74. WebP Compressor.
+75. AVIF Compressor.
+76. GIF Optimizer.
+77. Image Size Reducer.
+78. Target Image Size Compressor.
+79. Batch Image Compressor.
+80. Image Quality Optimizer.
+
+### Image editing
+
+81. Image Resizer.
+82. Bulk Image Resizer.
+83. Image Cropper.
+84. Image Rotator.
+85. Image Flipper.
+86. Image Background Color Changer.
+87. Image Grayscale Converter.
+88. Image Black and White Converter.
+89. Image Brightness Adjuster.
+90. Image Contrast Adjuster.
+91. Image Saturation Adjuster.
+92. Image Hue Adjuster.
+93. Image Blur Tool.
+94. Image Sharpening Tool.
+95. Image Pixelator.
+96. Image Border Generator.
+97. Image Rounded Corners.
+98. Image Watermark Tool.
+99. Image Text Overlay.
+100. Image Collage Maker.
+101. Image Splitter.
+102. Image Joiner.
+103. Image Padding Tool.
+104. Image Canvas Expander.
+105. Image Aspect Ratio Converter.
+106. Image DPI Information Viewer.
+107. Image Dimension Viewer.
+108. Image Color Picker.
+109. Image Color Palette Extractor.
+110. Image Metadata Viewer.
+111. Remove EXIF Metadata.
+112. Image Dominant Color Extractor.
+113. Image to Base64.
+114. Base64 to Image.
+115. Image to Data URL.
+
+### Image-specific generators and utilities
+
+116. Favicon Generator.
+117. App Icon Generator.
+118. Social Media Image Resizer.
+119. Open Graph Image Resizer.
+120. Thumbnail Resizer.
+121. Profile Picture Cropper.
+122. Image Contact Sheet Generator.
+123. Image Sequence to GIF.
+124. GIF to Sprite Sheet.
+125. Image to CSS Background Generator.
+
+Background removal and advanced AI image generation must not be advertised as local browser tools unless a genuinely browser-compatible model and implementation are available. Do not silently send images to an external AI service.
+
+## 4.3 DOCUMENT TOOLS
+
+Target: 60+ tools.
+
+126. DOCX to PDF.
+127. PDF to DOCX.
+128. DOCX to TXT.
+129. DOCX to HTML.
+130. DOCX to Markdown.
+131. TXT to PDF.
+132. TXT to DOCX.
+133. TXT to HTML.
+134. TXT to Markdown.
+135. Markdown to HTML.
+136. Markdown to PDF.
+137. Markdown to DOCX.
+138. HTML to Markdown.
+139. HTML to TXT.
+140. HTML to PDF.
+141. RTF to TXT.
+142. RTF to HTML.
+143. RTF to DOCX, where supported.
+144. ODT to TXT.
+145. ODT to HTML.
+146. ODT to PDF, where supported.
+147. EPUB Metadata Viewer.
+148. EPUB Reader.
+149. EPUB to TXT.
+150. HTML Document Viewer.
+151. Document Word Counter.
+152. Document Character Counter.
+153. Document Page Counter.
+154. Document Metadata Viewer.
+155. Document Text Extractor.
+156. Document Compare Tool.
+157. Text Document Merger.
+158. Text Document Splitter.
+159. Markdown Previewer.
+160. Markdown Table Generator.
+161. Markdown Table Formatter.
+162. Markdown to Plain Text.
+163. Plain Text to Markdown.
+164. HTML Cleaner.
+165. HTML Entity Decoder.
+166. HTML Entity Encoder.
+167. Text File Encoding Converter.
+168. UTF-8 Validator.
+169. CSV to TXT.
+170. TXT to CSV.
+171. HTML to DOCX, where supported.
+172. DOCX to Images, where supported.
+173. Document Image Extractor.
+174. Document Link Extractor.
+175. Document Heading Extractor.
+176. Document Table Extractor.
+177. Document Text Cleaner.
+178. Document Line Break Cleaner.
+179. Document Page Preview.
+180. Document File Information.
+181. XML Document Viewer.
+182. XML to JSON.
+183. JSON to XML.
+184. XML Formatter.
+185. XML Validator.
+
+Important: DOCX, PDF, EPUB and office document rendering can be complex. Conversion must be tested against real-world documents.
+
+Do not claim perfect Microsoft Word or LibreOffice layout fidelity from a lightweight browser converter.
+
+## 4.4 AUDIO TOOLS
+
+Target: 50+ tools.
+
+186. MP3 to WAV.
+187. WAV to MP3.
+188. MP3 to OGG.
+189. OGG to MP3.
+190. WAV to OGG.
+191. OGG to WAV.
+192. MP3 to FLAC.
+193. FLAC to MP3.
+194. WAV to FLAC.
+195. FLAC to WAV.
+196. AAC to MP3.
+197. MP3 to AAC.
+198. M4A to MP3.
+199. MP3 to M4A.
+200. WMA to MP3, subject to decoder support.
+201. AIFF to WAV.
+202. WAV to AIFF.
+203. Audio Converter.
+204. Audio Compressor.
+205. Audio Trimmer.
+206. Audio Cutter.
+207. Audio Merger.
+208. Audio Joiner.
+209. Audio Splitter.
+210. Audio Volume Booster.
+211. Audio Volume Normalizer.
+212. Audio Fade In.
+213. Audio Fade Out.
+214. Audio Speed Changer.
+215. Audio Pitch Changer.
+216. Audio Reverse Tool.
+217. Audio Silence Trimmer.
+218. Audio Channel Converter.
+219. Stereo to Mono.
+220. Mono to Stereo.
+221. Audio Sample Rate Converter.
+222. Audio Bitrate Converter.
+223. Audio Metadata Viewer.
+224. Audio Metadata Editor.
+225. Audio Waveform Generator.
+226. Audio Visualizer.
+227. Audio Duration Calculator.
+228. Audio File Size Calculator.
+229. Audio Frequency Analyzer.
+230. Audio Noise Reduction, only if a suitable local implementation exists.
+231. Audio to Base64.
+232. Base64 to Audio.
+233. Extract Audio from Video.
+234. Audio Recording Tool, subject to user permission and browser support.
+235. Audio Silence Detector.
+
+Use browser APIs and local WASM processing where appropriate.
+
+Codec support must be verified.
+
+Do not pretend that changing a file extension is audio conversion.
+
+Do not promise professional-grade noise removal without a suitable implementation.
+
+## 4.5 VIDEO TOOLS
+
+Target: 60+ tools.
+
+236. MP4 to WebM.
+237. WebM to MP4.
+238. MOV to MP4.
+239. MP4 to GIF.
+240. GIF to MP4.
+241. Video to Audio.
+242. Video to MP3.
+243. Video to WAV.
+244. Video Compressor.
+245. Video Resizer.
+246. Video Trimmer.
+247. Video Cutter.
+248. Video Merger.
+249. Video Joiner.
+250. Video Splitter.
+251. Video Rotator.
+252. Video Flipper.
+253. Video Speed Changer.
+254. Video Reverse.
+255. Video Mute.
+256. Video Audio Replacement.
+257. Video Thumbnail Extractor.
+258. Video Frame Extractor.
+259. Video to Image Sequence.
+260. Image Sequence to Video.
+261. Video to GIF.
+262. GIF Compressor.
+263. GIF Resizer.
+264. GIF Speed Changer.
+265. GIF Reverse.
+266. GIF Trimmer.
+267. GIF Frame Extractor.
+268. GIF Frame Remover.
+269. GIF to WebP.
+270. WebP to GIF.
+271. Video Metadata Viewer.
+272. Video Duration Calculator.
+273. Video Resolution Checker.
+274. Video Aspect Ratio Converter.
+275. Video Cropper.
+276. Video Border and Padding Tool.
+277. Video Frame Rate Converter.
+278. Video Audio Extractor.
+279. Video Audio Remover.
+280. Video Contact Sheet Generator.
+281. Video Frame Preview.
+282. Video to Base64.
+283. Base64 to Video.
+284. Video File Size Calculator.
+285. Video Bitrate Calculator.
+286. MP4 Metadata Viewer.
+287. WebM Metadata Viewer.
+288. Video Subtitle File Extractor, where the container permits.
+289. Video Subtitle Merger, where format support permits.
+290. Video Subtitle Remover, only where technically possible.
+291. Video Compression Estimator.
+292. Video Thumbnail Generator.
+293. Video to Multiple Clips.
+294. Video Clip Joiner.
+295. Video Resolution Upscaling Assessment.
+
+Video processing is computationally expensive.
+
+Use FFmpeg compiled to WebAssembly where appropriate, with lazy loading and Web Workers.
+
+Do not download a huge processing library on every website visit.
+
+Do not run heavy video conversion on the main UI thread.
+
+Do not promise support for every codec or container.
+
+A video tool must disclose its supported codecs and browser requirements.
+
+## 4.6 DEVELOPER TOOLS
+
+Target: 90+ tools.
+
+295. JSON Formatter.
+296. JSON Validator.
+297. JSON Minifier.
+298. JSON Beautifier.
+299. JSON to CSV.
+300. CSV to JSON.
+301. JSON to XML.
+302. XML to JSON.
+303. YAML Formatter.
+304. YAML Validator.
+305. YAML to JSON.
+306. JSON to YAML.
+307. TOML Formatter.
+308. TOML to JSON.
+309. JSON to TOML.
+310. XML Formatter.
+311. XML Validator.
+312. HTML Formatter.
+313. HTML Minifier.
+314. HTML Validator.
+315. CSS Formatter.
+316. CSS Minifier.
+317. CSS Validator.
+318. JavaScript Formatter.
+319. JavaScript Minifier.
+320. JavaScript Validator.
+321. SQL Formatter.
+322. SQL Minifier.
+323. SQL Query Validator, where parser support exists.
+324. Markdown Formatter.
+325. Markdown Minifier.
+326. Markdown Previewer.
+327. Regex Tester.
+328. Regex Explainer, rule-based only unless an explicit local model exists.
+329. Regex Escape Tool.
+330. Regex Generator from predefined patterns.
+331. URL Encoder.
+332. URL Decoder.
+333. URL Parser.
+334. URL Query String Parser.
+335. URL Query String Builder.
+336. Base64 Encoder.
+337. Base64 Decoder.
+338. Base64 File Encoder.
+339. Base64 File Decoder.
+340. HTML Entity Encoder.
+341. HTML Entity Decoder.
+342. Unicode Converter.
+343. Unicode Inspector.
+344. UTF-8 Encoder.
+345. UTF-8 Decoder.
+346. ASCII Converter.
+347. Binary Converter.
+348. Hex Converter.
+349. Decimal Converter.
+350. Octal Converter.
+351. Number Base Converter.
+352. Color Code Converter.
+353. HEX to RGB.
+354. RGB to HEX.
+355. RGB to HSL.
+356. HSL to RGB.
+357. HEX to HSL.
+358. HSL to HEX.
+359. CSS Gradient Generator.
+360. CSS Box Shadow Generator.
+361. CSS Border Radius Generator.
+362. CSS Flexbox Playground.
+363. CSS Grid Generator.
+364. CSS Transform Generator.
+365. CSS Clamp Generator.
+366. CSS Media Query Generator.
+367. CSS Unit Converter.
+368. HTML Entity Reference.
+369. JWT Decoder.
+370. JWT Structure Viewer.
+371. JWT Expiry Calculator.
+372. UUID Generator.
+373. UUID Validator.
+374. ULID Generator.
+375. Nano ID Generator, using an appropriate secure implementation.
+376. Hash Generator.
+377. SHA-1 Hash Generator.
+378. SHA-256 Hash Generator.
+379. SHA-384 Hash Generator.
+380. SHA-512 Hash Generator.
+381. HMAC Generator, with careful key handling.
+382. MD5 Hash Generator, with a clear warning that MD5 is not suitable for modern security.
+383. Timestamp Converter.
+384. Unix Timestamp Converter.
+385. Cron Expression Parser.
+386. Cron Expression Explainer.
+387. User Agent Parser.
+388. HTTP Header Viewer.
+389. MIME Type Lookup.
+390. IP Address Information Formatter, without external geolocation by default.
+391. Port Number Reference.
+392. HTML Table Generator.
+393. JSON Schema Validator.
+394. JSON Diff Checker.
+395. Text Diff Checker.
+396. Code Diff Checker.
+397. SQL Query Formatter.
+398. JavaScript Escape/Unescape.
+399. String Escape/Unescape.
+400. Developer Lorem Ipsum Generator.
+401. API Request Body Formatter.
+402. CSV Validator.
+403. CSV Formatter.
+404. SQL to JSON Converter.
+405. JSON Path Tester.
+406. JSON Tree Viewer.
+407. JSON Array Sorter.
+408. JSON Duplicate Key Detector.
+409. JSON Key Extractor.
+410. JSON Value Searcher.
+
+Use parsers and maintained formatting libraries where appropriate.
+
+Never execute arbitrary user-provided JavaScript, HTML or SQL.
+
+JWT decoding is not JWT signature verification. Make that distinction clear.
+
+## 4.7 TEXT TOOLS
+
+Target: 70+ tools.
+
+411. Word Counter.
+412. Character Counter.
+413. Character Counter Without Spaces.
+414. Sentence Counter.
+415. Paragraph Counter.
+416. Line Counter.
+417. Reading Time Calculator.
+418. Speaking Time Calculator.
+419. Case Converter.
+420. Uppercase Converter.
+421. Lowercase Converter.
+422. Title Case Converter.
+423. Sentence Case Converter.
+424. Toggle Case Converter.
+425. Capitalization Fixer.
+426. Remove Duplicate Lines.
+427. Sort Lines Alphabetically.
+428. Reverse Lines.
+429. Shuffle Lines.
+430. Remove Empty Lines.
+431. Remove Extra Spaces.
+432. Remove Extra Line Breaks.
+433. Remove Leading Spaces.
+434. Remove Trailing Spaces.
+435. Remove All Spaces.
+436. Add Line Numbers.
+437. Remove Line Numbers.
+438. Text Reverser.
+439. Word Frequency Counter.
+440. Most Used Words Counter.
+441. Text Diff Checker.
+442. Text Merger.
+443. Text Splitter.
+444. Text Repeater.
+445. Find and Replace.
+446. Duplicate Word Remover.
+447. Repeated Character Remover.
+448. Text Sorter.
+449. Text Randomizer.
+450. Text to Binary.
+451. Binary to Text.
+452. Text to Hex.
+453. Hex to Text.
+454. Text to ASCII.
+455. ASCII to Text.
+456. Text to Base64.
+457. Base64 to Text.
+458. URL Text Encoder.
+459. URL Text Decoder.
+460. HTML Entity Encoder.
+461. HTML Entity Decoder.
+462. Unicode Text Converter.
+463. Diacritics Remover.
+464. Punctuation Remover.
+465. Number Extractor.
+466. Email Extractor.
+467. URL Extractor.
+468. Hashtag Extractor.
+469. Mention Extractor.
+470. Text Cleaner.
+471. Text Normalizer.
+472. Whitespace Normalizer.
+473. Line Break Converter.
+474. Tab to Space Converter.
+475. Space to Tab Converter.
+476. Quote Converter.
+477. Smart Quote Converter.
+478. Text Prefix Generator.
+479. Text Suffix Generator.
+480. Text Template Replacer.
+
+For language-specific transformations, document their limitations.
+
+Never silently modify text in a way that loses content.
+
+## 4.8 DATA AND SPREADSHEET TOOLS
+
+Target: 50+ tools.
+
+481. CSV to JSON.
+482. JSON to CSV.
+483. CSV to Excel, where XLSX generation is supported.
+484. Excel to CSV.
+485. Excel to JSON.
+486. JSON to Excel.
+487. CSV Viewer.
+488. CSV Formatter.
+489. CSV Validator.
+490. CSV Merger.
+491. CSV Splitter.
+492. CSV Duplicate Row Remover.
+493. CSV Column Extractor.
+494. CSV Column Reorderer.
+495. CSV Row Filter.
+496. CSV Sorter.
+497. CSV Transposer.
+498. CSV Delimiter Converter.
+499. CSV Encoding Converter.
+500. TSV to CSV.
+501. CSV to TSV.
+502. TSV Viewer.
+503. TSV Formatter.
+504. JSON Array to Table.
+505. Table to JSON.
+506. Table to CSV.
+507. Excel Sheet Extractor.
+508. Excel Sheet Merger.
+509. Excel Sheet Viewer.
+510. Spreadsheet Metadata Viewer.
+511. Spreadsheet Duplicate Finder.
+512. Spreadsheet Column Cleaner.
+513. Spreadsheet Row Counter.
+514. Spreadsheet Column Counter.
+515. Spreadsheet Data Type Inspector.
+516. Spreadsheet Empty Row Remover.
+517. Spreadsheet Empty Column Remover.
+518. Spreadsheet Formula Viewer, where supported.
+519. Spreadsheet Date Formatter.
+520. Spreadsheet Number Formatter.
+521. Data Deduplicator.
+522. Data Sorter.
+523. Data Filter.
+524. Data Transposer.
+525. JSON Table Viewer.
+526. JSON Array Flattener.
+527. JSON Array Merger.
+528. JSON Object Merger.
+529. JSON Key Renamer.
+530. JSON Key Remover.
+
+Preserve spreadsheet data carefully.
+
+Formula execution and advanced spreadsheet features must not be falsely represented as supported if the selected browser library cannot preserve them.
+
+## 4.9 GENERATORS
+
+Target: 60+ tools.
+
+531. QR Code Generator.
+532. Wi-Fi QR Generator.
+533. URL QR Generator.
+534. Email QR Generator.
+535. Phone QR Generator.
+536. SMS QR Generator.
+537. vCard QR Generator.
+538. Plain Text QR Generator.
+539. QR Code Decoder from Image.
+540. Barcode Generator.
+541. EAN-13 Generator.
+542. EAN-8 Generator.
+543. UPC-A Generator.
+544. Code 128 Generator.
+545. Code 39 Generator.
+546. ITF Barcode Generator.
+547. ISBN Barcode Generator.
+548. Password Generator.
+549. Passphrase Generator.
+550. PIN Generator.
+551. UUID Generator.
+552. Lorem Ipsum Generator.
+553. Random Number Generator.
+554. Random String Generator.
+555. Random Name Generator from local lists.
+556. Random Date Generator.
+557. Random Color Generator.
+558. Random Hex Color Generator.
+559. Random Gradient Generator.
+560. Random Team Generator.
+561. Random Choice Picker.
+562. Dice Roller.
+563. Coin Flip.
+564. Fake Data Generator, with clear fictional-data labeling.
+565. CSV Sample Data Generator.
+566. JSON Sample Data Generator.
+567. HTML Boilerplate Generator.
+568. CSS Reset Generator.
+569. Robots.txt Generator.
+570. Sitemap XML Generator.
+571. Meta Tag Generator.
+572. Open Graph Meta Generator.
+573. Twitter/X Card Meta Generator.
+574. Favicon Package Generator.
+575. Manifest Generator.
+576. .gitignore Generator from templates.
+577. Dockerfile Template Generator.
+578. Nginx Config Template Generator.
+579. Cron Expression Generator.
+580. Regular Expression Preset Generator.
+581. Color Palette Generator.
+582. Gradient Generator.
+583. CSS Animation Generator.
+584. SVG Shape Generator.
+585. SVG Icon Generator from predefined primitives.
+586. HTML Table Generator.
+587. Markdown Table Generator.
+588. Invoice Number Generator.
+589. Placeholder Text Generator.
+590. Test Data Generator.
+
+Generators must be deterministic where the user expects repeatable output and random where random generation is intended.
+
+Use cryptographically secure randomness for security-sensitive outputs.
+
+## 4.10 CALCULATORS
+
+Target: 70+ tools.
+
+591. Percentage Calculator.
+592. Percentage Increase Calculator.
+593. Percentage Decrease Calculator.
+594. Percentage Difference Calculator.
+595. Discount Calculator.
+596. Sales Tax Calculator.
+597. GST Calculator.
+598. Reverse GST Calculator.
+599. Tip Calculator.
+600. Split Bill Calculator.
+601. Profit Calculator.
+602. Profit Margin Calculator.
+603. Markup Calculator.
+604. Break-Even Calculator.
+605. Simple Interest Calculator.
+606. Compound Interest Calculator.
+607. EMI Calculator.
+608. Loan Calculator.
+609. Mortgage Calculator.
+610. Loan Repayment Calculator.
+611. Currency Converter, using an explicitly selected exchange-rate source if live rates are added.
+612. Unit Converter.
+613. Length Converter.
+614. Weight Converter.
+615. Temperature Converter.
+616. Area Converter.
+617. Volume Converter.
+618. Speed Converter.
+619. Time Converter.
+620. Data Storage Converter.
+621. Binary Size Converter.
+622. Fuel Efficiency Converter.
+623. Pace Calculator.
+624. Speed Calculator.
+625. Distance Calculator.
+626. Average Calculator.
+627. Weighted Average Calculator.
+628. Median Calculator.
+629. Mode Calculator.
+630. Standard Deviation Calculator.
+631. Variance Calculator.
+632. Ratio Calculator.
+633. Proportion Calculator.
+634. Fraction Calculator.
+635. Decimal to Fraction.
+636. Fraction to Decimal.
+637. Scientific Calculator.
+638. Basic Calculator.
+639. Age Calculator.
+640. Date Difference Calculator.
+641. Days Between Dates.
+642. Business Days Calculator.
+643. Time Duration Calculator.
+644. Time Zone Difference Calculator.
+645. Countdown Calculator.
+646. Work Hours Calculator.
+647. Salary Calculator.
+648. Hourly to Annual Salary Calculator.
+649. Annual to Monthly Salary Calculator.
+650. CAGR Calculator.
+651. ROI Calculator.
+652. Inflation Calculator, with clearly stated input assumptions.
+653. Depreciation Calculator.
+654. VAT Calculator.
+655. Body Surface Area Calculator.
+656. BMI Calculator.
+657. Calorie Estimate Calculator, with appropriate limitations.
+658. Pregnancy Due Date Calculator, with suitable disclaimers.
+659. Fuel Cost Calculator.
+660. Electricity Cost Calculator.
+
+Financial, health and other consequential calculators must clearly state their assumptions and limitations. Do not present estimates as professional advice.
+
+Currency conversion must disclose the source and timestamp of exchange rates. Do not imply live rates when calculations use static values.
+
+## 4.11 WEB AND SEO TOOLS
+
+Target: 50+ tools.
+
+661. Meta Tag Generator.
+662. Meta Tag Previewer.
+663. Open Graph Previewer.
+664. Twitter/X Card Previewer.
+665. Robots.txt Generator.
+666. Robots.txt Validator.
+667. Sitemap XML Generator.
+668. Sitemap XML Validator.
+669. Canonical URL Checker.
+670. Hreflang Tag Generator.
+671. Schema Markup Generator.
+672. JSON-LD Formatter.
+673. JSON-LD Validator.
+674. URL Slug Generator.
+675. URL Parser.
+676. URL Encoder.
+677. URL Decoder.
+678. UTM Builder.
+679. UTM Parser.
+680. Redirect Rule Formatter.
+681. HTTP Status Code Reference.
+682. MIME Type Lookup.
+683. HTML Previewer.
+684. CSS Previewer.
+685. SVG Optimizer, where safe.
+686. HTML Entity Converter.
+687. Favicon Previewer.
+688. Web Color Converter.
+689. CSS Minifier.
+690. HTML Minifier.
+691. JavaScript Minifier.
+692. CSS Formatter.
+693. HTML Formatter.
+694. WebP Compatibility Checker.
+695. Image Dimension Checker.
+696. Image Aspect Ratio Checker.
+697. Text-to-Slug Converter.
+698. Keyword Density Calculator.
+699. Heading Structure Checker for supplied HTML.
+700. Link Extractor from supplied HTML.
+701. Email Link Generator.
+702. Telephone Link Generator.
+703. QR URL Generator.
+704. Browser Feature Inspector.
+705. User Agent Parser.
+706. URL Query Builder.
+707. URL Query Parser.
+708. HTML Table Generator.
+709. Web Manifest Generator.
+710. Sitemap URL List Converter.
+
+Do not make tools that require external crawling appear to work locally without actually fetching or analyzing a URL.
+
+If a tool analyzes a supplied URL, clearly explain what is processed locally and what requires a network request.
+
+## 4.12 FILE AND ARCHIVE TOOLS
+
+Target: 40+ tools.
+
+711. ZIP Creator.
+712. ZIP Extractor.
+713. ZIP File Viewer.
+714. ZIP Compressor.
+715. ZIP Merger.
+716. ZIP Splitter, where supported.
+717. File Merger.
+718. File Splitter.
+719. File Type Identifier.
+720. MIME Type Detector.
+721. File Extension Checker.
+722. File Size Converter.
+723. File Size Calculator.
+724. File Hash Generator.
+725. File Checksum Verifier.
+726. SHA-256 File Checksum.
+727. SHA-512 File Checksum.
+728. Binary File Viewer, with safe handling.
+729. Hex File Viewer.
+730. Text File Viewer.
+731. File Metadata Viewer.
+732. Batch File Renamer, operating locally on user-selected files and downloads.
+733. Filename Sanitizer.
+734. Filename Case Converter.
+735. File List Generator.
+736. File List to CSV.
+737. CSV to File List.
+738. Folder Structure Generator from user-entered text.
+739. Data URI Generator.
+740. Data URI Decoder.
+741. File to Base64.
+742. Base64 to File.
+743. File Comparator, for compatible inputs.
+744. Duplicate File Checker using local hashes.
+745. File Signature Inspector.
+746. Archive Content Listing.
+747. TAR Viewer, where supported.
+748. GZIP Decompressor.
+749. GZIP Compressor.
+750. Deflate Compressor.
+751. Deflate Decompressor.
+752. Brotli Decompressor, where browser support or a suitable library exists.
+753. Brotli Compressor, where a suitable library exists.
+754. File Encoding Detector.
+755. Text File Line Ending Converter.
+756. CRLF to LF Converter.
+757. LF to CRLF Converter.
+758. Binary File Information Viewer.
+759. File Header Inspector.
+760. File Footer Inspector.
+
+Never execute files extracted from archives.
+
+Protect against archive bombs, excessive decompression, path traversal and malicious file structures.
+
+## 4.13 SECURITY AND ENCODING UTILITIES
+
+Target: 40+ tools.
+
+761. SHA-256 Generator.
+762. SHA-512 Generator.
+763. SHA-384 Generator.
+764. SHA-1 Generator, clearly labeled as legacy.
+765. MD5 Generator, clearly labeled as insecure for modern security.
+766. HMAC Generator.
+767. Base64 Encoder.
+768. Base64 Decoder.
+769. URL Encoder.
+770. URL Decoder.
+771. HTML Entity Encoder.
+772. HTML Entity Decoder.
+773. Unicode Inspector.
+774. UTF-8 Validator.
+775. Hex Encoder.
+776. Hex Decoder.
+777. Binary Encoder.
+778. Binary Decoder.
+779. ROT13 Encoder.
+780. ROT13 Decoder.
+781. Caesar Cipher Tool.
+782. Vigenere Cipher Tool.
+783. XOR Demonstration Tool.
+784. JWT Decoder.
+785. JWT Header Viewer.
+786. JWT Payload Viewer.
+787. UUID Validator.
+788. Password Strength Estimator.
+789. Passphrase Generator.
+790. Secure Random Number Generator.
+791. Secure Random String Generator.
+792. Checksum Calculator.
+793. File Hash Comparator.
+794. Text Hash Comparator.
+795. URL Safety Format Inspector, without pretending to provide threat intelligence.
+796. PEM Certificate Text Viewer, where parsing is supported.
+797. Public Key Format Inspector, where parsing is supported.
+798. Certificate Expiry Calculator for supplied certificate data.
+799. TOTP Code Generator, if implemented using a reviewed local library and with clear secret-handling warnings.
+800. TOTP Code Decoder/Inspector, only where technically meaningful.
+
+Do not build malware, credential theft, account takeover, unauthorized access or harmful surveillance utilities.
+
+Do not claim that encoding is encryption.
+
+Do not claim that hashing is reversible.
+
+## 4.14 COLOR AND DESIGN UTILITIES
+
+Target: 40+ tools.
+
+801. HEX to RGB.
+802. RGB to HEX.
+803. RGB to HSL.
+804. HSL to RGB.
+805. HEX to HSL.
+806. HSL to HEX.
+807. RGB to CMYK.
+808. CMYK to RGB.
+809. Color Picker.
+810. Color Palette Generator.
+811. Image Palette Extractor.
+812. Dominant Color Extractor.
+813. Color Contrast Checker.
+814. WCAG Contrast Calculator.
+815. Color Blindness Preview, with limitations.
+816. Gradient Generator.
+817. CSS Gradient Generator.
+818. Gradient to CSS.
+819. CSS Box Shadow Generator.
+820. CSS Border Radius Generator.
+821. CSS Filter Generator.
+822. CSS Transform Generator.
+823. CSS Flexbox Generator.
+824. CSS Grid Generator.
+825. CSS Clamp Calculator.
+826. CSS Unit Converter.
+827. Aspect Ratio Calculator.
+828. Responsive Image Size Calculator.
+829. Favicon Generator.
+830. SVG Optimizer.
+831. SVG to PNG.
+832. SVG to JPG.
+833. SVG Previewer.
+834. SVG Data URI Generator.
+835. CSS Animation Generator.
+836. CSS Transition Generator.
+837. CSS Text Shadow Generator.
+838. CSS Outline Generator.
+839. CSS Border Generator.
+840. Image Color Sampler.
+
+## 4.15 PRODUCTIVITY, DATE, MATH AND MISCELLANEOUS UTILITIES
+
+Target: 100+ tools.
+
+841. Stopwatch.
+842. Timer.
+843. Countdown Timer.
+844. Pomodoro Timer.
+845. Date Calculator.
+846. Age Calculator.
+847. Date Difference Calculator.
+848. Week Number Calculator.
+849. Leap Year Checker.
+850. Business Days Calculator.
+851. Time Zone Converter, using a maintained time-zone database.
+852. World Clock, with appropriate local-time support.
+853. Unix Timestamp Converter.
+854. Date to Timestamp.
+855. Timestamp to Date.
+856. Cron Parser.
+857. Cron Generator.
+858. Calendar Generator.
+859. Monthly Calendar.
+860. Yearly Calendar.
+861. Meeting Time Planner, with local-only timezone calculations.
+862. Number to Words Converter.
+863. Words to Number Converter, where unambiguous.
+864. Roman Numeral Converter.
+865. Roman Numeral Validator.
+866. Number Base Converter.
+867. Prime Number Checker.
+868. Prime Number Generator.
+869. Factor Calculator.
+870. Greatest Common Divisor Calculator.
+871. Least Common Multiple Calculator.
+872. Fibonacci Generator.
+873. Factorial Calculator.
+874. Permutation Calculator.
+875. Combination Calculator.
+876. Random Number Generator.
+877. Dice Roller.
+878. Coin Flip.
+879. Matrix Calculator.
+880. Matrix Transpose.
+881. Matrix Determinant Calculator.
+882. Geometry Calculator.
+883. Triangle Calculator.
+884. Circle Calculator.
+885. Rectangle Calculator.
+886. Square Calculator.
+887. Volume Calculator.
+888. Surface Area Calculator.
+889. Pythagorean Calculator.
+890. Scientific Notation Converter.
+891. Significant Figures Calculator.
+892. Rounding Calculator.
+893. Fraction Simplifier.
+894. Ratio Simplifier.
+895. Proportion Calculator.
+896. Average Calculator.
+897. Median Calculator.
+898. Mode Calculator.
+899. Standard Deviation Calculator.
+900. Variance Calculator.
+901. Data Range Calculator.
+902. Quartile Calculator.
+903. Percentile Calculator.
+904. Z-Score Calculator.
+905. Probability Calculator.
+906. Mean Absolute Deviation Calculator.
+907. Unit Conversion Calculator.
+908. Temperature Calculator.
+909. Length Calculator.
+910. Area Calculator.
+911. Volume Calculator.
+912. Weight Calculator.
+913. Speed Calculator.
+914. Time Calculator.
+915. Digital Storage Calculator.
+916. Bandwidth Calculator.
+917. Download Time Calculator.
+918. Upload Time Calculator.
+919. Fuel Consumption Calculator.
+920. Fuel Cost Calculator.
+921. Electricity Cost Calculator.
+922. Water Usage Calculator.
+923. Cooking Measurement Converter.
+924. Recipe Scaling Calculator.
+925. Percentage Calculator.
+926. Discount Calculator.
+927. Tax Calculator.
+928. GST Calculator.
+929. EMI Calculator.
+930. Interest Calculator.
+931. Compound Growth Calculator.
+932. ROI Calculator.
+933. Profit Margin Calculator.
+934. Markup Calculator.
+935. Break-Even Calculator.
+936. Salary Calculator.
+937. Working Hours Calculator.
+938. Overtime Calculator.
+939. Tip Calculator.
+940. Bill Split Calculator.
+941. Unit Price Calculator.
+942. Price Comparison Calculator.
+943. Discount Comparison Calculator.
+944. Currency Conversion Calculator.
+945. Image Aspect Ratio Calculator.
+946. Video Aspect Ratio Calculator.
+947. File Size Calculator.
+948. Compression Ratio Calculator.
+949. Download Speed Calculator.
+950. Word Count Calculator.
+
+The remaining capacity up to 1,000+ should be filled through validated user demand and additional genuinely useful tools, not random low-value duplicates.
+
+**The catalogue is a roadmap. A tool must not appear as live until its complete implementation and test suite pass.**
+
+---
+
+# 5. ARCHITECTURE — ONE SYSTEM POWERING HUNDREDS OF TOOLS
+
+This is the most important part of the project.
+
+Do not create a separate application for every tool.
+
+Build a modular system.
+
+## 5.1 Core application architecture
+
+Recommended technology:
+
+- React.
+- TypeScript.
+- Vite.
+- Tailwind CSS.
+- Web Workers.
+- WebAssembly where necessary.
+- Native browser APIs wherever suitable.
+- Vitest.
+- Playwright.
+- Testing Library.
+- Cloudflare Pages or an appropriate Cloudflare static asset deployment.
+
+Use a static-first architecture.
+
+The public website should not need a conventional server.
+
+Vite is recommended because the product is primarily a static browser application and does not require a traditional server-rendering framework.
+
+If an existing repository already uses another compatible framework, inspect it first and make an evidence-based decision before replacing it.
+
+## 5.2 Core engines
+
+Create reusable engines.
+
+### Engine A: PDF
+
+Responsible for:
+- Reading PDFs.
+- Rendering pages.
+- Extracting content.
+- Modifying pages.
+- Combining files.
+- Splitting pages.
+- Generating PDFs.
+- Applying transformations.
+- Validating outputs.
+
+Potential libraries:
+- pdf-lib.
+- PDF.js.
+- Additional maintained WASM libraries where required.
+
+### Engine B: Image
+
+Responsible for:
+- Decoding images.
+- Encoding images.
+- Resizing.
+- Cropping.
+- Compression.
+- Rotation.
+- Color transformations.
+- Metadata inspection.
+- Batch operations.
+- Preview generation.
+
+Potential APIs:
+- Canvas.
+- OffscreenCanvas.
+- createImageBitmap.
+- ImageDecoder where supported.
+- Web Workers.
+- Appropriate image libraries for formats not supported natively.
+
+### Engine C: Document
+
+Responsible for:
+- Reading supported document formats.
+- Extracting content.
+- Converting supported document formats.
+- Generating documents.
+- Parsing tables.
+- Reading metadata.
+- Handling archives and embedded media where supported.
+
+Potential libraries:
+- Mammoth.js for DOCX extraction.
+- JSZip.
+- SheetJS or another appropriately licensed spreadsheet library.
+- Maintained document parsers.
+
+### Engine D: Audio
+
+Responsible for:
+- Decoding audio.
+- Encoding audio.
+- Trimming.
+- Merging.
+- Splitting.
+- Resampling.
+- Volume operations.
+- Metadata inspection.
+- Waveform generation.
+
+Potential technologies:
+- Web Audio API.
+- AudioWorklet.
+- FFmpeg WebAssembly.
+- Appropriate codec libraries.
+
+### Engine E: Video
+
+Responsible for:
+- Video decoding.
+- Frame extraction.
+- Trimming.
+- Merging.
+- Resizing.
+- Rotation.
+- Conversion.
+- Audio extraction.
+- Compression.
+- GIF generation.
+
+Potential technologies:
+- WebCodecs.
+- FFmpeg WebAssembly.
+- Canvas.
+- OffscreenCanvas.
+- Web Workers.
+
+### Engine F: Developer and text
+
+Responsible for:
+- Parsing.
+- Formatting.
+- Validation.
+- Encoding.
+- Decoding.
+- Sorting.
+- Transformations.
+- Comparisons.
+- Generators.
+
+Use native JavaScript for simple operations and well-maintained parsers for complex formats.
+
+### Engine G: Data and spreadsheet
+
+Responsible for:
+- CSV parsing.
+- JSON transformations.
+- Spreadsheet reading.
+- Spreadsheet generation.
+- Filtering.
+- Sorting.
+- Data validation.
+- Export.
+
+### Engine H: Archive and file
+
+Responsible for:
+- ZIP creation.
+- ZIP extraction.
+- File identification.
+- Hashing.
+- Checksums.
+- File metadata.
+- Batch operations.
+- Safe archive handling.
+
+### Engine I: Calculators and utilities
+
+Responsible for:
+- Mathematical operations.
+- Date calculations.
+- Unit conversions.
+- Financial formulas.
+- Random generation.
+- Local utilities.
+
+### Engine J: Generators
+
+Responsible for:
+- QR codes.
+- Barcodes.
+- Passwords.
+- UUIDs.
+- Sample data.
+- Text generation.
+- SVG and CSS generators.
+
+Each engine must have a clearly defined interface and independent tests.
+
+## 5.3 Processing mode
+
+The system must use a browser-only processing model for the tools.
+
+Possible modes:
+
+- `main-thread`: lightweight operations.
+- `worker`: CPU-intensive operations.
+- `wasm-worker`: WASM-based processing inside a worker.
+- `browser-api`: native browser functionality.
+- `local-media`: browser media APIs.
+- `local-parser`: local document parsing.
+
+Do not introduce `server-upload` as a hidden fallback.
+
+If a tool cannot run locally, it must not secretly send user files to a server.
+
+Either:
+- Find a reliable local implementation.
+- Implement a clearly disclosed local alternative.
+- Mark the tool as unsupported.
+- Remove it from the live catalogue until resolved.
+
+## 5.4 Tool registry
+
+All tools must be registered in a central TypeScript registry.
+
+Each definition should include:
+
+```ts
+type ToolDefinition = {
+  id: string;
+  slug: string;
+  name: string;
+  description: string;
+  category: string;
+
+  keywords: string[];
+  aliases: string[];
+  tags: string[];
+
+  inputFormats: string[];
+  outputFormats: string[];
+
+  engine: string;
+  processorId: string;
+
+  processingMode:
+    | "main-thread"
+    | "worker"
+    | "wasm-worker"
+    | "browser-api"
+    | "local-media"
+    | "local-parser";
+
+  supportedBrowsers: string[];
+  requiresCrossOriginIsolation: boolean;
+
+  acceptsMultipleFiles: boolean;
+  isPublished: boolean;
+  isFeatured: boolean;
+
+  relatedTools: string[];
+
+  seo: {
+    title: string;
+    description: string;
+  };
+
+  capabilities: string[];
+  limitations: string[];
+
+  testSuiteId: string;
+};
+```
+
+Extend this model as needed.
+
+The registry must be validated at build time.
+
+The application must reject:
+- Duplicate IDs.
+- Duplicate slugs.
+- Missing processors.
+- Missing test suite references.
+- Invalid categories.
+- Missing metadata for published tools.
+- Missing descriptions.
+- Invalid format declarations.
+
+A tool cannot be published unless its required processor and tests exist.
+
+## 5.5 Processor registry
+
+Keep actual processing logic separate.
+
+Each processor should expose a standard interface.
+
+Example:
+
+```ts
+interface ToolProcessor<Input, Output> {
+  validate(input: Input): Promise<void>;
+  process(
+    input: Input,
+    options: unknown,
+    context: ProcessingContext
+  ): Promise<Output>;
+  dispose?(): Promise<void>;
+}
+```
+
+Processing context should support:
+- Progress updates.
+- Cancellation.
+- Abort signals.
+- Error reporting.
+- Resource cleanup.
+- Worker communication.
+- Safe metadata.
+
+Every processor must have a predictable lifecycle.
+
+---
+
+# 6. UNIVERSAL TOOL INTERFACE
+
+All tools must use a consistent underlying interaction system.
+
+The exact presentation can be decided separately, but functionality must follow a shared structure.
+
+## 6.1 File input
+
+Support:
+- Drag and drop.
+- Browse files.
+- Multiple files.
+- File removal.
+- File replacement.
+- File validation.
+- Clear selection.
+- Supported format information.
+
+Never trust the file extension alone.
+
+Validate:
+- MIME type.
+- File signature or magic bytes where possible.
+- File structure where possible.
+- File size.
+- Processing compatibility.
+
+## 6.2 Text input
+
+For text tools:
+- Text editor.
+- Clear.
+- Paste.
+- Copy.
+- Character information.
+- Validation.
+- Live output where practical.
+- Download where appropriate.
+
+Do not lose user input unexpectedly.
+
+## 6.3 Processing states
+
+Standard states:
+
+1. Idle.
+2. Input selected.
+3. Validating.
+4. Ready.
+5. Processing.
+6. Completed.
+7. Failed.
+8. Cancelled.
+
+Progress must be real.
+
+If exact progress is unavailable, show an honest indeterminate state.
+
+Never fabricate a 0–100% progress bar.
+
+## 6.4 Output
+
+All tools must have an appropriate output mechanism.
+
+For file tools:
+- Download.
+- Preview when possible.
+- Correct MIME type.
+- Correct filename.
+- Correct extension.
+- Actual output size.
+- Multiple output support.
+- ZIP packaging when relevant.
+
+For text tools:
+- Copy.
+- Download.
+- Clear.
+- Reuse output as input where useful.
+
+For calculators:
+- Correct result.
+- Units.
+- Assumptions.
+- Validation.
+- Clear/reset.
+
+## 6.5 Resource cleanup
+
+Every file-processing operation must clean up:
+
+- Object URLs.
+- Worker instances.
+- Temporary buffers.
+- Event listeners.
+- File handles where applicable.
+- Decoded media.
+- Canvas resources where possible.
+- WASM memory where practical.
+
+Repeated processing must not continuously increase memory usage.
+
+---
+
+# 7. TRUE BROWSER-ONLY PROCESSING
+
+This is a non-negotiable architectural requirement.
+
+## 7.1 No file-processing backend
+
+UNFCK must not create a backend that receives user files.
+
+No file upload API.
+
+No remote conversion API.
+
+No server-side document processing.
+
+No third-party conversion service.
+
+No hidden file storage.
+
+No user-file database.
+
+No file upload fallback when a browser processor fails.
+
+The file must remain on the user's device for the complete processing workflow.
+
+## 7.2 Browser processing technologies
+
+Use the appropriate technology for each job.
+
+### Native browser APIs
+
+Prefer:
+- File API.
+- Blob.
+- ArrayBuffer.
+- Streams API.
+- Web Crypto API.
+- Canvas API.
+- OffscreenCanvas.
+- createImageBitmap.
+- Web Audio API.
+- Web Workers.
+- IndexedDB only where a specific local persistence feature is genuinely necessary.
+- WebCodecs where supported.
+- TextEncoder.
+- TextDecoder.
+- CompressionStream where supported.
+
+### WebAssembly
+
+Use WASM when a native browser API is insufficient.
+
+Potential applications:
+- FFmpeg.
+- Image decoders.
+- Advanced compression.
+- Document processing.
+- Audio codecs.
+- Video codecs.
+- Archive processing.
+
+Use maintained and appropriately licensed packages.
+
+### Web Workers
+
+Move heavy work away from the main thread.
+
+The interface must remain responsive.
+
+Use a shared worker execution framework with:
+- Job IDs.
+- Progress messages.
+- Cancellation messages.
+- Error messages.
+- Result messages.
+- Worker termination.
+- Timeout handling where appropriate.
+
+### Memory handling
+
+Implement safeguards for:
+- Large files.
+- Multiple concurrent jobs.
+- Large image dimensions.
+- Long videos.
+- Large PDFs.
+- Large ZIP archives.
+- Excessive decompression.
+
+Do not crash the entire website because a user selected a file too large for their device.
+
+Warn the user and handle failure cleanly.
+
+## 7.3 Cross-origin isolation
+
+Some WASM threading configurations require SharedArrayBuffer and cross-origin isolation.
+
+Evaluate whether the application needs:
+- COOP.
+- COEP.
+- CORP.
+
+Do not enable cross-origin isolation globally without testing every dependency and external resource.
+
+If a dependency cannot work with the chosen isolation configuration:
+- Find a compatible build.
+- Use a single-threaded fallback.
+- Disable that feature on the affected browser.
+- Clearly explain the limitation.
+
+## 7.4 Browser capability detection
+
+Before exposing a capability, check whether the current browser supports it.
+
+Build a capability detection layer for:
+- File APIs.
+- Image decoders.
+- Image encoders.
+- WebCodecs.
+- Audio codecs.
+- WASM.
+- Worker support.
+- SharedArrayBuffer.
+- Compression streams.
+- Required file format parsers.
+
+Do not assume all browsers support the same codecs.
+
+The system must distinguish:
+- Supported.
+- Supported with limitations.
+- Unsupported.
+
+## 7.5 Device capability handling
+
+Do not invent arbitrary limits to force users to upgrade.
+
+However, browser memory and device performance are real limitations.
+
+Implement:
+- File-size warnings.
+- Resolution warnings.
+- Estimated memory usage where feasible.
+- Concurrent job limits based on available resources.
+- Cancellation.
+- Graceful errors.
+- Recovery instructions.
+
+The platform must be honest about what the device can handle.
+
+---
+
+# 8. IMPORTANT LIMITATIONS — NEVER FAKE FUNCTIONALITY
+
+Browser-only processing is powerful, but it is not magic.
+
+Some formats have proprietary, licensed or complex decoders.
+
+Some conversions cannot preserve exact document layout.
+
+Some advanced video operations need substantial memory.
+
+Some tools depend on external data.
+
+Claude must maintain a capability matrix.
+
+Example:
+
+| Tool class | Browser-only feasibility | Requirement |
+|---|---|---|
+| JSON and text | Excellent | Native processing |
+| Basic image conversion | Excellent | Browser APIs |
+| PDF manipulation | Good | PDF libraries and testing |
+| DOCX extraction | Good | Local parser |
+| DOCX to perfect PDF | Limited | Do not promise perfect fidelity |
+| CSV and JSON | Excellent | Local parsing |
+| Spreadsheet conversion | Good, format-dependent | Test formulas and formatting |
+| Audio conversion | Good, codec-dependent | WASM/native support |
+| Video conversion | Possible, resource-intensive | WASM/WebCodecs |
+| OCR | Possible | Local OCR model, large download |
+| Background removal | Possible with local models | Heavy model and device requirements |
+| AI writing | Not inherently available offline | Do not silently use remote AI |
+| Live currency rates | Requires network data | Disclose source and timestamp |
+| Website crawling | Requires network access | Explain network behavior |
+| DNS lookup | Browser restrictions apply | Do not fake a local result |
+| Advanced office rendering | Limited | Clearly state compatibility |
+
+A tool must not be marked as fully working because its page loads.
+
+A tool is complete only when the intended transformation produces a verified result.
+
+If a tool is not technically feasible with the chosen architecture, do not fake it or quietly violate the privacy promise.
+
+---
+
+# 9. LIBRARY SELECTION AND DEPENDENCY MANAGEMENT
+
+Before adding a library, evaluate:
+
+1. Does it actually support the required operation?
+2. Does it run entirely in the browser?
+3. Does it support Web Workers?
+4. Does it support the necessary input formats?
+5. Does it preserve output quality?
+6. Is it actively maintained?
+7. Is its license compatible with UNFCK?
+8. What is its bundle size?
+9. Does it require external downloads?
+10. Does it have security issues?
+11. Can it handle large inputs?
+12. Does it support cancellation?
+13. Can its output be tested automatically?
+
+Potential libraries and technologies to evaluate:
+
+| Area | Candidates |
+|---|---|
+| PDF | pdf-lib, PDF.js |
+| Images | Canvas, OffscreenCanvas, browser-image-compression, suitable image WASM libraries |
+| Documents | Mammoth.js, JSZip |
+| Spreadsheets | SheetJS or suitable alternatives |
+| Audio/video | FFmpeg WebAssembly, WebCodecs, Web Audio API |
+| Archives | JSZip, maintained archive libraries |
+| QR | qrcode and maintained QR decoding libraries |
+| Barcode | Maintained browser-compatible barcode libraries |
+| Formatting | Prettier and format-specific parsers |
+| Validation | JSON Schema validators and format-specific parsers |
+| Testing | Vitest, Playwright, Testing Library |
+| Property testing | fast-check or equivalent |
+
+These are candidates, not mandatory dependencies.
+
+Do not install every library in the initial application bundle.
+
+Use lazy loading and code splitting.
+
+Audit package licenses and dependencies.
+
+Avoid unmaintained packages.
+
+---
+
+# 10. TESTING — THE MOST IMPORTANT REQUIREMENT
+
+This project must have a serious automated testing system.
+
+**Every published tool must have a passing test suite.**
+
+Do not mark a tool complete because it compiles or because one manual test succeeded.
+
+Testing must cover:
+- Input validation.
+- Processing logic.
+- Output correctness.
+- File integrity.
+- Edge cases.
+- Browser compatibility.
+- Downloads.
+- Memory cleanup.
+- Error handling.
+- Privacy behavior.
+- UI interaction.
+
+## 10.1 Testing architecture
+
+Use:
+
+**Vitest**
+- Unit tests.
+- Processor tests.
+- Registry validation.
+- Utility tests.
+- Input validation.
+
+**Playwright**
+- End-to-end browser tests.
+- File uploads.
+- Processing.
+- Downloads.
+- Error states.
+- Navigation.
+- Search.
+- Mobile browser tests where supported.
+
+**Testing Library**
+- Component tests.
+- Accessibility-related interaction tests.
+
+**Property-based testing**
+- Randomized input validation.
+- Encoding/decoding invariants.
+- Mathematical properties.
+- Data transformation invariants.
+
+## 10.2 Required tests for every tool
+
+Every tool must implement a common test contract.
+
+### Test A: Normal input
+
+Provide a valid, representative input.
+
+Verify the processor returns the expected output.
+
+### Test B: Empty input
+
+Verify empty input is handled properly.
+
+### Test C: Invalid input
+
+Provide an invalid file or value.
+
+Verify a clear error is returned.
+
+### Test D: Edge cases
+
+Test:
+- Zero values.
+- Very small values.
+- Large values within the supported limits.
+- Unicode.
+- Special characters.
+- Empty collections.
+- Unusual filenames.
+- Multiple inputs.
+- Duplicate inputs.
+- Boundary conditions.
+
+### Test E: Output integrity
+
+For file tools:
+- Verify the output exists.
+- Verify the MIME type.
+- Verify the file signature.
+- Verify the expected extension.
+- Reopen or parse the output.
+- Check output contents.
+- Verify page count, dimensions or duration as relevant.
+
+### Test F: Round-trip tests
+
+Where applicable, perform:
+
+Input → transformation → reverse transformation.
+
+Compare the resulting data with the original.
+
+Examples:
+- Base64 encode → decode.
+- URL encode → decode.
+- JSON format → parse.
+- Image conversion → verify dimensions and decodability.
+- ZIP create → extract → compare file contents.
+
+Lossy transformations must use appropriate quality and tolerance checks instead of expecting byte-for-byte identity.
+
+### Test G: Download
+
+Verify:
+- Download button works.
+- Correct filename.
+- Correct extension.
+- Correct MIME type.
+- Correct file contents.
+- Object URL cleanup.
+
+### Test H: Reset
+
+Verify that users can clear the current job and start another operation.
+
+### Test I: Cancellation
+
+Where supported, verify cancellation stops the processing job and releases resources.
+
+### Test J: Memory cleanup
+
+Run repeated jobs.
+
+Check that workers and object URLs are cleaned up and memory does not grow uncontrollably.
+
+## 10.3 Test fixtures
+
+Create a reusable fixture library.
+
+Include:
+- Small valid PDF.
+- Multi-page PDF.
+- Corrupt PDF.
+- Password-protected PDF.
+- JPG with metadata.
+- PNG with transparency.
+- Animated GIF.
+- WebP image.
+- SVG image.
+- DOCX with text and tables.
+- CSV with quoted fields.
+- CSV with Unicode.
+- XLSX with multiple sheets.
+- MP3.
+- WAV.
+- MP4.
+- WebM.
+- ZIP.
+- ZIP with nested folders.
+- Empty files.
+- Large test files.
+- Malformed JSON.
+- Valid JSON.
+- Unicode text.
+- RTL text where appropriate.
+
+Fixtures must be safe, legally usable for testing and small enough for CI.
+
+Large media stress fixtures can run in a separate scheduled test suite.
+
+## 10.4 Reference-output testing
+
+For every processor, maintain known-good reference fixtures.
+
+Compare outputs using format-appropriate verification.
+
+Examples:
+
+**PDF**
+- Parse output.
+- Verify page count.
+- Verify selected pages.
+- Verify orientation.
+- Verify text presence where applicable.
+
+**Image**
+- Decode output.
+- Verify dimensions.
+- Verify format.
+- Verify alpha transparency where applicable.
+- Compare pixel output using suitable tolerances.
+
+**Audio**
+- Decode output.
+- Verify duration.
+- Verify sample rate.
+- Verify channel count.
+- Verify codec.
+
+**Video**
+- Verify container.
+- Verify video stream.
+- Verify audio stream.
+- Verify duration.
+- Verify resolution.
+- Verify frame rate where relevant.
+
+**Documents**
+- Verify text extraction.
+- Verify tables where supported.
+- Verify document structure.
+- Verify output opens.
+
+**Text**
+- Compare exact expected strings.
+- Verify Unicode behavior.
+
+**Calculators**
+- Compare against known numerical results.
+- Test precision and rounding.
+- Test boundary conditions.
+
+## 10.5 Test every registered tool automatically
+
+Create a test runner that reads the central tool registry.
+
+For every published tool:
+
+1. Find its processor.
+2. Find its test suite.
+3. Load its fixtures.
+4. Run its required test cases.
+5. Validate outputs.
+6. Record pass/fail.
+7. Generate a report.
+
+A published tool without a test suite must fail CI.
+
+A tool whose tests fail must not be published as production-ready.
+
+## 10.6 Test report
+
+Generate machine-readable and human-readable test reports.
+
+Example:
+
+```text
+UNFCK TOOL HEALTH REPORT
+
+Total registered tools: 1000
+Implemented tools: 1000
+Published tools: 850
+
+Passing: 840
+Failing: 5
+Skipped: 5
+
+Unimplemented: 0
+
+Test coverage by category:
+PDF: 100%
+Images: 100%
+Documents: 100%
+Audio: 100%
+Video: 100%
+Developer: 100%
+Text: 100%
+Data: 100%
+Generators: 100%
+Calculators: 100%
+
+Release status: BLOCKED
+
+Reason:
+5 published tools have failing tests.
+```
+
+The values above are an example of report structure, not expected real results.
+
+Do not fabricate test results.
+
+## 10.7 Release gate
+
+A production release must be blocked if:
+
+- A published tool has failing required tests.
+- A published tool has no processor.
+- A published tool has no test suite.
+- A production build fails.
+- A critical accessibility test fails.
+- A critical security test fails.
+- A required route is broken.
+- A download test fails.
+- A privacy regression is detected.
+
+Non-critical warnings can be documented and triaged.
+
+Never hide failures to get a green CI result.
+
+## 10.8 Browser compatibility matrix
+
+Test supported browsers:
+
+- Chrome.
+- Edge.
+- Firefox.
+- Safari.
+
+Also test:
+- Desktop.
+- Mobile.
+- Tablet.
+- Low-memory devices.
+- Slow devices.
+
+For a tool that is unsupported in a specific browser, the interface must detect that and explain why.
+
+Do not silently provide a broken button.
+
+## 10.9 Performance testing
+
+Measure:
+- Initial page load.
+- JavaScript bundle size.
+- Tool-specific bundle size.
+- Worker initialization.
+- WASM download size.
+- Processing duration.
+- Memory behavior.
+- Large file behavior.
+- Mobile performance.
+
+Heavy tools must not load their full processing dependencies when users visit unrelated pages.
+
+Set budgets and alert on regressions.
+
+---
+
+# 11. PRIVACY AND SECURITY
+
+## 11.1 No file uploads
+
+The processing architecture must not upload files to UNFCK.
+
+The browser should:
+- Read the local file.
+- Process it locally.
+- Generate the output locally.
+- Trigger the download locally.
+
+The website should not have an upload endpoint for tool processing.
+
+## 11.2 No sensitive analytics
+
+Never collect:
+- Uploaded file content.
+- Filenames.
+- Passwords.
+- Document text.
+- QR payloads.
+- API keys.
+- Private URLs entered into tools.
+- Personal form values.
+
+Only collect non-sensitive product events.
+
+## 11.3 Third-party requests
+
+Audit every external network request.
+
+The tool processing layer must not send user files to external services.
+
+External services may be used only for explicitly disclosed non-file functions such as:
+- Optional analytics.
+- Public reference data.
+- Voluntary support links.
+- Static library delivery, if necessary.
+
+Prefer self-hosting necessary processing assets on Cloudflare where licensing permits.
+
+Do not send user content to third-party analytics.
+
+## 11.4 Security requirements
+
+Implement:
+- Safe file parsing.
+- File signature checks.
+- Input validation.
+- Output validation.
+- XSS protection.
+- Safe HTML rendering.
+- Dependency auditing.
+- Secure randomness.
+- Archive bomb protections.
+- Decompression safeguards.
+- Memory limits.
+- Safe worker communication.
+- Content Security Policy.
+- Appropriate security headers.
+
+Do not execute user-provided HTML, JavaScript, shell commands or SQL.
+
+Do not use `eval` to process user input.
+
+---
+
+# 12. SEO — 500–1,000+ TOOL PAGES WITHOUT SPAM
+
+Each real tool needs its own page.
+
+But a thousand thin pages are not a successful product.
+
+## 12.1 Individual tool pages
+
+Each tool page must contain:
+
+- Unique title.
+- Unique description.
+- H1.
+- Useful explanation.
+- Working tool.
+- How-to instructions.
+- Supported formats.
+- Limitations.
+- Privacy explanation.
+- FAQs.
+- Related tools.
+- Internal links.
+
+The working tool should appear before unnecessary long-form content.
+
+## 12.2 Unique content
+
+Do not use one generic paragraph across 1,000 pages.
+
+Each tool needs information about its actual operation.
+
+Example:
+
+A PDF compressor page must explain:
+- What can be compressed.
+- What affects compression.
+- What may not compress.
+- What output quality means.
+
+A JSON formatter page must explain:
+- Formatting.
+- Indentation.
+- Minification.
+- Validation.
+- Error handling.
+
+An audio converter page must explain:
+- Input formats.
+- Output formats.
+- Codec limitations.
+- Quality settings.
+- Browser compatibility.
+
+## 12.3 Technical SEO
+
+Implement:
+- XML sitemap.
+- Robots.txt.
+- Canonical URLs.
+- Open Graph.
+- Metadata.
+- Structured data when eligible.
+- Internal links.
+- Breadcrumbs.
+- Searchable category pages.
+- Fast loading.
+- Mobile support.
+- Semantic HTML.
+
+Generate sitemap entries from published tools only.
+
+Never index unfinished tools.
+
+## 12.4 Search Console
+
+Configure:
+- Google Search Console.
+- Bing Webmaster Tools.
+
+Track:
+- Indexing.
+- Impressions.
+- Clicks.
+- Queries.
+- CTR.
+- Average position.
+- Technical problems.
+
+---
+
+# 13. ANALYTICS AND PRODUCT MONITORING
+
+Recommended stack:
+
+**Cloudflare Web Analytics**
+- Traffic.
+- Page views.
+- Referrers.
+- General website performance.
+
+**PostHog**
+- Tool usage.
+- Processing starts.
+- Successful completions.
+- Abandonment.
+- Search usage.
+
+**Microsoft Clarity**
+- Heatmaps.
+- Session recordings.
+- User interaction analysis.
+
+**Google Search Console**
+- Organic search.
+
+**UptimeRobot**
+- Availability monitoring.
+
+**PageSpeed Insights**
+- Performance.
+
+Datadog is optional later. It is not required for a static browser-processing application.
+
+## 13.1 Events
+
+Track:
+- `homepage_viewed`
+- `tools_directory_viewed`
+- `tool_viewed`
+- `tool_search_used`
+- `tool_search_result_clicked`
+- `file_selected`
+- `processing_started`
+- `processing_completed`
+- `processing_failed`
+- `processing_cancelled`
+- `download_clicked`
+- `related_tool_clicked`
+- `support_clicked`
+
+Only use safe metadata.
+
+Never send the file or its contents.
+
+---
+
+# 14. CLOUDFLARE FREE DEPLOYMENT — NO CONVENTIONAL BACKEND
+
+This is a core architectural decision.
+
+We want to host UNFCK without paying for a conventional application server.
+
+The domain is already registered through Hostinger.
+
+Use Cloudflare for DNS, CDN, SSL and static hosting.
+
+## 14.1 Preferred deployment architecture
+
+```text
+User's Browser
+      |
+      v
+https://unfck.site
+      |
+      v
+Cloudflare DNS
+      |
+      v
+Cloudflare Static Hosting
+      |
+      v
+HTML + CSS + JavaScript + WASM
+      |
+      v
+User's Browser
+      |
+      v
+Local File Processing
+      |
+      v
+Local Download
+```
+
+There should be no file-processing server between the user and their files.
+
+## 14.2 Hosting choice
+
+Preferred initial deployment:
+
+**Cloudflare Pages Free for static hosting.**
+
+The application should be built as a static site.
+
+Vite is suitable for this architecture.
+
+Build output should be deployable as static assets.
+
+The build must not depend on:
+- Server-side rendering.
+- Server actions.
+- Node.js runtime APIs in production.
+- API routes for file processing.
+- Persistent server processes.
+
+Cloudflare currently documents Pages free-plan limits including 500 builds per month, 20,000 files per site and a 25 MiB maximum individual static asset size. Keep those limits in mind when packaging large WASM and model assets.
+
+Official documentation:
+https://developers.cloudflare.com/pages/platform/limits/
+
+Deployment guide:
+https://developers.cloudflare.com/pages/
+
+## 14.3 Cloudflare Workers
+
+Do not use Workers to process user files.
+
+A static website does not need a Worker just to convert PDFs or images.
+
+If a Worker is genuinely needed for a future non-file feature, evaluate the current free-plan limits before using it.
+
+Current official documentation:
+https://developers.cloudflare.com/workers/platform/limits/
+
+Do not accidentally introduce a paid dependency.
+
+## 14.4 Build and deploy
+
+Use GitHub connected to Cloudflare Pages.
+
+Expected deployment flow:
+
+1. Push code to GitHub.
+2. Cloudflare runs the production build.
+3. Build generates static assets.
+4. Cloudflare publishes the deployment.
+5. Preview deployment is available for pull requests.
+6. Production deploy happens after successful checks.
+
+Suggested configuration for Vite:
+
+Build command:
+
+`npm run build`
+
+Build directory:
+
+`dist`
+
+Do not hardcode credentials.
+
+Do not commit secrets.
+
+## 14.5 Domain setup
+
+Configure:
+- `unfck.site`
+- `www.unfck.site`, if desired.
+- HTTPS.
+- Correct canonical hostname.
+- Redirect from the non-canonical hostname.
+- Cloudflare DNS.
+- SSL/TLS.
+- Cache rules where appropriate.
+
+Keep Hostinger as the registrar unless a deliberate future change is made.
+
+## 14.6 Static asset strategy
+
+The following assets may be hosted as static files:
+- JavaScript.
+- CSS.
+- WASM.
+- Worker scripts.
+- Static test-independent application data.
+- Fonts.
+- Icons.
+- Documentation.
+
+Large libraries must be split and loaded only when needed.
+
+Do not bundle every codec and model into the initial page.
+
+## 14.7 Zero-server principle
+
+The first release must not require:
+- VPS.
+- Dedicated server.
+- Node backend.
+- Database.
+- File storage.
+- Server-side conversion.
+- Paid processing APIs.
+
+The domain and any optional third-party service costs are separate from static hosting.
+
+The platform should be deployable on Cloudflare's free tier, subject to its published limits and actual usage.
+
+Do not claim unlimited free infrastructure.
+
+---
+
+# 15. PERFORMANCE AND RESOURCE MANAGEMENT
+
+The product may eventually contain 1,000+ tools.
+
+It must not load all processors at once.
+
+## 15.1 Lazy loading
+
+When a user opens a PDF tool, load the required PDF dependencies.
+
+When a user opens a video tool, load the video processing engine.
+
+When a user opens JSON Formatter, do not load FFmpeg.
+
+## 15.2 Bundle splitting
+
+Separate:
+- Shared website code.
+- PDF processing.
+- Image processing.
+- Audio processing.
+- Video processing.
+- Document processing.
+- Developer utilities.
+- Spreadsheet utilities.
+
+## 15.3 WASM loading
+
+WASM modules should be:
+- Loaded only when needed.
+- Cached appropriately.
+- Versioned.
+- Validated.
+- Reused where safe.
+
+Do not download a 30–100 MB engine just to display a tool page.
+
+## 15.4 Concurrent processing
+
+Use a job manager.
+
+The system should prevent uncontrolled simultaneous memory-heavy tasks.
+
+Users should be able to:
+- See active jobs.
+- Cancel jobs.
+- Understand which tasks are running.
+- Start another job when resources permit.
+
+## 15.5 Mobile
+
+Do not treat mobile as an afterthought.
+
+Test:
+- File selection.
+- File sharing.
+- Browser memory.
+- Video processing.
+- Download behavior.
+- Touch interaction.
+- Large file handling.
+
+If a tool is too demanding for a particular device, communicate that honestly.
+
+---
+
+# 16. ACCESSIBILITY
+
+Every tool must support:
+
+- Keyboard navigation.
+- Accessible labels.
+- Semantic HTML.
+- Screen-reader feedback.
+- Clear error messages.
+- Focus management.
+- Accessible upload controls.
+- Progress announcements.
+- Touch interaction.
+
+Test accessibility at the component and application level.
+
+Do not assume that using a component library automatically makes the application accessible.
+
+---
+
+# 17. PROJECT STRUCTURE
+
+Suggested structure:
+
+```text
+src/
+  app/
+    pages/
+    routes/
+    layouts/
+
+  components/
+    layout/
+    navigation/
+    search/
+    categories/
+    tool/
+    processing/
+    results/
+    common/
+
+  registry/
+    tools/
+    categories/
+    processors/
+    validation/
+
+  engines/
+    pdf/
+    image/
+    document/
+    audio/
+    video/
+    developer/
+    text/
+    data/
+    archive/
+    generator/
+    calculator/
+
+  processors/
+    pdf/
+    image/
+    document/
+    audio/
+    video/
+    developer/
+    text/
+    data/
+    archive/
+    generator/
+    calculator/
+
+  workers/
+    pdf/
+    image/
+    audio/
+    video/
+    document/
+    archive/
+
+  runtime/
+    job-manager/
+    worker-manager/
+    capabilities/
+    memory/
+    downloads/
+    validation/
+
+  analytics/
+  seo/
+  utils/
+
+tests/
+  unit/
+  integration/
+  e2e/
+  fixtures/
+  performance/
+  security/
+  compatibility/
+
+scripts/
+  validate-registry/
+  run-tool-tests/
+  generate-sitemap/
+  generate-tool-report/
+  verify-build/
+  verify-deployment/
+```
+
+This is a starting structure. Improve it if the repository needs a better modular organization.
+
+---
+
+# 18. BUILD THE PLATFORM IN PHASES
+
+Do not try to implement 1,000 tools in one enormous coding session.
+
+The architecture must support the final target from day one, but implementation should happen in tested batches.
+
+## Phase 0 — Repository inspection and architecture
+
+Tasks:
+- Inspect existing repository.
+- Identify existing working functionality.
+- Review dependencies.
+- Review licenses.
+- Review Cloudflare compatibility.
+- Establish tool registry.
+- Establish processor interfaces.
+- Establish testing architecture.
+- Establish build pipeline.
+- Establish privacy rules.
+
+Deliverable:
+A working project foundation with a documented architecture.
+
+## Phase 1 — Complete public website
+
+Build:
+- Homepage.
+- Global search.
+- Tools directory.
+- Categories.
+- Tool page routing.
+- Footer.
+- Privacy.
+- Terms.
+- About.
+- Contact.
+- Support.
+- Sitemap.
+- Robots.txt.
+
+Deliverable:
+A functioning public website with the correct architecture.
+
+## Phase 2 — Universal processing framework
+
+Build:
+- File uploader.
+- File validation.
+- Text input.
+- Processing state manager.
+- Worker manager.
+- Progress system.
+- Cancellation.
+- Download manager.
+- Error system.
+- Resource cleanup.
+- Browser capability detection.
+
+Deliverable:
+A reusable framework capable of powering all supported tools.
+
+## Phase 3 — Core engines
+
+Build and test:
+- PDF.
+- Image.
+- Text.
+- Developer.
+- Data.
+- Generators.
+- Archive.
+- Document.
+- Audio.
+- Video.
+- Calculators.
+
+Deliverable:
+Working engines with automated tests.
+
+## Phase 4 — First 100 tools
+
+Prioritize common high-value operations.
+
+Every tool must:
+- Have a processor.
+- Have a unique route.
+- Have a test suite.
+- Pass required tests.
+- Produce correct output.
+- Have SEO content.
+- Be documented.
+
+Deliverable:
+100 production-ready tools.
+
+## Phase 5 — 250 tools
+
+Expand using the shared engines.
+
+Test every new operation.
+
+Run regression tests after each batch.
+
+Deliverable:
+250 production-ready tools.
+
+## Phase 6 — 500 tools
+
+Expand categories based on demand and technical feasibility.
+
+Deliverable:
+500 individually usable, tested tools.
+
+## Phase 7 — 750–1,000+ tools
+
+Continue with useful format conversions, generators, calculators, developer utilities and specialized workflows.
+
+Deliverable:
+A large and well-maintained tool ecosystem.
+
+## Phase 8 — Ongoing quality
+
+Every release must run:
+- Registry validation.
+- Unit tests.
+- Processor tests.
+- End-to-end tests.
+- Browser compatibility tests.
+- Security checks.
+- Performance checks.
+- Build verification.
+- Deployment verification.
+
+Do not sacrifice quality to hit a numerical target.
+
+---
+
+# 19. DEFINITION OF DONE FOR EACH TOOL
+
+A tool is considered complete only if all applicable requirements pass.
+
+### Registry
+- [ ] Unique ID.
+- [ ] Unique slug.
+- [ ] Correct category.
+- [ ] Description.
+- [ ] Keywords.
+- [ ] Input formats.
+- [ ] Output formats.
+- [ ] Processor reference.
+- [ ] Test suite reference.
+- [ ] Limitations documented.
+
+### Functionality
+- [ ] Input works.
+- [ ] Validation works.
+- [ ] Processor works.
+- [ ] Output is correct.
+- [ ] Download works.
+- [ ] Reset works.
+- [ ] Error states work.
+- [ ] Cancellation works where supported.
+
+### Privacy
+- [ ] No file upload.
+- [ ] No file content analytics.
+- [ ] No hidden third-party processing.
+- [ ] No unnecessary local persistence.
+
+### Testing
+- [ ] Unit tests pass.
+- [ ] Integration tests pass.
+- [ ] E2E tests pass.
+- [ ] Output integrity tests pass.
+- [ ] Invalid input tests pass.
+- [ ] Edge-case tests pass.
+- [ ] Browser compatibility is documented.
+
+### SEO and accessibility
+- [ ] Unique title.
+- [ ] Unique description.
+- [ ] Useful page content.
+- [ ] Accessible controls.
+- [ ] Related tools.
+- [ ] Correct canonical URL.
+
+A tool must not be published if critical requirements are incomplete.
+
+---
+
+# 20. GLOBAL DEFINITION OF DONE
+
+UNFCK is ready for a major public release when:
+
+## Product
+- Homepage complete.
+- Search complete.
+- Dashboard complete.
+- Category pages complete.
+- Individual tool routes complete.
+- All published tools genuinely work.
+
+## Processing
+- Browser-only architecture verified.
+- No hidden file uploads.
+- Heavy processing runs off the main thread where appropriate.
+- Workers are cleaned up.
+- Large-file failures are handled.
+
+## Testing
+- Every published tool has tests.
+- No published tool has failing critical tests.
+- Output integrity is verified.
+- Regression tests pass.
+- Browser compatibility is tested.
+- Automated reports are generated.
+
+## Infrastructure
+- Cloudflare deployment works.
+- Domain works.
+- HTTPS works.
+- Build succeeds.
+- Static assets load.
+- No conventional backend is required.
+- No paid processing service is required.
+
+## Privacy
+- File contents never enter analytics.
+- File uploads are not sent to UNFCK.
+- Privacy policy matches implementation.
+- Third-party requests are audited.
+
+## Quality
+- No fake tools.
+- No broken downloads.
+- No placeholder processing.
+- No misleading compression claims.
+- No unsupported format claims.
+- No fabricated statistics.
+
+---
+
+# 21. INSTRUCTIONS TO CLAUDE — EXECUTION RULES
+
+You are the lead architect and engineering agent responsible for implementing UNFCK.
+
+Your responsibility is not to merely generate code. You must build, run, test, debug, verify and deploy the product.
+
+## Rule 1: Inspect before changing
+
+Before modifying anything:
+- Inspect the repository.
+- Read existing project files.
+- Identify existing features.
+- Identify framework and dependencies.
+- Identify deployment configuration.
+- Identify broken functionality.
+- Preserve useful existing code.
+
+Do not blindly overwrite an existing project.
+
+## Rule 2: Design the architecture before scaling
+
+Build the central registry and processor framework before creating hundreds of pages.
+
+Do not implement hundreds of duplicated React components.
+
+Do not create one giant file with every tool.
+
+Do not hardcode every tool in multiple places.
+
+## Rule 3: Every tool must work
+
+A tool is not complete because:
+- Its page renders.
+- Its button exists.
+- Its input accepts a file.
+- It displays a success message.
+
+A tool is complete only when the intended operation produces a valid and verified result.
+
+## Rule 4: Browser processing only
+
+Never upload user files to a server.
+
+Never silently use a third-party file conversion API.
+
+Never introduce a server-processing fallback.
+
+If an operation is impossible in the browser, report the limitation rather than violating the architecture.
+
+## Rule 5: Test continuously
+
+After each processor:
+- Run unit tests.
+- Run integration tests.
+- Verify actual outputs.
+- Run relevant E2E tests.
+- Check for regressions.
+
+Do not wait until all 1,000 tools have been written before testing.
+
+## Rule 6: Build a tool health report
+
+Create a command that reports:
+- Total tools.
+- Implemented tools.
+- Published tools.
+- Tools missing processors.
+- Tools missing tests.
+- Passing tests.
+- Failing tests.
+- Skipped tests.
+- Browser compatibility.
+- Known limitations.
+
+The report must use actual test results.
+
+## Rule 7: Do not cheat
+
+Never:
+- Fake processing.
+- Return the input file as a converted output.
+- Rename extensions without converting formats.
+- Display fake compression savings.
+- Ignore processing errors.
+- Mark tests as passing without running them.
+- Suppress test failures.
+- Claim unsupported browser compatibility.
+- Publish unfinished tools.
+
+## Rule 8: Keep the project free to host
+
+The primary architecture must run as static assets on Cloudflare.
+
+Do not introduce a database, backend or file-storage service without a compelling reason.
+
+Avoid unnecessary paid services.
+
+Monitor Cloudflare's actual free-plan limits.
+
+## Rule 9: Work incrementally
+
+At the end of every implementation phase, provide:
+
+1. What was built.
+2. What works.
+3. What tests were run.
+4. Actual test results.
+5. Known issues.
+6. What remains.
+7. Whether deployment succeeds.
+
+Never claim completion if the tests have not been executed.
+
+## Rule 10: Continue until the defined scope is complete
+
+Do not stop after making the homepage.
+
+Do not stop after implementing 30 tools.
+
+Do not stop after implementing the first category.
+
+The architecture and product roadmap must support the full 500–1,000+ target.
+
+If the work exceeds one coding session, maintain a project progress document and continue from it without losing decisions.
+
+---
+
+# 22. REQUIRED PROJECT DOCUMENTATION
+
+Maintain these files in the repository:
+
+`PRD.md`
+- Complete product requirements.
+
+`ARCHITECTURE.md`
+- System architecture and engineering decisions.
+
+`TOOL_CATALOG.md`
+- Complete list of tools and implementation status.
+
+`TOOL_STATUS.json`
+- Machine-readable tool registry status.
+
+`TESTING.md`
+- Test strategy and commands.
+
+`PRIVACY.md`
+- Actual processing and privacy behavior.
+
+`DEPLOYMENT.md`
+- Cloudflare setup and deployment process.
+
+`LIMITATIONS.md`
+- Known browser and format limitations.
+
+`CHANGELOG.md`
+- Implemented changes.
+
+`PROJECT_PROGRESS.md`
+- Current progress and next steps.
+
+These documents must be updated as the project evolves.
+
+---
+
+# 23. THE FINAL PRODUCT WE ARE BUILDING
+
+UNFCK should become a massive, genuinely useful online toolbox.
+
+A student should be able to process assignments.
+
+A developer should be able to format, validate and convert data.
+
+A designer should be able to resize and optimize assets.
+
+A creator should be able to process audio and video.
+
+An office worker should be able to manipulate documents and spreadsheets.
+
+An ordinary internet user should be able to find a tool for almost any everyday digital task.
+
+All without creating an account.
+
+All without paying for basic functionality.
+
+All without uploading personal files to UNFCK servers.
+
+The experience should be reliable enough that people trust it with everyday work.
+
+We are not chasing a tool count at the expense of quality.
+
+We are building the architecture to support 1,000+ tools and the testing system to prove that each published tool actually works.
+
+**The internet, unfcked.**
+
+**Free tools. No accounts. No paywalls. No bullshit.**
