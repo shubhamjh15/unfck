@@ -68,4 +68,31 @@ export const studioTools: ToolDef[] = [
     how: ["Drop PDFs or images, or open them with Ctrl+O. Add more files at any time.", "Drag thumbnails to reorder. Click, Shift-click and Ctrl-click to select.", "Use R to rotate, Del to delete and Ctrl+D to duplicate, or the buttons on each page.", "Save PDF, or split, extract or export images from the panel."],
     limitations: ["Password-protected PDFs must be unlocked first.", "Form fields and bookmarks from the source files are not carried over when pages are rearranged."],
   }),
+  studio({
+    id: "pdf-editor",
+    name: "PDF Editor",
+    description: "Add text, sign, fill forms, insert images, draw shapes, highlight, white out and permanently redact PDFs.",
+    category: "pdf",
+    kind: "custom",
+    engine: "pdf",
+    component: "pdf-editor",
+    keywords: ["edit pdf", "sign pdf", "fill pdf form", "add text to pdf", "pdf signature", "redact pdf", "whiteout pdf", "annotate pdf", "highlight pdf", "insert image into pdf", "e-sign"],
+    aliases: ["pdf editor", "sign pdf online", "fill and sign", "pdf annotator", "docusign alternative", "adobe acrobat alternative", "smallpdf edit alternative"],
+    inputFormats: ["pdf"],
+    outputFormats: ["pdf"],
+    related: ["pdf-organizer", "merge-pdf", "compress-pdf", "protect-pdf"],
+    about:
+      "Edit PDFs directly in your browser. Click to add text in Helvetica, Times or Courier, sign with a drawn, typed or uploaded signature (white backgrounds are removed automatically), insert images, tick boxes with check and cross marks, stamp today's date, draw rectangles, ellipses, lines, arrows and freehand ink, highlight passages, and white out content. Redact permanently: pages with redactions are flattened on save, so the text underneath is really gone from the file, not just covered. Fillable forms are detected and can be filled and optionally flattened. Everything is written into the real PDF with pdf-lib, including on rotated pages.",
+    how: [
+      "Open or drop a PDF.",
+      "Pick a tool on the left (T text, S signature, R rectangle, H highlight, E redact…) and click or drag on a page.",
+      "Select anything to move or resize it; double-click text to type. Arrow keys nudge, Delete removes.",
+      "Fill form fields in the panel if the PDF has them, then Save PDF.",
+    ],
+    limitations: [
+      "Existing text in the PDF can't be retyped in place; cover it with Whiteout and add new text on top.",
+      "Characters outside Latin-1 (e.g. Chinese, emoji) are embedded as a sharp image of the text, so they aren't selectable in the saved PDF.",
+      "Redacted pages become images, so their remaining text is no longer selectable or searchable.",
+    ],
+  }),
 ];
