@@ -74,6 +74,7 @@ export function Hero({ total }: { total: number }) {
   const fontRef = useRef("sans-serif");
   const relayout = useRef<() => void>(() => {});
   const burst = useRef(0);
+  const wakeRef = useRef<() => void>(() => {});
 
   const [demo, setDemo] = useState(0);
   const [typed, setTyped] = useState("");
@@ -91,6 +92,7 @@ export function Hero({ total }: { total: number }) {
     labelRef.current = l;
     burst.current = 1;
     relayout.current();
+    wakeRef.current();
   }, []);
 
   /* ---------- canvas ---------- */
@@ -149,58 +151,91 @@ export function Hero({ total }: { total: number }) {
     };
     relayout.current = layout;
 
+    // Perf: every dot is drawn into a few batched paths (one fill per colour
+    // level, not one per dot), and the loop sleeps once everything settles.
+    // Pointer moves and word changes wake it (wake()).
+    const LEVELS = 6;
+    const levelColor = Array.from({ length: LEVELS + 1 }, (_, l) => {
+      const k = l / LEVELS;
+      return `rgb(${Math.round(DIM[0] + (RED[0] - DIM[0]) * k)},${Math.round(DIM[1] + (RED[1] - DIM[1]) * k)},${Math.round(DIM[2] + (RED[2] - DIM[2]) * k)})`;
+    });
     const frame = () => {
+      raf = 0;
       g.clearRect(0, 0, W, H);
       const { x: px, y: py } = pointer.current;
       const R = coarse ? 0 : 150;
       const kick = burst.current;
-      burst.current *= 0.9;
+      burst.current = kick < 0.01 ? 0 : kick * 0.9;
+      const u = GAP / 12;
       // two-plate print: a bone outline plate sits off-register under the red
       // dots; a new word knocks the plates apart, then they settle back.
-      const reg = (GAP / 12) * (2.2 + kick * 16);
+      const reg = u * (2.2 + kick * 16);
       const ox = reg, oy = reg * 0.8;
-      for (const d of dots.current) {
-        if (!reduce) {
-          if (R) {
-            const dx = d.x - px, dy = d.y - py, dd = dx * dx + dy * dy;
-            if (dd < R * R) {
-              const dist = Math.sqrt(dd) || 1;
-              const f = (1 - dist / R) * 1.7;
-              d.vx += (dx / dist) * f;
-              d.vy += (dy / dist) * f;
-            }
-          }
-          if (kick > 0.05 && d.t) {
-            d.vx += (Math.sin(d.ox * 0.05 + d.oy * 0.03) * kick) * 1.6;
-            d.vy += (Math.cos(d.oy * 0.05) * kick) * 1.6;
-          }
-          d.vx += (d.ox - d.x) * 0.07;
-          d.vy += (d.oy - d.y) * 0.07;
-          d.vx *= 0.8;
-          d.vy *= 0.8;
-          d.x += d.vx;
-          d.y += d.vy;
-          d.b += (d.t - d.b) * 0.09;
-        } else d.b = d.t;
-        if (d.b > 0.15) {
-          const r = (1 + d.b * 2.05) * (GAP / 12);
-          g.strokeStyle = `rgba(242,235,225,${0.5 * d.b})`;
-          g.lineWidth = Math.max(1, GAP / 12);
-          g.beginPath();
-          g.arc(d.x + ox, d.y + oy, r, 0, Math.PI * 2);
-          g.stroke();
+      let moving = kick > 0.01;
+      const list = dots.current;
+      for (const d of list) {
+        if (reduce) {
+          d.b = d.t;
+          d.x = d.ox;
+          d.y = d.oy;
+          continue;
         }
+        if (R) {
+          const dx = d.x - px, dy = d.y - py, dd = dx * dx + dy * dy;
+          if (dd < R * R) {
+            const dist = Math.sqrt(dd) || 1;
+            const f = (1 - dist / R) * 1.7;
+            d.vx += (dx / dist) * f;
+            d.vy += (dy / dist) * f;
+          }
+        }
+        if (kick > 0.05 && d.t) {
+          d.vx += Math.sin(d.ox * 0.05 + d.oy * 0.03) * kick * 1.6;
+          d.vy += Math.cos(d.oy * 0.05) * kick * 1.6;
+        }
+        d.vx = (d.vx + (d.ox - d.x) * 0.07) * 0.8;
+        d.vy = (d.vy + (d.oy - d.y) * 0.07) * 0.8;
+        d.x += d.vx;
+        d.y += d.vy;
+        const db = (d.t - d.b) * 0.09;
+        d.b += db;
+        if (!moving && (Math.abs(d.vx) + Math.abs(d.vy) > 0.02 || Math.abs(db) > 0.002)) moving = true;
       }
-      for (const d of dots.current) {
-        const lit = d.b;
-        const r = (1 + lit * 2.05) * (GAP / 12);
-        g.fillStyle = `rgb(${Math.round(DIM[0] + (RED[0] - DIM[0]) * lit)},${Math.round(DIM[1] + (RED[1] - DIM[1]) * lit)},${Math.round(DIM[2] + (RED[2] - DIM[2]) * lit)})`;
+      // 1) dim field: tiny squares, one path
+      const s0 = 2 * u;
+      g.fillStyle = levelColor[0];
+      g.beginPath();
+      for (const d of list) if (d.b < 0.5 / LEVELS) g.rect(d.x - s0 / 2, d.y - s0 / 2, s0, s0);
+      g.fill();
+      // 2) bone plate under lit dots, one path
+      g.strokeStyle = "rgba(242,235,225,0.5)";
+      g.lineWidth = Math.max(1, u);
+      g.beginPath();
+      for (const d of list)
+        if (d.b > 0.4) {
+          const r = (1 + d.b * 2.05) * u;
+          g.moveTo(d.x + ox + r, d.y + oy);
+          g.arc(d.x + ox, d.y + oy, r, 0, Math.PI * 2);
+        }
+      g.stroke();
+      // 3) lit dots, one path per brightness level
+      for (let l = 1; l <= LEVELS; l++) {
+        const r = (1 + (l / LEVELS) * 2.05) * u;
+        g.fillStyle = levelColor[l];
         g.beginPath();
-        g.arc(d.x, d.y, r, 0, Math.PI * 2);
+        for (const d of list) {
+          if (Math.round(d.b * LEVELS) !== l) continue;
+          g.moveTo(d.x + r, d.y);
+          g.arc(d.x, d.y, r, 0, Math.PI * 2);
+        }
         g.fill();
       }
-      if (visible && !reduce) raf = requestAnimationFrame(frame);
+      if (visible && !reduce && moving) raf = requestAnimationFrame(frame);
     };
+    const wake = () => {
+      if (!raf && visible) raf = requestAnimationFrame(frame);
+    };
+    wakeRef.current = wake;
 
     (document.fonts?.ready ?? Promise.resolve()).then(() => {
       const h = document.querySelector(".h-l1");
@@ -210,20 +245,25 @@ export function Hero({ total }: { total: number }) {
     });
     const ro = new ResizeObserver(() => {
       layout();
-      if (reduce) frame();
+      wake();
     });
     ro.observe(wrap.current!);
     const io = new IntersectionObserver(([e]) => {
       visible = e.isIntersecting;
       cancelAnimationFrame(raf);
-      if (visible && !reduce) raf = requestAnimationFrame(frame);
+      raf = 0;
+      if (visible) wake();
     });
     io.observe(c);
     const onMove = (e: PointerEvent) => {
       const r = c.getBoundingClientRect();
       pointer.current = { x: e.clientX - r.left, y: e.clientY - r.top };
+      if (!coarse && e.clientY < r.bottom + 160 && e.clientY > r.top - 160) wake();
     };
-    const onLeave = () => (pointer.current = { x: -9999, y: -9999 });
+    const onLeave = () => {
+      pointer.current = { x: -9999, y: -9999 };
+      wake();
+    };
     addEventListener("pointermove", onMove, { passive: true });
     document.documentElement.addEventListener("pointerleave", onLeave);
     return () => {

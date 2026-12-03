@@ -1,3 +1,4 @@
+import { Reveal } from "@/components/brand/Reveal";
 import { ProofTag } from "./ProofTag";
 
 /**
@@ -16,7 +17,7 @@ export function Evidence() {
       </header>
 
       <div className="ev__desk">
-        <figure className="ev__shot">
+        <Reveal as="figure" className="ev__shot">
           <span className="tape" style={{ left: "6%", top: -14, transform: "rotate(-6deg)" }} aria-hidden="true" />
           <span className="tape" style={{ right: "8%", top: -12, transform: "rotate(4deg)" }} aria-hidden="true" />
           <div className="ev__frame">
@@ -47,7 +48,7 @@ export function Evidence() {
             </svg>
           </div>
           <figcaption className="ev__cap">The real PDF Editor. Sign, fill, redact and save. There is no upload step.</figcaption>
-        </figure>
+        </Reveal>
 
         <div className="ev__side">
           <ProofTag />
