@@ -37,3 +37,5 @@ declare module "upng-js" {
   export default UPNG;
 }
 declare module "@fontsource-variable/big-shoulders-display/wght";
+
+declare module "prismjs/components/*";
