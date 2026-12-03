@@ -5,6 +5,7 @@ export const SUITES: Record<string, () => Promise<{ suite: Suite }>> = {
   text: () => import("./cases/text"),
   security: () => import("./cases/security"),
   developer: () => import("./cases/developer"),
+  data: () => import("./cases/data"),
 };
 
 export async function allCases(): Promise<Suite> {
