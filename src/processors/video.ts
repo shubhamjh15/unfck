@@ -208,7 +208,7 @@ export const processors: EngineModule = {
     const fs = all(i, 2);
     const video = fs.find((f) => /^video\//.test(f.type) || /\.(mp4|mov|webm|mkv|m4v)$/i.test(f.name)) ?? fs[0];
     const audio = fs.find((f) => f !== video)!;
-    // MP4 can carry H.264 as-is; other codecs (VP8/VP9 from WebM…) are re-encoded
+    // MP4 can carry H.264 as-is; other codecs (VP8/VP9 from WebM\u2026) are re-encoded
     const vinfo = await probe(video, ctx);
     const copyVideo = /^(h264|hevc|h265)/i.test(vinfo.vcodec ?? "");
     const out = await runFF(

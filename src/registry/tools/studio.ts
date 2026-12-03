@@ -349,7 +349,7 @@ export const studioTools: ToolDef[] = [
     ],
     "about": "A fast, infinite canvas for thinking. Sketch with a smoothed pen and a highlighter, erase strokes, draw rectangles, ellipses, lines and arrows (Shift snaps), type text, add colourful sticky notes, and paste or drop images. Select several things with a drag, move and resize them, duplicate, reorder and nudge with the arrow keys; everything can be undone. Pan with Space or the hand tool and zoom with Ctrl+scroll. The board autosaves in this browser only, and exports as a crisp PNG, JPG or a fully scalable SVG.",
     "how": [
-      "Pick a tool on the left (P pen, R rectangle, A arrow, T text, N sticky note…).",
+      "Pick a tool on the left (P pen, R rectangle, A arrow, T text, N sticky note\u2026).",
       "Draw on the board; double-click text or notes to edit them.",
       "Select with V and drag to move; drag a box around things to select several.",
       "Export PNG or SVG when you're done."
