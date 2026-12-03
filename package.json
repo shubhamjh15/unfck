@@ -6,13 +6,15 @@
     "dev": "next dev -p 3210",
     "build": "next build && node scripts/postbuild.mjs",
     "serve": "node scripts/serve.mjs",
-    "validate": "node --experimental-strip-types scripts/validate-registry.ts",
+    "validate": "vitest run tests/registry.test.ts",
     "test": "vitest run",
     "test:tools": "node scripts/run-tool-tests.mjs",
     "health": "node scripts/run-tool-tests.mjs && node scripts/report.mjs",
     "typecheck": "tsc --noEmit",
     "predev": "node scripts/copy-assets.mjs",
-    "prebuild": "node scripts/copy-assets.mjs"
+    "prebuild": "node scripts/copy-assets.mjs",
+    "test:e2e": "node scripts/studio-e2e.mjs",
+    "brand": "node scripts/brand-assets.mjs"
   },
   "dependencies": {
     "@breezystack/lamejs": "^1.2.7",
