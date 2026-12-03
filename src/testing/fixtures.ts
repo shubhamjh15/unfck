@@ -217,3 +217,13 @@ export async function pixelAt(b: Blob, x: number, y: number): Promise<[number, n
   const d = g.getImageData(x, y, 1, 1).data;
   return [d[0], d[1], d[2], d[3]];
 }
+
+export async function tiffFile(w = 20, h = 10): Promise<File> {
+  const UTIF = (await import("utif")).default;
+  const rgba = new Uint8Array(w * h * 4);
+  for (let p = 0; p < w * h; p++) {
+    rgba[p * 4] = 255;
+    rgba[p * 4 + 3] = 255;
+  }
+  return new File([UTIF.encodeImage(rgba, w, h)], "fixture.tiff", { type: "image/tiff" });
+}
