@@ -1,0 +1,33 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useState } from "react";
+import { supportExternal, supportHref } from "@/config/site";
+
+/** Floating pill nav; gains a solid ground once you scroll. */
+export function HomeNav() {
+  const [solid, setSolid] = useState(false);
+  useEffect(() => {
+    const on = () => setSolid(scrollY > 24);
+    on();
+    addEventListener("scroll", on, { passive: true });
+    return () => removeEventListener("scroll", on);
+  }, []);
+  return (
+    <header className="hn" data-solid={solid}>
+      <Link href="/" className="hn__logo" aria-label="UNFCK home">
+        UN<span>F</span>CK
+      </Link>
+      <nav aria-label="Main">
+        <Link href="/categories">Categories</Link>
+        <Link href="/about">How it works</Link>
+        <a href={supportHref()} {...(supportExternal() ? { target: "_blank", rel: "noopener" } : {})}>
+          Support
+        </a>
+      </nav>
+      <Link href="/tools" className="hn__cta">
+        Open toolbox
+      </Link>
+    </header>
+  );
+}
