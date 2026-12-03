@@ -85,7 +85,7 @@ export const studioTools: ToolDef[] = [
       "Edit PDFs directly in your browser. Click to add text in Helvetica, Times or Courier, sign with a drawn, typed or uploaded signature (white backgrounds are removed automatically), insert images, tick boxes with check and cross marks, stamp today's date, draw rectangles, ellipses, lines, arrows and freehand ink, highlight passages, and white out content. Redact permanently: pages with redactions are flattened on save, so the text underneath is really gone from the file, not just covered. Fillable forms are detected and can be filled and optionally flattened. Everything is written into the real PDF with pdf-lib, including on rotated pages.",
     how: [
       "Open or drop a PDF.",
-      "Pick a tool on the left (T text, S signature, R rectangle, H highlight, E redact…) and click or drag on a page.",
+      "Pick a tool on the left (T text, S signature, R rectangle, H highlight, E redact\u2026) and click or drag on a page.",
       "Select anything to move or resize it; double-click text to type. Arrow keys nudge, Delete removes.",
       "Fill form fields in the panel if the PDF has them, then Save PDF.",
     ],
@@ -183,7 +183,7 @@ export const studioTools: ToolDef[] = [
       "screenshot-studio",
       "image-resizer"
     ],
-    "about": "A meme maker that works with your own pictures and never adds a watermark. Choose a classic layout with outlined top and bottom text, a white caption bar above the image, two panels stacked or side by side, a 2×2 grid, or a blank coloured card. Add as many text layers as you like and drag them anywhere; text wraps automatically, snaps to the centre, and can be outlined, shadowed, rotated or set in a condensed meme face, a bold sans or a serif. Export JPG, PNG or WebP.",
+    "about": "A meme maker that works with your own pictures and never adds a watermark. Choose a classic layout with outlined top and bottom text, a white caption bar above the image, two panels stacked or side by side, a 2\u00d72 grid, or a blank coloured card. Add as many text layers as you like and drag them anywhere; text wraps automatically, snaps to the centre, and can be outlined, shadowed, rotated or set in a condensed meme face, a bold sans or a serif. Export JPG, PNG or WebP.",
     "how": [
       "Pick a layout, then click a panel (or drop an image) to fill it.",
       "Edit the text in the panel; drag text on the canvas to move it.",
@@ -295,7 +295,7 @@ export const studioTools: ToolDef[] = [
       "tone-generator",
       "voice-recorder"
     ],
-    "about": "A waveform audio editor in your browser. Open MP3, WAV, M4A, OGG, FLAC or the soundtrack of a video, then zoom in, select a region by dragging and cut, copy, paste, delete or keep just the selection. Apply equal-power fades, normalize to -1 dB, amplify, reverse, change speed, remove low rumble with an 80 Hz high-pass, soften hiss, trim silence from both ends, or convert between mono and stereo. Insert another file at the cursor to join recordings. Every step can be undone, and you export a 16/24/32-bit WAV or an MP3 at 96–320 kbps, all encoded on your device.",
+    "about": "A waveform audio editor in your browser. Open MP3, WAV, M4A, OGG, FLAC or the soundtrack of a video, then zoom in, select a region by dragging and cut, copy, paste, delete or keep just the selection. Apply equal-power fades, normalize to -1 dB, amplify, reverse, change speed, remove low rumble with an 80 Hz high-pass, soften hiss, trim silence from both ends, or convert between mono and stereo. Insert another file at the cursor to join recordings. Every step can be undone, and you export a 16/24/32-bit WAV or an MP3 at 96\u2013320 kbps, all encoded on your device.",
     "how": [
       "Drop an audio file (or a video to edit its sound).",
       "Drag on the waveform to select; Space plays from the cursor or selection.",

@@ -26,7 +26,7 @@ export const deviceTools: ToolDef[] = [
   device({
     id: "online-protractor",
     name: "Online Protractor",
-    description: "Measure angles on screen with a draggable 180° protractor, or by drawing a line in any direction.",
+    description: "Measure angles on screen with a draggable 180\u00b0 protractor, or by drawing a line in any direction.",
     component: "online-ruler",
     params: { mode: "protractor" },
     keywords: ["online protractor", "angle measure", "measure angle on screen", "protractor tool"],
@@ -69,7 +69,7 @@ export const deviceTools: ToolDef[] = [
     related: ["refresh-rate-test", "screen-info"],
     about:
       "Cycle your whole screen through black, white, red, green, blue, cyan, magenta, yellow, greys and a custom colour to find dead (always dark) and stuck (always lit) pixels, backlight bleed and uneven tint. Gradient strips reveal banding and crushed shadows. The stuck-pixel fixer flashes rapidly changing colours in a square you can drag over the problem pixel.",
-    how: ["Clean the screen, then start the fullscreen test.", "Click or press → to step through colours; Esc to exit.", "For a stuck pixel, run the fixer over it for 10–30 minutes."],
+    how: ["Clean the screen, then start the fullscreen test.", "Click or press \u2192 to step through colours; Esc to exit.", "For a stuck pixel, run the fixer over it for 10\u201330 minutes."],
     limitations: ["The fixer can sometimes revive stuck pixels; it cannot repair dead ones.", "The flasher isn't suitable for people with photosensitive epilepsy."],
   }),
   device({
@@ -87,7 +87,7 @@ export const deviceTools: ToolDef[] = [
   device({
     id: "refresh-rate-test",
     name: "Refresh Rate Test",
-    description: "Check your monitor's real refresh rate (60, 120, 144, 240 Hz…), frame-time jitter and motion smoothness.",
+    description: "Check your monitor's real refresh rate (60, 120, 144, 240 Hz\u2026), frame-time jitter and motion smoothness.",
     keywords: ["refresh rate test", "hz test", "monitor hz", "fps test", "144hz test", "frame rate test", "ufo test"],
     aliases: ["what hz is my monitor", "check refresh rate", "screen hz test", "120hz test"],
     related: ["dead-pixel-test", "screen-info"],
@@ -122,7 +122,7 @@ export const deviceTools: ToolDef[] = [
   audio({
     id: "speaker-test",
     name: "Speaker & Headphone Test",
-    description: "Check left/right channels, bass, a 20 Hz–20 kHz sweep and speaker phase for speakers and headphones.",
+    description: "Check left/right channels, bass, a 20 Hz\u201320 kHz sweep and speaker phase for speakers and headphones.",
     keywords: ["speaker test", "headphone test", "left right audio test", "stereo test", "bass test", "sound test", "audio test"],
     aliases: ["left right test", "test speakers", "headphones test", "channel test", "subwoofer test"],
     related: ["tone-generator", "mic-test"],
@@ -149,8 +149,8 @@ export const deviceTools: ToolDef[] = [
     aliases: ["free metronome", "drum metronome", "practice metronome"],
     related: ["bpm-tapper", "online-tuner", "tone-generator"],
     about:
-      "Clicks are scheduled ahead on the audio clock, so the beat stays rock steady even when the page is busy. Set 20–300 BPM, beats per bar (including 6/8, 9/8, 12/8), subdivisions from eighths to sixteenths and triplets, an accent on the first beat and three sounds. Tap tempo finds a song's BPM, and the speed trainer raises the tempo every few bars up to a target.",
-    how: ["Set the tempo and time signature.", "Press Start (or Space). T taps tempo, ↑/↓ adjust it.", "Turn on the speed trainer for gradual practice."],
+      "Clicks are scheduled ahead on the audio clock, so the beat stays rock steady even when the page is busy. Set 20\u2013300 BPM, beats per bar (including 6/8, 9/8, 12/8), subdivisions from eighths to sixteenths and triplets, an accent on the first beat and three sounds. Tap tempo finds a song's BPM, and the speed trainer raises the tempo every few bars up to a target.",
+    how: ["Set the tempo and time signature.", "Press Start (or Space). T taps tempo, \u2191/\u2193 adjust it.", "Turn on the speed trainer for gradual practice."],
   }),
   audio({
     id: "online-tuner",
@@ -161,7 +161,7 @@ export const deviceTools: ToolDef[] = [
     aliases: ["tuner", "tune guitar online", "pitch finder", "note detector"],
     related: ["metronome", "tone-generator"],
     about:
-      "A chromatic tuner that listens through your microphone and detects pitch with autocorrelation. It shows the nearest note, how many cents sharp or flat you are and a needle that turns green when you're within 5 cents. Pick an instrument to snap to its strings, and change the reference pitch (A4 = 415–466 Hz) for baroque or alternate tunings.",
+      "A chromatic tuner that listens through your microphone and detects pitch with autocorrelation. It shows the nearest note, how many cents sharp or flat you are and a needle that turns green when you're within 5 cents. Pick an instrument to snap to its strings, and change the reference pitch (A4 = 415\u2013466 Hz) for baroque or alternate tunings.",
     how: ["Press Start and allow the microphone.", "Play one string or note and let it ring.", "Tune until the needle centres and turns green."],
     limitations: ["Works best in a quiet room with one note at a time; chords can't be tuned."],
   }),
