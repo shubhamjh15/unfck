@@ -852,3 +852,105 @@
     display: none;
   }
 }
+
+/* photo editor */
+.phist {
+  display: block;
+  width: 100%;
+  height: 84px;
+  border-radius: 8px;
+  background: #121214;
+  border: 1px solid var(--line);
+}
+.phist path {
+  mix-blend-mode: screen;
+  opacity: 0.75;
+}
+.pfilters {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.pfilters button {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--bone-2);
+  font: 600 11.5px var(--f-text);
+  cursor: pointer;
+}
+.pfilters img,
+.pfilters span {
+  display: block;
+  width: 100%;
+  height: 58px;
+  object-fit: cover;
+  border-radius: 8px;
+  background: #1a1a1c;
+  outline: 1px solid rgba(255, 255, 255, 0.06);
+}
+.pfilters button[aria-pressed="true"] img {
+  outline: 2px solid var(--acid);
+  outline-offset: 1px;
+}
+.pfilters button[aria-pressed="true"] b {
+  color: var(--acid);
+}
+.pcrop {
+  position: absolute;
+  inset: 0;
+  touch-action: none;
+}
+.pcrop__shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.pcrop__shade path {
+  fill: rgba(0, 0, 0, 0.62);
+}
+.pcrop__box {
+  position: absolute;
+  border: 1.5px solid #fff;
+  cursor: move;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.4);
+}
+.pcrop__grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, transparent calc(33.33% - 0.5px), rgba(255, 255, 255, 0.45) 0 calc(33.33% + 0.5px), transparent 0 calc(66.66% - 0.5px), rgba(255, 255, 255, 0.45) 0 calc(66.66% + 0.5px), transparent 0),
+    linear-gradient(transparent calc(33.33% - 0.5px), rgba(255, 255, 255, 0.45) 0 calc(33.33% + 0.5px), transparent 0 calc(66.66% - 0.5px), rgba(255, 255, 255, 0.45) 0 calc(66.66% + 0.5px), transparent 0);
+}
+.pcrop__h {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  background: #fff;
+  border-radius: 3px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+}
+.pcrop__h--nw { left: -7px; top: -7px; cursor: nwse-resize; }
+.pcrop__h--n { left: calc(50% - 7px); top: -7px; cursor: ns-resize; }
+.pcrop__h--ne { right: -7px; top: -7px; cursor: nesw-resize; }
+.pcrop__h--e { right: -7px; top: calc(50% - 7px); cursor: ew-resize; }
+.pcrop__h--se { right: -7px; bottom: -7px; cursor: nwse-resize; }
+.pcrop__h--s { left: calc(50% - 7px); bottom: -7px; cursor: ns-resize; }
+.pcrop__h--sw { left: -7px; bottom: -7px; cursor: nesw-resize; }
+.pcrop__h--w { left: -7px; top: calc(50% - 7px); cursor: ew-resize; }
+.pcrop__size {
+  position: absolute;
+  left: 50%;
+  bottom: -30px;
+  transform: translateX(-50%);
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.75);
+  color: #fff;
+  font: 500 11px var(--f-mono);
+  white-space: nowrap;
+}
