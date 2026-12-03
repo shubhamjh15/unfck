@@ -194,4 +194,56 @@ export const studioTools: ToolDef[] = [
       "Animated GIFs are used as a still frame."
     ]
   }),
+  studio({
+    "id": "invoice-generator",
+    "name": "Invoice Generator",
+    "description": "Create professional invoices, quotes, receipts and purchase orders as real PDFs, with tax, discounts and any currency.",
+    "category": "productivity",
+    "kind": "custom",
+    "engine": "pdf",
+    "component": "invoice-generator",
+    "keywords": [
+      "invoice generator",
+      "invoice maker",
+      "free invoice template",
+      "quote generator",
+      "estimate",
+      "receipt maker",
+      "purchase order",
+      "proforma invoice",
+      "billing",
+      "freelance invoice"
+    ],
+    "aliases": [
+      "invoice template",
+      "create invoice pdf",
+      "bill generator",
+      "receipt generator",
+      "quote maker",
+      "estimate maker",
+      "invoice simple alternative"
+    ],
+    "inputFormats": [
+      "values"
+    ],
+    "outputFormats": [
+      "pdf",
+      "json"
+    ],
+    "related": [
+      "pdf-editor",
+      "pdf-organizer",
+      "percentage-calculator"
+    ],
+    "about": "Make invoices, quotes, receipts, purchase orders and proforma invoices without an account or a watermark. Add your logo and details, the client, line items with quantity, price and per-line tax, a percentage or fixed discount, shipping and amounts already paid; totals, tax per rate and the balance due are calculated for you in any of 160+ currencies with local number formatting. The preview is the actual PDF, rendered as you type, so what you see is exactly what you download: a vector PDF with selectable text in A4 or US Letter that continues onto new pages with repeated table headers. Your details and drafts can be remembered in this browser, or saved as a .json file to reuse later.",
+    "how": [
+      "Choose the document type and set the number, dates and currency.",
+      "Fill in your details (add a logo) and the client's.",
+      "Add items; totals update live in the preview.",
+      "Download the PDF. Use Next number for the next invoice to the same client."
+    ],
+    "limitations": [
+      "PDF standard fonts cover Latin-1; other scripts (e.g. Hindi, Chinese) are replaced and flagged. Currency symbols outside Latin-1 are shown as their ISO code (e.g. INR)."
+    ]
+  }),
 ];
