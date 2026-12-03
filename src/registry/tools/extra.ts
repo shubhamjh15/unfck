@@ -10,6 +10,7 @@ import { studioTools } from "./studio";
 import { deviceTools } from "./device";
 import { audioTools } from "./audio";
 import { videoTools } from "./video";
+import { colorTools } from "./color";
 
 /** Remaining categories are appended here as their engines land. */
-export const extraTools: ToolDef[] = [...studioTools, ...deviceTools, ...audioTools, ...videoTools, ...pdfTools, ...imageTools, ...dataTools, ...calculatorTools, ...unitTools, ...mathTools, ...generatorTools];
+export const extraTools: ToolDef[] = [...studioTools, ...deviceTools, ...audioTools, ...videoTools, ...colorTools, ...pdfTools, ...imageTools, ...dataTools, ...calculatorTools, ...unitTools, ...mathTools, ...generatorTools];
