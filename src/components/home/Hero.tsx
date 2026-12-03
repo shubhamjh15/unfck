@@ -18,13 +18,9 @@ import { sniff } from "@/runtime/sniff";
 
 /** dot pitch: finer on phones so the stacked word stays legible */
 let GAP = 12;
-const BLOOD: [number, number, number] = [214, 22, 34];
+const RED: [number, number, number] = [225, 29, 42];
 const DIM: [number, number, number] = [46, 38, 38];
 
-/** A drip hanging from the bottom edge of a lit letter dot. */
-type Drip = { i: number; len: number; max: number; v: number; w: number; drop: { y: number; vy: number; a: number } | null; wait: number; a: number };
-/** seeded PRNG so drips are stable per layout */
-const rng = (seed: number) => () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296);
 const DEMO = [
   { q: "compress pdf", id: "compress-pdf", label: "PDF" },
   { q: "png to webp", id: "png-to-webp", label: "WEBP" },
@@ -77,9 +73,6 @@ export function Hero({ total }: { total: number }) {
   const labelRef = useRef<string | null>(HOME);
   const fontRef = useRef("sans-serif");
   const relayout = useRef<() => void>(() => {});
-  const drips = useRef<Drip[]>([]);
-  const dripKey = useRef("");
-  const lastT = useRef(0);
   const burst = useRef(0);
 
   const [demo, setDemo] = useState(0);
@@ -153,28 +146,6 @@ export function Hero({ total }: { total: number }) {
           k++;
         }
       dots.current = list;
-      // drips hang from lit dots whose neighbour below is dark (the bottom edge of each stroke)
-      const cols = Math.ceil((W - GAP / 2) / GAP);
-      const rnd = rng(labelRef.current ? [...labelRef.current].reduce((a, ch) => a * 31 + ch.charCodeAt(0), 7) : 7);
-      const next: Drip[] = [];
-      list.forEach((d, i) => {
-        if (!d.t) return;
-        const below = list[i + cols];
-        if (below && below.t) return;
-        if (rnd() > (narrow ? 0.4 : 0.32)) return;
-        const big = rnd() < 0.22;
-        next.push({ i, len: 0, max: GAP * (big ? 6 + rnd() * 9 : 1.5 + rnd() * 4), v: 9 + rnd() * 26, w: 2.6 + rnd() * 1.6, drop: null, wait: rnd() * 1.2, a: 1 });
-      });
-      const key = `${labelRef.current}|${Math.round(W)}x${Math.round(H)}`;
-      if (key === dripKey.current) {
-        // same word, same size (e.g. a resize observer tick): keep every drip's progress
-        const live = new Map(drips.current.filter((q) => q.max > 0).map((q) => [q.i, q]));
-        drips.current = [...drips.current.filter((q) => q.max === 0 && q.a > 0.05), ...next.map((q) => live.get(q.i) ?? q)];
-        return;
-      }
-      dripKey.current = key;
-      // old drips drain away while the new word starts to bleed
-      drips.current = [...drips.current.filter((q) => q.a > 0.05).map((q) => ({ ...q, max: 0, a: Math.min(q.a, 0.9) })), ...next];
     };
     relayout.current = layout;
 
@@ -184,6 +155,10 @@ export function Hero({ total }: { total: number }) {
       const R = coarse ? 0 : 150;
       const kick = burst.current;
       burst.current *= 0.9;
+      // two-plate print: a bone outline plate sits off-register under the red
+      // dots; a new word knocks the plates apart, then they settle back.
+      const reg = (GAP / 12) * (2.2 + kick * 16);
+      const ox = reg, oy = reg * 0.8;
       for (const d of dots.current) {
         if (!reduce) {
           if (R) {
@@ -207,71 +182,22 @@ export function Hero({ total }: { total: number }) {
           d.y += d.vy;
           d.b += (d.t - d.b) * 0.09;
         } else d.b = d.t;
+        if (d.b > 0.15) {
+          const r = (1 + d.b * 2.05) * (GAP / 12);
+          g.strokeStyle = `rgba(242,235,225,${0.5 * d.b})`;
+          g.lineWidth = Math.max(1, GAP / 12);
+          g.beginPath();
+          g.arc(d.x + ox, d.y + oy, r, 0, Math.PI * 2);
+          g.stroke();
+        }
+      }
+      for (const d of dots.current) {
         const lit = d.b;
         const r = (1 + lit * 2.05) * (GAP / 12);
-        g.fillStyle = `rgb(${Math.round(DIM[0] + (BLOOD[0] - DIM[0]) * lit)},${Math.round(DIM[1] + (BLOOD[1] - DIM[1]) * lit)},${Math.round(DIM[2] + (BLOOD[2] - DIM[2]) * lit)})`;
+        g.fillStyle = `rgb(${Math.round(DIM[0] + (RED[0] - DIM[0]) * lit)},${Math.round(DIM[1] + (RED[1] - DIM[1]) * lit)},${Math.round(DIM[2] + (RED[2] - DIM[2]) * lit)})`;
         g.beginPath();
         g.arc(d.x, d.y, r, 0, Math.PI * 2);
         g.fill();
-        // wet highlight on lit dots
-        if (lit > 0.6) {
-          g.fillStyle = `rgba(255,190,180,${0.35 * lit})`;
-          g.beginPath();
-          g.arc(d.x - r * 0.35, d.y - r * 0.4, r * 0.32, 0, Math.PI * 2);
-          g.fill();
-        }
-      }
-      // blood: drips grow from the bottom edge, swell, release drops, regrow (time-based)
-      const now = performance.now();
-      const dt = Math.min(0.1, (now - (lastT.current || now)) / 1000);
-      lastT.current = now;
-      const list = dots.current;
-      for (const q of drips.current) {
-        const d = list[q.i];
-        if (!d) continue;
-        if (q.max === 0) {
-          q.len *= Math.pow(0.02, dt);
-          q.a *= Math.pow(0.04, dt);
-        } else if (d.b > 0.7) {
-          if (q.wait > 0) q.wait -= dt;
-          else if (q.len < q.max) q.len = reduce ? q.max : q.len + q.v * dt * (1 + q.len / 90);
-          else if (!q.drop && !reduce) {
-            q.drop = { y: d.y + q.len, vy: 30, a: 1 };
-            q.len *= 0.55;
-            q.wait = 0.8 + ((q.i * 37) % 300) / 100;
-          }
-        }
-        if (q.len > 0.6 && q.a > 0.02) {
-          const x = d.x, y0 = d.y, y1 = d.y + q.len;
-          const w = q.w * Math.min(1, 0.55 + q.len / 40);
-          const grd = g.createLinearGradient(0, y0, 0, y1 + w);
-          grd.addColorStop(0, `rgba(214,22,34,${q.a})`);
-          grd.addColorStop(1, `rgba(122,10,18,${q.a})`);
-          g.fillStyle = grd;
-          g.beginPath();
-          // tapered neck, swollen bulb at the end
-          g.moveTo(x - w * 0.55, y0);
-          g.quadraticCurveTo(x - w * 0.22, (y0 + y1) / 2, x - w * 0.42, y1 - w * 0.2);
-          g.arc(x, y1, w * 0.62, Math.PI, 0, true);
-          g.quadraticCurveTo(x + w * 0.22, (y0 + y1) / 2, x + w * 0.55, y0);
-          g.closePath();
-          g.fill();
-          g.fillStyle = `rgba(255,200,190,${0.28 * q.a})`;
-          g.beginPath();
-          g.arc(x - w * 0.22, y1 - w * 0.1, w * 0.18, 0, Math.PI * 2);
-          g.fill();
-        }
-        if (q.drop) {
-          const o = q.drop;
-          o.vy += 1100 * dt;
-          o.y += o.vy * dt;
-          const stretch = Math.min(3, 1 + o.vy * 0.004);
-          g.fillStyle = `rgba(190,16,28,${o.a * q.a})`;
-          g.beginPath();
-          g.ellipse(d.x, o.y, q.w * 0.5, q.w * 0.5 * stretch, 0, 0, Math.PI * 2);
-          g.fill();
-          if (o.y > H) q.drop = null;
-        }
       }
       if (visible && !reduce) raf = requestAnimationFrame(frame);
     };

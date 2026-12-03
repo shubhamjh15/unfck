@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Footer } from "@/components/app/Footer";
-import { Bleed } from "@/components/brand/Bleed";
+import { Misprint } from "@/components/brand/Misprint";
 import { Ink } from "@/components/brand/Ink";
 import { Evidence } from "@/components/home/Evidence";
 import { FinePrint } from "@/components/home/FinePrint";
@@ -66,7 +66,7 @@ export default function Home() {
 
         <section className="fin" aria-labelledby="c6">
           <h2 id="c6" className="fin__h">
-            <Bleed text="Stop paying." seed={23} density={0.7} length={1.1} />
+            <Misprint text="Stop paying." />
           </h2>
           <p className="fin__sub">Start unfcking. Free forever, for everyone. No account to make, nothing to install.</p>
           <div className="fin__ctas">
