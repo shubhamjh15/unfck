@@ -95,4 +95,52 @@ export const studioTools: ToolDef[] = [
       "Redacted pages become images, so their remaining text is no longer selectable or searchable.",
     ],
   }),
+  studio({
+    "id": "code-to-image",
+    "name": "Code to Image",
+    "description": "Turn code into a beautiful image: syntax highlighting for 28 languages, 8 themes, window frames, line highlights, up to 4x.",
+    "category": "developer",
+    "kind": "custom",
+    "engine": "dev",
+    "component": "code-to-image",
+    "keywords": [
+      "code screenshot",
+      "code image",
+      "syntax highlighting image",
+      "share code",
+      "code snippet image",
+      "carbon alternative",
+      "beautiful code"
+    ],
+    "aliases": [
+      "code screenshot generator",
+      "carbon alternative",
+      "ray.so alternative",
+      "code snippet to png",
+      "code beautifier image"
+    ],
+    "inputFormats": [
+      "text"
+    ],
+    "outputFormats": [
+      "png",
+      "jpg",
+      "webp"
+    ],
+    "related": [
+      "screenshot-studio",
+      "json-formatter",
+      "html-formatter"
+    ],
+    "about": "Paste code and get a crisp, shareable image. Syntax highlighting comes from Prism (28 languages, auto-detected), set in IBM Plex Mono and drawn on a canvas so the export is pixel-sharp at 1x to 4x. Choose from 8 original themes, a macOS or Windows window with a file name, gradient, solid or transparent backgrounds, line numbers starting at any number, and highlighted lines to draw attention. Copy straight to the clipboard to paste into a post or slide.",
+    "how": [
+      "Paste your code into the panel; the language is detected automatically.",
+      "Pick a theme, window and background.",
+      "Highlight lines like 2, 4-6 to point at what matters.",
+      "Export PNG at 2x for social posts, or copy to clipboard."
+    ],
+    "limitations": [
+      "Very long lines are not wrapped; break them in the editor if the image gets too wide."
+    ]
+  }),
 ];
