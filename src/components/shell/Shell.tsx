@@ -24,6 +24,10 @@ export function Shell({ cats, total, children, crumb }: { cats: NavCat[]; total:
 
   useEffect(() => {
     setCollapsed(localStorage.getItem("unfck:sidebar") === "1");
+    // studios temporarily collapse the sidebar (not persisted)
+    const onStudio = (e: Event) => setCollapsed((e as CustomEvent<boolean>).detail || localStorage.getItem("unfck:sidebar") === "1");
+    addEventListener("unfck:studio", onStudio);
+    return () => removeEventListener("unfck:studio", onStudio);
   }, []);
   useEffect(() => setMobileOpen(false), [path]);
   const toggleCollapse = () => {
