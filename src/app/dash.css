@@ -1158,3 +1158,14 @@ kbd {
     margin-top: 14px;
   }
 }
+/* tip card inside prose pages: keep ink-on-paper contrast against page h2/p styles */
+.tip.tip--page {
+  margin: 8px 0 40px;
+}
+.tip .tip__h {
+  margin: 6px 0 8px;
+  color: #140d0e;
+}
+.tip .tip__p {
+  color: #3d3230;
+}
