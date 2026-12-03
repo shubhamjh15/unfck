@@ -8,6 +8,7 @@ export const SUITES: Record<string, () => Promise<{ suite: Suite }>> = {
   data: () => import("./cases/data"),
   calculators: () => import("./cases/calculators"),
   units: () => import("./cases/units"),
+  math: () => import("./cases/math"),
 };
 
 export async function allCases(): Promise<Suite> {
