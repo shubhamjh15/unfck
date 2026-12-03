@@ -149,7 +149,8 @@ export function useKeys(map: Record<string, ((e: KeyboardEvent) => void) | undef
 /* Opening files: picker, drop, paste, Ctrl+O, dashboard handoff       */
 /* ------------------------------------------------------------------ */
 
-export function useOpenFiles(accept: string, onFiles: (files: File[]) => void, multiple = false) {
+/** `global`: also listen for paste, Ctrl+O and dashboard hand-off (only the main picker should). */
+export function useOpenFiles(accept: string, onFiles: (files: File[]) => void, multiple = false, global = true) {
   const input = useRef<HTMLInputElement | null>(null);
   const cb = useRef(onFiles);
   cb.current = onFiles;
@@ -173,7 +174,7 @@ export function useOpenFiles(accept: string, onFiles: (files: File[]) => void, m
     [ok, multiple],
   );
   useEffect(() => {
-    const h = takeHandoff();
+    const h = global ? takeHandoff() : null;
     if (h) take(h);
     const el = document.createElement("input");
     el.type = "file";
@@ -183,6 +184,9 @@ export function useOpenFiles(accept: string, onFiles: (files: File[]) => void, m
       take(el.files);
       el.value = "";
     };
+    el.hidden = true;
+    el.setAttribute("aria-hidden", "true");
+    document.body.appendChild(el);
     input.current = el;
     const onPaste = (e: ClipboardEvent) => {
       if (typing(e as unknown as KeyboardEvent)) return;
@@ -198,13 +202,16 @@ export function useOpenFiles(accept: string, onFiles: (files: File[]) => void, m
         el.click();
       }
     };
-    addEventListener("paste", onPaste);
-    addEventListener("keydown", onKey);
+    if (global) {
+      addEventListener("paste", onPaste);
+      addEventListener("keydown", onKey);
+    }
     return () => {
       removeEventListener("paste", onPaste);
       removeEventListener("keydown", onKey);
+      el.remove();
     };
-  }, [accept, multiple, take]);
+  }, [accept, multiple, take, global]);
   const open = useCallback(() => input.current?.click(), []);
   const dropProps = {
     onDragOver: (e: React.DragEvent) => e.preventDefault(),

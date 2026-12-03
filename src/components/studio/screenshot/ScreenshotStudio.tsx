@@ -144,7 +144,7 @@ export default function ScreenshotStudio({ tool }: { tool: ToolDef }) {
     } catch (e) {
       toast.show(e instanceof Error ? e.message : "Couldn't open that image.");
     }
-  });
+  }, false, false);
 
   const geo = useMemo(() => (img ? geometry(d, img) : null), [d, img]);
 
