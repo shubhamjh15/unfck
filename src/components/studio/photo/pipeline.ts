@@ -1,5 +1,5 @@
 /**
- * Photo pipeline: orient (90° steps, flips, straighten with auto-zoom) ->
+ * Photo pipeline: orient (90\u00b0 steps, flips, straighten with auto-zoom) ->
  * crop -> per-pixel adjustments -> convolution (blur / unsharp mask).
  * Pure canvas + typed arrays; runs at preview size live and full size on export.
  */
@@ -59,12 +59,12 @@ const cv = (w: number, h: number) => {
   return c;
 };
 
-/** Size of the oriented frame (before crop) for a w×h source. */
+/** Size of the oriented frame (before crop) for a w\u00d7h source. */
 export function orientedSize(w: number, h: number, g: Geometry) {
   return g.rot % 180 ? { w: h, h: w } : { w, h };
 }
 
-/** Orient + straighten into a canvas the size of the oriented frame × scale. */
+/** Orient + straighten into a canvas the size of the oriented frame \u00d7 scale. */
 export function orient(src: CanvasImageSource & { width: number; height: number }, g: Geometry, scale: number) {
   const { w, h } = orientedSize(src.width, src.height, g);
   const c = cv(w * scale, h * scale);
@@ -303,7 +303,7 @@ export function histogram(c: HTMLCanvasElement) {
   return { R, G, B, L };
 }
 
-/** Auto-enhance: stretch levels to the 0.5–99.5% luminance range, fix exposure and lift dull colour. */
+/** Auto-enhance: stretch levels to the 0.5\u201399.5% luminance range, fix exposure and lift dull colour. */
 export function autoAdjust(c: HTMLCanvasElement): Partial<Adjust> {
   const { L, R, B } = histogram(c);
   const total = L.reduce((s, v) => s + v, 0) || 1;
