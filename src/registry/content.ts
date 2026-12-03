@@ -1,0 +1,102 @@
+import { CATEGORY_MAP } from "./categories";
+import type { EngineId, ToolDef } from "./types";
+
+/**
+ * Builds the read-mode content for a tool page from its real definition.
+ * Every sentence is derived from what this specific tool does: its engine,
+ * formats, options and limitations (PRD §12.2: no generic copy across pages).
+ */
+
+const ENGINE_HOW: Record<EngineId, string> = {
+  text: "It runs as a few lines of JavaScript in this tab. What you type or paste is processed in memory and never sent to a server.",
+  encode: "Encoding and decoding happen in this tab with the browser's built-in TextEncoder and TextDecoder, so Unicode is handled byte-exactly.",
+  hash: "Hashing uses the Web Crypto API or audited WebAssembly builds (hash-wasm) running in this tab. Your input never leaves the page.",
+  dev: "Parsing and formatting use well-tested libraries (Prettier, js-yaml, fast-xml-parser, Terser and others) loaded into this tab only when you use the tool. Nothing you paste is executed.",
+  data: "Tables are parsed with Papa Parse and spreadsheets with SheetJS, both running in this tab. Your data stays on your device.",
+  calc: "Calculations run instantly in your browser as you type, and the formula is shown with the result so you can check it.",
+  units: "Conversions use exact international definitions and run in your browser as you type.",
+  math: "Calculations run in your browser. Whole-number work uses arbitrary-precision BigInt so large results stay exact.",
+  datetime: "Dates and times are calculated with your browser's built-in Intl and time-zone database.",
+  generate: "Generated values are created in this tab. Anything security-related uses the cryptographically secure Web Crypto random source.",
+  color: "Colour maths runs in your browser using the CSS Color 4 definitions.",
+  web: "Everything is generated or analysed from what you paste. Nothing is fetched from the internet and nothing is sent anywhere.",
+  image: "Your image is decoded by your browser, processed on a canvas in this tab and encoded again. Output size and dimensions are measured from the real file.",
+  pdf: "PDFs are read and written with pdf-lib and rendered with Mozilla's PDF.js, both running in this tab. Your document is never uploaded.",
+  doc: "Documents are parsed locally (Mammoth for Word files, plus small dedicated parsers) inside this tab. Nothing is uploaded.",
+  archive: "Archives are read and written with fflate in memory, with limits that stop zip bombs. Files are listed and offered as downloads, never opened or run.",
+  media: "Audio and video run through FFmpeg compiled to WebAssembly inside this tab. The engine (about 31 MB) is downloaded once from a public CDN and cached; your media file itself never leaves your device.",
+};
+
+export interface ToolContent {
+  about: string[];
+  steps: string[];
+  facts: [string, string][];
+  limitations: string[];
+  privacy: string;
+  faq: { q: string; a: string }[];
+}
+
+const list = (a: string[]) => (a.length <= 1 ? a.join("") : `${a.slice(0, -1).join(", ")} and ${a[a.length - 1]}`);
+const fmt = (f: string) => (f.length <= 5 ? f.toUpperCase() : f);
+
+export function toolContent(t: ToolDef): ToolContent {
+  const cat = CATEGORY_MAP[t.category];
+  const about: string[] = [];
+  about.push(t.about ?? `${t.name}: ${t.description.charAt(0).toLowerCase()}${t.description.slice(1)}`);
+  about.push(ENGINE_HOW[t.engine]);
+  const optLabels = (t.options ?? []).map((o) => o.label.replace(/\s*\(.*\)$/, "").toLowerCase());
+  if (optLabels.length) about.push(`You can adjust ${list(optLabels.slice(0, 5))}${optLabels.length > 5 ? " and more" : ""} before you run it; the defaults suit most cases.`);
+
+  const steps: string[] = [];
+  if (t.kind === "file") {
+    steps.push(t.multiple ? `Drop your ${t.inputFormats.filter((f) => f !== "any").map(fmt).join(" or ") || ""} files onto the box, or choose them (you can also paste with Ctrl + V).`.replace("your  files", "your files") : `Drop your ${t.inputFormats.filter((f) => f !== "any").map(fmt).join(" or ") || ""} file onto the box, or choose it.`.replace("your  file", "your file"));
+    if (t.multiple && /merge|join|combine|sequence|collage|to-pdf/.test(t.id)) steps.push("Put them in the order you want with the up and down arrows.");
+    if (t.options?.length) steps.push(`Set the options (${list(optLabels.slice(0, 3))}).`);
+    steps.push("Press the button. Progress shows while your device does the work.");
+    steps.push("Download the result. With several outputs you can save them all as one ZIP.");
+  } else if (t.kind === "form") {
+    steps.push(`Fill in ${list((t.fields ?? []).filter((f) => f.type !== "select").slice(0, 3).map((f) => f.label.toLowerCase()))}.`);
+    steps.push("The result updates as you type, with the formula and any assumptions underneath.");
+    steps.push("Copy the numbers you need, or press Reset to start over.");
+  } else if (t.kind === "generate") {
+    if (t.options?.length) steps.push(`Choose ${list(optLabels.slice(0, 3))}.`);
+    steps.push("A result is generated straight away; press Generate again for a fresh one.");
+    steps.push("Copy it or download it as a file.");
+  } else if (t.kind === "text2") {
+    steps.push(`Paste the first input into “${t.inputLabel ?? "Text A"}” and the second into “${t.input2Label ?? "Text B"}”.`);
+    steps.push(t.live ? "The result updates as you type." : "Press Run (or Ctrl + Enter).");
+    steps.push("Copy or download the result.");
+  } else if (t.kind === "text") {
+    steps.push(`Paste or type your ${t.inputLabel?.toLowerCase() ?? "text"}, or open a file from your device.`);
+    if (t.options?.length) steps.push(`Adjust ${list(optLabels.slice(0, 3))} if you need to.`);
+    steps.push(t.live ? "The result appears instantly as you type." : "Press Run (or Ctrl + Enter).");
+    steps.push("Copy the result, download it, or press Reuse to keep working on it.");
+  } else {
+    steps.push("Use the controls above; everything happens on this page.");
+  }
+
+  const facts: [string, string][] = [];
+  const ins = t.inputFormats.filter((f) => !["values"].includes(f));
+  if (ins.length) facts.push(["Input", ins.includes("any") ? "Any file" : ins.map(fmt).join(", ")]);
+  if (t.outputFormats.length) facts.push(["Output", t.outputFormats.map(fmt).join(", ")]);
+  facts.push(["Category", cat.name]);
+  facts.push(["Runs", t.engine === "media" ? "In your browser (FFmpeg WebAssembly)" : "In your browser"]);
+  facts.push(["Account", "Not needed"]);
+  facts.push(["Price", "Free, no limits"]);
+
+  const privacy =
+    t.kind === "file"
+      ? `Your ${ins.includes("any") ? "file" : ins.slice(0, 2).map(fmt).join("/") + " file"} is opened by your browser and processed in this tab. It is not uploaded to UNFCK or anyone else, it isn't stored, and it disappears when you close the page.`
+      : "What you enter stays in this tab. Nothing is sent to a server, logged or stored, and it's gone when you close the page.";
+
+  const faq = [
+    ...(t.faq ?? []),
+    { q: `Is ${t.name} free?`, a: "Yes. No account, no trial, no daily limit and no watermark. UNFCK is kept running by voluntary support and clearly marked sponsors." },
+    t.kind === "file"
+      ? { q: "Are my files uploaded?", a: `No. ${ENGINE_HOW[t.engine]}` }
+      : { q: "Is my input sent anywhere?", a: `No. ${ENGINE_HOW[t.engine]}` },
+  ];
+  if (t.engine !== "media") faq.push({ q: "Does it work offline?", a: "Once this page has loaded, yes for most tools: the processing happens on your device. Heavier tools download their engine the first time you use them." });
+
+  return { about, steps, facts, limitations: t.limitations, privacy, faq };
+}
