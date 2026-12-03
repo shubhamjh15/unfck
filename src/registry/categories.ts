@@ -202,6 +202,20 @@ export const CATEGORIES: CategoryDef[] = [
     faq: [{ q: "Do you save anything?", a: "No. Close the tab and it's gone." }],
     related: ["datetime", "text"],
   },
+  {
+    id: "device",
+    nav: "Device Tests",
+    name: "Device & Hardware Tests",
+    short: "Device",
+    description: "Test your keyboard, mouse, microphone, webcam, speakers and screen, or measure with an on-screen ruler.",
+    intro:
+      "Hardware checks that run entirely in this tab. The microphone and camera are only switched on after you press start and your browser asks permission; audio and video never leave the page and stop the moment you leave it.",
+    faq: [
+      { q: "Is my camera or microphone recorded?", a: "Only if you press record, and the recording stays in this tab until you download it. Nothing is streamed or uploaded." },
+      { q: "Why does the ruler need calibrating?", a: "Browsers don't know the physical size of your screen's pixels. Matching a credit card or entering your screen size once makes every measurement true to life." },
+    ],
+    related: ["audio", "productivity"],
+  },
 ];
 
 export const CATEGORY_MAP: Record<CategoryId, CategoryDef> = Object.fromEntries(CATEGORIES.map((c) => [c.id, c])) as Record<CategoryId, CategoryDef>;

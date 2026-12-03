@@ -20,6 +20,7 @@ export type CategoryId =
   | "security"
   | "color"
   | "productivity"
+  | "device"
   | "datetime"
   | "math"
   | "units";

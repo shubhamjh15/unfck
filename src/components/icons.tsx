@@ -253,4 +253,10 @@ export const CAT_ICON: Record<string, (p: P) => React.ReactElement> = {
       <path d="M8.5 12l2.5 2.5L16 9" />
     </svg>
   ),
+  device: (p) => (
+    <svg {...base(p)}>
+      <path d="M3 5h18v11H3zM8 20h8M12 16v4" />
+      <path d="M7 9h2M11 9h2M15 9h2M8 12h8" />
+    </svg>
+  ),
 };
