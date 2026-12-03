@@ -275,7 +275,7 @@ export const deviceTools: ToolDef[] = [
     keywords: ["image compare", "compare images", "before after slider", "image diff", "find difference between images", "visual diff", "spot the difference"],
     aliases: ["image comparison", "photo compare", "image difference checker", "before and after"],
     related: ["photo-editor", "image-compressor", "screenshot-studio"],
-    about: "Load a before and an after image. The slider wipes between them (horizontal or vertical), side by side shows them together, blink flips between them so tiny changes jump out, and difference mode highlights every pixel that changed with a percentage and mean difference. Zoom up to 6× for detail. Useful for checking compression quality, edits, design revisions and visual regressions.",
+    about: "Load a before and an after image. The slider wipes between them (horizontal or vertical), side by side shows them together, blink flips between them so tiny changes jump out, and difference mode highlights every pixel that changed with a percentage and mean difference. Zoom up to 6\u00d7 for detail. Useful for checking compression quality, edits, design revisions and visual regressions.",
     how: ["Choose or drop the two images.", "Switch between Slider, Side by side, Blink and Difference.", "In Difference mode, raise the threshold to ignore compression noise; download the map if needed."],
   }),
   make("image", ["canvas"])({
@@ -287,5 +287,16 @@ export const deviceTools: ToolDef[] = [
     related: ["pdf-editor", "image-compare"],
     about: "Sign with a mouse, pen or finger on a smoothing pad, type your name in one of four signature styles, or upload a photo of your signature on paper and let the tool remove the paper background. The result is trimmed and saved as a transparent PNG (or on white), sized as you like, ready to drop into Word, Google Docs or the PDF Editor.",
     how: ["Draw, type or upload your signature.", "Choose transparent or white background and the size.", "Download the PNG."],
+  }),
+  make("color", [])({
+    id: "color-studio",
+    name: "Color Studio",
+    description: "Pick, convert, check contrast, build harmonies and shade scales, and export a palette, all in one place.",
+    isFeatured: true,
+    keywords: ["color picker", "color tool", "palette builder", "hex color picker", "eyedropper", "color scheme", "color wheel"],
+    aliases: ["online color picker", "colour picker", "html color picker", "color wheel online", "coolors alternative"],
+    related: ["color-converter", "color-contrast-checker", "tailwind-color-generator", "color-palette-generator"],
+    about: "A complete colour workbench: a saturation/brightness picker with hue and opacity, a screen eyedropper where your browser supports it, and every format (HEX, RGB, HSL, HWB, HSV, CMYK, Lab, OKLCH, OKLab) one click from your clipboard. See WCAG and APCA contrast against any background with a suggested fix, explore OKLCH harmonies and a 50–950 shade scale as clickable swatches, then save colours to a palette and export it as CSS variables, Tailwind config, JSON or a PNG.",
+    how: ["Drag in the picker or type any colour.", "Check contrast against your background.", "Click harmonies or shades to explore; press + Save to collect colours.", "Export the palette."],
   }),
 ];

@@ -30,3 +30,4 @@ registerCustom("recorder", () => import("@/components/tools/Recorder"));
 registerCustom("whiteboard", () => import("@/components/studio/whiteboard/Whiteboard"));
 registerCustom("image-compare", () => import("@/components/tools/ImageCompare"));
 registerCustom("signature-maker", () => import("@/components/tools/SignatureMaker"));
+registerCustom("color-studio", () => import("@/components/tools/ColorStudio"));

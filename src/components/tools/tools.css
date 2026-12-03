@@ -46,7 +46,8 @@
   margin-left: 4px;
 }
 .tk-stat--big b {
-  font-size: clamp(28px, 4vw, 44px);
+  font-size: clamp(24px, 2.8vw, 38px);
+  overflow: visible;
   color: var(--acid);
 }
 .tk-row {
@@ -1414,4 +1415,213 @@
 .sm-preview img {
   max-width: 100%;
   max-height: 260px;
+}
+
+/* colour studio */
+.cs {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.cs-top {
+  display: grid;
+  grid-template-columns: minmax(260px, 1fr) minmax(280px, 1.1fr);
+  gap: 24px;
+}
+.cs-picker {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.cs-sv {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: 12px;
+  background-image: linear-gradient(transparent, #000), linear-gradient(90deg, #fff, transparent) !important;
+  background-blend-mode: normal;
+  cursor: crosshair;
+  touch-action: none;
+  outline-offset: 3px;
+}
+.cs-sv::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #fff, transparent), linear-gradient(transparent, #000);
+  background-blend-mode: multiply;
+  display: none;
+}
+.cs-sv i {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 3px solid #fff;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.4), 0 2px 6px rgba(0, 0, 0, 0.4);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.cs-hue,
+.cs-alpha {
+  width: 100%;
+  height: 16px;
+  margin: 0;
+  border-radius: 8px;
+  appearance: none;
+  -webkit-appearance: none;
+}
+.cs-hue {
+  background: linear-gradient(90deg, red, #ff0, lime, cyan, blue, #f0f, red);
+}
+.cs-alpha {
+  background: linear-gradient(90deg, transparent, var(--c)), repeating-conic-gradient(#ccc 0 25%, #fff 0 50%) 0 0 / 12px 12px;
+}
+.cs-hue::-webkit-slider-thumb,
+.cs-alpha::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 3px solid #fff;
+  background: transparent;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.5);
+}
+.cs-hue::-moz-range-thumb,
+.cs-alpha::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 3px solid #fff;
+  background: transparent;
+}
+.cs-side {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.cs-big {
+  height: 110px;
+  border-radius: 12px;
+  display: flex;
+  align-items: flex-end;
+  padding: 12px;
+  font: 600 14px var(--f-mono);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+.cs-input {
+  flex: 1;
+  font-family: var(--f-mono);
+}
+.cs-formats {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.cs-formats li {
+  display: grid;
+  grid-template-columns: 56px 1fr auto;
+  align-items: center;
+  gap: 8px;
+}
+.cs-formats span {
+  font: 500 11px var(--f-mono);
+  color: var(--bone-3);
+}
+.cs-formats button {
+  text-align: left;
+  padding: 6px 8px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--bone);
+  font: 500 13px var(--f-mono);
+  cursor: copy;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.cs-formats button:hover {
+  border-color: var(--line-2);
+  background: var(--ink);
+}
+.cs-formats em {
+  font-style: normal;
+  font-size: 11px;
+  color: var(--acid);
+}
+.cs-mini {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  border: 1px solid var(--line-2);
+  cursor: pointer;
+}
+.cs-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 22px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+}
+.cs-preview b {
+  font: 700 28px var(--f-display);
+}
+.cs-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.cs-row--scale .cs-sw {
+  flex: 1;
+  min-width: 70px;
+}
+.cs-sw {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 2px;
+  min-width: 96px;
+  height: 72px;
+  padding: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  cursor: pointer;
+  text-align: left;
+}
+.cs-sw--big {
+  flex: 1;
+  height: 110px;
+}
+.cs-sw b {
+  font: 600 12px var(--f-mono);
+}
+.cs-sw em {
+  font: 500 10px var(--f-mono);
+  font-style: normal;
+  opacity: 0.8;
+}
+.cs-saved {
+  position: relative;
+}
+.cs-saved > button:last-child {
+  position: absolute;
+  top: -7px;
+  right: -7px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1px solid var(--line-2);
+  background: var(--ink-2);
+  color: var(--bone);
+  cursor: pointer;
+}
+@media (max-width: 760px) {
+  .cs-top {
+    grid-template-columns: 1fr;
+  }
 }
