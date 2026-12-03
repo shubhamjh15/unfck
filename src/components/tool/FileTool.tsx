@@ -1,5 +1,6 @@
 "use client";
 
+import { takeHandoff } from "@/runtime/handoff";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { I } from "@/components/icons";
 import type { ToolDef } from "@/registry/types";
@@ -48,6 +49,13 @@ export function FileTool({ tool }: { tool: ToolDef }) {
     },
     [multiple, r, tool.id],
   );
+
+  // a file dropped on the dashboard arrives here pre-loaded
+  useEffect(() => {
+    const h = takeHandoff();
+    if (h?.length) add(h);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   // paste files from the clipboard anywhere on the page
   useEffect(() => {
