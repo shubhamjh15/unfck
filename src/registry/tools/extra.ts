@@ -12,6 +12,7 @@ import { audioTools } from "./audio";
 import { videoTools } from "./video";
 import { colorTools } from "./color";
 import { datetimeTools } from "./datetime";
+import { archiveTools } from "./archive";
 
 /** Remaining categories are appended here as their engines land. */
-export const extraTools: ToolDef[] = [...studioTools, ...deviceTools, ...audioTools, ...videoTools, ...colorTools, ...datetimeTools, ...pdfTools, ...imageTools, ...dataTools, ...calculatorTools, ...unitTools, ...mathTools, ...generatorTools];
+export const extraTools: ToolDef[] = [...studioTools, ...deviceTools, ...audioTools, ...videoTools, ...colorTools, ...datetimeTools, ...archiveTools, ...pdfTools, ...imageTools, ...dataTools, ...calculatorTools, ...unitTools, ...mathTools, ...generatorTools];
