@@ -1,0 +1,133 @@
+import { family, opt } from "../define";
+import type { ToolDef } from "../types";
+
+const form = family("datetime", "datetime", "form", { live: true });
+const txt = family("datetime", "datetime", "text", { live: true });
+const today = new Date().toISOString().slice(0, 10);
+const tz = opt.text("timezone", "Time zone (IANA, empty = yours)", "", { placeholder: "Europe/London, America/New_York, Asia/Kolkata\u2026" });
+const ZONES = "Pacific/Honolulu, America/Los_Angeles, America/Denver, America/Chicago, America/New_York, America/Sao_Paulo, Europe/London, Europe/Paris, Europe/Istanbul, Asia/Dubai, Asia/Kolkata, Asia/Singapore, Asia/Tokyo, Australia/Sydney, Pacific/Auckland";
+
+export const datetimeTools: ToolDef[] = [
+  txt("unix-timestamp-converter", "Unix Timestamp Converter", "Convert Unix timestamps (seconds, ms, \u00b5s or ns, auto-detected) to dates and back. Batch friendly.", {
+    processor: "timestamp",
+    options: [tz],
+    placeholder: "1765000000\n1765000000123\n2026-12-03T10:00:00Z",
+    inputLabel: "Timestamps or dates (one per line; empty = now)",
+    isFeatured: true,
+    keywords: ["unix timestamp", "epoch converter", "timestamp to date", "date to timestamp", "epoch time", "unix time", "milliseconds to date"],
+    aliases: ["epoch converter", "timestamp converter", "unix time converter", "epoch to date"],
+    about: "Paste one or hundreds of timestamps. The unit is detected from the size of the number (seconds, milliseconds, microseconds or nanoseconds), and each is shown in UTC and your chosen time zone with a relative description. Paste dates instead and you get their Unix time. One value shows every format: ISO 8601, RFC 2822, HTTP date, SQL, Excel serial and Julian day.",
+    related: ["date-to-timestamp", "date-format-converter", "timezone-converter"],
+  }),
+  form("date-to-timestamp", "Date to Unix Timestamp", "Turn a date and time in any time zone into Unix seconds and milliseconds.", {
+    processor: "toTimestamp",
+    fields: [opt.datetime("datetime", "Date and time", `${today}T12:00`, { required: true }), opt.text("timezone", "Time zone", "UTC")],
+    keywords: ["date to timestamp", "date to epoch", "convert date to unix time"],
+    aliases: ["date to epoch converter"],
+    about: "Interprets the wall-clock time in the zone you give (handling daylight saving) and returns the exact instant.",
+    related: ["unix-timestamp-converter"],
+  }),
+  form("date-difference-calculator", "Date Difference Calculator", "Exact time between two dates in years, months and days, plus total days, weeks and business days.", {
+    processor: "diff",
+    isFeatured: true,
+    fields: [opt.date("from", "Start date", today, { required: true }), opt.date("to", "End date", `${new Date().getFullYear() + 1}-01-01`, { required: true }), opt.check("includeEnd", "Include the end date", false)],
+    keywords: ["date difference", "days between dates", "how many days", "date duration", "time between dates"],
+    aliases: ["days between dates calculator", "date calculator", "day counter", "how many days until"],
+    about: "Counts calendar years, months and days the way people do (31 Jan to 28 Feb is 28 days, not a month), alongside total days, weeks, hours and Monday\u2013Friday working days. Works in either direction.",
+    related: ["business-days-calculator", "date-calculator", "days-until-calculator"],
+  }),
+  form("date-calculator", "Date Calculator (Add / Subtract)", "Add or subtract years, months, weeks and days, or working days, from a date.", {
+    processor: "add",
+    fields: [opt.date("date", "Start date", today, { required: true }), opt.select("op", "Operation", [["add", "Add"], ["subtract", "Subtract"]]), opt.num("years", "Years", 0), opt.num("months", "Months", 0), opt.num("weeks", "Weeks", 0), opt.num("days", "Days", 30), opt.check("business", "Count business days only (Mon\u2013Fri)", false)],
+    keywords: ["add days to date", "date calculator", "subtract days", "date plus days", "90 days from today", "deadline calculator"],
+    aliases: ["add days calculator", "days from date", "date adder"],
+    about: "Month arithmetic clamps to the end of the month (31 January + 1 month = 28 or 29 February), matching how calendars and contracts work. Business-day mode skips Saturdays and Sundays.",
+    related: ["date-difference-calculator", "business-days-calculator"],
+  }),
+  form("business-days-calculator", "Business Days Calculator", "Count working days between two dates, excluding weekends and your own holidays.", {
+    processor: "business",
+    fields: [opt.date("from", "Start date", today, { required: true }), opt.date("to", "End date", `${new Date().getFullYear()}-12-31`, { required: true }), opt.select("weekend", "Weekend", [["sat-sun", "Saturday & Sunday"], ["fri-sat", "Friday & Saturday"], ["sun", "Sunday only"], ["none", "No weekend"]]), opt.area("holidays", "Holidays (one date per line)", "", { placeholder: "2026-12-25\n2026-12-26" }), opt.check("includeEnd", "Include the end date", true)],
+    keywords: ["business days", "working days calculator", "workdays between dates", "exclude weekends", "net working days"],
+    aliases: ["working days calculator", "networkdays", "workday calculator"],
+    about: "Like Excel's NETWORKDAYS but with any weekend pattern (including Friday\u2013Saturday) and your own list of holidays; holidays that fall on weekends aren't double-counted.",
+    related: ["date-difference-calculator", "date-calculator", "work-hours-calculator"],
+  }),
+  form("week-number-calculator", "Week Number Calculator", "ISO week number, day of year and quarter for any date.", {
+    processor: "week",
+    fields: [opt.date("date", "Date", today, { required: true })],
+    keywords: ["week number", "what week is it", "iso week", "week of year", "calendar week", "kw"],
+    aliases: ["current week number", "week number today", "kalenderwoche"],
+    about: "Uses ISO 8601 weeks (Monday start; week 1 contains the first Thursday), which most of Europe and business software use, and also shows the US-style Sunday-start week, the day of year and the quarter.",
+    related: ["day-of-the-week-calculator", "date-calculator"],
+  }),
+  form("day-of-the-week-calculator", "Day of the Week Calculator", "What day of the week was (or will be) any date?", {
+    processor: "weekday",
+    fields: [opt.date("date", "Date", today, { required: true })],
+    keywords: ["day of the week", "what day was", "weekday calculator", "what day of the week"],
+    aliases: ["what day is it", "day finder", "birthday weekday"],
+    about: "Works for any date in the proleptic Gregorian calendar, and tells you how far it is from today.",
+    related: ["week-number-calculator", "age-calculator"],
+  }),
+  form("timezone-converter", "Time Zone Converter", "Convert a time between any time zones, with daylight saving handled automatically.", {
+    processor: "timezone",
+    isFeatured: true,
+    fields: [opt.datetime("datetime", "Date and time", `${today}T09:00`, { required: true }), opt.text("from", "From time zone", "America/New_York"), opt.area("to", "To time zones (comma or line separated)", ZONES)],
+    keywords: ["time zone converter", "timezone converter", "world clock", "meeting planner", "est to ist", "utc converter", "pst to est"],
+    aliases: ["time converter", "convert time zones", "world time converter"],
+    about: "Uses your browser's IANA time-zone database, so daylight-saving changes are exact for the date you pick. Enter any IANA zone such as Europe/Berlin, Asia/Kolkata or Australia/Sydney.",
+    related: ["unix-timestamp-converter", "date-to-timestamp"],
+  }),
+  txt("time-duration-calculator", "Time Duration Calculator", "Add and subtract durations like 1:30 + 45m \u2212 0:10 and get the total in h:mm:ss and decimal hours.", {
+    processor: "duration",
+    placeholder: "1:30\n45m\n2h 15m\n- 0:20",
+    inputLabel: "Durations (one per line, or with + and -)",
+    keywords: ["time calculator", "add hours and minutes", "duration calculator", "time sheet total", "sum time"],
+    aliases: ["hours and minutes calculator", "time adder", "add time"],
+    about: "Understands h:mm, h:mm:ss, and units like 90m, 1h 20m, 2.5h or 30s. A plain number counts as minutes.",
+    related: ["work-hours-calculator", "time-converter"],
+  }),
+  form("leap-year-checker", "Leap Year Checker", "Is a year a leap year? With the rule that decides it and the next leap years.", {
+    processor: "leap",
+    fields: [opt.num("year", "Year", new Date().getFullYear(), { required: true })],
+    keywords: ["leap year", "is it a leap year", "february 29", "leap year checker"],
+    aliases: ["leap year calculator"],
+    about: "Gregorian rule: divisible by 4, except centuries, unless divisible by 400 (so 2000 was a leap year and 1900 wasn't).",
+    related: ["day-of-the-week-calculator"],
+  }),
+  txt("date-format-converter", "Date Format Converter", "Convert a date to ISO 8601, RFC 2822, HTTP, SQL, Unix, Excel and Julian formats.", {
+    processor: "format",
+    options: [{ ...tz, default: "UTC" }],
+    placeholder: "2026-12-03T14:30:00Z",
+    inputLabel: "Date, time or timestamp",
+    keywords: ["date format", "iso 8601 converter", "rfc 2822", "date formatter", "datetime converter"],
+    aliases: ["iso date converter", "date string converter"],
+    about: "Reads any date your browser can parse (ISO 8601, RFC 2822, '3 Dec 2026 14:30') or a Unix timestamp, and writes it out in every common machine format.",
+    related: ["unix-timestamp-converter", "excel-date-converter"],
+  }),
+  form("days-until-calculator", "Days Until / Since Calculator", "Count the days until a date (or since it), with weeks and business days.", {
+    processor: "until",
+    fields: [opt.date("date", "Date", `${new Date().getFullYear()}-12-25`, { required: true })],
+    keywords: ["days until", "how many days until", "days since", "countdown days", "days until christmas"],
+    aliases: ["countdown calculator", "days left until", "day counter"],
+    about: "Counts from today in your time zone. Handy for deadlines, trips, birthdays and holidays.",
+    related: ["date-difference-calculator", "countdown-timer"],
+  }),
+  txt("excel-date-converter", "Excel Date Converter", "Convert Excel serial numbers to dates and dates to Excel serials.", {
+    processor: "excel",
+    placeholder: "46359",
+    inputLabel: "Excel serial or date",
+    keywords: ["excel date", "excel serial number", "convert excel number to date", "datevalue"],
+    aliases: ["excel serial date converter"],
+    about: "Excel stores dates as days since 30 December 1899 (with its famous 1900 leap-year quirk built in for compatibility). Fractions are times of day.",
+    related: ["date-format-converter", "unix-timestamp-converter"],
+  }),
+  txt("julian-date-converter", "Julian Date Converter", "Convert dates to astronomical Julian day numbers (and Modified JD) and back.", {
+    processor: "julian",
+    placeholder: "2026-12-03T00:00:00Z",
+    inputLabel: "Date or Julian day",
+    keywords: ["julian date", "julian day number", "mjd", "astronomy date"],
+    aliases: ["jd converter", "julian day calculator"],
+    about: "Julian day counts days since noon on 1 January 4713 BC (proleptic Julian calendar), used in astronomy. Modified JD = JD \u2212 2,400,000.5.",
+    related: ["date-format-converter"],
+  }),
+];
