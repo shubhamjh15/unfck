@@ -246,4 +246,65 @@ export const studioTools: ToolDef[] = [
       "PDF standard fonts cover Latin-1; other scripts (e.g. Hindi, Chinese) are replaced and flagged. Currency symbols outside Latin-1 are shown as their ISO code (e.g. INR)."
     ]
   }),
+  studio({
+    "id": "audio-editor",
+    "name": "Audio Editor",
+    "description": "Cut, trim, fade, normalize, amplify, reverse and change the speed of audio, then export MP3 or WAV.",
+    "category": "audio",
+    "kind": "custom",
+    "engine": "media",
+    "component": "audio-editor",
+    "capabilities": [
+      "webaudio"
+    ],
+    "keywords": [
+      "audio editor",
+      "edit mp3",
+      "trim audio",
+      "cut mp3",
+      "audio cutter",
+      "fade in fade out",
+      "normalize audio",
+      "mp3 cutter",
+      "ringtone maker",
+      "remove silence"
+    ],
+    "aliases": [
+      "online audio editor",
+      "mp3 editor",
+      "audacity online",
+      "audio trimmer",
+      "cut audio online",
+      "wav editor"
+    ],
+    "inputFormats": [
+      "mp3",
+      "wav",
+      "ogg",
+      "m4a",
+      "flac",
+      "webm",
+      "mp4"
+    ],
+    "outputFormats": [
+      "mp3",
+      "wav"
+    ],
+    "related": [
+      "mic-test",
+      "tone-generator",
+      "voice-recorder"
+    ],
+    "about": "A waveform audio editor in your browser. Open MP3, WAV, M4A, OGG, FLAC or the soundtrack of a video, then zoom in, select a region by dragging and cut, copy, paste, delete or keep just the selection. Apply equal-power fades, normalize to -1 dB, amplify, reverse, change speed, remove low rumble with an 80 Hz high-pass, soften hiss, trim silence from both ends, or convert between mono and stereo. Insert another file at the cursor to join recordings. Every step can be undone, and you export a 16/24/32-bit WAV or an MP3 at 96–320 kbps, all encoded on your device.",
+    "how": [
+      "Drop an audio file (or a video to edit its sound).",
+      "Drag on the waveform to select; Space plays from the cursor or selection.",
+      "Use Edit and Effects on the selection (or the whole file).",
+      "Export MP3 or WAV, the whole file or just the selection."
+    ],
+    "limitations": [
+      "Speed changes also change pitch.",
+      "Very long files (over about an hour) can use a lot of memory, since the editor keeps uncompressed audio for undo."
+    ]
+  }),
 ];
