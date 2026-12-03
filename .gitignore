@@ -9,3 +9,7 @@ dev.log
 scripts/*.tmp.mjs
 AGENTS.md
 shots/
+
+# test reports
+TOOL_STATUS.json
+STUDIO_E2E.json
