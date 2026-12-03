@@ -296,7 +296,7 @@ export const deviceTools: ToolDef[] = [
     keywords: ["color picker", "color tool", "palette builder", "hex color picker", "eyedropper", "color scheme", "color wheel"],
     aliases: ["online color picker", "colour picker", "html color picker", "color wheel online", "coolors alternative"],
     related: ["color-converter", "color-contrast-checker", "tailwind-color-generator", "color-palette-generator"],
-    about: "A complete colour workbench: a saturation/brightness picker with hue and opacity, a screen eyedropper where your browser supports it, and every format (HEX, RGB, HSL, HWB, HSV, CMYK, Lab, OKLCH, OKLab) one click from your clipboard. See WCAG and APCA contrast against any background with a suggested fix, explore OKLCH harmonies and a 50–950 shade scale as clickable swatches, then save colours to a palette and export it as CSS variables, Tailwind config, JSON or a PNG.",
+    about: "A complete colour workbench: a saturation/brightness picker with hue and opacity, a screen eyedropper where your browser supports it, and every format (HEX, RGB, HSL, HWB, HSV, CMYK, Lab, OKLCH, OKLab) one click from your clipboard. See WCAG and APCA contrast against any background with a suggested fix, explore OKLCH harmonies and a 50\u2013950 shade scale as clickable swatches, then save colours to a palette and export it as CSS variables, Tailwind config, JSON or a PNG.",
     how: ["Drag in the picker or type any colour.", "Check contrast against your background.", "Click harmonies or shades to explore; press + Save to collect colours.", "Export the palette."],
   }),
 ];
