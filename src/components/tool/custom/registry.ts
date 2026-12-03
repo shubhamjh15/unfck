@@ -27,3 +27,4 @@ registerCustom("countdown-timer", () => import("@/components/tools/CountdownTime
 registerCustom("pomodoro-timer", () => import("@/components/tools/Pomodoro"));
 registerCustom("audio-editor", () => import("@/components/studio/audio/AudioEditor"));
 registerCustom("recorder", () => import("@/components/tools/Recorder"));
+registerCustom("whiteboard", () => import("@/components/studio/whiteboard/Whiteboard"));
