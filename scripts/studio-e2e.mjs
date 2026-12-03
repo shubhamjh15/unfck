@@ -1,6 +1,6 @@
 /**
  * End-to-end checks for studio-class tools in real Chromium.
- * usage: node scripts/studio-e2e.mjs [--url=http://localhost:3210] [--only=screenshot-studio] [--shots]
+ * usage: node scripts/studio-e2e.mjs [--url=http://localhost:3210] [--only=screenshot-studio] [--shots] [--dpr=2] [--out=dir]
  */
 import { chromium } from "@playwright/test";
 import fs from "node:fs";
@@ -10,7 +10,8 @@ const arg = (k, d) => process.argv.find((a) => a.startsWith(`--${k}=`))?.split("
 const BASE = arg("url", "http://localhost:3210");
 const ONLY = arg("only", "");
 const SHOTS = process.argv.includes("--shots");
-const outDir = path.resolve("shots/e2e");
+const DPR = Number(arg("dpr", "1"));
+const outDir = path.resolve(arg("out", "shots/e2e"));
 fs.mkdirSync(outDir, { recursive: true });
 
 const sig = (buf) => {
@@ -94,7 +95,7 @@ const results = [];
 for (const [id, fn] of Object.entries(scenarios)) {
   if (ONLY && !ONLY.split(",").includes(id)) continue;
   console.log(`\n▶ ${id}`);
-  const ctx = await b.newContext({ viewport: { width: 1440, height: 900 }, acceptDownloads: true, permissions: ["clipboard-read", "clipboard-write", "microphone", "camera"] });
+  const ctx = await b.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: DPR, acceptDownloads: true, permissions: ["clipboard-read", "clipboard-write", "microphone", "camera"] });
   const page = await ctx.newPage();
   const errs = [];
   page.on("pageerror", (e) => errs.push(String(e)));

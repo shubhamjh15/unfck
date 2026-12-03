@@ -11,6 +11,33 @@ if (!fs.existsSync(out)) {
   console.error("postbuild: out/ not found (is output: 'export' set?)");
   process.exit(1);
 }
+/**
+ * Segment prefetch files: the static export writes them nested
+ * (dir/__next.tools/$d$slug/__PAGE__.txt) but the client router requests the
+ * flat dotted name (dir/__next.tools.$d$slug.__PAGE__.txt). Publish a flat
+ * copy of each so prefetches resolve instead of 404ing on any static host.
+ */
+let flattened = 0;
+(function flat(d) {
+  for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+    if (!e.isDirectory()) continue;
+    const p = path.join(d, e.name);
+    if (e.name.startsWith("__next.")) {
+      (function copy(sub, prefix) {
+        for (const x of fs.readdirSync(sub, { withFileTypes: true })) {
+          const q = path.join(sub, x.name);
+          if (x.isDirectory()) copy(q, `${prefix}.${x.name}`);
+          else {
+            fs.copyFileSync(q, path.join(d, `${prefix}.${x.name}`));
+            flattened++;
+          }
+        }
+      })(p, e.name);
+    } else flat(p);
+  }
+})(out);
+console.log(`postbuild: flattened ${flattened} segment prefetch files`);
+
 const has = (p) => fs.existsSync(path.join(out, p)) || fs.existsSync(path.join(out, `${p}.html`)) || fs.existsSync(path.join(out, p, "index.html"));
 const catalog = JSON.parse(fs.readFileSync(path.join(out, "catalog.json"), "utf8"));
 const items = Array.isArray(catalog) ? catalog : (catalog.items ?? catalog.tools ?? []);
