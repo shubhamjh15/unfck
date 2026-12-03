@@ -40,7 +40,7 @@ function kit(page, results, id) {
       if (SHOTS) await page.screenshot({ path: path.join(outDir, `${id}-${name}.png`) });
     },
     async exportFile({ format, click = true } = {}) {
-      if (click) await page.getByRole("button", { name: /^Export/ }).first().click();
+      if (click) await page.locator(".sexport > button").first().click();
       if (format) await page.getByRole("radio", { name: format, exact: true }).click();
       const [dl] = await Promise.all([page.waitForEvent("download", { timeout: 60000 }), page.getByRole("button", { name: /^Download/ }).click()]);
       const p = await dl.path();
