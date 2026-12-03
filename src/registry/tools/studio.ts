@@ -143,4 +143,55 @@ export const studioTools: ToolDef[] = [
       "Very long lines are not wrapped; break them in the editor if the image gets too wide."
     ]
   }),
+  studio({
+    "id": "meme-generator",
+    "name": "Meme Generator",
+    "description": "Make memes from your own images: classic top/bottom text, caption bars, 2-panel and 4-panel layouts, draggable text.",
+    "category": "image",
+    "kind": "custom",
+    "engine": "image",
+    "component": "meme-generator",
+    "keywords": [
+      "meme maker",
+      "meme generator",
+      "add text to image",
+      "caption image",
+      "impact font",
+      "two panel meme",
+      "comic layout"
+    ],
+    "aliases": [
+      "meme creator",
+      "make a meme",
+      "imgflip alternative",
+      "caption maker",
+      "add caption to photo"
+    ],
+    "inputFormats": [
+      "jpg",
+      "png",
+      "webp",
+      "gif"
+    ],
+    "outputFormats": [
+      "jpg",
+      "png",
+      "webp"
+    ],
+    "related": [
+      "photo-editor",
+      "screenshot-studio",
+      "image-resizer"
+    ],
+    "about": "A meme maker that works with your own pictures and never adds a watermark. Choose a classic layout with outlined top and bottom text, a white caption bar above the image, two panels stacked or side by side, a 2×2 grid, or a blank coloured card. Add as many text layers as you like and drag them anywhere; text wraps automatically, snaps to the centre, and can be outlined, shadowed, rotated or set in a condensed meme face, a bold sans or a serif. Export JPG, PNG or WebP.",
+    "how": [
+      "Pick a layout, then click a panel (or drop an image) to fill it.",
+      "Edit the text in the panel; drag text on the canvas to move it.",
+      "Add more text with the + button. Ctrl+D duplicates, Delete removes.",
+      "Export, or copy to your clipboard."
+    ],
+    "limitations": [
+      "Animated GIFs are used as a still frame."
+    ]
+  }),
 ];
