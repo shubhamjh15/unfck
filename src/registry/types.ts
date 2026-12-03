@@ -60,7 +60,7 @@ export type ToolKind =
   | "generate" // options only -> output
   | "custom"; // bespoke component in src/components/tool/custom
 
-export type OptionType = "number" | "text" | "select" | "checkbox" | "color" | "range" | "textarea" | "date" | "time" | "datetime";
+export type OptionType = "number" | "password" | "text" | "select" | "checkbox" | "color" | "range" | "textarea" | "date" | "time" | "datetime";
 
 export interface OptionSpec {
   id: string;
