@@ -34,6 +34,10 @@ export default function Privacy() {
       <ClearData />
       <h2>Tracking and ads</h2>
       <p>No advertising trackers, no fingerprinting, no cross-site cookies. Sponsors are plain links and never receive information about you or your files.</p>
+      <h2>Visitor statistics</h2>
+      <p>
+        To know which tools people use, we count page views with Cloudflare Web Analytics. It sets no cookies, stores no personal data and doesn&apos;t follow you across sites: we see totals like &ldquo;Merge PDF was opened 1,200 times this week&rdquo;, the country and the site that sent the visit. It never sees your files or anything you type into a tool.
+      </p>
     </InfoPage>
   );
 }
