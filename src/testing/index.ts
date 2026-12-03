@@ -15,6 +15,7 @@ export const SUITES: Record<string, () => Promise<{ suite: Suite }>> = {
   media: () => import("./cases/media"),
   video: () => import("./cases/video"),
   color: () => import("./cases/color"),
+  datetime: () => import("./cases/datetime"),
 };
 
 export async function allCases(): Promise<Suite> {
