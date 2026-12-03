@@ -13,7 +13,7 @@ export const SITE = {
    * Buy Me a Coffee (or any support page). Replace with your own link.
    * While empty, support buttons point to /support, which explains how to help.
    */
-  supportUrl: "",
+  supportUrl: "https://buymeacoffee.com/shubham115",
   supportLabel: "Buy me a coffee",
   /** Where sponsors should reach you. */
   sponsorEmail: "sponsor@unfck.site",
