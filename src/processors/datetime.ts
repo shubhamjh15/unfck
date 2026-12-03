@@ -1,3 +1,455 @@
-import type { EngineModule } from "@/registry/types";
+import { ToolError, type EngineModule } from "@/registry/types";
 
-export const processors: EngineModule = {};
+/* ============================================================
+   Date & time engine. Day arithmetic runs on UTC calendar dates
+   (no DST surprises); time-zone work uses the browser's Intl/tz data.
+   ============================================================ */
+
+const DAY = 86400000;
+const pad = (n: number, w = 2) => String(Math.trunc(Math.abs(n))).padStart(w, "0");
+const WD = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+const MO = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+
+/** "2026-12-03" -> UTC midnight ms */
+function ymd(s: unknown, label = "date"): number {
+  const t = String(s ?? "").trim();
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(t);
+  if (!m) {
+    if (!t) throw new ToolError(`Choose a ${label}.`);
+    const d = Date.parse(t);
+    if (Number.isNaN(d)) throw new ToolError(`\u201c${t}\u201d isn't a date I can read. Use YYYY-MM-DD.`);
+    const x = new Date(d);
+    return Date.UTC(x.getFullYear(), x.getMonth(), x.getDate());
+  }
+  const v = Date.UTC(+m[1], +m[2] - 1, +m[3]);
+  const back = new Date(v);
+  if (back.getUTCMonth() !== +m[2] - 1) throw new ToolError(`${t} isn't a real calendar date.`);
+  return v;
+}
+const iso = (ms: number) => new Date(ms).toISOString().slice(0, 10);
+const longDate = (ms: number) => {
+  const d = new Date(ms);
+  return `${WD[d.getUTCDay()]}, ${d.getUTCDate()} ${MO[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
+};
+const isLeap = (y: number) => (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0;
+const dim = (y: number, m: number) => [31, isLeap(y) ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][m];
+const plural = (n: number, w: string) => `${n.toLocaleString("en-US")} ${w}${n === 1 ? "" : "s"}`;
+
+/** Calendar difference a -> b in years, months, days (a <= b). */
+function ymdDiff(a: number, b: number) {
+  const A = new Date(a),
+    B = new Date(b);
+  let y = B.getUTCFullYear() - A.getUTCFullYear();
+  let m = B.getUTCMonth() - A.getUTCMonth();
+  let d = B.getUTCDate() - A.getUTCDate();
+  if (d < 0) {
+    m--;
+    const pm = (B.getUTCMonth() + 11) % 12;
+    const py = pm === 11 ? B.getUTCFullYear() - 1 : B.getUTCFullYear();
+    d += dim(py, pm);
+  }
+  if (m < 0) {
+    y--;
+    m += 12;
+  }
+  return { y, m, d };
+}
+
+function parseHolidays(s: unknown) {
+  const set = new Set<number>();
+  for (const part of String(s ?? "").split(/[\n,;]+/)) {
+    const t = part.trim();
+    if (!t) continue;
+    set.add(ymd(t, "holiday"));
+  }
+  return set;
+}
+const weekendSet = (w: unknown) => (w === "fri-sat" ? [5, 6] : w === "sun" ? [0] : w === "none" ? [] : [0, 6]);
+
+function businessDays(a: number, b: number, weekend: number[], holidays: Set<number>, inclusive: boolean) {
+  const dir = b >= a ? 1 : -1;
+  let n = 0;
+  const skipped: string[] = [];
+  const end = inclusive ? b + dir * DAY : b;
+  for (let t = a; dir > 0 ? t < end : t > end; t += dir * DAY) {
+    const wd = new Date(t).getUTCDay();
+    if (weekend.includes(wd)) continue;
+    if (holidays.has(t)) {
+      skipped.push(iso(t));
+      continue;
+    }
+    n++;
+  }
+  return { n: n * dir, skipped };
+}
+
+/* ISO week */
+function isoWeek(ms: number) {
+  const d = new Date(ms);
+  const day = (d.getUTCDay() + 6) % 7; // Mon=0
+  const th = new Date(ms + (3 - day) * DAY); // Thursday of this week
+  const y = th.getUTCFullYear();
+  const jan4 = Date.UTC(y, 0, 4);
+  const w1 = jan4 - ((new Date(jan4).getUTCDay() + 6) % 7) * DAY;
+  return { week: Math.floor((th.getTime() - w1) / (7 * DAY)) + 1 + (th.getTime() < w1 ? 0 : 0), year: y };
+}
+const dayOfYear = (ms: number) => Math.floor((ms - Date.UTC(new Date(ms).getUTCFullYear(), 0, 1)) / DAY) + 1;
+
+/* timestamps */
+function detectUnit(n: number): ["s" | "ms" | "us" | "ns", number] {
+  const a = Math.abs(n);
+  if (a >= 1e17) return ["ns", n / 1e6];
+  if (a >= 1e14) return ["us", n / 1e3];
+  if (a >= 1e11) return ["ms", n];
+  return ["s", n * 1000];
+}
+function relative(ms: number, now = Date.now()) {
+  const diff = ms - now;
+  const abs = Math.abs(diff);
+  const units: [number, Intl.RelativeTimeFormatUnit][] = [
+    [365.2425 * DAY, "year"],
+    [30.436875 * DAY, "month"],
+    [7 * DAY, "week"],
+    [DAY, "day"],
+    [3600000, "hour"],
+    [60000, "minute"],
+    [1000, "second"],
+  ];
+  const [size, unit] = units.find(([s]) => abs >= s) ?? [1000, "second"];
+  return new Intl.RelativeTimeFormat("en", { numeric: "auto" }).format(Math.round(diff / size), unit);
+}
+function fmtIn(ms: number, tz: string, opts: Intl.DateTimeFormatOptions = {}) {
+  return new Intl.DateTimeFormat("en-GB", { timeZone: tz, year: "numeric", month: "short", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false, weekday: "short", ...opts }).format(ms);
+}
+/** Offset of `tz` at instant `ms`, in minutes. */
+function tzOffset(ms: number, tz: string) {
+  const p = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: tz, hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit" }).formatToParts(ms).map((x) => [x.type, x.value]));
+  const asUTC = Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour % 24, +p.minute, +p.second);
+  return Math.round((asUTC - Math.floor(ms / 1000) * 1000) / 60000);
+}
+const offStr = (min: number) => `UTC${min >= 0 ? "+" : "-"}${pad(Math.floor(Math.abs(min) / 60))}:${pad(Math.abs(min) % 60)}`;
+/** Wall-clock "YYYY-MM-DDTHH:mm" in zone -> instant ms. */
+function zonedToInstant(local: string, tz: string) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2})(?::(\d{2}))?/.exec(local.trim());
+  if (!m) throw new ToolError("Enter a date and time like 2026-12-03 14:30.");
+  const guess = Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5], +(m[6] ?? 0));
+  let t = guess - tzOffset(guess, tz) * 60000;
+  t = guess - tzOffset(t, tz) * 60000; // second pass settles DST edges
+  return t;
+}
+const validTz = (tz: string) => {
+  try {
+    new Intl.DateTimeFormat("en", { timeZone: tz });
+    return true;
+  } catch {
+    return false;
+  }
+};
+
+/** Parse "1:30:15", "90m", "1h 20m", "45" (minutes) into seconds. */
+function durSecs(t: string): number {
+  const s = t.trim().toLowerCase();
+  if (!s) return 0;
+  if (/^\d+(:\d{1,2}){1,2}(\.\d+)?$/.test(s)) {
+    const p = s.split(":").map(Number);
+    return p.length === 3 ? p[0] * 3600 + p[1] * 60 + p[2] : p[0] * 3600 + p[1] * 60;
+  }
+  const re = /(\d+(?:\.\d+)?)\s*(d|days?|h|hrs?|hours?|m|mins?|minutes?|s|secs?|seconds?)/g;
+  let total = 0,
+    hit = false,
+    m: RegExpExecArray | null;
+  while ((m = re.exec(s))) {
+    hit = true;
+    const v = +m[1],
+      u = m[2][0];
+    total += u === "d" ? v * 86400 : u === "h" ? v * 3600 : u === "m" ? v * 60 : v;
+  }
+  if (hit) return total;
+  if (/^\d+(\.\d+)?$/.test(s)) return +s * 60;
+  throw new ToolError(`\u201c${t}\u201d isn't a duration. Use 1:30, 1:30:15, 90m, 1h 20m or 2.5h.`);
+}
+const hms = (sec: number) => {
+  const neg = sec < 0;
+  sec = Math.abs(Math.round(sec));
+  return `${neg ? "-" : ""}${Math.floor(sec / 3600)}:${pad(Math.floor((sec % 3600) / 60))}:${pad(sec % 60)}`;
+};
+
+/* Excel + Julian */
+const EXCEL_EPOCH = Date.UTC(1899, 11, 30);
+const toExcel = (ms: number) => (ms - EXCEL_EPOCH) / DAY;
+const fromExcel = (n: number) => EXCEL_EPOCH + n * DAY;
+const toJD = (ms: number) => ms / DAY + 2440587.5;
+const fromJD = (jd: number) => (jd - 2440587.5) * DAY;
+
+function allFormats(ms: number, tz: string) {
+  const d = new Date(ms);
+  const off = tzOffset(ms, tz);
+  const p = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: tz, hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit" }).formatToParts(ms).map((x) => [x.type, x.value]));
+  const local = `${p.year}-${p.month}-${p.day}T${p.hour}:${p.minute}:${p.second}`;
+  return [
+    ["ISO 8601 (UTC)", d.toISOString()],
+    ["ISO 8601 (zone)", `${local}${off === 0 ? "Z" : offStr(off).slice(3)}`],
+    ["RFC 2822", `${fmtIn(ms, tz, { weekday: "short" }).split(",")[0]}, ${p.day} ${MO[+p.month - 1].slice(0, 3)} ${p.year} ${p.hour}:${p.minute}:${p.second} ${offStr(off).slice(3).replace(":", "")}`],
+    ["HTTP date", d.toUTCString()],
+    ["SQL DATETIME", `${p.year}-${p.month}-${p.day} ${p.hour}:${p.minute}:${p.second}`],
+    ["Unix seconds", String(Math.floor(ms / 1000))],
+    ["Unix milliseconds", String(ms)],
+    ["Excel serial (UTC)", toExcel(ms).toFixed(6).replace(/\.?0+$/, "")],
+    ["Julian day", toJD(ms).toFixed(6)],
+    ["Human", fmtIn(ms, tz, { month: "long", weekday: "long" })],
+    ["Relative", relative(ms)],
+  ] as [string, string][];
+}
+
+export const processors: EngineModule = {
+  timestamp(i, o) {
+    const tz = String(o.timezone || Intl.DateTimeFormat().resolvedOptions().timeZone);
+    if (!validTz(tz)) throw new ToolError(`Unknown time zone \u201c${tz}\u201d.`);
+    const lines = String(i.text ?? "").split("\n").map((l) => l.trim()).filter(Boolean);
+    if (!lines.length) {
+      const now = Date.now();
+      return { text: `Now: ${Math.floor(now / 1000)} (seconds) \u00b7 ${now} (ms)`, stats: allFormats(now, tz).map(([label, value]) => ({ label, value })) };
+    }
+    const rows: (string | number)[][] = [];
+    let single: number | null = null;
+    for (const l of lines.slice(0, 500)) {
+      let ms: number, unit: string;
+      if (/^-?\d+(\.\d+)?$/.test(l)) {
+        const [u, v] = detectUnit(+l);
+        ms = v;
+        unit = u;
+      } else {
+        ms = Date.parse(l);
+        unit = "date";
+        if (Number.isNaN(ms)) {
+          rows.push([l, "not a timestamp or date", "", "", ""]);
+          continue;
+        }
+      }
+      if (Math.abs(ms) > 8.64e15) {
+        rows.push([l, "out of range", "", "", ""]);
+        continue;
+      }
+      single = ms;
+      rows.push([l, unit, new Date(ms).toISOString(), fmtIn(ms, tz), unit === "date" ? String(Math.floor(ms / 1000)) : relative(ms)]);
+    }
+    if (lines.length === 1 && single !== null) {
+      const f = allFormats(single, tz);
+      return { text: f.map(([k, v]) => `${k.padEnd(20)} ${v}`).join("\n"), stats: [{ label: "Detected unit", value: String(rows[0][1]) }, ...f.slice(0, 6).map(([label, value]) => ({ label, value }))] };
+    }
+    return { table: { columns: ["Input", "Unit", "UTC (ISO)", `Local (${tz})`, "Unix s / relative"], rows }, text: rows.map((r) => `${r[0]}\t${r[2]}`).join("\n") };
+  },
+  toTimestamp(i) {
+    const v = i.values ?? {};
+    const tz = String(v.timezone || "UTC");
+    if (!validTz(tz)) throw new ToolError(`Unknown time zone \u201c${tz}\u201d.`);
+    const ms = zonedToInstant(String(v.datetime ?? ""), tz);
+    return { stats: [{ label: "Unix seconds", value: String(Math.floor(ms / 1000)) }, { label: "Unix milliseconds", value: String(ms) }, { label: "UTC", value: new Date(ms).toISOString() }, { label: "Offset used", value: offStr(tzOffset(ms, tz)) }] };
+  },
+  diff(i) {
+    const v = i.values ?? {};
+    let a = ymd(v.from, "start date"),
+      b = ymd(v.to, "end date");
+    const inc = !!v.includeEnd;
+    const sign = b < a ? -1 : 1;
+    if (b < a) [a, b] = [b, a];
+    const end = inc ? b + DAY : b;
+    const { y, m, d } = ymdDiff(a, end);
+    const days = Math.round((end - a) / DAY);
+    const bd = businessDays(a, b, [0, 6], new Set(), inc).n;
+    return {
+      stats: [
+        { label: "Difference", value: `${sign < 0 ? "-" : ""}${[y && plural(y, "year"), m && plural(m, "month"), plural(d, "day")].filter(Boolean).join(", ")}` },
+        { label: "Total days", value: (sign * days).toLocaleString("en-US") },
+        { label: "Weeks", value: `${Math.floor(days / 7)} weeks ${days % 7} days` },
+        { label: "Business days (Mon\u2013Fri)", value: (sign * bd).toLocaleString("en-US") },
+        { label: "Total hours", value: (sign * days * 24).toLocaleString("en-US") },
+        { label: "Total minutes", value: (sign * days * 1440).toLocaleString("en-US") },
+      ],
+      notes: [`From ${longDate(a)} to ${longDate(b)}${inc ? ", counting the end date" : ""}.`],
+    };
+  },
+  add(i) {
+    const v = i.values ?? {};
+    const a = ymd(v.date);
+    const s = v.op === "subtract" ? -1 : 1;
+    const Y = Math.trunc(Number(v.years || 0)) * s,
+      M = Math.trunc(Number(v.months || 0)) * s,
+      W = Math.trunc(Number(v.weeks || 0)) * s,
+      D = Math.trunc(Number(v.days || 0)) * s;
+    let res: number;
+    if (v.business) {
+      // business days: step day by day skipping weekends
+      let t = a,
+        left = Math.abs(D + W * 5);
+      const dir = Math.sign(D + W * 5) || 1;
+      while (left > 0) {
+        t += dir * DAY;
+        const wd = new Date(t).getUTCDay();
+        if (wd !== 0 && wd !== 6) left--;
+      }
+      res = t;
+    } else {
+      const d = new Date(a);
+      const ty = d.getUTCFullYear() + Y,
+        tm = d.getUTCMonth() + M;
+      const yy = ty + Math.floor(tm / 12),
+        mm = ((tm % 12) + 12) % 12;
+      // clamp the day (Jan 31 + 1 month = Feb 28/29)
+      res = Date.UTC(yy, mm, Math.min(d.getUTCDate(), dim(yy, mm))) + (W * 7 + D) * DAY;
+    }
+    return { text: iso(res), stats: [{ label: "Result", value: longDate(res) }, { label: "ISO", value: iso(res) }, { label: "Days from start", value: Math.round((res - a) / DAY).toLocaleString("en-US") }, { label: "ISO week", value: `W${isoWeek(res).week}` }] };
+  },
+  business(i) {
+    const v = i.values ?? {};
+    const a = ymd(v.from, "start date"),
+      b = ymd(v.to, "end date");
+    const hol = parseHolidays(v.holidays);
+    const wk = weekendSet(v.weekend);
+    const r = businessDays(a, b, wk, hol, v.includeEnd !== false);
+    const total = Math.round(Math.abs(b - a) / DAY) + (v.includeEnd !== false ? 1 : 0);
+    return {
+      stats: [
+        { label: "Working days", value: String(Math.abs(r.n)) },
+        { label: "Calendar days", value: String(total) },
+        { label: "Weekend days", value: String(total - Math.abs(r.n) - r.skipped.length) },
+        { label: "Holidays on working days", value: String(r.skipped.length) },
+        { label: "Working hours (8 h/day)", value: String(Math.abs(r.n) * 8) },
+      ],
+      notes: r.skipped.length ? [`Holidays excluded: ${r.skipped.join(", ")}`] : undefined,
+    };
+  },
+  week(i) {
+    const v = i.values ?? {};
+    const t = ymd(v.date);
+    const d = new Date(t);
+    const w = isoWeek(t);
+    const jan1 = Date.UTC(d.getUTCFullYear(), 0, 1);
+    const usWeek = Math.floor((dayOfYear(t) + new Date(jan1).getUTCDay() - 1) / 7) + 1;
+    const monday = t - ((d.getUTCDay() + 6) % 7) * DAY;
+    return {
+      stats: [
+        { label: "ISO week", value: `W${pad(w.week)} of ${w.year}` },
+        { label: "ISO week date", value: `${w.year}-W${pad(w.week)}-${((d.getUTCDay() + 6) % 7) + 1}` },
+        { label: "US week (starts Sunday)", value: String(usWeek) },
+        { label: "Day of week", value: WD[d.getUTCDay()] },
+        { label: "Day of year", value: `${dayOfYear(t)} of ${isLeap(d.getUTCFullYear()) ? 366 : 365}` },
+        { label: "Quarter", value: `Q${Math.floor(d.getUTCMonth() / 3) + 1}` },
+        { label: "Week runs", value: `${iso(monday)} \u2192 ${iso(monday + 6 * DAY)}` },
+      ],
+    };
+  },
+  weekday(i) {
+    const v = i.values ?? {};
+    const t = ymd(v.date);
+    const d = new Date(t);
+    const now = Date.UTC(new Date().getFullYear(), new Date().getMonth(), new Date().getDate());
+    const n = Math.round((t - now) / DAY);
+    return { text: WD[d.getUTCDay()], stats: [{ label: "Day of the week", value: WD[d.getUTCDay()] }, { label: "Date", value: longDate(t) }, { label: "From today", value: n === 0 ? "today" : n > 0 ? `in ${plural(n, "day")}` : `${plural(-n, "day")} ago` }, { label: "Leap year", value: isLeap(d.getUTCFullYear()) ? "Yes" : "No" }] };
+  },
+  timezone(i) {
+    const v = i.values ?? {};
+    const from = String(v.from || "UTC");
+    const targets = String(v.to || "UTC").split(/[\n,]+/).map((s) => s.trim()).filter(Boolean);
+    for (const z of [from, ...targets]) if (!validTz(z)) throw new ToolError(`Unknown time zone \u201c${z}\u201d. Use IANA names like Europe/London or Asia/Kolkata.`);
+    const ms = zonedToInstant(String(v.datetime ?? ""), from);
+    const rows = [from, ...targets].map((z) => {
+      const off = tzOffset(ms, z);
+      return [z, fmtIn(ms, z), offStr(off), new Intl.DateTimeFormat("en-US", { timeZone: z, timeZoneName: "short" }).formatToParts(ms).find((x) => x.type === "timeZoneName")?.value ?? ""];
+    });
+    return { table: { columns: ["Time zone", "Local time", "Offset", "Abbr."], rows }, text: rows.map((r) => `${r[0]}: ${r[1]} (${r[2]})`).join("\n") };
+  },
+  duration(i) {
+    const raw = String(i.text ?? "").trim();
+    if (!raw) throw new ToolError("Enter durations, one per line or joined with + and -, e.g. 1:30 + 45m - 0:10.");
+    let total = 0;
+    const tokens = raw.replace(/\n/g, " + ").split(/\s*([+-])\s*/);
+    let sign = 1;
+    const items: string[] = [];
+    for (const t of tokens) {
+      if (t === "+") sign = 1;
+      else if (t === "-") sign = -1;
+      else if (t.trim()) {
+        const s = durSecs(t);
+        total += sign * s;
+        items.push(`${sign < 0 ? "-" : "+"} ${hms(s)}`);
+        sign = 1;
+      }
+    }
+    return {
+      text: hms(total),
+      stats: [
+        { label: "Total (h:mm:ss)", value: hms(total) },
+        { label: "Decimal hours", value: (total / 3600).toFixed(4).replace(/\.?0+$/, "") },
+        { label: "Minutes", value: (total / 60).toFixed(2).replace(/\.?0+$/, "") },
+        { label: "Seconds", value: String(Math.round(total)) },
+        { label: "Days, hours, minutes", value: `${Math.floor(Math.abs(total) / 86400)}d ${Math.floor((Math.abs(total) % 86400) / 3600)}h ${Math.floor((Math.abs(total) % 3600) / 60)}m` },
+      ],
+    };
+  },
+  leap(i) {
+    const v = i.values ?? {};
+    const y = Math.trunc(Number(v.year));
+    if (!Number.isFinite(y) || String(v.year ?? "").trim() === "") throw new ToolError("Enter a year.");
+    const next: number[] = [];
+    for (let k = y + 1; next.length < 5; k++) if (isLeap(k)) next.push(k);
+    const prev = [...Array(400)].map((_, k) => y - 1 - k).find(isLeap);
+    return {
+      text: isLeap(y) ? `${y} is a leap year` : `${y} is not a leap year`,
+      stats: [{ label: "Leap year?", value: isLeap(y) ? "Yes (366 days)" : "No (365 days)" }, { label: "Why", value: y % 400 === 0 ? "Divisible by 400" : y % 100 === 0 ? "Divisible by 100 but not 400" : y % 4 === 0 ? "Divisible by 4, not by 100" : "Not divisible by 4" }, { label: "Previous leap year", value: String(prev) }, { label: "Next leap years", value: next.join(", ") }],
+    };
+  },
+  format(i, o) {
+    const tz = String(o.timezone || "UTC");
+    if (!validTz(tz)) throw new ToolError(`Unknown time zone \u201c${tz}\u201d.`);
+    const t = String(i.text ?? "").trim();
+    if (!t) throw new ToolError("Enter a date or timestamp.");
+    let ms = /^-?\d{9,}(\.\d+)?$/.test(t) ? detectUnit(+t)[1] : Date.parse(t);
+    if (Number.isNaN(ms)) throw new ToolError(`\u201c${t}\u201d isn't a date I can read. Try ISO 8601 (2026-12-03T14:30:00Z), RFC 2822 or a Unix timestamp.`);
+    ms = Math.round(ms);
+    const f = allFormats(ms, tz);
+    return { text: f.map(([k, v]) => `${k.padEnd(20)} ${v}`).join("\n"), table: { columns: ["Format", "Value"], rows: f } };
+  },
+  until(i) {
+    const v = i.values ?? {};
+    const t = ymd(v.date);
+    const now = Date.UTC(new Date().getFullYear(), new Date().getMonth(), new Date().getDate());
+    const n = Math.round((t - now) / DAY);
+    const [a, b] = n >= 0 ? [now, t] : [t, now];
+    const c = ymdDiff(a, b);
+    const bd = businessDays(a, b, [0, 6], new Set(), false).n;
+    return {
+      text: n === 0 ? "Today" : n > 0 ? `${plural(n, "day")} until ${iso(t)}` : `${plural(-n, "day")} since ${iso(t)}`,
+      stats: [
+        { label: n >= 0 ? "Days until" : "Days since", value: Math.abs(n).toLocaleString("en-US") },
+        { label: "As calendar time", value: [c.y && plural(c.y, "year"), c.m && plural(c.m, "month"), plural(c.d, "day")].filter(Boolean).join(", ") },
+        { label: "Weeks", value: `${Math.floor(Math.abs(n) / 7)} weeks ${Math.abs(n) % 7} days` },
+        { label: "Business days", value: String(Math.abs(bd)) },
+        { label: "Target", value: longDate(t) },
+      ],
+    };
+  },
+  excel(i) {
+    const t = String(i.text ?? "").trim();
+    if (!t) throw new ToolError("Enter an Excel serial number (e.g. 46359) or a date (2026-12-03).");
+    if (/^-?\d+(\.\d+)?$/.test(t)) {
+      const ms = fromExcel(+t);
+      if (+t < 1) throw new ToolError("Excel serial numbers start at 1 (1900-01-01).");
+      return { text: new Date(ms).toISOString().replace(".000Z", "Z").replace("T00:00:00Z", ""), stats: [{ label: "Date", value: longDate(Math.floor(ms / DAY) * DAY) }, { label: "ISO", value: new Date(ms).toISOString() }] };
+    }
+    const ms = ymd(t);
+    return { text: String(toExcel(ms)), stats: [{ label: "Excel serial", value: String(toExcel(ms)) }, { label: "Date", value: longDate(ms) }], notes: ["Uses Excel's 1900 date system (Windows default). Mac files using the 1904 system are 1,462 lower."] };
+  },
+  julian(i) {
+    const t = String(i.text ?? "").trim();
+    if (!t) throw new ToolError("Enter a Julian day number (e.g. 2461378.5) or a date/time.");
+    if (/^\d{6,8}(\.\d+)?$/.test(t)) {
+      const ms = fromJD(+t);
+      return { text: new Date(ms).toISOString(), stats: [{ label: "UTC", value: new Date(ms).toISOString() }, { label: "Modified JD", value: (+t - 2400000.5).toFixed(5) }] };
+    }
+    const ms = Date.parse(/T|:/.test(t) ? t : `${t}T00:00:00Z`);
+    if (Number.isNaN(ms)) throw new ToolError(`\u201c${t}\u201d isn't a date I can read.`);
+    const jd = toJD(ms);
+    return { text: jd.toFixed(6), stats: [{ label: "Julian day", value: jd.toFixed(6) }, { label: "Modified JD", value: (jd - 2400000.5).toFixed(6) }, { label: "Day of year (ordinal date)", value: `${new Date(ms).getUTCFullYear()}-${pad(dayOfYear(Math.floor(ms / DAY) * DAY), 3)}` }] };
+  },
+};
