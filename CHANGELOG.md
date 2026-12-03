@@ -1,0 +1,23 @@
+# Changelog
+
+## Unreleased (2026-12-03)
+
+### App shell & dashboard
+- New app shell: collapsible sidebar with categories that expand to their top tools, Home / Recent / Favorites, top bar with keyboard hints, command palette and a LOCAL badge.
+- Dashboard home: universal "drop anything" zone that identifies a file locally and hands it to the chosen tool, quick actions, recently used, favorites, most needed, studios, sponsors and buy-me-a-coffee.
+
+### Studios (full editors with undo/redo and export)
+- Screenshot Studio: backgrounds (mesh, gradient, solid, blur, image), window frames (macOS, Windows, browser, glass, border, phone), shadows, true 3D perspective, annotations with permanent redaction, exact social sizes.
+- Photo Editor: light/colour/effects adjustments, 14 filters, auto-enhance, histogram, crop/rotate/flip/straighten, annotations, full-resolution export.
+- PDF Organizer: thumbnails, drag reorder, multi-select, rotate, duplicate, blank pages, merge, split, extract, pages to images.
+- PDF Editor: text, signatures (draw/type/upload), images, shapes, ink, highlight, whiteout, true redaction (pages flattened), form filling.
+- Code to Image, Meme Generator, Invoice Generator (invoices, quotes, receipts, POs, proformas as vector PDFs), Audio Editor.
+
+### New tools
+- Device tests: online ruler & protractor, keyboard tester, mouse tester, dead-pixel test, display info, refresh-rate test, mic test, webcam test, speaker test.
+- Audio: tone generator, metronome, tuner, BPM tapper, voice recorder, 26 audio converters and editors.
+- Video (FFmpeg WebAssembly): compressor (incl. target size), converters, trimmer, video to GIF, mute, resize, rotate, speed, frames, add audio, merge, crop, reverse, info; screen and webcam recorders.
+- Productivity: stopwatch, countdown timer, Pomodoro timer; reaction time and typing tests.
+
+### Quality
+- Playwright end-to-end suite for every studio and interactive tool, verifying real downloaded files.
