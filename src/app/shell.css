@@ -387,3 +387,22 @@ li[data-open="true"] .sh-tile {
     flex: 1;
   }
 }
+
+/* small screens: the top bar must never push the page wider than the viewport */
+.sh-top {
+  min-width: 0;
+}
+.sh-top .cmdk-trigger {
+  min-width: 0;
+}
+@media (max-width: 640px) {
+  .sh-top__crumb {
+    display: none;
+  }
+  .sh-top {
+    gap: 10px;
+  }
+}
+.sh-content {
+  overflow-x: clip;
+}
