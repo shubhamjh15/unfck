@@ -17,11 +17,12 @@ const sig = (buf) => {
   const b = [...buf.subarray(0, 12)];
   if (b[0] === 0x89 && b[1] === 0x50) return "png";
   if (b[0] === 0xff && b[1] === 0xd8) return "jpg";
-  if (b[0] === 0x52 && b[8] === 0x57) return "webp";
+  if (b[0] === 0x52 && b[8] === 0x57 && b[10] === 0x42) return "webp";
+  if (b[0] === 0x52 && b[8] === 0x57 && b[10] === 0x56) return "wav";
+  if ((b[0] === 0x49 && b[1] === 0x44 && b[2] === 0x33) || (b[0] === 0xff && (b[1] & 0xe0) === 0xe0)) return "mp3";
   if (b[0] === 0x25 && b[1] === 0x50) return "pdf";
   if (b[0] === 0x50 && b[1] === 0x4b) return "zip";
   if (b[0] === 0x47 && b[1] === 0x49) return "gif";
-  if (b[0] === 0x52 && b[1] === 0x49 && b[8] === 0x57) return "wav";
   if (b[0] === 0x1a && b[1] === 0x45) return "webm";
   if (String.fromCharCode(...b.slice(0, 5)).includes("<svg") || String.fromCharCode(...b.slice(0, 5)) === "<?xml") return "svg";
   return "unknown";
