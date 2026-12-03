@@ -1,16 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Footer } from "@/components/app/Footer";
-import { SponsorRail } from "@/components/app/SponsorRail";
 import { ToolCard } from "@/components/app/ToolCard";
-import { Topbar } from "@/components/app/Topbar";
-import { I } from "@/components/icons";
+import { AppShell } from "@/components/shell/AppShell";
+import { ToolHeader } from "@/components/shell/ToolHeader";
 import ToolRunner from "@/components/tool/ToolRunner";
 import { SITE } from "@/config/site";
 import { CATEGORY_MAP, TOOLS, TOOL_MAP, relatedTools } from "@/registry";
 import { toolContent } from "@/registry/content";
-import "../../app.css";
 import "../../tool.css";
 
 export const dynamicParams = false;
@@ -64,39 +61,29 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
     { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: c.faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) },
   ];
 
+  const studio = t.layout === "studio";
   return (
-    <>
-      <Topbar current="tools" />
-      <div className="tool">
-        <main id="main" className="tool__main">
-          <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-          <ol className="crumbs" aria-label="Breadcrumb">
-            <li>
-              <Link href="/tools">Tools</Link>
-            </li>
-            <li>
-              <Link href={`/categories/${cat.id}`}>{cat.name}</Link>
-            </li>
-            <li aria-current="page">{t.name}</li>
-          </ol>
-          <header className="tool__head">
-            <h1>{t.name}</h1>
-            <p>{t.description}</p>
-            <div className="tool__trust">
-              <span>
-                <I.device size={15} /> Runs on your device
-              </span>
-              <span>
-                <I.shield size={15} /> {t.kind === "file" ? "Files never uploaded" : "Nothing sent anywhere"}
-              </span>
-              <span>
-                <I.check size={15} /> Free · no account · no limits
-              </span>
-            </div>
-          </header>
-
+    <AppShell
+      crumb={
+        <>
+          <Link href={`/categories/${cat.id}`}>{cat.nav}</Link> / {t.name}
+        </>
+      }
+    >
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      {studio && (
+        <div className="studio-host" id="main">
           <ToolRunner tool={t} />
-
+        </div>
+      )}
+      <div className={`tool tool--shell${studio ? " tool--after" : ""}`}>
+        <main id={studio ? undefined : "main"} className="tool__main">
+          {!studio && (
+            <>
+              <ToolHeader id={t.id} name={t.name} description={t.description} cat={cat.id} catName={cat.name} local={t.kind === "file" ? "Files never leave this device" : "Nothing is sent anywhere"} />
+              <ToolRunner tool={t} />
+            </>
+          )}
           <div className="tool__content">
             <section aria-labelledby="about">
               <h2 id="about">About this tool</h2>
@@ -165,9 +152,7 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
             )}
           </div>
         </main>
-        <SponsorRail compact />
       </div>
-      <Footer />
-    </>
+    </AppShell>
   );
 }

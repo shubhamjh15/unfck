@@ -110,6 +110,8 @@ export interface ToolDef {
   fields?: OptionSpec[];
   /** custom tools */
   component?: string;
+  /** "studio": full-height editor layout (rail + canvas + inspector) */
+  layout?: "studio" | "wide";
 
   keywords: string[];
   aliases: string[];
