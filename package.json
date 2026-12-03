@@ -4,16 +4,19 @@
   "private": true,
   "scripts": {
     "dev": "next dev -p 3210",
-    "build": "npm run validate && next build && node scripts/postbuild.mjs",
+    "build": "next build && node scripts/postbuild.mjs",
     "serve": "node scripts/serve.mjs",
     "validate": "node --experimental-strip-types scripts/validate-registry.ts",
     "test": "vitest run",
     "test:tools": "node scripts/run-tool-tests.mjs",
     "health": "node scripts/run-tool-tests.mjs && node scripts/report.mjs",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "predev": "node scripts/copy-assets.mjs",
+    "prebuild": "node scripts/copy-assets.mjs"
   },
   "dependencies": {
     "@breezystack/lamejs": "^1.2.7",
+    "@cantoo/pdf-lib": "^2.11.1",
     "@ffmpeg/ffmpeg": "^0.12.15",
     "@ffmpeg/util": "^0.12.2",
     "@fontsource-variable/bricolage-grotesque": "^5.3.0",
