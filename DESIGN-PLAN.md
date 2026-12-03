@@ -269,3 +269,42 @@ None custom. Next.js client navigation is instant; heavy curtains would contradi
 |---|---|---|
 | 2026-12-03 | Next.js static export instead of the PRD's Vite | Same static, serverless output on Cloudflare Pages, but each of the 500+ tool pages ships real prerendered HTML for SEO (PRD §12) without a hand-built prerender step. |
 | 2026-12-03 | Hand-written CSS with tokens instead of Tailwind | Custom design system; small CSS; PRD lists Tailwind as a recommendation, not a requirement. |
+
+---
+
+# v2 — Landing redesign: "Dot-Matrix Blueprint" (2026-12-03)
+
+The v1 landing was rejected by the client as "a bunch of text, no custom visuals". Four concepts were built (`/concepts/1-4`); the client chose to merge **Concept 4 (Drop Anything, dot-matrix field)** with **Concept 2 (Blueprint)** and asked for a deeper research pass first. This section supersedes §3, §4, §5, §7, §9, §10 for the landing page. The dashboard keeps v1 structure with the v2 type and colour.
+
+## Research (what we take / refuse)
+| Source | Finding | Take | Refuse |
+|---|---|---|---|
+| Smallpdf / iLovePDF (category) | Users arrive to do one task now; reviewers praise "immediate action" and tool visibility; free tiers cap at ~2 tasks/day | Act-in-the-hero (search + drop); tools visible above the fold; attack the daily-limit pain directly | Ads, upgrade prompts, trial CTAs |
+| CRO guidance 2026 (Zoho, Landerlab, OptiMonk) | Median LP CVR 4.02%, top quartile 11.45%+; one goal/one action; social proof lowers perceived risk | One action (open a tool); proof that is *verifiable* instead of testimonials we don't have | Fake numbers, logos, star ratings |
+| stripe.dev (7.43) | One headline word in a pixel/dot face; demos framed as "[FIG. n]" panels with window chrome; "+" registration marks | UNFCKED rendered by the live dot field; FIG panels; crosshair marks | Its navy palette, nav of bracketed links |
+| osmo (7.52–7.65, dev toolkit product) | Chip words inside the subhead; arc of live product cards; framed product UI; promo ticker under nav | Chips; draggable rail of live tool cards; framed dashboard replica; zero-ticker | Light theme, login/join |
+| contra-project-calculator (7.45) | A calculator *is* the experience | The Paywall Tax calculator | Its minimal star preloader |
+| Corpus: generative 2D canvas (66 sites, 26% SOTD+) | Feels expensive when crisp, DPR-aware, palette-matched, interaction leaves a trace | Spring-physics dots, trace on pointer, morph bursts | CPU drain: pause offscreen, cap DPR 2, 1/4 field on coarse pointers |
+
+## Story spine
+Setup: the internet charges you for trivial things → Tension: you've been paying the paywall tax → Reveal: the tools run on your own device (proved live) → Resolution: 600 tools, free, one search away.
+
+1. **Hero** — "The internet, UNFCKED." UNFCKED is drawn by the dot field (mint dots on matte). Sub with chips: Compress [PDF], convert [HEIC], format [JSON], merge, sign… Command bar auto-types tasks and the dots spell what each acts on; typing your own query makes the dots follow; dropping any file anywhere makes the dots become its type and the fitting tools rise. Ticker: $0.00 spent · 0 accounts · 0 bytes uploaded · ∞ files/day.
+2. **[FIG. 01] The Paywall Tax** — "Stop paying for basic tools." Toggle the kinds of Pro plans you pay for (PDF editor, image compressor, file converter, video converter, QR generator, background remover) with editable typical prices; yearly total rolls up in dot-matrix digits; beside it UNFCK: $0.00. CTA under the result.
+3. **[FIG. 02] On your device** — Blueprint (scroll-drawn) of device ⊃ browser tab ⊃ file ⊃ tool, server path cut. Live proof panel: convert a photo here, see the network-request count (PerformanceObserver). Claim: "Turn off your Wi-Fi. It still works."
+4. **[FIG. 03] Tool arc** — Draggable horizontal rail (native scroll + drag) of live cards; each card loops a tiny animation of its tool working (pages merging, image shrinking, JSON indenting, QR assembling, waveform trimming, hash rolling) when visible.
+5. **[FIG. 04] The toolbox** — Framed replica of the real dashboard: ⌘K palette types a query and results filter; link to /tools.
+6. **What's the catch?** — Four honest answers: Why free? Do you see my files? Is there a limit? What happens if it breaks?
+7. **Final CTA** — Dot field echo: "Stop paying. Start unfcking." + toolbox button + coffee line.
+
+## Visual system
+- Ground `#0B0B0C` matte + animated film grain (opacity .12, overlay) + soft vignette. Hairline `#232527`. Panel `#0F1011`. Dim dot `#272A29`.
+- Text `#ECEBE7` / muted `#8E918F`. Accent **mint `#7CFFC4`** (CTA, dots, one word, focus). Mint on ink contrast 15.8:1.
+- Type: **Clash Display** 600 (headlines, −0.035em), **Satoshi** 400–700 (body), **IBM Plex Mono** 500 (labels/readouts only, real data). Dot-matrix (canvas + 5×7 SVG font) is the brand device.
+- Frames: FIG panels with 1px hairline, title bar "[ FIG. 01 ] PAYWALL TAX", "+" corner marks.
+
+## Motion
+Dots: spring physics (k .07, damping .8), pointer repel r150, morph "burst" on label change. Blueprint: stroke-dashoffset draw on enter (0.9s, stagger 0.16s). Numbers: roll-up 900ms expo-out. Cards: CSS loops paused offscreen. Native scroll; no smooth-scroll engine. Reduced motion: static frames, no loops, instant numbers.
+
+## Mobile
+Dot field gap 12 → 14 and 1/2 density; headline 2 lines; chips wrap; calculator stacks; rail is native horizontal scroll with snap; dashboard replica scales.
