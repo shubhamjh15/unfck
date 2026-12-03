@@ -1,3 +1,4 @@
+import path from "node:path";
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
@@ -6,7 +7,9 @@ const nextConfig: NextConfig = {
   images: { unoptimized: true },
   reactStrictMode: true,
   typescript: { ignoreBuildErrors: false },
-  turbopack: {},
+  // production builds can use a separate dir so they never contend with a running dev server
+  distDir: process.env.NEXT_DIST_DIR || ".next",
+  turbopack: { root: path.resolve(__dirname) },
 };
 
 export default nextConfig;

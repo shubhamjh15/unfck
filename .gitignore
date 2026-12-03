@@ -13,3 +13,4 @@ shots/
 # test reports
 TOOL_STATUS.json
 STUDIO_E2E.json
+.next-build
