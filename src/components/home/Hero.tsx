@@ -16,7 +16,8 @@ import { sniff } from "@/runtime/sniff";
    tools that fit rise up. Identification happens locally.
    ============================================================ */
 
-const GAP = 12;
+/** dot pitch: finer on phones so the stacked word stays legible */
+let GAP = 12;
 const BLOOD: [number, number, number] = [214, 22, 34];
 const DIM: [number, number, number] = [46, 38, 38];
 
@@ -124,17 +125,21 @@ export function Hero({ total }: { total: number }) {
       mg.clearRect(0, 0, W, H);
       mg.fillStyle = mg.strokeStyle = "#fff";
       const narrow = W < 700;
+      GAP = narrow ? 8 : 12;
       const cx = W / 2, cy = narrow ? H * 0.31 : H * 0.36;
       const l = labelRef.current;
       if (l && l !== "FILE") {
         mg.font = `600 100px ${fontRef.current}`;
-        const w100 = mg.measureText(l).width || 1;
-        const maxH = H * (narrow ? 0.22 : l === HOME ? 0.36 : 0.3);
-        const fs = Math.min((W * (narrow ? 0.94 : 0.9) * 100) / w100, maxH / 0.72);
+        // on phones the brand word stacks (UN / FCKED) so it can be twice the size
+        const lines = narrow && l === HOME ? ["UN", "FCKED"] : [l];
+        const w100 = Math.max(...lines.map((t) => mg.measureText(t).width)) || 1;
+        const maxH = H * (narrow ? (lines.length > 1 ? 0.34 : 0.22) : l === HOME ? 0.36 : 0.3);
+        const fs = Math.min((W * (narrow ? 0.94 : 0.9) * 100) / w100, maxH / (0.72 * lines.length + 0.12 * (lines.length - 1)));
         mg.font = `600 ${fs}px ${fontRef.current}`;
         mg.textAlign = "center";
         mg.textBaseline = "middle";
-        mg.fillText(l, cx, cy + fs * 0.04);
+        const lh = fs * 0.84;
+        lines.forEach((t, j) => mg.fillText(t, cx, cy + fs * 0.04 + (j - (lines.length - 1) / 2) * lh));
       } else fileGlyph(mg, cx, cy, H * 0.3);
       const data = mg.getImageData(0, 0, mask.width, mask.height).data;
       const old = dots.current;
@@ -203,7 +208,7 @@ export function Hero({ total }: { total: number }) {
           d.b += (d.t - d.b) * 0.09;
         } else d.b = d.t;
         const lit = d.b;
-        const r = 1 + lit * 2.05;
+        const r = (1 + lit * 2.05) * (GAP / 12);
         g.fillStyle = `rgb(${Math.round(DIM[0] + (BLOOD[0] - DIM[0]) * lit)},${Math.round(DIM[1] + (BLOOD[1] - DIM[1]) * lit)},${Math.round(DIM[2] + (BLOOD[2] - DIM[2]) * lit)})`;
         g.beginPath();
         g.arc(d.x, d.y, r, 0, Math.PI * 2);

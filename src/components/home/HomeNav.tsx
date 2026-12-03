@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { Ink } from "@/components/brand/Ink";
 import { supportExternal, supportHref } from "@/config/site";
 
 /** Floating pill nav; gains a solid ground once you scroll. */
@@ -25,9 +26,9 @@ export function HomeNav() {
           Support
         </a>
       </nav>
-      <Link href="/tools" className="hn__cta">
+      <Ink href="/tools" size="sm" className="hn__cta">
         Open toolbox
-      </Link>
+      </Ink>
     </header>
   );
 }
