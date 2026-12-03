@@ -4,7 +4,7 @@ import type { EngineId, ToolDef } from "./types";
 /**
  * Builds the read-mode content for a tool page from its real definition.
  * Every sentence is derived from what this specific tool does: its engine,
- * formats, options and limitations (PRD §12.2: no generic copy across pages).
+ * formats, options and limitations (PRD \u00a712.2: no generic copy across pages).
  */
 
 const ENGINE_HOW: Record<EngineId, string> = {
@@ -63,7 +63,7 @@ export function toolContent(t: ToolDef): ToolContent {
     steps.push("A result is generated straight away; press Generate again for a fresh one.");
     steps.push("Copy it or download it as a file.");
   } else if (t.kind === "text2") {
-    steps.push(`Paste the first input into “${t.inputLabel ?? "Text A"}” and the second into “${t.input2Label ?? "Text B"}”.`);
+    steps.push(`Paste the first input into \u201c${t.inputLabel ?? "Text A"}\u201d and the second into \u201c${t.input2Label ?? "Text B"}\u201d.`);
     steps.push(t.live ? "The result updates as you type." : "Press Run (or Ctrl + Enter).");
     steps.push("Copy or download the result.");
   } else if (t.kind === "text") {

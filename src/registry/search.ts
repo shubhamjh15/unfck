@@ -1,5 +1,5 @@
 /**
- * Tool search (PRD §2.2). Understands intent and synonyms ("make pdf smaller" →
+ * Tool search (PRD \u00a72.2). Understands intent and synonyms ("make pdf smaller" \u2192
  * Compress PDF), formats ("png webp"), partial words and small typos. Returns
  * only registered tools, ranked by score.
  */
@@ -57,7 +57,7 @@ const SYNONYMS: [string, string[]][] = [
 
 const STOP = new Set(["a", "an", "the", "my", "of", "for", "online", "free", "tool", "tools", "file", "files", "i", "want", "need", "how", "do", "can", "please", "with", "from", "in", "and", "app", "unfck", "it"]);
 
-const norm = (s: string) => s.toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9+#./ ]+/g, " ").replace(/\s+/g, " ").trim();
+const norm = (s: string) => s.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9+#./ ]+/g, " ").replace(/\s+/g, " ").trim();
 const tokens = (s: string) => norm(s).split(" ").filter((t) => t && !STOP.has(t));
 
 const synonymMap = new Map<string, string>();
@@ -71,7 +71,7 @@ function expand(t: string): string[] {
   return out;
 }
 
-/** Damerau–Levenshtein distance capped at 2. */
+/** Damerau\u2013Levenshtein distance capped at 2. */
 function dist(a: string, b: string): number {
   if (Math.abs(a.length - b.length) > 2) return 3;
   const d: number[][] = Array.from({ length: a.length + 1 }, (_x, i) => [i, ...Array(b.length).fill(0)]);
@@ -133,8 +133,8 @@ export class ToolSearch {
       const fixed = this.fix(t);
       return [...new Set([...expand(t), ...(fixed ? expand(fixed) : [])])];
     });
-    // "png to webp" style: detect explicit from → to formats
-    const toMatch = q.match(/\b([a-z0-9]+)\s+(?:to|into|2|→|->)\s+([a-z0-9]+)\b/);
+    // "png to webp" style: detect explicit from \u2192 to formats
+    const toMatch = q.match(/\b([a-z0-9]+)\s+(?:to|into|2|\u2192|->)\s+([a-z0-9]+)\b/);
     const scored: { s: number; item: CatalogItem }[] = [];
     for (const x of this.idx) {
       let score = 0, matched = 0;
@@ -154,7 +154,7 @@ export class ToolSearch {
         score += best;
       }
       if (!matched) continue;
-      // require most query words to match (all for 1–2 word queries)
+      // require most query words to match (all for 1\u20132 word queries)
       const need = groups.length <= 2 ? groups.length : Math.ceil(groups.length * 0.6);
       if (matched < need) continue;
       if (x.phrase.includes(q)) score += 12;
