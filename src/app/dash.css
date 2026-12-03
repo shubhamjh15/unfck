@@ -681,3 +681,106 @@ kbd {
 .dash2 .section + .section {
   margin-top: 0;
 }
+
+/* read-mode info pages */
+.info {
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: clamp(32px, 6vw, 72px) clamp(16px, 4vw, 40px) 120px;
+}
+.info__head h1 {
+  margin: 0;
+  font-family: var(--f-display);
+  font-weight: 600;
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+.info__lede {
+  margin: 18px 0 0;
+  font-size: 1.15rem;
+  line-height: 1.5;
+  color: var(--bone-2);
+}
+.info__body {
+  margin-top: 44px;
+  font-size: 1.03rem;
+  line-height: 1.65;
+  color: var(--bone-2);
+}
+.info__body h2 {
+  margin: 40px 0 10px;
+  font-family: var(--f-display);
+  font-weight: 600;
+  font-size: 1.35rem;
+  color: var(--bone);
+}
+.info__body p,
+.info__body ul {
+  margin: 0 0 14px;
+}
+.info__body a:not(.btn):not(.info__card) {
+  color: var(--acid);
+  text-underline-offset: 0.18em;
+}
+.info__dl {
+  display: grid;
+  gap: 8px;
+  margin: 0 0 18px;
+}
+.info__dl div {
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.info__dl dt {
+  color: var(--bone);
+  font-weight: 600;
+}
+.info__dl dd {
+  margin: 2px 0 0;
+  font-size: 0.94rem;
+}
+.info__clear {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+.info__clear span {
+  color: var(--acid);
+  font-size: 14px;
+}
+.info__cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 10px;
+  margin-bottom: 24px;
+}
+.info__card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--ink-2);
+  color: var(--bone-2);
+  text-decoration: none;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.info__card b {
+  color: var(--bone);
+  font-size: 1rem;
+}
+.info__card:hover {
+  border-color: var(--acid);
+}
+.info__note {
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px dashed var(--line-2);
+}
