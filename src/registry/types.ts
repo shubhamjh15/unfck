@@ -42,7 +42,8 @@ export type EngineId =
   | "pdf"
   | "doc"
   | "archive"
-  | "media";
+  | "media"
+  | "video";
 
 export type ProcessingMode =
   | "main-thread"

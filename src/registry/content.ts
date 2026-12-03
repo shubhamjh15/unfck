@@ -24,7 +24,8 @@ const ENGINE_HOW: Record<EngineId, string> = {
   pdf: "PDFs are read and written with pdf-lib and rendered with Mozilla's PDF.js, both running in this tab. Your document is never uploaded.",
   doc: "Documents are parsed locally (Mammoth for Word files, plus small dedicated parsers) inside this tab. Nothing is uploaded.",
   archive: "Archives are read and written with fflate in memory, with limits that stop zip bombs. Files are listed and offered as downloads, never opened or run.",
-  media: "Audio and video run through FFmpeg compiled to WebAssembly inside this tab. The engine (about 31 MB) is downloaded once from a public CDN and cached; your media file itself never leaves your device.",
+  media: "Audio is decoded by your browser's own decoders, edited in memory and encoded with a WAV writer or the LAME MP3 encoder, all inside this tab. Nothing is uploaded.",
+  video: "Video runs through FFmpeg compiled to WebAssembly in a background worker in this tab. The engine (about 31 MB) is downloaded once from a public CDN and cached; your video itself never leaves your device.",
 };
 
 export interface ToolContent {

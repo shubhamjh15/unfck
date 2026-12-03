@@ -22,6 +22,7 @@ const LOADERS: Record<EngineId, () => Promise<{ processors: EngineModule }>> = {
   doc: () => import("./doc"),
   archive: () => import("./archive"),
   media: () => import("./media"),
+  video: () => import("./video"),
 };
 
 export async function loadProcessor(tool: ToolDef): Promise<Processor> {
