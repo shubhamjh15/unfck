@@ -667,7 +667,7 @@ export const processors: EngineModule = {
       try {
         stats.push(S("Smallest factor", factorize(n)[0].toString()));
       } catch {
-        stats.push(S("Smallest factor", "Too large to find quickly (no factor below ~10¹⁰)"));
+        stats.push(S("Smallest factor", "Too large to find quickly (no factor below ~10\u00b9\u2070)"));
       }
     }
     return { stats, notes: ["Uses a deterministic Miller\u2013Rabin test, exact for every number up to 3.3 \u00d7 10\u00b2\u2074."] };
