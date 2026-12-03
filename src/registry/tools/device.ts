@@ -9,6 +9,7 @@ const device = make("device");
 const media = (c: Capability[]) => make("device", c);
 const audio = make("audio", ["webaudio"]);
 const prod = make("productivity");
+const rec = (category: CategoryId, caps: Capability[]) => make(category, ["media-recorder", ...caps]);
 
 export const deviceTools: ToolDef[] = [
   device({
@@ -228,5 +229,43 @@ export const deviceTools: ToolDef[] = [
     related: ["countdown-timer", "stopwatch"],
     about: "The Pomodoro technique without an app: focus for 25 minutes, take a 5 minute break, and a longer break every 4 sessions, all adjustable. Phases can start automatically, a chime and notification mark each change, and a session log tracks your focus time today. Your settings are remembered in this browser.",
     how: ["Type what you're working on and press Start.", "Work until the chime, then take the break.", "Adjust lengths and auto-start in the settings."],
+  }),
+  rec("audio", ["microphone"])({
+    id: "voice-recorder",
+    name: "Voice Recorder",
+    component: "recorder",
+    params: { mode: "voice" },
+    description: "Record your voice in the browser with pause/resume, a live level meter and several takes; save as MP3, WAV or the original.",
+    keywords: ["voice recorder", "online voice recorder", "audio recorder", "record audio", "mic recorder", "record voice memo"],
+    aliases: ["record my voice", "sound recorder", "voice memo online", "dictaphone"],
+    related: ["audio-editor", "mic-test", "audio-converter"],
+    about: "Pick a microphone, press Record and talk. Pause and resume as often as you like, watch the level so you don't clip, and keep several takes side by side to compare. Each take can be downloaded in the browser's native format (WebM/Opus or M4A) or converted on your device to MP3 or WAV. Nothing is uploaded; recordings exist only in this tab until you download them.",
+    how: ["Choose a microphone and press Record; allow access.", "Pause/Resume as needed, then Stop.", "Play the take back, then download it as MP3, WAV or the original."],
+    limitations: ["Recordings are kept in memory: download before closing the tab."],
+  }),
+  rec("video", [])({
+    id: "screen-recorder",
+    name: "Screen Recorder",
+    component: "recorder",
+    params: { mode: "screen" },
+    description: "Record your screen, a window or a browser tab with system audio and your microphone. No install, no watermark, no time limit.",
+    keywords: ["screen recorder", "record screen", "screen capture video", "record my screen", "screencast", "loom alternative", "record tab with audio"],
+    aliases: ["online screen recorder", "screen recording", "capture screen", "record desktop"],
+    related: ["webcam-recorder", "voice-recorder", "screenshot-studio"],
+    about: "Uses your browser's built-in screen sharing to record a whole screen, a single window or one tab, with tab/system audio and your microphone mixed together. A 3-second countdown gives you time to get ready; pause and resume while recording, and stopping the share also stops the recording. Videos are saved as MP4 where the browser supports it, otherwise WebM, with no watermark and no length limit.",
+    how: ["Choose quality and whether to include tab/system audio and your mic.", "Press Record and pick what to share.", "Stop when done, preview, then download."],
+    limitations: ["Phones and tablets generally can't share their screen with web pages.", "System audio capture works for tabs in Chrome/Edge, and for the whole screen only on Windows and ChromeOS."],
+  }),
+  rec("video", ["microphone"])({
+    id: "webcam-recorder",
+    name: "Webcam Recorder",
+    component: "recorder",
+    params: { mode: "webcam" },
+    description: "Record video from your webcam with sound, straight in the browser. Pause/resume, multiple takes, MP4 or WebM.",
+    keywords: ["webcam recorder", "record webcam", "video recorder", "record video online", "camera recorder"],
+    aliases: ["online video recorder", "record from webcam", "selfie video"],
+    related: ["webcam-test", "screen-recorder", "voice-recorder"],
+    about: "Record yourself with any connected camera and microphone at 720p or 1080p. A countdown, pause/resume, a level meter and multiple takes make it easy to get a good one; download as MP4 or WebM, or save just the audio as MP3.",
+    how: ["Pick a camera, microphone and quality.", "Press Record; allow access.", "Stop, preview and download."],
   }),
 ];

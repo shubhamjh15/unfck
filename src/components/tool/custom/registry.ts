@@ -26,3 +26,4 @@ registerCustom("stopwatch", () => import("@/components/tools/Stopwatch"));
 registerCustom("countdown-timer", () => import("@/components/tools/CountdownTimer"));
 registerCustom("pomodoro-timer", () => import("@/components/tools/Pomodoro"));
 registerCustom("audio-editor", () => import("@/components/studio/audio/AudioEditor"));
+registerCustom("recorder", () => import("@/components/tools/Recorder"));
