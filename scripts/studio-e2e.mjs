@@ -42,7 +42,7 @@ function kit(page, results, id) {
     async exportFile({ format, click = true } = {}) {
       if (click) await page.locator(".sexport > button").first().click();
       if (format) await page.getByRole("radio", { name: format, exact: true }).click();
-      const [dl] = await Promise.all([page.waitForEvent("download", { timeout: 60000 }), page.getByRole("button", { name: /^Download/ }).click()]);
+      const [dl] = await Promise.all([page.waitForEvent("download", { timeout: 60000 }), page.locator(".sexport__pop").getByRole("button", { name: /^Download/ }).click()]);
       const p = await dl.path();
       const buf = fs.readFileSync(p);
       await page.keyboard.press("Escape");
