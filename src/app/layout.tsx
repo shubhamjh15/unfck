@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { SITE } from "@/config/site";
 import "./globals.css";
+import "./brand.css";
 
 const clash = localFont({
   src: "../fonts/clash-display.woff2",
@@ -24,6 +25,14 @@ const plex = localFont({
   display: "swap",
 });
 
+const marker = localFont({
+  src: "../fonts/permanent-marker.woff2",
+  variable: "--font-marker",
+  weight: "400",
+  display: "swap",
+  preload: false,
+});
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: { default: `${SITE.name} — Free online tools. No accounts. No paywalls.`, template: `%s · ${SITE.name}` },
@@ -36,7 +45,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0b0b0c",
+  themeColor: "#0c0a0a",
   colorScheme: "dark",
   width: "device-width",
   initialScale: 1,
@@ -44,7 +53,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${clash.variable} ${satoshi.variable} ${plex.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${clash.variable} ${satoshi.variable} ${plex.variable} ${marker.variable}`} suppressHydrationWarning>
       <body>
         <a className="skip" href="#main">
           Skip to content
