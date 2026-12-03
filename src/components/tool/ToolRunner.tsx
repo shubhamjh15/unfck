@@ -1,0 +1,48 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { I } from "@/components/icons";
+import type { ToolDef } from "@/registry/types";
+import { track } from "@/runtime/analytics";
+import { missingCapabilities } from "@/runtime/capabilities";
+import { CUSTOM } from "./custom";
+import "./custom/registry";
+import { FileTool } from "./FileTool";
+import { FormTool } from "./FormTool";
+import { GenerateTool } from "./GenerateTool";
+import { TextTool } from "./TextTool";
+
+export default function ToolRunner({ tool }: { tool: ToolDef }) {
+  const [missing, setMissing] = useState<string[]>([]);
+  useEffect(() => {
+    track("tool_viewed", { tool: tool.id });
+    missingCapabilities(tool.capabilities).then(setMissing);
+  }, [tool]);
+
+  const Custom = tool.kind === "custom" && tool.component ? CUSTOM[tool.component] : null;
+  return (
+    <>
+      {missing.length > 0 && (
+        <div className="msg msg--warn" role="alert" style={{ border: "1px solid var(--line)", borderRadius: 10, marginBottom: 12 }}>
+          <I.warn size={16} />
+          <span>
+            Your browser is missing {missing.join(", ")}, which this tool needs. It may not work here; try a recent Chrome, Edge, Firefox or Safari.
+          </span>
+        </div>
+      )}
+      {tool.kind === "text" || tool.kind === "text2" ? (
+        <TextTool tool={tool} />
+      ) : tool.kind === "file" ? (
+        <FileTool tool={tool} />
+      ) : tool.kind === "form" ? (
+        <FormTool tool={tool} />
+      ) : tool.kind === "generate" ? (
+        <GenerateTool tool={tool} />
+      ) : Custom ? (
+        <Custom tool={tool} />
+      ) : (
+        <p className="msg msg--error">This tool's interface failed to load. Reload the page to try again.</p>
+      )}
+    </>
+  );
+}
