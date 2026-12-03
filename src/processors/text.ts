@@ -1,0 +1,586 @@
+import { ToolError, type EngineModule, type ToolInput, type ToolOutput } from "@/registry/types";
+
+/* ---------- helpers ---------- */
+const T = (i: ToolInput) => i.text ?? "";
+const out = (text: string, extra: Partial<ToolOutput> = {}): ToolOutput => ({ text, ...extra });
+const lines = (s: string) => (s === "" ? [] : s.split(/\r\n|\r|\n/));
+const nl = (s: string) => (s.includes("\r\n") ? "\r\n" : "\n");
+
+export function words(s: string): string[] {
+  const Seg = (Intl as any).Segmenter;
+  if (Seg) {
+    const seg = new Seg(undefined, { granularity: "word" });
+    const r: string[] = [];
+    for (const p of seg.segment(s)) if (p.isWordLike) r.push(p.segment);
+    return r;
+  }
+  return s.match(/[\p{L}\p{N}'’_-]+/gu) ?? [];
+}
+const sentences = (s: string) => {
+  const t = s.trim();
+  if (!t) return [];
+  return t.split(/(?<=[.!?…])\s+(?=[^\s])/u).filter((x) => /[\p{L}\p{N}]/u.test(x));
+};
+const paragraphs = (s: string) => s.split(/(?:\r?\n\s*){2,}/).filter((p) => p.trim());
+const chars = (s: string) => Array.from(s);
+const graphemes = (s: string): string[] => {
+  const Seg = (Intl as any).Segmenter;
+  if (Seg) return Array.from(new Seg(undefined, { granularity: "grapheme" }).segment(s), (x: any) => x.segment);
+  return chars(s);
+};
+const fmt = (n: number) => n.toLocaleString("en-US");
+const dur = (minutes: number) => {
+  const total = Math.round(minutes * 60);
+  const m = Math.floor(total / 60);
+  const s = total % 60;
+  return m ? `${m} min ${s} s` : `${s} s`;
+};
+const capFirst = (w: string) => (w ? w.charAt(0).toLocaleUpperCase() + w.slice(1) : w);
+const SMALL = new Set("a an and as at but by en for if in nor of on or per the to v vs via with".split(" "));
+function titleCase(s: string) {
+  return s.replace(/[\p{L}\p{N}'’]+/gu, (w, idx: number) => {
+    const lw = w.toLocaleLowerCase();
+    const prev = s.slice(0, idx).trimEnd();
+    const first = idx === 0 || /[:.!?—–-]$/.test(prev) || prev === "";
+    if (!first && SMALL.has(lw)) return lw;
+    return capFirst(lw);
+  });
+}
+function sentenceCase(s: string) {
+  const lower = s.toLocaleLowerCase();
+  return lower.replace(/(^\s*|[.!?…]\s+)(\p{L})/gu, (_m, p, c) => p + c.toLocaleUpperCase()).replace(/\bi\b/g, "I");
+}
+function splitIdent(s: string): string[] {
+  return s
+    .replace(/([\p{Ll}\p{N}])(\p{Lu})/gu, "$1 $2")
+    .replace(/(\p{Lu})(\p{Lu}\p{Ll})/gu, "$1 $2")
+    .split(/[^\p{L}\p{N}]+/u)
+    .filter(Boolean)
+    .map((w) => w.toLocaleLowerCase());
+}
+const perLine = (s: string, f: (w: string[]) => string) => lines(s).map((l) => f(splitIdent(l))).join(nl(s));
+
+function stripDiacritics(s: string) {
+  return s
+    .normalize("NFD")
+    .replace(/\p{M}+/gu, "")
+    .replace(/ß/g, "ss")
+    .replace(/[Øø]/g, (c) => (c === "Ø" ? "O" : "o"))
+    .replace(/[Łł]/g, (c) => (c === "Ł" ? "L" : "l"))
+    .replace(/[Ææ]/g, (c) => (c === "Æ" ? "AE" : "ae"))
+    .replace(/Œ/g, "OE")
+    .replace(/œ/g, "oe")
+    .replace(/Đ/g, "D")
+    .replace(/đ/g, "d")
+    .normalize("NFC");
+}
+
+function escapeRe(s: string) {
+  return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+function uniq<T>(a: T[], key: (x: T) => string = (x) => String(x)) {
+  const seen = new Set<string>();
+  return a.filter((x) => {
+    const k = key(x);
+    if (seen.has(k)) return false;
+    seen.add(k);
+    return true;
+  });
+}
+
+function shuffle<T>(a: T[]): T[] {
+  const r = a.slice();
+  const buf = new Uint32Array(r.length || 1);
+  crypto.getRandomValues(buf);
+  for (let i = r.length - 1; i > 0; i--) {
+    const j = buf[i] % (i + 1);
+    [r[i], r[j]] = [r[j], r[i]];
+  }
+  return r;
+}
+
+const collator = new Intl.Collator(undefined, { numeric: true, sensitivity: "base" });
+
+/* fancy unicode maps */
+function mapAlpha(s: string, upperStart: number, lowerStart: number, digitStart?: number, exceptions: Record<string, string> = {}) {
+  return Array.from(s)
+    .map((c) => {
+      if (exceptions[c]) return exceptions[c];
+      const code = c.charCodeAt(0);
+      if (c.length === 1 && code >= 65 && code <= 90) return String.fromCodePoint(upperStart + code - 65);
+      if (c.length === 1 && code >= 97 && code <= 122) return String.fromCodePoint(lowerStart + code - 97);
+      if (digitStart && c.length === 1 && code >= 48 && code <= 57) return String.fromCodePoint(digitStart + code - 48);
+      return c;
+    })
+    .join("");
+}
+const UPSIDE: Record<string, string> = {
+  a: "ɐ", b: "q", c: "ɔ", d: "p", e: "ǝ", f: "ɟ", g: "ƃ", h: "ɥ", i: "ᴉ", j: "ɾ", k: "ʞ", l: "l", m: "ɯ", n: "u", o: "o", p: "d", q: "b", r: "ɹ", s: "s", t: "ʇ", u: "n", v: "ʌ", w: "ʍ", x: "x", y: "ʎ", z: "z",
+  A: "∀", B: "ᗺ", C: "Ɔ", D: "ᗡ", E: "Ǝ", F: "Ⅎ", G: "⅁", H: "H", I: "I", J: "ſ", K: "ʞ", L: "˥", M: "W", N: "N", O: "O", P: "Ԁ", Q: "Ό", R: "ᴚ", S: "S", T: "⊥", U: "∩", V: "Λ", W: "M", X: "X", Y: "⅄", Z: "Z",
+  "1": "Ɩ", "2": "ᄅ", "3": "Ɛ", "4": "ㄣ", "5": "ϛ", "6": "9", "7": "ㄥ", "8": "8", "9": "6", "0": "0",
+  ".": "˙", ",": "'", "'": ",", '"': "„", "?": "¿", "!": "¡", "(": ")", ")": "(", "[": "]", "]": "[", "{": "}", "}": "{", "<": ">", ">": "<", _: "‾", "&": "⅋",
+};
+const SMALLCAPS: Record<string, string> = { a: "ᴀ", b: "ʙ", c: "ᴄ", d: "ᴅ", e: "ᴇ", f: "ꜰ", g: "ɢ", h: "ʜ", i: "ɪ", j: "ᴊ", k: "ᴋ", l: "ʟ", m: "ᴍ", n: "ɴ", o: "ᴏ", p: "ᴘ", q: "ǫ", r: "ʀ", s: "ꜱ", t: "ᴛ", u: "ᴜ", v: "ᴠ", w: "ᴡ", x: "x", y: "ʏ", z: "ᴢ" };
+
+/* ---------- processors ---------- */
+export const processors: EngineModule = {
+  "word-counter": (i) => {
+    const s = T(i);
+    const w = words(s);
+    return {
+      stats: [
+        { label: "Words", value: fmt(w.length) },
+        { label: "Characters", value: fmt(graphemes(s).length) },
+        { label: "Characters (no spaces)", value: fmt(graphemes(s.replace(/\s/g, "")).length) },
+        { label: "Sentences", value: fmt(sentences(s).length) },
+        { label: "Paragraphs", value: fmt(paragraphs(s).length) },
+        { label: "Reading time", value: dur(w.length / 238) },
+      ],
+    };
+  },
+  "character-counter": (i) => {
+    const s = T(i);
+    const bytes = new TextEncoder().encode(s).length;
+    return {
+      stats: [
+        { label: "Characters", value: fmt(graphemes(s).length) },
+        { label: "Characters (no spaces)", value: fmt(graphemes(s.replace(/\s/g, "")).length) },
+        { label: "Code points", value: fmt(chars(s).length) },
+        { label: "UTF-16 units (JS length)", value: fmt(s.length) },
+        { label: "UTF-8 bytes", value: fmt(bytes) },
+        { label: "Letters", value: fmt((s.match(/\p{L}/gu) ?? []).length) },
+        { label: "Digits", value: fmt((s.match(/\p{N}/gu) ?? []).length) },
+        { label: "Spaces", value: fmt((s.match(/ /g) ?? []).length) },
+      ],
+    };
+  },
+  "character-counter-no-spaces": (i) => {
+    const s = T(i);
+    return {
+      stats: [
+        { label: "Characters without spaces", value: fmt(graphemes(s.replace(/\s/g, "")).length) },
+        { label: "Characters with spaces", value: fmt(graphemes(s).length) },
+        { label: "Whitespace characters", value: fmt((s.match(/\s/g) ?? []).length) },
+      ],
+    };
+  },
+  "sentence-counter": (i) => {
+    const s = sentences(T(i));
+    const avg = s.length ? words(T(i)).length / s.length : 0;
+    return { stats: [{ label: "Sentences", value: fmt(s.length) }, { label: "Average words per sentence", value: avg.toFixed(1) }] };
+  },
+  "paragraph-counter": (i) => ({ stats: [{ label: "Paragraphs", value: fmt(paragraphs(T(i)).length) }] }),
+  "line-counter": (i) => {
+    const l = lines(T(i));
+    return {
+      stats: [
+        { label: "Lines", value: fmt(l.length) },
+        { label: "Non-empty lines", value: fmt(l.filter((x) => x.trim()).length) },
+        { label: "Empty lines", value: fmt(l.filter((x) => !x.trim()).length) },
+        { label: "Longest line (chars)", value: fmt(l.reduce((m, x) => Math.max(m, graphemes(x).length), 0)) },
+      ],
+    };
+  },
+  "reading-time-calculator": (i, o) => {
+    const w = words(T(i)).length;
+    const wpm = Number(o.wpm) || 238;
+    return { stats: [{ label: "Reading time", value: dur(w / wpm) }, { label: "Words", value: fmt(w) }, { label: "Speed", value: `${wpm} words/min` }] };
+  },
+  "speaking-time-calculator": (i, o) => {
+    const w = words(T(i)).length;
+    const wpm = Number(o.wpm) || 140;
+    return { stats: [{ label: "Speaking time", value: dur(w / wpm) }, { label: "Words", value: fmt(w) }, { label: "Pace", value: `${wpm} words/min` }] };
+  },
+  "vowel-counter": (i) => {
+    const s = stripDiacritics(T(i)).toLowerCase();
+    const v = (s.match(/[aeiou]/g) ?? []).length;
+    const c = (s.match(/[b-df-hj-np-tv-z]/g) ?? []).length;
+    return { stats: [{ label: "Vowels", value: fmt(v) }, { label: "Consonants", value: fmt(c) }] };
+  },
+  "text-statistics": (i) => {
+    const s = T(i);
+    const w = words(s);
+    const uniqW = new Set(w.map((x) => x.toLocaleLowerCase()));
+    const avgLen = w.length ? w.reduce((a, x) => a + graphemes(x).length, 0) / w.length : 0;
+    return {
+      stats: [
+        { label: "Words", value: fmt(w.length) },
+        { label: "Unique words", value: fmt(uniqW.size) },
+        { label: "Characters", value: fmt(graphemes(s).length) },
+        { label: "Sentences", value: fmt(sentences(s).length) },
+        { label: "Paragraphs", value: fmt(paragraphs(s).length) },
+        { label: "Lines", value: fmt(lines(s).length) },
+        { label: "Average word length", value: avgLen.toFixed(2) },
+        { label: "Lexical density", value: w.length ? `${((uniqW.size / w.length) * 100).toFixed(1)}%` : "0%" },
+      ],
+    };
+  },
+  "count-occurrences": (i, o) => {
+    const s = T(i);
+    const needle = String(o.find ?? "");
+    if (!needle) throw new ToolError("Type the word or phrase to count in the “Find” box.");
+    const flags = o.caseSensitive ? "g" : "gi";
+    const re = o.wholeWord ? new RegExp(`(?<![\\p{L}\\p{N}_])${escapeRe(needle)}(?![\\p{L}\\p{N}_])`, flags + "u") : new RegExp(escapeRe(needle), flags + "u");
+    return { stats: [{ label: `Occurrences of “${needle}”`, value: fmt((s.match(re) ?? []).length) }] };
+  },
+
+  /* case */
+  "case-converter": (i, o) => {
+    const s = T(i);
+    const m = String(o.mode || "upper");
+    const map: Record<string, (s: string) => string> = {
+      upper: (x) => x.toLocaleUpperCase(),
+      lower: (x) => x.toLocaleLowerCase(),
+      title: titleCase,
+      sentence: sentenceCase,
+      toggle: (x) => Array.from(x).map((c) => (c === c.toLocaleUpperCase() ? c.toLocaleLowerCase() : c.toLocaleUpperCase())).join(""),
+      capitalize: (x) => x.replace(/[\p{L}\p{N}'’]+/gu, (w) => capFirst(w.toLocaleLowerCase())),
+    };
+    return out((map[m] ?? map.upper)(s));
+  },
+  "uppercase-converter": (i) => out(T(i).toLocaleUpperCase()),
+  "lowercase-converter": (i) => out(T(i).toLocaleLowerCase()),
+  "title-case-converter": (i) => out(titleCase(T(i))),
+  "sentence-case-converter": (i) => out(sentenceCase(T(i))),
+  "toggle-case-converter": (i) => out(Array.from(T(i)).map((c) => (c === c.toLocaleUpperCase() ? c.toLocaleLowerCase() : c.toLocaleUpperCase())).join("")),
+  "capitalize-words": (i) => out(T(i).replace(/[\p{L}\p{N}'’]+/gu, (w) => capFirst(w.toLocaleLowerCase()))),
+  "alternating-case": (i) => {
+    let k = 0;
+    return out(Array.from(T(i)).map((c) => (/\p{L}/u.test(c) ? (k++ % 2 ? c.toLocaleUpperCase() : c.toLocaleLowerCase()) : c)).join(""));
+  },
+  "camel-case-converter": (i) => out(perLine(T(i), (w) => w.map((x, k) => (k ? capFirst(x) : x)).join(""))),
+  "pascal-case-converter": (i) => out(perLine(T(i), (w) => w.map(capFirst).join(""))),
+  "snake-case-converter": (i) => out(perLine(T(i), (w) => w.join("_"))),
+  "kebab-case-converter": (i) => out(perLine(T(i), (w) => w.join("-"))),
+  "constant-case-converter": (i) => out(perLine(T(i), (w) => w.join("_").toUpperCase())),
+  "dot-case-converter": (i) => out(perLine(T(i), (w) => w.join("."))),
+
+  /* lines */
+  "remove-duplicate-lines": (i, o) => {
+    const s = T(i);
+    const key = (l: string) => {
+      let k = o.trim ? l.trim() : l;
+      if (!o.caseSensitive) k = k.toLocaleLowerCase();
+      return k;
+    };
+    const l = lines(s);
+    const r = uniq(l, key);
+    return out(r.join(nl(s)), { stats: [{ label: "Lines removed", value: fmt(l.length - r.length) }] });
+  },
+  "sort-lines": (i, o) => {
+    const s = T(i);
+    let l = lines(s);
+    const mode = String(o.order || "az");
+    if (o.ignoreEmpty) l = l.filter((x) => x.trim());
+    const cmp = o.caseSensitive ? (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0) : (a: string, b: string) => collator.compare(a, b);
+    if (mode === "az") l.sort(cmp);
+    else if (mode === "za") l.sort((a, b) => cmp(b, a));
+    else if (mode === "len") l.sort((a, b) => graphemes(a).length - graphemes(b).length || cmp(a, b));
+    else if (mode === "len-desc") l.sort((a, b) => graphemes(b).length - graphemes(a).length || cmp(a, b));
+    else if (mode === "num") l.sort((a, b) => (parseFloat(a) || 0) - (parseFloat(b) || 0));
+    return out(l.join(nl(s)));
+  },
+  "reverse-lines": (i) => out(lines(T(i)).reverse().join(nl(T(i)))),
+  "shuffle-lines": (i) => out(shuffle(lines(T(i))).join(nl(T(i)))),
+  "remove-empty-lines": (i, o) => out(lines(T(i)).filter((l) => (o.whitespaceOnly === false ? l !== "" : l.trim() !== "")).join(nl(T(i)))),
+  "remove-extra-spaces": (i) => out(lines(T(i)).map((l) => l.replace(/[ \t ]{2,}/g, " ").trim()).join(nl(T(i)))),
+  "remove-line-breaks": (i, o) => {
+    const s = T(i);
+    if (o.keepParagraphs) return out(paragraphs(s).map((p) => p.replace(/\s*\r?\n\s*/g, " ").trim()).join("\n\n"));
+    return out(s.replace(/\s*(\r\n|\r|\n)\s*/g, String(o.joiner ?? " ")).trim());
+  },
+  "remove-leading-spaces": (i) => out(lines(T(i)).map((l) => l.replace(/^[ \t ]+/, "")).join(nl(T(i)))),
+  "remove-trailing-spaces": (i) => out(lines(T(i)).map((l) => l.replace(/[ \t ]+$/, "")).join(nl(T(i)))),
+  "trim-lines": (i) => out(lines(T(i)).map((l) => l.trim()).join(nl(T(i)))),
+  "remove-all-spaces": (i, o) => out(o.allWhitespace ? T(i).replace(/\s+/g, "") : T(i).replace(/[  ]+/g, "")),
+  "add-line-numbers": (i, o) => {
+    const l = lines(T(i));
+    const start = Number(o.start ?? 1);
+    const sep = String(o.separator ?? ". ");
+    const width = String(start + l.length - 1).length;
+    return out(l.map((x, k) => `${o.pad ? String(start + k).padStart(width, "0") : start + k}${sep}${x}`).join(nl(T(i))));
+  },
+  "remove-line-numbers": (i) => out(lines(T(i)).map((l) => l.replace(/^\s*\d+[.):\]\-–]?\s?/, "")).join(nl(T(i)))),
+  "text-reverser": (i, o) => {
+    const s = T(i);
+    const m = String(o.mode || "chars");
+    if (m === "words") return out(lines(s).map((l) => l.split(/(\s+)/).reverse().join("")).join(nl(s)));
+    if (m === "each-word") return out(s.replace(/[^\s]+/g, (w) => graphemes(w).reverse().join("")));
+    return out(graphemes(s).reverse().join(""));
+  },
+  "word-frequency-counter": (i, o) => {
+    const STOP = new Set("the a an and or but of to in on at for with is are was were be been it its this that as by from i you he she we they not".split(" "));
+    const counts = new Map<string, number>();
+    for (const w of words(T(i))) {
+      const k = o.caseSensitive ? w : w.toLocaleLowerCase();
+      if (o.skipStop && STOP.has(k.toLowerCase())) continue;
+      counts.set(k, (counts.get(k) ?? 0) + 1);
+    }
+    const total = [...counts.values()].reduce((a, b) => a + b, 0);
+    const rows = [...counts.entries()].sort((a, b) => b[1] - a[1] || collator.compare(a[0], b[0])).slice(0, Number(o.limit) || 100);
+    return {
+      table: { columns: ["Word", "Count", "Share"], rows: rows.map(([w, c]) => [w, c, `${((c / total) * 100).toFixed(2)}%`]) },
+      text: rows.map(([w, c]) => `${w}\t${c}`).join("\n"),
+    };
+  },
+  "find-and-replace": (i, o) => {
+    const s = T(i);
+    const find = String(o.find ?? "");
+    if (!find) throw new ToolError("Type what to find in the “Find” box.");
+    let re: RegExp;
+    try {
+      const flags = "g" + (o.caseSensitive ? "" : "i") + "u" + (o.regex ? "m" : "");
+      re = o.regex ? new RegExp(find, flags) : new RegExp(o.wholeWord ? `(?<![\\p{L}\\p{N}_])${escapeRe(find)}(?![\\p{L}\\p{N}_])` : escapeRe(find), flags);
+    } catch (e) {
+      throw new ToolError(`That regular expression is invalid: ${(e as Error).message}`);
+    }
+    let n = 0;
+    const r = s.replace(re, (...m) => {
+      n++;
+      if (!o.regex) return String(o.replace ?? "");
+      return String(o.replace ?? "").replace(/\$(\d+|&)/g, (_x, g) => (g === "&" ? m[0] : m[Number(g)] ?? ""));
+    });
+    return out(r, { stats: [{ label: "Replacements", value: fmt(n) }] });
+  },
+  "text-repeater": (i, o) => {
+    const n = Math.max(0, Math.min(10000, Math.floor(Number(o.count ?? 3))));
+    const sep = String(o.separator ?? "\\n").replace(/\\n/g, "\n").replace(/\\t/g, "\t");
+    if (T(i).length * n > 20_000_000) throw new ToolError("That would create more than 20 million characters. Lower the repeat count.");
+    return out(Array(n).fill(T(i)).join(sep));
+  },
+  "duplicate-word-remover": (i, o) => {
+    const seen = new Set<string>();
+    if (o.mode === "adjacent") return out(T(i).replace(/\b([\p{L}\p{N}'’]+)(\s+\1\b)+/giu, "$1"));
+    return out(
+      T(i).replace(/([\p{L}\p{N}'’]+)(\s*)/gu, (m, w, sp) => {
+        const k = o.caseSensitive ? w : w.toLocaleLowerCase();
+        if (seen.has(k)) return "";
+        seen.add(k);
+        return w + sp;
+      }).trim(),
+    );
+  },
+  "repeated-character-remover": (i, o) => {
+    const max = Math.max(1, Number(o.max ?? 1));
+    return out(graphemes(T(i)).reduce<{ r: string[]; run: number }>((acc, c) => {
+      const prev = acc.r[acc.r.length - 1];
+      acc.run = prev === c ? acc.run + 1 : 1;
+      if (acc.run <= max) acc.r.push(c);
+      return acc;
+    }, { r: [], run: 0 }).r.join(""));
+  },
+  "word-shuffler": (i) => out(lines(T(i)).map((l) => shuffle(l.split(/\s+/).filter(Boolean)).join(" ")).join(nl(T(i)))),
+  "sort-words": (i, o) => {
+    const w = T(i).split(/\s+/).filter(Boolean).sort(collator.compare);
+    if (o.order === "za") w.reverse();
+    return out(w.join(" "));
+  },
+  "unique-words": (i) => out(uniq(words(T(i)), (w) => w.toLocaleLowerCase()).join("\n")),
+  "diacritics-remover": (i) => out(stripDiacritics(T(i))),
+  "punctuation-remover": (i, o) => out(o.keepApostrophes ? T(i).replace(/(?!['’])\p{P}/gu, "") : T(i).replace(/\p{P}/gu, "")),
+  "remove-emoji": (i) => out(T(i).replace(/(\p{Extended_Pictographic}|\p{Regional_Indicator})(‍\p{Extended_Pictographic}|️|\p{Emoji_Modifier}|\p{Regional_Indicator})*/gu, "").replace(/[ \t]{2,}/g, " ")),
+  "remove-html-tags": (i) => {
+    const s = T(i).replace(/<(script|style)[\s\S]*?<\/\1>/gi, "").replace(/<br\s*\/?>/gi, "\n").replace(/<\/(p|div|li|h[1-6]|tr)>/gi, "\n").replace(/<[^>]+>/g, "");
+    const ta = typeof document !== "undefined" ? document.createElement("textarea") : null;
+    if (ta) {
+      ta.innerHTML = s;
+      return out(ta.value.replace(/\n{3,}/g, "\n\n").trim());
+    }
+    return out(s.replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").trim());
+  },
+  "number-extractor": (i, o) => {
+    const m = T(i).match(o.integersOnly ? /-?\d+/g : /-?\d+(?:[.,]\d+)*(?:[eE][-+]?\d+)?/g) ?? [];
+    return out(m.join("\n"), { stats: [{ label: "Numbers found", value: fmt(m.length) }] });
+  },
+  "email-extractor": (i, o) => {
+    let m = T(i).match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi) ?? [];
+    if (o.unique !== false) m = uniq(m, (x) => x.toLowerCase());
+    return out(m.join("\n"), { stats: [{ label: "Emails found", value: fmt(m.length) }] });
+  },
+  "url-extractor": (i, o) => {
+    let m = (T(i).match(/\bhttps?:\/\/[^\s<>"'`)\]]+/gi) ?? []).map((u) => u.replace(/[.,;:!?]+$/, ""));
+    if (o.unique !== false) m = uniq(m);
+    return out(m.join("\n"), { stats: [{ label: "URLs found", value: fmt(m.length) }] });
+  },
+  "hashtag-extractor": (i) => {
+    const m = uniq(T(i).match(/(?<![\p{L}\p{N}_])#[\p{L}\p{N}_]+/gu) ?? [], (x) => x.toLowerCase());
+    return out(m.join("\n"), { stats: [{ label: "Hashtags found", value: fmt(m.length) }] });
+  },
+  "mention-extractor": (i) => {
+    const m = uniq(T(i).match(/(?<![\p{L}\p{N}_.@])@[A-Za-z0-9_](?:[A-Za-z0-9_.]*[A-Za-z0-9_])?/g) ?? [], (x) => x.toLowerCase());
+    return out(m.join("\n"), { stats: [{ label: "Mentions found", value: fmt(m.length) }] });
+  },
+  "phone-number-extractor": (i) => {
+    const m = uniq((T(i).match(/(?:\+?\d[\d\s().-]{6,}\d)/g) ?? []).map((x) => x.trim()).filter((x) => x.replace(/\D/g, "").length >= 7 && x.replace(/\D/g, "").length <= 15));
+    return out(m.join("\n"), { stats: [{ label: "Phone-like numbers", value: fmt(m.length) }] });
+  },
+  "text-cleaner": (i) => {
+    const s = T(i)
+      .replace(/[​-‍﻿­]/g, "")
+      .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, "")
+      .replace(/ /g, " ")
+      .replace(/[“”]/g, '"')
+      .replace(/[‘’]/g, "'")
+      .replace(/[ \t]+/g, " ")
+      .replace(/ *(\r\n|\r|\n) */g, "\n")
+      .replace(/\n{3,}/g, "\n\n")
+      .trim();
+    return out(s);
+  },
+  "unicode-normalizer": (i, o) => out(T(i).normalize((String(o.form || "NFC") as "NFC"))),
+  "whitespace-normalizer": (i) => out(T(i).replace(/[\t   -   　]/g, " ").replace(/[  ]/g, "\n").replace(/ {2,}/g, " ")),
+  "line-break-converter": (i, o) => {
+    const to = o.to === "crlf" ? "\r\n" : o.to === "cr" ? "\r" : "\n";
+    return out(T(i).replace(/\r\n|\r|\n/g, to));
+  },
+  "tab-to-spaces": (i, o) => {
+    const n = Math.max(1, Number(o.size ?? 4));
+    return out(lines(T(i)).map((l) => {
+      let col = 0;
+      return Array.from(l).map((c) => {
+        if (c === "\t") {
+          const pad = n - (col % n);
+          col += pad;
+          return " ".repeat(pad);
+        }
+        col++;
+        return c;
+      }).join("");
+    }).join(nl(T(i))));
+  },
+  "spaces-to-tabs": (i, o) => {
+    const n = Math.max(1, Number(o.size ?? 4));
+    return out(lines(T(i)).map((l) => l.replace(/^ +/, (m) => "\t".repeat(Math.floor(m.length / n)) + " ".repeat(m.length % n))).join(nl(T(i))));
+  },
+  "smart-quotes": (i) =>
+    out(
+      T(i)
+        .replace(/(^|[\s(\[{<—–-])"/g, "$1“")
+        .replace(/"/g, "”")
+        .replace(/(\p{L})'(\p{L})/gu, "$1’$2")
+        .replace(/(^|[\s(\[{<—–-])'/g, "$1‘")
+        .replace(/'/g, "’")
+        .replace(/\.\.\./g, "…")
+        .replace(/ -- /g, " – "),
+    ),
+  "straight-quotes": (i) => out(T(i).replace(/[“”„‟″]/g, '"').replace(/[‘’‚‛′]/g, "'").replace(/…/g, "...")),
+  "add-prefix-suffix": (i, o) => {
+    const l = lines(T(i));
+    return out(l.map((x) => (o.skipEmpty && !x.trim() ? x : `${o.prefix ?? ""}${x}${o.suffix ?? ""}`)).join(nl(T(i))));
+  },
+  "join-lines": (i, o) => {
+    const sep = String(o.separator ?? ", ").replace(/\\n/g, "\n").replace(/\\t/g, "\t");
+    let l = lines(T(i));
+    if (o.skipEmpty !== false) l = l.filter((x) => x.trim());
+    if (o.trim !== false) l = l.map((x) => x.trim());
+    const q = String(o.quote ?? "");
+    return out(l.map((x) => q + x + q).join(sep));
+  },
+  "text-splitter": (i, o) => {
+    const by = String(o.delimiter ?? ",").replace(/\\n/g, "\n").replace(/\\t/g, "\t");
+    if (!by) throw new ToolError("Enter a delimiter to split on, for example a comma.");
+    let parts = T(i).split(by);
+    if (o.trim !== false) parts = parts.map((p) => p.trim());
+    if (o.skipEmpty !== false) parts = parts.filter(Boolean);
+    return out(parts.join("\n"), { stats: [{ label: "Pieces", value: fmt(parts.length) }] });
+  },
+  "word-wrap": (i, o) => {
+    const width = Math.max(1, Number(o.width ?? 80));
+    return out(
+      lines(T(i))
+        .map((l) => {
+          const ws = l.split(/ +/);
+          const rows: string[] = [];
+          let cur = "";
+          for (const w of ws) {
+            if (!cur) cur = w;
+            else if ((cur + " " + w).length <= width) cur += " " + w;
+            else {
+              rows.push(cur);
+              cur = w;
+            }
+            while (o.breakLong && cur.length > width) {
+              rows.push(cur.slice(0, width));
+              cur = cur.slice(width);
+            }
+          }
+          rows.push(cur);
+          return rows.join("\n");
+        })
+        .join("\n"),
+    );
+  },
+  "filter-lines": (i, o) => {
+    const q = String(o.query ?? "");
+    let test: (l: string) => boolean;
+    if (o.regex) {
+      let re: RegExp;
+      try {
+        re = new RegExp(q, o.caseSensitive ? "u" : "iu");
+      } catch (e) {
+        throw new ToolError(`Invalid regular expression: ${(e as Error).message}`);
+      }
+      test = (l) => re.test(l);
+    } else test = o.caseSensitive ? (l) => l.includes(q) : (l) => l.toLocaleLowerCase().includes(q.toLocaleLowerCase());
+    const l = lines(T(i));
+    const r = l.filter((x) => (o.mode === "remove" ? !test(x) : test(x)));
+    return out(r.join(nl(T(i))), { stats: [{ label: "Lines kept", value: `${fmt(r.length)} of ${fmt(l.length)}` }] });
+  },
+  "column-extractor": (i, o) => {
+    const d = String(o.delimiter ?? ",").replace(/\\t/g, "\t");
+    const idx = Math.max(1, Number(o.column ?? 1)) - 1;
+    return out(lines(T(i)).map((l) => (l.split(d)[idx] ?? "").trim()).join("\n"));
+  },
+  "random-line-picker": (i, o) => {
+    const l = lines(T(i)).filter((x) => x.trim());
+    if (!l.length) throw new ToolError("Add at least one line to pick from.");
+    const n = Math.max(1, Math.min(l.length, Number(o.count ?? 1)));
+    return out(shuffle(l).slice(0, n).join("\n"));
+  },
+  "palindrome-checker": (i) => {
+    const s = stripDiacritics(T(i)).toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
+    if (!s) throw new ToolError("Type a word or sentence to check.");
+    const p = s === Array.from(s).reverse().join("");
+    return { stats: [{ label: "Palindrome", value: p ? "Yes" : "No" }, { label: "Compared (letters and digits only)", value: s }] };
+  },
+  "anagram-checker": (i) => {
+    const norm = (x: string) => Array.from(stripDiacritics(x).toLowerCase().replace(/[^\p{L}\p{N}]/gu, "")).sort().join("");
+    const a = norm(T(i));
+    const b = norm(i.text2 ?? "");
+    if (!a || !b) throw new ToolError("Enter text in both boxes.");
+    return { stats: [{ label: "Anagrams", value: a === b ? "Yes" : "No" }] };
+  },
+  "upside-down-text": (i) => out(Array.from(T(i)).reverse().map((c) => UPSIDE[c] ?? c).join("")),
+  "small-caps-text": (i) => out(Array.from(T(i).toLowerCase()).map((c) => SMALLCAPS[c] ?? c).join("")),
+  "bold-text-generator": (i) => out(mapAlpha(T(i), 0x1d400, 0x1d41a, 0x1d7ce)),
+  "italic-text-generator": (i) => out(mapAlpha(T(i), 0x1d434, 0x1d44e, undefined, { h: "ℎ" })),
+  "cursive-text-generator": (i) => out(mapAlpha(T(i), 0x1d4d0, 0x1d4ea)),
+  "monospace-text-generator": (i) => out(mapAlpha(T(i), 0x1d670, 0x1d68a, 0x1d7f6)),
+  "double-struck-text-generator": (i) => out(mapAlpha(T(i), 0x1d538, 0x1d552, 0x1d7d8, { C: "ℂ", H: "ℍ", N: "ℕ", P: "ℙ", Q: "ℚ", R: "ℝ", Z: "ℤ" })),
+  "strikethrough-text-generator": (i) => out(Array.from(T(i)).map((c) => (c === "\n" ? c : c + "̶")).join("")),
+  "underline-text-generator": (i) => out(Array.from(T(i)).map((c) => (c === "\n" ? c : c + "̲")).join("")),
+  "text-template-replacer": (i) => {
+    const tpl = T(i);
+    const raw = (i.text2 ?? "").trim();
+    if (!raw) throw new ToolError("Add values in the second box: one “name = value” per line, or a JSON object.");
+    let vars: Record<string, string> = {};
+    if (raw.startsWith("{")) {
+      try {
+        vars = JSON.parse(raw);
+      } catch {
+        throw new ToolError("The values look like JSON but don't parse. Check quotes and commas.");
+      }
+    } else for (const l of lines(raw)) {
+      const m = l.match(/^\s*([^=:]+?)\s*[=:]\s*(.*)$/);
+      if (m) vars[m[1]] = m[2];
+    }
+    const missing = new Set<string>();
+    const r = tpl.replace(/\{\{\s*([\w.-]+)\s*\}\}/g, (m, k) => {
+      if (k in vars) return String(vars[k]);
+      missing.add(k);
+      return m;
+    });
+    return out(r, missing.size ? { warnings: [`No value for: ${[...missing].join(", ")}`] } : {});
+  },
+};
