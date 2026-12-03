@@ -1,0 +1,93 @@
+import { family, opt } from "../define";
+import type { ToolDef } from "../types";
+
+const d = family("developer", "dev", "text", { live: true, processingMode: "local-parser" });
+const d2 = family("developer", "dev", "text2", { processingMode: "local-parser" });
+
+const indent = opt.select("indent", "Indent", [["2", "2 spaces"], ["4", "4 spaces"], ["tab", "Tabs"]]);
+const prettierNote = "Formatting uses Prettier running in your browser. Comments are kept; the code is parsed, never executed.";
+const lazyLive = { live: false };
+
+export const developerTools: ToolDef[] = [
+  d("json-formatter", "JSON Formatter", "Pretty-print, validate and sort JSON with clear error positions.", {
+    options: [indent, opt.check("sortKeys", "Sort keys A–Z")],
+    keywords: ["json beautifier", "pretty print json", "format json", "json viewer"], aliases: ["json beautifier", "json pretty print", "json prettify", "api request body formatter"],
+    isFeatured: true, outputExt: "json", textAccept: ".json,application/json", outputLang: "json",
+    about: "Parses with the browser's native JSON parser (the same one your app uses), then prints with your indentation. If parsing fails you get the exact line and column, so you can find the missing comma instead of guessing.",
+    faq: [{ q: "Does it accept comments or trailing commas?", a: "No. Those aren't valid JSON, and silently accepting them would hide bugs your API will reject. The error message points at them." }],
+    related: ["json-validator", "json-minifier", "json-to-yaml", "json-to-csv"],
+  }),
+  d("json-validator", "JSON Validator", "Check if JSON is valid and see exactly where it breaks.", { keywords: ["validate json", "json lint", "json checker"], aliases: ["jsonlint", "json syntax checker"], related: ["json-formatter", "json-schema-validator"] }),
+  d("json-minifier", "JSON Minifier", "Strip whitespace from JSON to make it as small as possible.", { keywords: ["minify json", "compact json"], aliases: ["json compressor"], outputExt: "json", related: ["json-formatter"] }),
+  d("json-sorter", "JSON Key Sorter", "Sort every object key alphabetically, recursively.", { options: [indent], keywords: ["sort json keys", "alphabetize json"], outputExt: "json", related: ["json-formatter", "json-array-sorter"] }),
+  d("json-array-sorter", "JSON Array Sorter", "Sort a JSON array by a field (dot paths allowed) or by value.", { options: [opt.text("key", "Sort by field (blank = value)", "", { placeholder: "user.age" }), opt.select("order", "Order", [["asc", "Ascending"], ["desc", "Descending"]])], keywords: ["sort json array"], outputExt: "json", related: ["json-sorter"] }),
+  d("json-key-extractor", "JSON Path Lister", "List every key path, type and value in a JSON document.", { keywords: ["json keys", "json paths", "flatten json keys"], aliases: ["json key extractor", "json tree viewer", "json structure viewer"], related: ["json-path-tester", "json-value-search"] }),
+  d("json-value-search", "JSON Value Searcher", "Find which paths contain a key or value.", { options: [opt.text("query", "Search for")], keywords: ["search json", "find in json"], related: ["json-key-extractor"] }),
+  d("json-duplicate-key-detector", "JSON Duplicate Key Detector", "Find duplicate keys that JSON.parse would silently drop.", { keywords: ["duplicate keys json"], related: ["json-validator"] }),
+  d("json-to-yaml", "JSON to YAML", "Convert JSON to clean YAML.", { options: [opt.select("indent", "Indent", [["2", "2 spaces"], ["4", "4 spaces"]])], keywords: ["json yaml convert"], aliases: ["json2yaml"], outputExt: "yaml", related: ["yaml-to-json", "yaml-formatter"] }),
+  d("yaml-to-json", "YAML to JSON", "Convert YAML (including multi-document files) to JSON.", { options: [indent], keywords: ["yaml json convert"], aliases: ["yaml2json"], outputExt: "json", textAccept: ".yaml,.yml", related: ["json-to-yaml", "yaml-validator"] }),
+  d("yaml-formatter", "YAML Formatter", "Reformat YAML with consistent indentation.", { ...lazyLive, options: [opt.select("indent", "Indent", [["2", "2 spaces"], ["4", "4 spaces"]])], keywords: ["format yaml", "yaml beautifier"], outputExt: "yaml", textAccept: ".yaml,.yml", about: prettierNote, related: ["yaml-validator", "yaml-to-json"] }),
+  d("yaml-validator", "YAML Validator", "Check YAML syntax and count documents.", { keywords: ["validate yaml", "yaml lint"], aliases: ["yamllint"], related: ["yaml-formatter"] }),
+  d("json-to-toml", "JSON to TOML", "Convert a JSON object to TOML.", { keywords: ["json toml"], outputExt: "toml", related: ["toml-to-json"] }),
+  d("toml-to-json", "TOML to JSON", "Convert TOML config to JSON.", { options: [indent], keywords: ["toml json", "cargo.toml", "pyproject"], outputExt: "json", textAccept: ".toml", related: ["json-to-toml", "toml-formatter"] }),
+  d("toml-formatter", "TOML Formatter", "Normalise TOML layout and validate it.", { keywords: ["format toml", "toml validator"], aliases: ["toml validator"], limitations: ["Comments are removed when reformatting."], outputExt: "toml", related: ["toml-to-json"] }),
+  d("json-to-xml", "JSON to XML", "Convert JSON to XML; keys starting with @_ become attributes.", { options: [opt.text("root", "Root element (if needed)", "root")], keywords: ["json xml"], outputExt: "xml", category: "document", related: ["xml-to-json"] }),
+  d("xml-to-json", "XML to JSON", "Convert XML to JSON, keeping attributes as @_name.", { keywords: ["xml json"], aliases: ["xml2json"], outputExt: "json", textAccept: ".xml", category: "document", related: ["json-to-xml", "xml-formatter"] }),
+  d("xml-formatter", "XML Formatter", "Pretty-print and validate XML.", { options: [indent], keywords: ["format xml", "xml beautifier", "xml pretty print"], aliases: ["xml beautifier", "xml document viewer"], outputExt: "xml", textAccept: ".xml,.svg,.rss", related: ["xml-validator", "xml-minifier"] }),
+  d("xml-minifier", "XML Minifier", "Remove whitespace and comments between XML tags.", { keywords: ["minify xml"], outputExt: "xml", related: ["xml-formatter"] }),
+  d("xml-validator", "XML Validator", "Check XML is well-formed and see the error position.", { keywords: ["validate xml", "xml lint"], related: ["xml-formatter"] }),
+  d("html-formatter", "HTML Formatter", "Beautify HTML, including inline CSS and JavaScript.", { ...lazyLive, options: [indent, opt.num("printWidth", "Line width", 100, { min: 40, max: 200 })], keywords: ["html beautifier", "format html", "prettify html"], aliases: ["html beautifier"], outputExt: "html", textAccept: ".html,.htm", about: prettierNote, related: ["html-minifier", "html-validator"] }),
+  d("html-minifier", "HTML Minifier", "Collapse whitespace and drop comments from HTML.", { keywords: ["minify html", "compress html"], outputExt: "html", textAccept: ".html,.htm", related: ["html-formatter", "css-minifier", "js-minifier"] }),
+  d("html-validator", "HTML Linter", "Find unclosed tags, duplicate ids, missing alt text and unsafe links.", { keywords: ["html checker", "validate html"], aliases: ["html validator"], limitations: ["Not the full W3C validator: it checks common, high-impact mistakes."], related: ["html-formatter", "heading-structure-checker"] }),
+  d("css-formatter", "CSS Formatter", "Beautify CSS with consistent indentation.", { ...lazyLive, options: [indent], keywords: ["css beautifier", "format css"], aliases: ["css beautifier"], outputExt: "css", textAccept: ".css", about: prettierNote, related: ["css-minifier", "css-validator"] }),
+  d("scss-formatter", "SCSS Formatter", "Beautify SCSS stylesheets.", { ...lazyLive, options: [indent], keywords: ["sass formatter", "format scss"], outputExt: "scss", textAccept: ".scss", related: ["css-formatter"] }),
+  d("less-formatter", "LESS Formatter", "Beautify LESS stylesheets.", { ...lazyLive, options: [indent], keywords: ["format less"], outputExt: "less", textAccept: ".less", related: ["css-formatter"] }),
+  d("css-minifier", "CSS Minifier", "Minify CSS safely with CSSO, merging rules where possible.", { ...lazyLive, options: [opt.check("restructure", "Merge and restructure rules", true)], keywords: ["minify css", "compress css"], aliases: ["css compressor"], outputExt: "css", textAccept: ".css", related: ["css-formatter", "html-minifier"] }),
+  d("css-validator", "CSS Syntax Checker", "Find syntax errors in CSS with line and column.", { keywords: ["validate css", "css lint"], aliases: ["css validator"], related: ["css-formatter"] }),
+  d("js-formatter", "JavaScript Formatter", "Beautify JavaScript and JSX with Prettier.", { ...lazyLive, options: [indent, opt.check("semi", "Semicolons", true), opt.check("singleQuote", "Single quotes"), opt.num("printWidth", "Line width", 80, { min: 40, max: 200 })], keywords: ["javascript beautifier", "js beautify", "format js", "jsx formatter"], aliases: ["javascript beautifier", "js prettify"], outputExt: "js", textAccept: ".js,.jsx,.mjs,.cjs", about: prettierNote, related: ["js-minifier", "js-validator", "typescript-formatter"] }),
+  d("typescript-formatter", "TypeScript Formatter", "Beautify TypeScript and TSX with Prettier.", { ...lazyLive, options: [indent, opt.check("semi", "Semicolons", true), opt.check("singleQuote", "Single quotes")], keywords: ["format typescript", "ts formatter"], outputExt: "ts", textAccept: ".ts,.tsx", related: ["js-formatter"] }),
+  d("js-minifier", "JavaScript Minifier", "Minify JavaScript with Terser: compress and mangle names.", { ...lazyLive, options: [opt.check("compress", "Compress", true), opt.check("mangle", "Shorten variable names", true), opt.check("keepLicense", "Keep /*! license */ comments", true)], keywords: ["minify js", "uglify", "compress javascript"], aliases: ["js compressor", "uglify js"], outputExt: "js", textAccept: ".js,.mjs", related: ["js-formatter", "css-minifier"] }),
+  d("js-validator", "JavaScript Syntax Checker", "Check JavaScript for syntax errors without running it.", { ...lazyLive, keywords: ["validate javascript", "js lint"], aliases: ["javascript validator"], related: ["js-formatter"] }),
+  d("markdown-formatter", "Markdown Formatter", "Normalise Markdown: lists, headings, tables and spacing.", { ...lazyLive, keywords: ["format markdown", "prettify markdown"], outputExt: "md", textAccept: ".md,.markdown", category: "document", related: ["markdown-to-html", "markdown-table-formatter"] }),
+  d("graphql-formatter", "GraphQL Formatter", "Beautify GraphQL queries and schemas.", { ...lazyLive, keywords: ["format graphql"], outputExt: "graphql", textAccept: ".graphql,.gql", related: ["json-formatter"] }),
+  d("sql-formatter", "SQL Formatter", "Format SQL for MySQL, PostgreSQL, SQLite, SQL Server, BigQuery and more.", {
+    options: [opt.select("dialect", "Dialect", [["sql", "Standard SQL"], ["mysql", "MySQL"], ["mariadb", "MariaDB"], ["postgresql", "PostgreSQL"], ["sqlite", "SQLite"], ["tsql", "SQL Server (T-SQL)"], ["plsql", "Oracle PL/SQL"], ["bigquery", "BigQuery"], ["snowflake", "Snowflake"], ["redshift", "Redshift"], ["spark", "Spark SQL"]]), opt.select("keywordCase", "Keywords", [["upper", "UPPERCASE"], ["lower", "lowercase"], ["preserve", "As written"]]), opt.select("indent", "Indent", [["2", "2 spaces"], ["4", "4 spaces"]])],
+    keywords: ["format sql", "sql beautifier", "pretty sql"], aliases: ["sql beautifier", "sql query formatter", "sql validator"], isFeatured: false, outputExt: "sql", textAccept: ".sql",
+    limitations: ["Formatting checks structure loosely; it isn't a full SQL validator for your database."],
+    related: ["sql-minifier"],
+  }),
+  d("sql-minifier", "SQL Minifier", "Strip comments and whitespace from SQL, leaving strings untouched.", { keywords: ["minify sql", "compress sql"], outputExt: "sql", related: ["sql-formatter"] }),
+  d("jwt-decoder", "JWT Decoder", "Read a JSON Web Token's header, payload and expiry.", {
+    keywords: ["decode jwt", "jwt viewer", "json web token"], aliases: ["jwt header viewer", "jwt payload viewer", "jwt structure viewer", "jwt expiry calculator", "jwt.io"], isFeatured: true,
+    about: "Splits the token, Base64URL-decodes the header and payload, and converts exp, iat and nbf timestamps into readable dates with time left. The token never leaves this page, which matters because JWTs are often live credentials.",
+    faq: [{ q: "Does this verify the signature?", a: "No. Decoding shows what a token claims; only the signing key proves it is genuine. Never trust a decoded payload without verifying it on your server." }],
+    related: ["jwt-encoder", "base64-decoder", "hmac-generator"],
+  }),
+  d("jwt-encoder", "JWT Generator (HS256)", "Sign a JSON payload into a test JWT with an HMAC secret.", { ...lazyLive, options: [opt.text("secret", "Secret"), opt.select("alg", "Algorithm", [["HS256", "HS256"], ["HS384", "HS384"], ["HS512", "HS512"]])], placeholder: '{ "sub": "123", "name": "Test" }', keywords: ["create jwt", "sign jwt", "jwt builder"], related: ["jwt-decoder"] }),
+  d("regex-tester", "Regex Tester", "Test a regular expression against text and see every match and group.", {
+    options: [opt.text("pattern", "Pattern", "\\b\\w+@\\w+\\.\\w+\\b"), opt.text("flags", "Flags", "gi")],
+    keywords: ["regular expression", "regex test", "regexp"], aliases: ["regex101", "regexp tester", "regex checker"], isFeatured: false,
+    about: "Uses your browser's JavaScript regex engine, so results match what your JS code will do, including named groups, lookbehind and the u and v flags.",
+    related: ["regex-escape", "find-and-replace", "regex-cheatsheet"],
+  }),
+  d("regex-escape", "Regex Escape", "Escape special characters so text matches literally in a regex.", { keywords: ["escape regex"], aliases: ["regex escape tool"], related: ["regex-tester", "string-escaper"] }),
+  d("url-parser", "URL Parser", "Split a URL into protocol, host, port, path, query and fragment.", { keywords: ["parse url", "url breakdown", "url components"], aliases: ["url analyzer"], category: "web", related: ["query-string-parser", "url-encoder"] }),
+  d("query-string-parser", "Query String Parser", "Turn ?a=1&b=2 into a readable table and JSON.", { keywords: ["parse query string", "url parameters"], aliases: ["url query string parser", "url query parser", "utm parser"], category: "web", related: ["query-string-builder", "url-parser"] }),
+  d("query-string-builder", "Query String Builder", "Build an encoded query string from JSON key/value pairs.", { options: [opt.text("base", "Base URL (optional)")], placeholder: '{ "q": "cats", "page": 2 }', keywords: ["build query string", "url params"], aliases: ["url query builder", "url query string builder"], category: "web", related: ["query-string-parser", "utm-builder"] }),
+  d2("json-schema-validator", "JSON Schema Validator", "Validate JSON data against a JSON Schema (draft-07).", { inputLabel: "JSON data", input2Label: "JSON Schema", keywords: ["json schema", "ajv", "validate against schema"], related: ["json-validator"] }),
+  d2("json-diff", "JSON Diff", "Compare two JSON documents and list added, removed and changed paths.", { inputLabel: "Original JSON", input2Label: "Changed JSON", keywords: ["compare json", "json compare"], aliases: ["json diff checker", "json compare"], related: ["diff-checker"] }),
+  d2("diff-checker", "Text Diff Checker", "Compare two texts and highlight the differences by line, word or character.", {
+    live: true, options: [opt.select("mode", "Compare by", [["lines", "Lines"], ["words", "Words"], ["chars", "Characters"]]), opt.check("ignoreWhitespace", "Ignore whitespace (lines)"), opt.check("ignoreCase", "Ignore case (words)")],
+    inputLabel: "Original", input2Label: "Changed", keywords: ["compare text", "diff", "text compare", "difference"], aliases: ["code diff checker", "text compare", "compare two texts", "document compare tool"], isFeatured: true, category: "text",
+    related: ["json-diff", "text-hash-comparator"],
+  }),
+  d("json-path-tester", "JSONPath Tester", "Query JSON with JSONPath expressions like $.store.book[*].author.", { options: [opt.text("path", "JSONPath", "$..*")], keywords: ["jsonpath", "json query"], related: ["json-key-extractor"] }),
+  d("json-to-typescript", "JSON to TypeScript", "Generate TypeScript interfaces from a JSON sample.", { options: [opt.text("root", "Root type name", "Root")], keywords: ["json to ts", "typescript interface", "json types"], aliases: ["json2ts"], outputExt: "ts", related: ["json-formatter"] }),
+  d("html-to-jsx", "HTML to JSX", "Convert HTML into JSX for React: className, style objects, self-closing tags.", { keywords: ["html jsx", "react"], aliases: ["html to react"], outputExt: "jsx", related: ["html-formatter"] }),
+  d("cron-expression-explainer", "Cron Expression Explainer", "Explain a cron schedule in plain English and list the next run times.", { ...lazyLive, options: [opt.num("count", "Next runs to show", 5, { min: 1, max: 20 }), opt.check("h24", "24-hour times", true)], placeholder: "*/15 9-17 * * 1-5", keywords: ["cron", "crontab", "cron parser", "schedule"], aliases: ["cron expression parser", "crontab guru", "cron parser"], category: "datetime", related: ["cron-expression-generator"] }),
+  d("user-agent-parser", "User Agent Parser", "Identify browser, OS, engine and device from a user-agent string.", { keywords: ["user agent", "ua parser", "what browser"], aliases: ["what is my user agent"], related: ["browser-feature-inspector"] }),
+  d("mime-type-lookup", "MIME Type Lookup", "Find the MIME type for a file extension, or the extension for a type.", { keywords: ["content type", "mime", "file extension"], aliases: ["mime type detector"], placeholder: "pdf", related: ["file-type-identifier"] }),
+  d("http-status-codes", "HTTP Status Code Reference", "Look up any HTTP status code and what it means.", { keywords: ["http status", "404", "500", "status code"], aliases: ["http codes"], placeholder: "404", category: "web", related: ["http-header-viewer"] }),
+  d("port-number-reference", "Port Number Reference", "Look up common TCP/UDP port numbers and their services.", { keywords: ["port numbers", "tcp ports"], placeholder: "5432", related: ["mime-type-lookup"] }),
+  d("uuid-validator", "UUID Validator", "Check a UUID and detect its version, variant and embedded timestamp.", { keywords: ["validate uuid", "guid"], aliases: ["guid validator"], category: "security", related: ["uuid-generator"] }),
+];
