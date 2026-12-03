@@ -89,7 +89,7 @@ const scenarios = {};
 const files = fs.readdirSync(path.resolve("scripts/e2e")).filter((f) => f.endsWith(".mjs"));
 for (const f of files) Object.assign(scenarios, (await import(new URL(`./e2e/${f}`, import.meta.url))).default);
 
-const b = await chromium.launch({ args: ["--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream", "--autoplay-policy=no-user-gesture-required"] });
+const b = await chromium.launch({ args: ["--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream", "--autoplay-policy=no-user-gesture-required", "--auto-accept-this-tab-capture", "--auto-select-desktop-capture-source=Entire screen", "--enable-usermedia-screen-capturing"] });
 const results = [];
 for (const [id, fn] of Object.entries(scenarios)) {
   if (ONLY && !ONLY.split(",").includes(id)) continue;
