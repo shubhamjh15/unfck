@@ -7,7 +7,7 @@ import type { CatalogItem } from "@/registry/search";
 import { ago, useFavorites, useRecent } from "@/runtime/local";
 
 /** Recently used + favorites, read from this browser only. */
-export function MyTools({ mode = "both" }: { mode?: "both" | "recent" | "favorites" }) {
+export function MyTools({ mode = "both", hideEmpty = false }: { mode?: "both" | "recent" | "favorites"; hideEmpty?: boolean }) {
   const recent = useRecent();
   const { favs, toggle } = useFavorites();
   const [map, setMap] = useState<Record<string, CatalogItem>>({});
@@ -16,9 +16,10 @@ export function MyTools({ mode = "both" }: { mode?: "both" | "recent" | "favorit
   }, []);
   const rec = recent.filter((r) => map[r.id]);
   const fav = favs.filter((f) => map[f]);
+  if (hideEmpty && !rec.length && !fav.length) return null;
   return (
     <div className={`my my--${mode}`}>
-      {mode !== "favorites" && (
+      {mode !== "favorites" && !(hideEmpty && !rec.length) && (
         <section className="dsec" aria-labelledby="my-recent">
           <div className="dsec__head">
             <h2 id="my-recent">Recently used</h2>
@@ -39,7 +40,7 @@ export function MyTools({ mode = "both" }: { mode?: "both" | "recent" | "favorit
           )}
         </section>
       )}
-      {mode !== "recent" && (
+      {mode !== "recent" && !(hideEmpty && !fav.length) && (
         <section className="dsec" aria-labelledby="my-fav">
           <div className="dsec__head">
             <h2 id="my-fav">Your tools</h2>
