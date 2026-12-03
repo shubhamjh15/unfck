@@ -4,6 +4,7 @@ import { calculatorTools } from "./calculators";
 import { unitTools } from "./units";
 import { mathTools } from "./math";
 import { imageTools } from "./image";
+import { pdfTools } from "./pdf";
 
 /** Remaining categories are appended here as their engines land. */
-export const extraTools: ToolDef[] = [...dataTools, ...calculatorTools, ...unitTools, ...mathTools, ...imageTools];
+export const extraTools: ToolDef[] = [...pdfTools, ...imageTools, ...dataTools, ...calculatorTools, ...unitTools, ...mathTools];
