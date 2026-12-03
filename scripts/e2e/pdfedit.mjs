@@ -72,7 +72,7 @@ export default {
     await k.shot("01-page1");
     // redact on the rotated page: the SECRET line is near the displayed left edge (rotated 90)
     await page.locator('.pe-page[data-page="1"]').scrollIntoViewIfNeeded();
-    await page.keyboard.press("e");
+    await page.keyboard.press("b");
     const ov2 = '.pe-page[data-page="1"] .pe-page__ov';
     // rotated 90 cw: original (x 72..360, y ~700) -> displayed x = y_user = ~700/792, y = x_user = 72/612..
     await k.dragOn(ov2, 0.83, 0.05, 0.98, 0.7);
@@ -88,6 +88,19 @@ export default {
     await page.keyboard.press("Control+Shift+z");
     st = (await page.locator(".st-status").innerText()).replace(/\s+/g, " ");
     check("redo restores it", /Objects 7/.test(st), st);
+    // eraser: draw on page 1, cut the drawing, undo
+    const objs = async () => Number(/Objects\s*(\d+)/.exec(await page.locator(".st-status").innerText())?.[1] ?? 0);
+    await page.locator(".pe-page__ov").first().scrollIntoViewIfNeeded();
+    await page.keyboard.press("p");
+    await k.dragOn(".pe-page__ov", 0.1, 0.95, 0.9, 0.95);
+    check("pdf: drawing added", (await objs()) === 8, String(await objs()));
+    await page.keyboard.press("e");
+    await k.dragOn(".pe-page__ov", 0.5, 0.92, 0.5, 0.99);
+    check("pdf: eraser cuts the drawing in two", (await objs()) === 9, String(await objs()));
+    await page.keyboard.press("Control+z");
+    await page.keyboard.press("Control+z");
+    check("pdf: undo restores, then removes the drawing", (await objs()) === 7, String(await objs()));
+    await page.keyboard.press("v");
     // save
     const f = await k.exportFile();
     check("saves a real PDF", f.sig === "pdf", `${f.size}B`);

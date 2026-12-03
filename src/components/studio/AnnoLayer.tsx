@@ -1,17 +1,19 @@
 "use client";
 
-import { useRef } from "react";
-import { annoBounds, annoId, ANNO_COLORS, ANNO_TOOLS, hitAnno, moveAnno, TWO_POINT, type Anno, type AnnoKind } from "./annotate";
+import { useRef, useState } from "react";
+import { annoBounds, annoId, ANNO_COLORS, ANNO_TOOLS, eraseAt, hitAnno, moveAnno, TWO_POINT, type Anno, type AnnoKind } from "./annotate";
 import { ColorField, Slider, TextField, Toggle, useKeys } from "./Studio";
 import { SI } from "./icons";
 
-export type AnnoTool = "select" | "hand" | AnnoKind;
+export type AnnoTool = "select" | "hand" | "eraser" | AnnoKind;
 export interface AnnoStyle {
   color: string;
   w: number;
   size: number;
   fill: boolean;
   dash: boolean;
+  /** eraser diameter in display px */
+  er?: number;
 }
 
 interface Props {
@@ -39,7 +41,25 @@ interface Props {
 /** Transparent overlay that draws/edits annotations; the host renders them into its canvas. */
 export function AnnoLayer({ annos, selected, onSelect, tool, setTool, style, toImage, toScreen, ipp, commit, live, disabled, bounds }: Props) {
   const ref = useRef<HTMLDivElement>(null);
-  const drag = useRef<null | { mode: "new" | "move" | "p1" | "p2"; id: string; sx: number; sy: number; orig: Anno; pushed: boolean }>(null);
+  const drag = useRef<null | { mode: "new" | "move" | "p1" | "p2" | "erase"; id: string; sx: number; sy: number; orig: Anno; pushed: boolean }>(null);
+  const [ring, setRing] = useState<{ x: number; y: number } | null>(null);
+  const erD = style.er ?? 24; // display px
+  /** erase along the segment from the last point to (x, y), so fast strokes leave no gaps */
+  const eraseTo = (x: number, y: number, push: boolean) => {
+    const d = drag.current!;
+    const r = (erD / 2) * ipp;
+    const steps = Math.max(1, Math.ceil(Math.hypot(x - d.sx, y - d.sy) / (r * 0.5)));
+    let next = cur.current;
+    for (let i = 1; i <= steps; i++) next = eraseAt(next, d.sx + ((x - d.sx) * i) / steps, d.sy + ((y - d.sy) * i) / steps, r);
+    d.sx = x;
+    d.sy = y;
+    if (next === cur.current) return;
+    if (push && !d.pushed) {
+      d.pushed = true;
+      commit(next);
+    } else live(next);
+    cur.current = next;
+  };
   const cur = useRef(annos);
   cur.current = annos;
   const pos = (e: React.PointerEvent) => {
@@ -80,6 +100,7 @@ export function AnnoLayer({ annos, selected, onSelect, tool, setTool, style, toI
       "shift+arrowup": (e) => nudge(0, -n(e)),
       "shift+arrowdown": (e) => nudge(0, n(e)),
       v: () => setTool("select"),
+      e: () => setTool("eraser"),
       ...Object.fromEntries(ANNO_TOOLS.map((t) => [t.key, () => setTool(t.kind)])),
     },
     !disabled,
@@ -94,6 +115,12 @@ export function AnnoLayer({ annos, selected, onSelect, tool, setTool, style, toI
       // new shapes start on the image (anything off it would be clipped away)
       x = Math.max(0, Math.min(bounds.w - 1, x));
       y = Math.max(0, Math.min(bounds.h - 1, y));
+    }
+    if (tool === "eraser") {
+      onSelect(null);
+      drag.current = { mode: "erase", id: "", sx: x, sy: y, orig: annos[0], pushed: false };
+      eraseTo(x, y, true);
+      return;
     }
     if (tool === "select") {
       // endpoint handles of the selected shape first
@@ -137,9 +164,14 @@ export function AnnoLayer({ annos, selected, onSelect, tool, setTool, style, toI
     drag.current = { mode: "new", id: a.id, sx: x, sy: y, orig: a, pushed: true };
   };
   const onMove = (e: React.PointerEvent) => {
+    if (tool === "eraser") {
+      const r = ref.current!.getBoundingClientRect();
+      setRing({ x: e.clientX - r.left, y: e.clientY - r.top });
+    }
     const d = drag.current;
     if (!d) return;
     let [x, y] = pos(e);
+    if (d.mode === "erase") return eraseTo(x, y, true);
     const o = d.orig;
     if (e.shiftKey && (d.mode === "new" || d.mode === "p2" || d.mode === "p1")) {
       const ax = d.mode === "p1" ? o.x2 : o.x1;
@@ -166,6 +198,7 @@ export function AnnoLayer({ annos, selected, onSelect, tool, setTool, style, toI
     const d = drag.current;
     drag.current = null;
     if (!d || d.mode !== "new") return;
+    // (erase strokes were committed on their first change)
     const a = cur.current.find((q) => q.id === d.id);
     if (!a) return;
     const tiny = a.kind === "pen" ? (a.pts?.length ?? 0) < 6 : Math.hypot(a.x2 - a.x1, a.y2 - a.y1) < 4 * ipp;
@@ -187,7 +220,7 @@ export function AnnoLayer({ annos, selected, onSelect, tool, setTool, style, toI
       </svg>
     );
   }
-  const cursor = tool === "select" ? "default" : tool === "hand" ? "grab" : tool === "text" ? "text" : "crosshair";
+  const cursor = tool === "select" ? "default" : tool === "hand" ? "grab" : tool === "text" ? "text" : tool === "eraser" ? "none" : "crosshair";
   return (
     <div
       ref={ref}
@@ -197,6 +230,7 @@ export function AnnoLayer({ annos, selected, onSelect, tool, setTool, style, toI
       onPointerMove={onMove}
       onPointerUp={onUp}
       onPointerCancel={onUp}
+      onPointerLeave={() => setRing(null)}
       onDoubleClick={(e) => {
         const [x, y] = pos(e as unknown as React.PointerEvent);
         const hit = [...annos].reverse().find((a) => a.kind === "text" && hitAnno(a, x, y, 8 * ipp));
@@ -207,6 +241,7 @@ export function AnnoLayer({ annos, selected, onSelect, tool, setTool, style, toI
       }}
     >
       {chrome}
+      {tool === "eraser" && ring && <span className="anno-eraser" style={{ left: ring.x, top: ring.y, width: erD, height: erD }} aria-hidden="true" />}
     </div>
   );
 }
@@ -221,13 +256,21 @@ export function AnnoRail({ tool, setTool, RailButton }: { tool: AnnoTool; setToo
       {ANNO_TOOLS.map((t) => (
         <RailButton key={t.kind} icon={t.icon} label={t.label} kbd={t.key.toUpperCase()} active={tool === t.kind} onClick={() => setTool(t.kind)} />
       ))}
+      <RailButton icon="eraser" label="Eraser" kbd="E" active={tool === "eraser"} onClick={() => setTool("eraser")} />
     </>
   );
 }
 
 /** Inspector for the selected annotation, or the style for the next one. */
 export function AnnoInspector({ sel, style, setStyle, onChange, onDelete, onDuplicate, onOrder, tool }: { sel: Anno | null; style: AnnoStyle; setStyle: (s: AnnoStyle) => void; onChange: (a: Anno, key: string) => void; onDelete: () => void; onDuplicate: () => void; onOrder: (d: 1 | -1) => void; tool: AnnoTool }) {
-  const kind = sel?.kind ?? (tool !== "select" && tool !== "hand" ? tool : null);
+  if (tool === "eraser" && !sel)
+    return (
+      <>
+        <Slider label="Eraser size" value={style.er ?? 24} min={6} max={120} unit="px" onChange={(v) => setStyle({ ...style, er: v })} />
+        <p className="shint">Rub over a pen stroke to cut it; touch any other shape to remove it. Ctrl+Z brings it back.</p>
+      </>
+    );
+  const kind = sel?.kind ?? (tool !== "select" && tool !== "hand" && tool !== "eraser" ? tool : null);
   const color = sel?.color ?? style.color;
   const w = sel?.w ?? style.w;
   const size = sel?.size ?? style.size;

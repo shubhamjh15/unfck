@@ -44,6 +44,63 @@ export const LINE_H = 1.2;
 let seq = 0;
 export const oid = () => `o${Date.now().toString(36)}${(seq++).toString(36)}`;
 
+function segDist(px: number, py: number, x1: number, y1: number, x2: number, y2: number) {
+  const dx = x2 - x1, dy = y2 - y1;
+  const l = dx * dx + dy * dy;
+  const t = l ? Math.max(0, Math.min(1, ((px - x1) * dx + (py - y1) * dy) / l)) : 0;
+  return Math.hypot(px - (x1 + t * dx), py - (y1 + t * dy));
+}
+
+/**
+ * Eraser for the PDF editor (page coordinates, pt). Ink strokes are cut where
+ * the eraser passes; any other object it touches is removed whole. Returns
+ * the same array when nothing changed.
+ */
+export function eraseObjs(objs: PObj[], page: number, x: number, y: number, r: number, newId: () => string): PObj[] {
+  let changed = false;
+  const out: PObj[] = [];
+  for (const o of objs) {
+    if (o.page !== page) {
+      out.push(o);
+      continue;
+    }
+    const R = r + (o.sw ?? 0) / 2;
+    if (o.type === "ink" && o.pts && o.pts.length >= 4) {
+      const p = o.pts;
+      const runs: number[][] = [];
+      let cur: number[] = [];
+      for (let i = 0; i < p.length; i += 2) {
+        const gone = Math.hypot(p[i] - x, p[i + 1] - y) <= R;
+        const cut = !gone && cur.length >= 2 && segDist(x, y, cur[cur.length - 2], cur[cur.length - 1], p[i], p[i + 1]) <= R;
+        if (gone || cut) {
+          if (cur.length >= 4) runs.push(cur);
+          cur = gone ? [] : [p[i], p[i + 1]];
+          continue;
+        }
+        cur.push(p[i], p[i + 1]);
+      }
+      if (cur.length >= 4) runs.push(cur);
+      if (runs.length === 1 && runs[0].length === p.length) {
+        out.push(o);
+        continue;
+      }
+      changed = true;
+      runs.forEach((pts, k) => out.push({ ...o, id: k ? newId() : o.id, pts, x: pts[0], y: pts[1] }));
+      continue;
+    }
+    const hit =
+      o.type === "line" || o.type === "arrow"
+        ? segDist(x, y, o.x, o.y, o.x2 ?? o.x, o.y2 ?? o.y) <= R
+        : x >= o.x - r && x <= o.x + o.w + r && y >= o.y - r && y <= o.y + o.h + r;
+    if (hit) {
+      changed = true;
+      continue;
+    }
+    out.push(o);
+  }
+  return changed ? out : objs;
+}
+
 export function hexRgb(hex: string) {
   const n = parseInt(hex.replace("#", "").padEnd(6, "0").slice(0, 6), 16);
   return [((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255] as const;

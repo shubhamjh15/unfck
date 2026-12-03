@@ -12,6 +12,22 @@ export default {
       await page.waitForTimeout(150);
     }
     check("looks apply without errors", await k.canvasNonBlank());
+    // eraser: cut a pen stroke in two, then undo back to nothing
+    const ann = async () => Number(/Annotations\s*(\d+)/.exec(await page.locator(".st-status").innerText())?.[1] ?? 0);
+    await page.keyboard.press("p");
+    await k.dragOn(".st-overlay", 0.2, 0.5, 0.8, 0.5);
+    check("pen stroke drawn", (await ann()) === 1, String(await ann()));
+    await page.keyboard.press("e");
+    await k.dragOn(".st-overlay", 0.5, 0.38, 0.5, 0.62);
+    check("eraser cuts the stroke into two", (await ann()) === 2, String(await ann()));
+    await k.dragOn(".st-overlay", 0.1, 0.5, 0.9, 0.5, { steps: 30 });
+    check("erasing along the stroke removes it", (await ann()) === 0, String(await ann()));
+    await page.keyboard.press("Control+z");
+    check("undo brings the erased pieces back", (await ann()) === 2, String(await ann()));
+    await page.keyboard.press("Control+z");
+    await page.keyboard.press("Control+z");
+    await page.keyboard.press("Control+z");
+    check("undo all the way removes the stroke", (await ann()) === 0, String(await ann()));
     // draw an arrow
     await page.keyboard.press("a");
     await k.dragOn(".st-overlay", 0.3, 0.3, 0.6, 0.55);

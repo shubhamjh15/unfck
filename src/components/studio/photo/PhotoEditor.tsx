@@ -431,6 +431,7 @@ export default function PhotoEditor({ tool }: { tool: ToolDef }) {
       {ANNO_TOOLS.map((t) => (
         <RailButton key={t.kind} icon={t.icon} label={t.label} kbd={t.key.toUpperCase()} active={mode === t.kind} onClick={() => setMode(t.kind)} />
       ))}
+      <RailButton icon="eraser" label="Eraser" kbd="E" active={mode === "eraser"} onClick={() => setMode("eraser")} />
     </>
   );
 

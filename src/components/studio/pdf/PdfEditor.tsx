@@ -5,11 +5,11 @@ import type { ToolDef } from "@/registry/types";
 import { useHistory } from "../history";
 import { SI, type SIName } from "../icons";
 import { ColorField, EmptyDrop, ExportMenu, IconBtn, RailButton, RailSep, Section, Seg, Slider, Studio, TextField, Toggle, UndoRedo, useKeys, useOpenFiles, useToast } from "../Studio";
-import { FONT_CSS, LINE_H, measureText, oid, readForm, savePdf, type FontId, type ObjType, type PObj } from "./editModel";
+import { FONT_CSS, LINE_H, measureText, oid, readForm, savePdf, type FontId, type ObjType, type PObj, eraseObjs } from "./editModel";
 import { openSource, pdfBlob, renderPage, type Source } from "./pdfdoc";
 import { SignaturePad, type Sig } from "./SignaturePad";
 
-type Tool = "select" | "text" | "sign" | "image" | "date" | ObjType;
+type Tool = "select" | "text" | "sign" | "image" | "date" | "eraser" | ObjType;
 const TOOLS: { id: Tool; icon: SIName; label: string; key: string }[] = [
   { id: "text", icon: "text", label: "Add text", key: "t" },
   { id: "sign", icon: "sign", label: "Signature", key: "s" },
@@ -23,9 +23,12 @@ const TOOLS: { id: Tool; icon: SIName; label: string; key: string }[] = [
   { id: "arrow", icon: "arrow", label: "Arrow", key: "a" },
   { id: "ink", icon: "pen", label: "Draw", key: "p" },
   { id: "highlight", icon: "highlight", label: "Highlight", key: "h" },
-  { id: "whiteout", icon: "eraser", label: "Whiteout (cover)", key: "w" },
-  { id: "redact", icon: "blur", label: "Redact (permanent)", key: "e" },
+  { id: "whiteout", icon: "rect", label: "Whiteout (cover)", key: "w" },
+  { id: "redact", icon: "blur", label: "Redact (permanent)", key: "b" },
+  { id: "eraser", icon: "eraser", label: "Eraser", key: "e" },
 ];
+/** eraser diameter in screen px */
+const ERASER_PX = 22;
 const DRAG: Tool[] = ["rect", "ellipse", "line", "arrow", "ink", "highlight", "whiteout", "redact"];
 const COLORS = ["#111111", "#ffffff", "#1a3fb8", "#0a84ff", "#0b6e4f", "#34c759", "#b3261e", "#ff3b30", "#ff9500", "#ffcc00"];
 const BOXY: ObjType[] = ["rect", "ellipse", "highlight", "whiteout", "redact", "image", "check", "cross", "text"];
@@ -361,7 +364,7 @@ export default function PdfEditor({ tool }: { tool: ToolDef }) {
   });
 
   /* ---------- pointer interaction on a page ---------- */
-  const drag = useRef<null | { mode: "new" | "move" | "resize" | "p1" | "p2"; id: string; page: number; sx: number; sy: number; orig: PObj; corner?: string; pushed: boolean }>(null);
+  const drag = useRef<null | { mode: "new" | "move" | "resize" | "p1" | "p2" | "erase"; id: string; page: number; sx: number; sy: number; orig: PObj; corner?: string; pushed: boolean }>(null);
   const ptOf = (e: React.PointerEvent | PointerEvent, page: number): [number, number] => {
     const el = scrollRef.current!.querySelector<HTMLElement>(`[data-page="${page}"] .pe-page__ov`)!;
     const r = el.getBoundingClientRect();
@@ -382,6 +385,13 @@ export default function PdfEditor({ tool }: { tool: ToolDef }) {
     if (handle && selObj) {
       const c = handle.dataset.handle!;
       drag.current = { mode: c === "p1" ? "p1" : c === "p2" ? "p2" : "resize", corner: c, id: selObj.id, page, sx: x, sy: y, orig: selObj, pushed: false };
+      return;
+    }
+    if (tool_ === "eraser") {
+      setSel(null);
+      setEditing(null);
+      drag.current = { mode: "erase", id: "", page, sx: x, sy: y, orig: objs[0], pushed: false };
+      eraseTo(x, y);
       return;
     }
     if (tool_ === "select") {
@@ -428,10 +438,27 @@ export default function PdfEditor({ tool }: { tool: ToolDef }) {
       drag.current = { mode: "new", id: o.id, page, sx: x, sy: y, orig: o, pushed: true };
     }
   };
+  /** erase along the segment from the last point, so fast strokes leave no gaps */
+  const eraseTo = (x: number, y: number) => {
+    const d = drag.current!;
+    const r = ERASER_PX / 2 / scale;
+    const steps = Math.max(1, Math.ceil(Math.hypot(x - d.sx, y - d.sy) / (r * 0.5)));
+    const cur = h.get();
+    let next = cur;
+    for (let i = 1; i <= steps; i++) next = eraseObjs(next, d.page, d.sx + ((x - d.sx) * i) / steps, d.sy + ((y - d.sy) * i) / steps, r, oid);
+    d.sx = x;
+    d.sy = y;
+    if (next === cur) return;
+    if (!d.pushed) {
+      d.pushed = true;
+      h.set(() => next);
+    } else h.replace(() => next);
+  };
   const onPageMove = (e: React.PointerEvent) => {
     const d = drag.current;
     if (!d) return;
     const [x, y] = ptOf(e, d.page);
+    if (d.mode === "erase") return eraseTo(x, y);
     const o = d.orig;
     const push = !d.pushed;
     d.pushed = true;
@@ -557,6 +584,8 @@ export default function PdfEditor({ tool }: { tool: ToolDef }) {
         <Section title="Tool">
           {tool_ === "select" ? (
             <p className="shint">Pick a tool on the left, then click or drag on a page. Select anything to move, resize or edit it. Double-click text to type.</p>
+          ) : tool_ === "eraser" ? (
+            <p className="shint">Eraser: rub over a drawing to cut it; touch any other object you added to remove it. It never touches the original PDF content. Ctrl+Z brings things back.</p>
           ) : (
             <>
               <p className="shint">{TOOLS.find((t) => t.id === tool_)?.label}: {DRAG.includes(tool_) ? "drag on a page. Shift keeps it square or straight." : "click on a page to place it."}</p>

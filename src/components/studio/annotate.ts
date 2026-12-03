@@ -259,6 +259,49 @@ export function moveAnno(a: Anno, dx: number, dy: number): Anno {
   return { ...a, x1: a.x1 + dx, y1: a.y1 + dy, x2: a.x2 + dx, y2: a.y2 + dy, pts: a.pts?.map((v, i) => v + (i % 2 ? dy : dx)) };
 }
 
+/**
+ * Erase at (x, y) with radius r (image px). Pen strokes are cut: the points
+ * under the eraser go and the stroke splits into the runs that remain. Any
+ * other shape the eraser touches is removed whole. Returns the same array
+ * when nothing changed, so callers can skip no-op history steps.
+ */
+export function eraseAt(annos: Anno[], x: number, y: number, r: number): Anno[] {
+  let changed = false;
+  const out: Anno[] = [];
+  for (const a of annos) {
+    if (a.kind === "pen" && a.pts && a.pts.length >= 4) {
+      const p = a.pts;
+      const R = r + a.w / 2;
+      const runs: number[][] = [];
+      let cur: number[] = [];
+      for (let i = 0; i < p.length; i += 2) {
+        const gone = Math.hypot(p[i] - x, p[i + 1] - y) <= R;
+        const cut = !gone && cur.length >= 2 && segDist(x, y, cur[cur.length - 2], cur[cur.length - 1], p[i], p[i + 1]) <= R;
+        if (gone || cut) {
+          if (cur.length >= 4) runs.push(cur);
+          cur = gone ? [] : [p[i], p[i + 1]];
+          continue;
+        }
+        cur.push(p[i], p[i + 1]);
+      }
+      if (cur.length >= 4) runs.push(cur);
+      if (runs.length === 1 && runs[0].length === p.length) {
+        out.push(a);
+        continue;
+      }
+      changed = true;
+      runs.forEach((pts, k) => out.push({ ...a, id: k ? annoId() : a.id, pts, x1: pts[0], y1: pts[1], x2: pts[pts.length - 2], y2: pts[pts.length - 1] }));
+      continue;
+    }
+    if (hitAnno(a, x, y, r)) {
+      changed = true;
+      continue;
+    }
+    out.push(a);
+  }
+  return changed ? out : annos;
+}
+
 /** Which kinds have two draggable endpoints. */
 export const TWO_POINT: AnnoKind[] = ["arrow", "line", "rect", "ellipse", "highlight", "blur"];
 
