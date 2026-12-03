@@ -25,7 +25,7 @@ export interface ToolResult {
   cases: CaseResult[];
 }
 
-const TIMEOUT = (t: ToolDef) => (t.engine === "media" ? 240_000 : ["pdf", "image", "doc", "archive", "data"].includes(t.engine) ? 60_000 : 30_000);
+const TIMEOUT = (t: ToolDef) => (t.engine === "media" || t.engine === "video" ? 300_000 : ["pdf", "image", "doc", "archive", "data"].includes(t.engine) ? 60_000 : 30_000);
 
 async function withTimeout<T>(p: Promise<T>, ms: number): Promise<T> {
   let h: ReturnType<typeof setTimeout>;
