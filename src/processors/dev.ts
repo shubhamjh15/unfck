@@ -118,13 +118,13 @@ function cronField(f: string, min: number, max: number, names?: string[]): Set<n
       if (k >= 0) return k + min;
     }
     const n = Number(x);
-    if (!Number.isInteger(n) || n < min || n > max + (max === 6 ? 1 : 0)) throw new ToolError(`“${x}” is out of range (${min}–${max}).`);
+    if (!Number.isInteger(n) || n < min || n > max + (max === 6 ? 1 : 0)) throw new ToolError(`\u201c${x}\u201d is out of range (${min}\u2013${max}).`);
     return max === 6 && n === 7 ? 0 : n;
   };
   for (const part of f.split(",")) {
     const [range, stepS] = part.split("/");
     const step = stepS ? Number(stepS) : 1;
-    if (!Number.isInteger(step) || step < 1) throw new ToolError(`Bad step “/${stepS}”.`);
+    if (!Number.isInteger(step) || step < 1) throw new ToolError(`Bad step \u201c/${stepS}\u201d.`);
     let a = min, b = max;
     if (range !== "*" && range !== "?") {
       const [x, y] = range.split("-");
@@ -184,7 +184,7 @@ function tableSearch(rows: string[][], q: string, columns: string[]): ToolOutput
   return { table: { columns, rows: r }, stats: [{ label: "Matches", value: String(r.length) }] };
 }
 
-/* ---------- JSON → TypeScript ---------- */
+/* ---------- JSON \u2192 TypeScript ---------- */
 function jsonToTs(v: unknown, root: string): string {
   const defs: string[] = [];
   const seen = new Map<string, string>();
@@ -213,7 +213,7 @@ function jsonToTs(v: unknown, root: string): string {
   return defs.join("\n\n");
 }
 
-/* ---------- HTML → JSX ---------- */
+/* ---------- HTML \u2192 JSX ---------- */
 function htmlToJsx(html: string) {
   const ATTR: Record<string, string> = { class: "className", for: "htmlFor", tabindex: "tabIndex", readonly: "readOnly", maxlength: "maxLength", colspan: "colSpan", rowspan: "rowSpan", contenteditable: "contentEditable", crossorigin: "crossOrigin", autocomplete: "autoComplete", autofocus: "autoFocus", "accept-charset": "acceptCharset", "http-equiv": "httpEquiv", srcset: "srcSet", enctype: "encType", novalidate: "noValidate", "stroke-width": "strokeWidth", "stroke-linecap": "strokeLinecap", "stroke-linejoin": "strokeLinejoin", "fill-rule": "fillRule", "clip-rule": "clipRule", "clip-path": "clipPath", "stroke-dasharray": "strokeDasharray", "stroke-opacity": "strokeOpacity", "fill-opacity": "fillOpacity", "stop-color": "stopColor", "font-size": "fontSize", "text-anchor": "textAnchor", viewbox: "viewBox", "xlink:href": "xlinkHref" };
   const VOID = /<(area|base|br|col|embed|hr|img|input|link|meta|source|track|wbr)(\b[^>]*?)\s*\/?>/gi;
@@ -252,7 +252,7 @@ export const processors: EngineModule = {
   "json-validator": (i) => {
     const v = parseJSON(T(i));
     const type = Array.isArray(v) ? `array of ${v.length}` : v === null ? "null" : typeof v === "object" ? `object with ${Object.keys(v as object).length} keys` : typeof v;
-    return { stats: [{ label: "Valid JSON", value: "Yes ✓" }, { label: "Top level", value: type }, { label: "Values (leaves)", value: String(jsonPaths(v).length) }] };
+    return { stats: [{ label: "Valid JSON", value: "Yes \u2713" }, { label: "Top level", value: type }, { label: "Values (leaves)", value: String(jsonPaths(v).length) }] };
   },
   "json-minifier": (i) => {
     const s = JSON.stringify(parseJSON(T(i)));
@@ -261,7 +261,7 @@ export const processors: EngineModule = {
   "json-sorter": (i, o) => ({ text: JSON.stringify(sortKeysDeep(parseJSON(T(i))), null, indentOf(o)), lang: "json" }),
   "json-array-sorter": (i, o) => {
     const v = parseJSON(T(i));
-    if (!Array.isArray(v)) throw new ToolError("The top level must be an array, like [ {…}, {…} ].");
+    if (!Array.isArray(v)) throw new ToolError("The top level must be an array, like [ {\u2026}, {\u2026} ].");
     const key = String(o.key ?? "");
     const get = (x: any) => (key ? key.split(".").reduce((a, k) => (a == null ? a : a[k]), x) : x);
     const r = v.slice().sort((a, b) => {
@@ -275,7 +275,7 @@ export const processors: EngineModule = {
   },
   "json-key-extractor": (i) => {
     const p = jsonPaths(parseJSON(T(i)));
-    return { table: { columns: ["Path", "Type", "Value"], rows: p.slice(0, 5000).map((x) => [x.path, x.type, x.value.length > 120 ? x.value.slice(0, 117) + "…" : x.value]) }, text: p.map((x) => x.path).join("\n") };
+    return { table: { columns: ["Path", "Type", "Value"], rows: p.slice(0, 5000).map((x) => [x.path, x.type, x.value.length > 120 ? x.value.slice(0, 117) + "\u2026" : x.value]) }, text: p.map((x) => x.path).join("\n") };
   },
   "json-value-search": (i, o) => {
     const q = String(o.query ?? "").toLowerCase();
@@ -307,7 +307,7 @@ export const processors: EngineModule = {
         const str = s.slice(k + 1, j);
         if (expectKey) {
           const cur = stack[stack.length - 1];
-          if (cur.has(str)) dups.push(`“${str}” on line ${line}`);
+          if (cur.has(str)) dups.push(`\u201c${str}\u201d on line ${line}`);
           cur.add(str);
           expectKey = false;
         }
@@ -337,7 +337,7 @@ export const processors: EngineModule = {
     need(T(i), "Paste YAML to validate.");
     try {
       const docs = yaml.loadAll(T(i));
-      return { stats: [{ label: "Valid YAML", value: "Yes ✓" }, { label: "Documents", value: String(docs.length) }] };
+      return { stats: [{ label: "Valid YAML", value: "Yes \u2713" }, { label: "Documents", value: String(docs.length) }] };
     } catch (e) {
       throw new ToolError(`Invalid YAML: ${(e as Error).message.split("\n")[0]}`);
     }
@@ -391,7 +391,7 @@ export const processors: EngineModule = {
     need(T(i), "Paste XML to validate.");
     const v = XMLValidator.validate(T(i));
     if (v !== true) throw new ToolError(`Invalid XML at line ${v.err.line}, column ${v.err.col}: ${v.err.msg}`);
-    return { stats: [{ label: "Well-formed XML", value: "Yes ✓" }], notes: ["Checks well-formedness (tags, nesting, attributes). It doesn't validate against a DTD or XSD schema."] };
+    return { stats: [{ label: "Well-formed XML", value: "Yes \u2713" }], notes: ["Checks well-formedness (tags, nesting, attributes). It doesn't validate against a DTD or XSD schema."] };
   },
   "html-formatter": async (i, o) => ({ text: await pretty(need(T(i)), "html", o), lang: "html" }),
   "html-minifier": (i) => {
@@ -475,7 +475,7 @@ export const processors: EngineModule = {
     const errors: string[][] = [];
     csso.syntax.parse(s, { positions: true, onParseError: (e: any) => errors.push([String(e.line ?? "?"), String(e.column ?? "?"), e.formattedMessage?.split("\n")[0] ?? e.message]) });
     const braces = (s.match(/{/g) ?? []).length - (s.match(/}/g) ?? []).length;
-    if (braces) errors.push(["—", "—", braces > 0 ? `${braces} unclosed {` : `${-braces} extra }`]);
+    if (braces) errors.push(["\u2014", "\u2014", braces > 0 ? `${braces} unclosed {` : `${-braces} extra }`]);
     return { stats: [{ label: "Syntax errors", value: String(errors.length) }], table: errors.length ? { columns: ["Line", "Column", "Error"], rows: errors } : undefined, notes: ["Checks CSS syntax. It doesn't flag unknown properties or browser support."] };
   },
   "js-formatter": async (i, o) => ({ text: await pretty(need(T(i)), "babel", o), lang: "javascript" }),
@@ -498,7 +498,7 @@ export const processors: EngineModule = {
     const prettier = await import("prettier/standalone");
     try {
       await prettier.format(s, { parser: "babel", plugins: [await import("prettier/plugins/babel"), await import("prettier/plugins/estree")] as any });
-      return { stats: [{ label: "Valid syntax", value: "Yes ✓" }], notes: ["Checks syntax only. The code is parsed, never run."] };
+      return { stats: [{ label: "Valid syntax", value: "Yes \u2713" }], notes: ["Checks syntax only. The code is parsed, never run."] };
     } catch (e) {
       throw new ToolError(`Syntax error: ${String((e as Error).message).split("\n")[0]}`);
     }
@@ -534,7 +534,7 @@ export const processors: EngineModule = {
     if (parts.length === 5) throw new ToolError("This is an encrypted JWE (5 parts). Its payload can't be read without the decryption key.");
     const header = b64urlJson(parts[0], "header");
     const payload = b64urlJson(parts[1], "payload");
-    const stats: { label: string; value: string }[] = [{ label: "Algorithm", value: String(header.alg ?? "—") }];
+    const stats: { label: string; value: string }[] = [{ label: "Algorithm", value: String(header.alg ?? "\u2014") }];
     const now = Date.now() / 1000;
     const when = (t: number) => new Date(t * 1000).toISOString().replace("T", " ").replace(".000Z", " UTC");
     if (typeof payload.iat === "number") stats.push({ label: "Issued at (iat)", value: when(payload.iat) });
@@ -580,7 +580,7 @@ export const processors: EngineModule = {
     let count = 0;
     for (const m of s.matchAll(re)) {
       if (++count > 1000) break;
-      rows.push([count, m.index ?? 0, m[0], m.slice(1).map((g, k) => `$${k + 1}=${g ?? "∅"}`).join("  ") + (m.groups ? "  " + Object.entries(m.groups).map(([k, v]) => `${k}=${v}`).join("  ") : "")]);
+      rows.push([count, m.index ?? 0, m[0], m.slice(1).map((g, k) => `$${k + 1}=${g ?? "\u2205"}`).join("  ") + (m.groups ? "  " + Object.entries(m.groups).map(([k, v]) => `${k}=${v}`).join("  ") : "")]);
     }
     return { stats: [{ label: "Matches", value: String(Math.min(count, 1000)) }], table: { columns: ["#", "Index", "Match", "Groups"], rows }, text: rows.map((r) => r[2]).join("\n") };
   },
@@ -593,7 +593,7 @@ export const processors: EngineModule = {
     } catch {
       throw new ToolError("That isn't a complete URL. Include the scheme, like https://example.com/path.");
     }
-    const rows: string[][] = [["Protocol", u.protocol], ["Username", u.username], ["Password", u.password ? "•••" : ""], ["Hostname", u.hostname], ["Port", u.port || "(default)"], ["Path", decodeURIComponent(u.pathname)], ["Query", u.search], ["Fragment", u.hash], ["Origin", u.origin]].filter((r) => r[1] !== "");
+    const rows: string[][] = [["Protocol", u.protocol], ["Username", u.username], ["Password", u.password ? "\u2022\u2022\u2022" : ""], ["Hostname", u.hostname], ["Port", u.port || "(default)"], ["Path", decodeURIComponent(u.pathname)], ["Query", u.search], ["Fragment", u.hash], ["Origin", u.origin]].filter((r) => r[1] !== "");
     for (const [k, v] of u.searchParams) rows.push([`?${k}`, v]);
     return { table: { columns: ["Part", "Value"], rows } };
   },
@@ -628,7 +628,7 @@ export const processors: EngineModule = {
       throw new ToolError(`The schema itself is invalid: ${(e as Error).message}`);
     }
     const ok = validate(data);
-    return { stats: [{ label: "Valid", value: ok ? "Yes ✓" : "No ✗" }], table: ok ? undefined : { columns: ["Path", "Problem"], rows: (validate.errors ?? []).map((e) => [e.instancePath || "(root)", `${e.message}${e.params && Object.keys(e.params).length ? ` ${JSON.stringify(e.params)}` : ""}`]) }, notes: ["Supports JSON Schema draft-07 (Ajv)."] };
+    return { stats: [{ label: "Valid", value: ok ? "Yes \u2713" : "No \u2717" }], table: ok ? undefined : { columns: ["Path", "Problem"], rows: (validate.errors ?? []).map((e) => [e.instancePath || "(root)", `${e.message}${e.params && Object.keys(e.params).length ? ` ${JSON.stringify(e.params)}` : ""}`]) }, notes: ["Supports JSON Schema draft-07 (Ajv)."] };
   },
   "json-diff": (i) => {
     const a = parseJSON(T(i));
@@ -662,7 +662,7 @@ export const processors: EngineModule = {
     const Diff = await import("diff");
     const a = T(i), b = i.text2 ?? "";
     const mode = String(o.mode || "lines");
-    const parts = mode === "words" ? Diff.diffWords(a, b, { ignoreCase: !!o.ignoreCase }) : mode === "chars" ? Diff.diffChars(a, b) : Diff.diffLines(a, b, { ignoreWhitespace: !!o.ignoreWhitespace } as any);
+    const parts: { added?: boolean; removed?: boolean; value: string; count?: number }[] = (mode === "words" ? Diff.diffWords(a, b, { ignoreCase: !!o.ignoreCase }) : mode === "chars" ? Diff.diffChars(a, b) : Diff.diffLines(a, b, { ignoreWhitespace: !!o.ignoreWhitespace } as any)) ?? [];
     const diff = parts.map((p) => ({ type: p.added ? "add" : p.removed ? "del" : "same", value: p.value }) as const);
     const added = parts.filter((p) => p.added).reduce((n, p) => n + (p.count ?? 1), 0);
     const removed = parts.filter((p) => p.removed).reduce((n, p) => n + (p.count ?? 1), 0);
@@ -700,7 +700,7 @@ export const processors: EngineModule = {
     if (!ua) throw new ToolError("Paste a user-agent string.");
     const { UAParser } = await import("ua-parser-js");
     const r = new UAParser(ua).getResult();
-    const v = (x?: string) => x || "—";
+    const v = (x?: string) => x || "\u2014";
     return { table: { columns: ["Field", "Value"], rows: [["Browser", `${v(r.browser.name)} ${r.browser.version ?? ""}`.trim()], ["Engine", `${v(r.engine.name)} ${r.engine.version ?? ""}`.trim()], ["OS", `${v(r.os.name)} ${r.os.version ?? ""}`.trim()], ["Device", [r.device.vendor, r.device.model, r.device.type].filter(Boolean).join(" ") || "Desktop / unknown"], ["CPU", v(r.cpu.architecture)], ["Raw", ua]] }, notes: T(i).trim() ? [] : ["Showing your own browser's user agent. Paste another to parse it."] };
   },
   "mime-type-lookup": (i) => tableSearch(MIME_TYPES, T(i), ["Extension", "MIME type", "Description"]),
@@ -709,11 +709,11 @@ export const processors: EngineModule = {
   "uuid-validator": (i) => {
     const s = need(T(i), "Paste a UUID.").trim().replace(/^urn:uuid:/i, "").replace(/^\{|\}$/g, "");
     const ok = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(s);
-    if (!ok) return { stats: [{ label: "Valid UUID", value: "No ✗" }], notes: ["Expected 32 hex digits in 8-4-4-4-12 groups."] };
+    if (!ok) return { stats: [{ label: "Valid UUID", value: "No \u2717" }], notes: ["Expected 32 hex digits in 8-4-4-4-12 groups."] };
     const ver = parseInt(s[14], 16);
     const variant = parseInt(s[19], 16);
     const vname = s === "00000000-0000-0000-0000-000000000000" ? "Nil UUID" : s.toLowerCase() === "ffffffff-ffff-ffff-ffff-ffffffffffff" ? "Max UUID" : `Version ${ver}`;
-    const stats = [{ label: "Valid UUID", value: "Yes ✓" }, { label: "Version", value: vname }, { label: "Variant", value: variant >= 8 && variant <= 11 ? "RFC 9562 (10xx)" : variant < 8 ? "NCS (legacy)" : "Microsoft / reserved" }];
+    const stats = [{ label: "Valid UUID", value: "Yes \u2713" }, { label: "Version", value: vname }, { label: "Variant", value: variant >= 8 && variant <= 11 ? "RFC 9562 (10xx)" : variant < 8 ? "NCS (legacy)" : "Microsoft / reserved" }];
     if (ver === 7) {
       const ms = parseInt(s.replace(/-/g, "").slice(0, 12), 16);
       stats.push({ label: "Embedded time", value: new Date(ms).toISOString() });

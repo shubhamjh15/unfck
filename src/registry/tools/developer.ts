@@ -10,7 +10,7 @@ const lazyLive = { live: false };
 
 export const developerTools: ToolDef[] = [
   d("json-formatter", "JSON Formatter", "Pretty-print, validate and sort JSON with clear error positions.", {
-    options: [indent, opt.check("sortKeys", "Sort keys A–Z")],
+    options: [indent, opt.check("sortKeys", "Sort keys A\u2013Z")],
     keywords: ["json beautifier", "pretty print json", "format json", "json viewer"], aliases: ["json beautifier", "json pretty print", "json prettify", "api request body formatter"],
     isFeatured: true, outputExt: "json", textAccept: ".json,application/json", outputLang: "json",
     about: "Parses with the browser's native JSON parser (the same one your app uses), then prints with your indentation. If parsing fails you get the exact line and column, so you can find the missing comma instead of guessing.",
