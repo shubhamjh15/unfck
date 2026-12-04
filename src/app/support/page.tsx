@@ -33,6 +33,12 @@ export default function Support() {
       </p>
       <p>Good fits are products people genuinely use for work: design, writing, developer and productivity tools. We don&apos;t accept gambling, crypto schemes, or anything that would feel like a trap.</p>
       <p>
+        <strong>Sponsorships are handled personally.</strong> The fastest way is to message me on LinkedIn; email works too. Tell me who you are, what you'd like the slot to say, and which tier (premium poster or standard ticket) you want.
+      </p>
+      <p style={{ display: "flex", gap: "16px", flexWrap: "wrap" }}>
+        <Ink href={SITE.sponsorLinkedIn} external>
+          DM me on LinkedIn
+        </Ink>
         <Ink href={`mailto:${SITE.sponsorEmail}?subject=${encodeURIComponent("Sponsoring UNFCK")}`} variant="ghost">
           Email {SITE.sponsorEmail}
         </Ink>

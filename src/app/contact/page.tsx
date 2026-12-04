@@ -20,9 +20,9 @@ export default function Contact() {
           <b>Suggest a tool</b>
           <span>Paying for something basic? Tell us and we&apos;ll try to build it free.</span>
         </a>
-        <a className="info__card" href={`mailto:${SITE.sponsorEmail}`}>
+        <a className="info__card" href={SITE.sponsorLinkedIn} target="_blank" rel="noopener">
           <b>Sponsorship</b>
-          <span>Reach people getting real work done, with one quiet, clearly labelled slot.</span>
+          <span>Reach people getting real work done. Message me on LinkedIn (or email) and I reply personally.</span>
         </a>
         {SITE.repoUrl && (
           <a className="info__card" href={`${SITE.repoUrl}/issues`}>

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { CoffeeCup } from "@/components/brand/CoffeeCup";
 import { Ink } from "@/components/brand/Ink";
 import { SITE, supportExternal, supportHref } from "@/config/site";
+const DM = { href: SITE.sponsorLinkedIn, target: "_blank", rel: "noopener" } as const;
 import { SPONSOR_SLOTS, STANDARD_SLOTS } from "@/config/sponsors";
 
 /**
@@ -30,11 +31,11 @@ function Flyer({ k, total }: { k: number; total: number }) {
       </a>
     );
   return (
-    <Link className="flyer flyer--open paper" href="/support#sponsor" style={{ ["--tilt" as string]: `${tilt}deg` }}>
+    <a className="flyer flyer--open paper" {...DM} aria-label="Sponsor UNFCK: message the founder on LinkedIn" style={{ ["--tilt" as string]: `${tilt}deg` }}>
       <span className="tape flyer__tape" aria-hidden="true" />
       <span className="flyer__kicker">Sponsor wanted</span>
       <b className="flyer__h">This spot keeps {total} tools free.</b>
-      <span className="flyer__mark marker">your brand here</span>
+      <span className="flyer__mark marker">DM me to claim it →</span>
       <span className="flyer__tabs" aria-hidden="true">
         {Array.from({ length: TABS }, (_, i) => (
           <i key={i} data-gone={i === (k * 2 + 1) % TABS}>
@@ -42,7 +43,7 @@ function Flyer({ k, total }: { k: number; total: number }) {
           </i>
         ))}
       </span>
-    </Link>
+    </a>
   );
 }
 
@@ -65,7 +66,7 @@ function Ticket({ k }: { k: number }) {
         ) : (
           <>
             <b className="tkt__name">Your logo here</b>
-            <span className="tkt__line">One line, one link. Seen by people getting work done.</span>
+            <span className="tkt__line">One line, one link. DM me on LinkedIn to claim it.</span>
           </>
         )}
         <span className="tkt__tag">{s ? "Sponsor" : "Standard · open"}</span>
@@ -77,9 +78,9 @@ function Ticket({ k }: { k: number }) {
       {inner}
     </a>
   ) : (
-    <Link className="tkt tkt--open" href="/support#sponsor">
+    <a className="tkt tkt--open" {...DM} aria-label="Sponsor UNFCK: message the founder on LinkedIn">
       {inner}
-    </Link>
+    </a>
   );
 }
 
@@ -106,6 +107,9 @@ export function Sponsors({ total }: { total: number }) {
           <Flyer key={k} k={k} total={total} />
         ))}
       </div>
+      <p className="wall__cta">
+        Want a slot? <a {...DM}>Message me on LinkedIn</a> or email <a href={`mailto:${SITE.sponsorEmail}`}>{SITE.sponsorEmail}</a>. I reply personally, usually within a day.
+      </p>
       <div className="wall__row" aria-label="Standard sponsor slots">
         {STANDARD_SLOTS.map((_, k) => (
           <Ticket key={k} k={k} />
