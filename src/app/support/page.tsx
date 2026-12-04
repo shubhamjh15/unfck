@@ -4,7 +4,7 @@ import { CoffeeCup } from "@/components/brand/CoffeeCup";
 import { Ink } from "@/components/brand/Ink";
 import { InfoPage } from "@/components/shell/InfoPage";
 import { SITE, supportExternal, supportHref } from "@/config/site";
-import { SPONSOR_SLOTS } from "@/config/sponsors";
+import { SPONSOR_SLOTS, STANDARD_SLOTS } from "@/config/sponsors";
 
 export const metadata: Metadata = pageMeta({ title: "Support UNFCK: keep 759 free tools free", description: "Keep UNFCK free for everyone: buy a coffee, or sponsor one quiet, clearly labelled slot that never tracks visitors.", path: "/support" });
 
@@ -29,7 +29,7 @@ export default function Support() {
       </div>
       <h2 id="sponsor">Sponsor a slot</h2>
       <p>
-        The dashboard has {SPONSOR_SLOTS.length} sponsor slots{open ? ` (${open} open)` : ""}. They&apos;re small, labelled &ldquo;Sponsor&rdquo;, never placed between someone and their tool, and they&apos;re plain links: sponsors receive no data about visitors, and we don&apos;t track clicks.
+        The dashboard has {SPONSOR_SLOTS.length} premium poster slots in the first screen{open ? ` (${open} open)` : ""} and {STANDARD_SLOTS.length} standard ticket slots below them. They&apos;re small, labelled &ldquo;Sponsor&rdquo;, never placed between someone and their tool, and they&apos;re plain links: sponsors receive no data about visitors, and we don&apos;t track clicks.
       </p>
       <p>Good fits are products people genuinely use for work: design, writing, developer and productivity tools. We don&apos;t accept gambling, crypto schemes, or anything that would feel like a trap.</p>
       <p>

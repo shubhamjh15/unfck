@@ -1169,3 +1169,84 @@ kbd {
 .tip .tip__p {
   color: #3d3230;
 }
+
+/* ---------- standard sponsor slots: perforated tickets ---------- */
+.wall__row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.tkt {
+  position: relative;
+  display: grid;
+  grid-template-columns: 74px minmax(0, 1fr);
+  min-height: 112px;
+  color: #140d0e;
+  text-decoration: none;
+  background-color: #efe6d8;
+  background-image: var(--paper-grain);
+  background-blend-mode: multiply;
+  border-radius: 8px;
+  /* punched notches at the perforation */
+  -webkit-mask: radial-gradient(circle 9px at 74px 0, #0000 98%, #000) top / 100% 51% no-repeat, radial-gradient(circle 9px at 74px 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
+  mask: radial-gradient(circle 9px at 74px 0, #0000 98%, #000) top / 100% 51% no-repeat, radial-gradient(circle 9px at 74px 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
+  transition: transform 0.3s var(--ease-stamp), background-color 0.2s;
+}
+.tkt:hover {
+  transform: translateY(-3px) rotate(-0.4deg);
+  background-color: #fff6ea;
+}
+.tkt:focus-visible {
+  outline: 2px dashed var(--bone);
+  outline-offset: 4px;
+}
+.tkt__stub {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  border-right: 2px dashed #b9ab95;
+  color: #b00d19;
+}
+.tkt__stub b {
+  font: 600 30px/1 var(--f-display);
+  letter-spacing: -0.02em;
+}
+.tkt__stub i {
+  font: 500 10px var(--f-mono);
+  font-style: normal;
+  letter-spacing: 0.18em;
+  color: #6b5e55;
+}
+.tkt__body {
+  display: grid;
+  align-content: center;
+  gap: 4px;
+  padding: 14px 18px;
+}
+.tkt__name {
+  font: 600 18px/1.1 var(--f-display);
+  letter-spacing: -0.015em;
+}
+.tkt__line {
+  font-size: 13px;
+  line-height: 1.4;
+  color: #4a3f3a;
+}
+.tkt__tag {
+  justify-self: start;
+  margin-top: 2px;
+  font: 500 10px var(--f-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #b00d19;
+}
+@media (max-width: 1100px) {
+  .wall__row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 640px) {
+  .wall__row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

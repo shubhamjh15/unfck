@@ -102,11 +102,13 @@ export function Hero({ total }: { total: number }) {
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const coarse = matchMedia("(pointer: coarse)").matches;
     let W = 0, H = 0, raf = 0, visible = true;
+    let alive = true; // fonts/timers can resolve after unmount (client navigation away)
     const mask = document.createElement("canvas");
     const mg = mask.getContext("2d", { willReadFrequently: true })!;
 
     const layout = () => {
-      const r = wrap.current!.getBoundingClientRect();
+      if (!alive || !wrap.current) return;
+      const r = wrap.current.getBoundingClientRect();
       W = r.width;
       H = r.height;
       const dpr = Math.min(2, devicePixelRatio || 1);
@@ -238,6 +240,7 @@ export function Hero({ total }: { total: number }) {
     wakeRef.current = wake;
 
     (document.fonts?.ready ?? Promise.resolve()).then(() => {
+      if (!alive) return;
       const h = document.querySelector(".h-l1");
       if (h) fontRef.current = getComputedStyle(h).fontFamily;
       layout();
@@ -267,6 +270,7 @@ export function Hero({ total }: { total: number }) {
     addEventListener("pointermove", onMove, { passive: true });
     document.documentElement.addEventListener("pointerleave", onLeave);
     return () => {
+      alive = false;
       cancelAnimationFrame(raf);
       ro.disconnect();
       io.disconnect();

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { CoffeeCup } from "@/components/brand/CoffeeCup";
 import { Ink } from "@/components/brand/Ink";
 import { SITE, supportExternal, supportHref } from "@/config/site";
-import { SPONSOR_SLOTS } from "@/config/sponsors";
+import { SPONSOR_SLOTS, STANDARD_SLOTS } from "@/config/sponsors";
 
 /**
  * The sponsor wall at the top of the dashboard: a tip-jar coffee card and a
@@ -46,6 +46,43 @@ function Flyer({ k, total }: { k: number; total: number }) {
   );
 }
 
+/** Standard slot: a perforated admission ticket. */
+function Ticket({ k }: { k: number }) {
+  const s = STANDARD_SLOTS[k];
+  const no = String(k + 4).padStart(2, "0");
+  const inner = (
+    <>
+      <span className="tkt__stub" aria-hidden="true">
+        <b>{no}</b>
+        <i>SLOT</i>
+      </span>
+      <span className="tkt__body">
+        {s ? (
+          <>
+            <b className="tkt__name">{s.name}</b>
+            <span className="tkt__line">{s.tagline}</span>
+          </>
+        ) : (
+          <>
+            <b className="tkt__name">Your logo here</b>
+            <span className="tkt__line">One line, one link. Seen by people getting work done.</span>
+          </>
+        )}
+        <span className="tkt__tag">{s ? "Sponsor" : "Standard · open"}</span>
+      </span>
+    </>
+  );
+  return s ? (
+    <a className="tkt" href={s.url} target="_blank" rel="sponsored noopener">
+      {inner}
+    </a>
+  ) : (
+    <Link className="tkt tkt--open" href="/support#sponsor">
+      {inner}
+    </Link>
+  );
+}
+
 export function Sponsors({ total }: { total: number }) {
   return (
     <section className="wall" aria-labelledby="sp">
@@ -67,6 +104,11 @@ export function Sponsors({ total }: { total: number }) {
         </div>
         {SPONSOR_SLOTS.map((_, k) => (
           <Flyer key={k} k={k} total={total} />
+        ))}
+      </div>
+      <div className="wall__row" aria-label="Standard sponsor slots">
+        {STANDARD_SLOTS.map((_, k) => (
+          <Ticket key={k} k={k} />
         ))}
       </div>
     </section>

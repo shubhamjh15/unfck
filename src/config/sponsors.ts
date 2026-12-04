@@ -11,7 +11,10 @@ export interface Sponsor {
   logo?: string;
 }
 
+/** Premium: the big poster slots in the first fold of the dashboard. */
 export const SPONSOR_SLOTS: (Sponsor | null)[] = [null, null, null];
+/** Standard: the row of ticket slots under the premium wall. */
+export const STANDARD_SLOTS: (Sponsor | null)[] = [null, null, null, null, null, null];
 
 /** Featured tools on the dashboard (PRD 2.3: curated, never fake usage numbers). */
 export const MOST_NEEDED = [

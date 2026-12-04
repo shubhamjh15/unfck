@@ -1,0 +1,20 @@
+{
+  // UNFCK is a fully static site: the Next.js export in out/ is served as
+  // Workers static assets (no server code). `npm run build` then
+  // `npx wrangler deploy` publishes it.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "unfck",
+  "compatibility_date": "2026-12-01",
+  // served on the real domains only (Cloudflare creates the DNS records + SSL)
+  "workers_dev": false,
+  "routes": [
+    { "pattern": "unfck.site", "custom_domain": true },
+    { "pattern": "www.unfck.site", "custom_domain": true }
+  ],
+  "assets": {
+    "directory": "./out",
+    // /tools/merge-pdf -> tools/merge-pdf.html, /about -> about.html
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}
