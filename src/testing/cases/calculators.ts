@@ -14,7 +14,7 @@ export const suite: Suite = {
   "percentage-difference-calculator": [V({ a: 40, b: 50 }, "Percentage difference", "22.2222%"), E({ a: 0, b: 0 })],
   "discount-calculator": [V({ price: 80, discount: 25, extra: "" }, "Final price", "60.00"), V({ price: 100, discount: 20, extra: 10 }, "Effective discount", "28%")],
   "sales-tax-calculator": [V({ mode: "add", amount: 100, rate: 8.25 }, "Total with tax", "108.25"), V({ mode: "remove", amount: 108.25, rate: 8.25 }, "Price before tax", "100.00")],
-  "gst-calculator": [V({ mode: "add", amount: 1000, rate: "18", split: true, currency: "\u20b9" }, "Price including GST", "\u20b91,180.00"), V({ mode: "add", amount: 1000, rate: "18", split: true, currency: "" }, "CGST (9%)", "90.00")],
+  "gst-calculator": [V({ mode: "add", amount: 1000, rate: "18", split: true, currency: "\u20b9" }, "Price including GST", "\u20b91,180.00"), V({ mode: "add", amount: 2500000, rate: "18", split: false, currency: "\u20b9" }, "Price including GST", "\u20b929,50,000.00"), V({ mode: "add", amount: 1000, rate: "18", split: true, currency: "" }, "CGST (9%)", "90.00")],
   "reverse-gst-calculator": [V({ amount: 1180, rate: "18", currency: "" }, "Price excluding GST", "1,000.00")],
   "vat-calculator": [V({ mode: "remove", amount: 120, rate: 20, currency: "" }, "Net (excl. VAT)", "100.00")],
   "tip-calculator": [V({ bill: 64, tip: 15, people: 2 }, "Per person", "36.80")],

@@ -16,7 +16,8 @@ export const f = (n: number, d = 2) => {
   const r = Number(n.toFixed(d));
   return r.toLocaleString("en-US", { minimumFractionDigits: 0, maximumFractionDigits: d });
 };
-const money = (n: number, sym = "") => `${n < 0 ? "\u2212" : ""}${sym}${Math.abs(n).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+/** Rupee amounts use Indian lakh/crore grouping (25,00,000.00); everything else uses 2,500,000.00. */
+const money = (n: number, sym = "") => `${n < 0 ? "\u2212" : ""}${sym}${Math.abs(n).toLocaleString(sym === "\u20b9" ? "en-IN" : "en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 const pct = (n: number, d = 2) => `${f(n, d)}%`;
 const S = (label: string, value: string) => ({ label, value });
 const out = (stats: { label: string; value: string }[], notes: string[] = [], extra: Partial<ToolOutput> = {}): ToolOutput => ({ stats, notes, ...extra });
