@@ -7,7 +7,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { breadcrumb, collectionPage, graph } from "@/config/schema";
 import { AppShell } from "@/components/shell/AppShell";
 import { MyTools } from "@/components/shell/MyTools";
-import { SponsorStage, SponsorTickets } from "@/components/shell/Sponsors";
+import { SponsorStage } from "@/components/shell/Sponsors";
 import { UniversalDrop } from "@/components/shell/UniversalDrop";
 import { MOST_NEEDED } from "@/config/sponsors";
 import { ACTIVE_CATEGORIES, TOOLS, TOOL_MAP, toolsByCategory } from "@/registry";
@@ -151,7 +151,6 @@ export default function ToolsPage() {
           </ul>
         </section>
 
-        <SponsorTickets />
         </DashboardSearch>
       </main>
     </AppShell>

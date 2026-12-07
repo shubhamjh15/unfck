@@ -1759,3 +1759,25 @@ kbd {
     grid-column: 2;
   }
 }
+
+/* standard slots inside the stage */
+.stage__std {
+  display: grid;
+  gap: 10px;
+  padding-top: 4px;
+}
+.stage__label {
+  margin: 0;
+  font: 500 11px var(--f-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--bone-3);
+}
+.stage__label a {
+  color: var(--bone-2);
+  text-transform: none;
+  letter-spacing: 0;
+}
+.stage__label a:hover {
+  color: #ff3b47;
+}

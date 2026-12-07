@@ -183,6 +183,16 @@ export function SponsorStage({ total }: { total: number }) {
           <span className="poster__cta">{SITE.supportLabel} →</span>
         </a>
       </div>
+      <div className="stage__std">
+        <p className="stage__label">
+          Standard slots · <a {...DM}>Message me on LinkedIn</a> or <a href={`mailto:${SITE.sponsorEmail}`}>{SITE.sponsorEmail}</a>
+        </p>
+        <div className="wall__row" aria-label="Standard sponsor slots">
+          {STANDARD_SLOTS.map((_, k) => (
+            <Ticket key={k} k={k} />
+          ))}
+        </div>
+      </div>
       <p className="stage__fine">Sponsors are plain links. They never see your files and never appear inside a tool.</p>
     </section>
   );
