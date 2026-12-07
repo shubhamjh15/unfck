@@ -1,5 +1,6 @@
 import { AUDIO_GUIDES } from "./audio";
 import { DEV_GUIDES } from "./dev";
+import { EVERYDAY_GUIDES } from "./everyday";
 import { IMAGE_GUIDES } from "./image";
 import { MATH_GUIDES } from "./math";
 import { MEDIA_GUIDES } from "./media";
@@ -9,5 +10,17 @@ import type { Guide } from "./types";
 
 export type { Block, Guide } from "./types";
 
-/** Hand-written guides by tool id. Tools without one fall back to generated copy. */
-export const GUIDES: Record<string, Guide> = { ...MATH_GUIDES, ...TEXT_GUIDES, ...AUDIO_GUIDES, ...PDF_GUIDES, ...IMAGE_GUIDES, ...MEDIA_GUIDES, ...DEV_GUIDES };
+/** Stamp every guide in a file with the date that file was last revised. */
+const dated = (g: Record<string, Guide>, updated: string) => Object.fromEntries(Object.entries(g).map(([k, v]) => [k, { updated, ...v }]));
+
+/** Hand-written guides by tool id. Tools without one fall back to generated copy. Update a file's date when you revise it. */
+export const GUIDES: Record<string, Guide> = {
+  ...dated(MATH_GUIDES, "2026-12-08"),
+  ...dated(TEXT_GUIDES, "2026-12-08"),
+  ...dated(AUDIO_GUIDES, "2026-12-07"),
+  ...dated(PDF_GUIDES, "2026-12-08"),
+  ...dated(IMAGE_GUIDES, "2026-12-08"),
+  ...dated(MEDIA_GUIDES, "2026-12-08"),
+  ...dated(DEV_GUIDES, "2026-12-08"),
+  ...dated(EVERYDAY_GUIDES, "2026-12-08"),
+};

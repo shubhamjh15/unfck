@@ -7,6 +7,19 @@ import { SITE } from "./site";
  */
 export const ORG_ID = `${SITE.url}/#org`;
 export const WEBSITE_ID = `${SITE.url}/#website`;
+export const FOUNDER_ID = `${SITE.url}/about#founder`;
+
+/** The founder as a schema.org Person; referenced as author of hand-written guides. */
+export const founderPerson = () => ({
+  "@type": "Person",
+  "@id": FOUNDER_ID,
+  name: SITE.founder.name,
+  jobTitle: "Founder",
+  description: SITE.founder.role,
+  url: `${SITE.url}/about#founder`,
+  worksFor: { "@id": ORG_ID },
+  sameAs: SITE.founder.profiles,
+});
 const abs = (path: string) => (path.startsWith("http") ? path : `${SITE.url}${path === "/" ? "" : path}`);
 
 export function breadcrumb(items: [name: string, path: string][]) {

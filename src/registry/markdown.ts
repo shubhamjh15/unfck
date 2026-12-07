@@ -31,6 +31,7 @@ export function toolMarkdown(t: ToolDef): string {
     `- Category: [${cat.name}](${SITE.url}/categories/${cat.id})`,
     `- Price: free (no paid tier, no account, no watermark)`,
     "",
+    ...(GUIDES[t.id] ? [`Written by ${SITE.founder.name}, founder of ${SITE.name}${GUIDES[t.id].updated ? `. Updated ${GUIDES[t.id].updated}` : ""}.`, ""] : []),
     "## About this tool",
     "",
     ...c.about.flatMap((p) => [L(p), ""]),

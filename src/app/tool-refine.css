@@ -512,3 +512,21 @@
   width: 100%;
   accent-color: var(--acc, var(--bone));
 }
+
+/* guide byline: author + revision date, quiet metadata under "About this tool" */
+.tool__content .byline {
+  margin: -6px 0 14px;
+  font-size: 0.82rem;
+  color: var(--bone-3);
+  letter-spacing: 0.01em;
+}
+.tool__content .byline a {
+  color: var(--bone-2);
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 3px;
+}
+.tool__content .byline a:hover {
+  color: var(--bone);
+  text-decoration-color: currentColor;
+}

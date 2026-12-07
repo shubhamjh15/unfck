@@ -11,7 +11,7 @@ import { mentionedTools, plainText } from "@/registry/linker";
 import { AppShell } from "@/components/shell/AppShell";
 import { ToolHeader } from "@/components/shell/ToolHeader";
 import ToolRunner from "@/components/tool/ToolRunner";
-import { ORG_ID, WEBSITE_ID } from "@/config/schema";
+import { ORG_ID, WEBSITE_ID, founderPerson } from "@/config/schema";
 import { SITE } from "@/config/site";
 import { CATEGORY_MAP, TOOLS, TOOL_MAP, relatedTools } from "@/registry";
 import { toolContent } from "@/registry/content";
@@ -74,6 +74,7 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
       ...(c.uses.length ? { featureList: c.uses } : {}),
       publisher: { "@id": ORG_ID },
       isPartOf: { "@id": WEBSITE_ID },
+      ...(guide ? { author: founderPerson(), ...(guide.updated ? { dateModified: guide.updated } : {}) } : {}),
     },
     {
       "@context": "https://schema.org",
@@ -141,6 +142,21 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
           <div className="tool__content">
             <section aria-labelledby="about">
               <h2 id="about">About this tool</h2>
+              {guide && (
+                <p className="byline">
+                  By{" "}
+                  <Link href="/about#founder" rel="author">
+                    {SITE.founder.name}
+                  </Link>
+                  , founder of {SITE.name}
+                  {guide.updated && (
+                    <>
+                      {" "}
+                      · Updated <time dateTime={guide.updated}>{new Date(`${guide.updated}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}</time>
+                    </>
+                  )}
+                </p>
+              )}
               {c.about.map((p, k) => (
                 <p key={k}>{lk(p)}</p>
               ))}

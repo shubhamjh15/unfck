@@ -11,7 +11,7 @@ import { Index, type IndexRow } from "@/components/home/Index";
 import { Receipt } from "@/components/home/Receipt";
 import { Studios } from "@/components/home/Studios";
 import { JsonLd } from "@/components/JsonLd";
-import { ORG_ID, WEBSITE_ID } from "@/config/schema";
+import { ORG_ID, WEBSITE_ID , FOUNDER_ID, founderPerson } from "@/config/schema";
 import { SITE, supportExternal, supportHref } from "@/config/site";
 import { ACTIVE_CATEGORIES, TOOLS, toolsByCategory } from "@/registry";
 import "./app.css";
@@ -42,8 +42,10 @@ export default function Home() {
         url: SITE.url,
         logo: { "@type": "ImageObject", url: `${SITE.url}/icon-512.png`, width: 512, height: 512 },
         email: SITE.email,
+        founder: { "@id": FOUNDER_ID },
         ...(SITE.repoUrl ? { sameAs: [SITE.repoUrl] } : {}),
       },
+      founderPerson(),
       {
         "@type": "WebSite",
         "@id": WEBSITE_ID,

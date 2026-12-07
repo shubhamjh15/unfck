@@ -17,6 +17,8 @@ export interface Guide {
   steps?: string[];
   /** explainer sections, rendered after the example */
   sections: { h: string; body: Block[] }[];
+  /** ISO date the guide was last revised (set per file in index.ts) */
+  updated?: string;
   /** the questions people actually search, answered directly */
   faq: { q: string; a: string }[];
 }

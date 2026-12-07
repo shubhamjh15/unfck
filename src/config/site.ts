@@ -21,6 +21,12 @@ export const SITE = {
   sponsorLinkedIn: "https://www.linkedin.com/in/shubham175/",
   /** Public source code, shown on /about. Leave empty to hide. */
   repoUrl: "https://github.com/shubhamjh15/unfck",
+  /** The person behind UNFCK: credited on guides and in structured data (E-E-A-T). */
+  founder: {
+    name: "Shubham",
+    role: "Founder of UNFCK",
+    profiles: ["https://www.linkedin.com/in/shubham175/", "https://github.com/shubhamjh15"],
+  },
 };
 
 export const supportHref = () => SITE.supportUrl || "/support";

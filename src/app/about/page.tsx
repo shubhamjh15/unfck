@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { pageMeta } from "@/config/seo";
 import Link from "next/link";
 import { InfoPage } from "@/components/shell/InfoPage";
+import { JsonLd } from "@/components/JsonLd";
+import { founderPerson } from "@/config/schema";
 import { SITE } from "@/config/site";
 import { ACTIVE_CATEGORIES, TOOLS } from "@/registry";
 
@@ -12,6 +14,7 @@ export default function About() {
   const studios = TOOLS.filter((t) => t.layout === "studio").length;
   return (
     <InfoPage schema={{ type: "AboutPage", name: "About UNFCK", path: "/about", description: DESC }} crumb="About" title="The internet, unfcked." lede="Basic tools shouldn't need an account, a subscription or your files on someone else's server. UNFCK is the toolbox we wanted.">
+      <JsonLd data={{ "@context": "https://schema.org", ...founderPerson() }} />
       <h2>What it is</h2>
       <p>
         {TOOLS.length} free tools across {ACTIVE_CATEGORIES.length} categories, including {studios} full editors (studios) for screenshots, photos, PDFs, audio, code images, memes, invoices and whiteboards. Every one runs in your browser tab.
@@ -26,6 +29,21 @@ export default function About() {
       <h2>How it stays free</h2>
       <p>
         Static pages are cheap to host because your device does the work. What&apos;s left is covered by people who chip in and a few clearly labelled sponsors, who never see anything about you. <Link href="/support">Here&apos;s how to help.</Link>
+      </p>
+      <h2 id="founder">Who makes it</h2>
+      <p>
+        UNFCK is built and run by {SITE.founder.name}, its founder. {SITE.founder.name} writes the guides on the tool pages and checks every claim in them against the tool&apos;s own code and tests before they go live: if a guide says a tool does something, the tool does it.
+      </p>
+      <p>
+        Spotted a mistake, or want a tool that isn&apos;t here? <Link href="/contact">Get in touch</Link>, or find {SITE.founder.name} on{" "}
+        <a href={SITE.founder.profiles[0]} rel="me">
+          LinkedIn
+        </a>{" "}
+        and{" "}
+        <a href={SITE.founder.profiles[1]} rel="me">
+          GitHub
+        </a>
+        .
       </p>
       {SITE.repoUrl && (
         <>
