@@ -34,6 +34,74 @@ export interface StudioProps {
 const CAT_LABEL: Record<string, string> = { image: "Images", pdf: "PDF", audio: "Audio", video: "Video", developer: "Developer", productivity: "Productivity", document: "Documents", color: "Colour", device: "Device", generators: "Generators" };
 
 /** opens the global Ctrl+K palette (it lives in the app shell) */
+/** every studio, for the switcher in the top bar */
+const STUDIOS: [string, string, SIName][] = [
+  ["screenshot-studio", "Screenshot Studio", "image"],
+  ["photo-editor", "Photo Editor", "sliders"],
+  ["pdf-editor", "PDF Editor", "sign"],
+  ["pdf-organizer", "PDF Organizer", "page"],
+  ["meme-generator", "Meme Generator", "sticker"],
+  ["code-to-image", "Code to Image", "text"],
+  ["invoice-generator", "Invoice Generator", "ruler"],
+  ["audio-editor", "Audio Editor", "wand"],
+  ["online-whiteboard", "Whiteboard", "pen"],
+];
+
+/** slides the app sidebar (every category and tool) in over the studio */
+const openDrawer = () => dispatchEvent(new CustomEvent("unfck:drawer"));
+
+function StudioSwitcher({ tool }: { tool: ToolDef }) {
+  const [open, setOpen] = useState(false);
+  const box = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const off = (e: Event) => {
+      if (e instanceof KeyboardEvent ? e.key === "Escape" : !box.current?.contains(e.target as Node)) setOpen(false);
+    };
+    addEventListener("pointerdown", off);
+    addEventListener("keydown", off);
+    return () => {
+      removeEventListener("pointerdown", off);
+      removeEventListener("keydown", off);
+    };
+  }, [open]);
+  const others = STUDIOS.some(([id]) => id === tool.id);
+  return (
+    <div className="st-switch" ref={box}>
+      <button type="button" className="st-switch__btn" aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
+        <span className="st-top__name">{tool.name}</span>
+        <SI.down size={14} />
+      </button>
+      {open && (
+        <div className="st-switch__menu" role="menu" aria-label="Switch studio">
+          <p className="st-switch__label">{others ? "Switch studio" : "Studios"}</p>
+          {STUDIOS.map(([id, name, icon]) => {
+            const Icon = SI[icon];
+            return (
+              <Link key={id} href={`/tools/${id}`} role="menuitem" aria-current={id === tool.id ? "page" : undefined} onClick={() => setOpen(false)}>
+                <Icon size={16} />
+                <span>{name}</span>
+                {id === tool.id && <SI.check size={14} />}
+              </Link>
+            );
+          })}
+          <div className="st-switch__foot">
+            <button type="button" role="menuitem" onClick={() => { setOpen(false); openDrawer(); }}>
+              <SI.grid size={16} />
+              <span>Browse all tools</span>
+            </button>
+            <button type="button" role="menuitem" onClick={() => { setOpen(false); openSearch(); }}>
+              <SI.search size={16} />
+              <span>Search tools</span>
+              <kbd>Ctrl K</kbd>
+            </button>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
 const openSearch = () => dispatchEvent(new KeyboardEvent("keydown", { key: "k", ctrlKey: true, bubbles: true }));
 
 export function Studio({ tool, rail, inspector, children, status, center, actions, ready = true, wide = false }: StudioProps) {
@@ -48,20 +116,21 @@ export function Studio({ tool, rail, inspector, children, status, center, action
     <div className="st" data-ready={ready} data-panel={panel} data-wide={wide} data-rail={hasRail}>
       <header className="st-top">
         <div className="st-top__title">
-          <Link href="/tools" className="st-home" aria-label="All tools" data-tip="All tools">
+          <button type="button" className="st-home st-home--tools" onClick={openDrawer} aria-label="Open the tools menu" data-tip="All tools">
             <span className="st-home__mark" aria-hidden="true">
               <i />
               <i />
               <i />
               <i />
             </span>
-          </Link>
+            <span className="st-home__label">Tools</span>
+          </button>
           <nav className="st-crumb" aria-label="Breadcrumb">
             <Link href={`/categories/${tool.category}`}>{CAT_LABEL[tool.category] ?? tool.category}</Link>
             <svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true">
               <path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
-            <span className="st-top__name">{tool.name}</span>
+            <StudioSwitcher tool={tool} />
           </nav>
           <StarButton id={tool.id} />
         </div>

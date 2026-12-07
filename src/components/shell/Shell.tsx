@@ -27,10 +27,22 @@ export function Shell({ cats, total, children, crumb, studio: initialStudio = fa
     setCollapsed(localStorage.getItem("unfck:sidebar") === "1");
     // studios run full-bleed: sidebar and top bar step aside (not persisted)
     const onStudio = (e: Event) => setStudio(!!(e as CustomEvent<boolean>).detail);
+    // a studio's "Tools" button slides the sidebar in as a drawer
+    const onDrawer = () => setMobileOpen(true);
     addEventListener("unfck:studio", onStudio);
-    return () => removeEventListener("unfck:studio", onStudio);
+    addEventListener("unfck:drawer", onDrawer);
+    return () => {
+      removeEventListener("unfck:studio", onStudio);
+      removeEventListener("unfck:drawer", onDrawer);
+    };
   }, []);
   useEffect(() => setMobileOpen(false), [path]);
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setMobileOpen(false);
+    addEventListener("keydown", onKey);
+    return () => removeEventListener("keydown", onKey);
+  }, [mobileOpen]);
   const toggleCollapse = () => {
     setCollapsed((c) => {
       localStorage.setItem("unfck:sidebar", c ? "0" : "1");
@@ -39,7 +51,7 @@ export function Shell({ cats, total, children, crumb, studio: initialStudio = fa
   };
 
   return (
-    <div className="sh" data-collapsed={collapsed} data-studio={studio} data-mobile-open={mobileOpen}>
+    <div className="sh" data-collapsed={collapsed && !studio} data-studio={studio} data-mobile-open={mobileOpen}>
       <aside className="sh-side" aria-label="Sidebar">
         <div className="sh-side__head">
           <Link href="/" className="sh-logo" aria-label="UNFCK home">
