@@ -69,7 +69,7 @@ export const AUDIO_GUIDES: Record<string, Guide> = {
       { q: "Can I cut an MP3 from a YouTube link?", a: "No. The cutter works on audio files on your device; it doesn't download from YouTube or other sites. Only cut audio you have the rights to use." },
       { q: "Can I cut and join MP3 files?", a: "Cut each clip here, then combine them in order with the Audio Joiner. Both run in your browser." },
       { q: "Is the cut lossless?", a: "Not for MP3 output: the audio is decoded and encoded again, as in most online cutters. At 192 or 320 kbps the difference isn't audible for normal listening. Choose WAV output if you need a lossless clip." },
-      { q: "Can I cut a song on my phone?", a: "Yes. The page works in mobile Chrome, Firefox and Safari. On iPhone, Safari can't open OGG files; MP3, M4A, WAV and FLAC work." },
+      { q: "Can I cut a song on my phone?", a: "Yes. The page works in mobile Chrome, Firefox and Safari. MP3, M4A, WAV and FLAC work everywhere; OGG support in iPhone Safari is recent and can fail, so convert OGG files to MP3 first if they won't open." },
       { q: "How do I cut out the middle of a song?", a: "This tool keeps one continuous part. To remove a section from the middle, use the Audio Editor, or cut the two parts you want to keep here and join them with the Audio Joiner." },
     ],
   },

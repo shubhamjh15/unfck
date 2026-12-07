@@ -2,6 +2,7 @@ import { AUDIO_GUIDES } from "./audio";
 import { DEV_GUIDES } from "./dev";
 import { EVERYDAY_GUIDES } from "./everyday";
 import { WORK_GUIDES } from "./work";
+import { CONVERTER_GUIDES } from "./converters";
 import { IMAGE_GUIDES } from "./image";
 import { MATH_GUIDES } from "./math";
 import { MEDIA_GUIDES } from "./media";
@@ -18,11 +19,12 @@ const dated = (g: Record<string, Guide>, updated: string) => Object.fromEntries(
 export const GUIDES: Record<string, Guide> = {
   ...dated(MATH_GUIDES, "2026-12-08"),
   ...dated(TEXT_GUIDES, "2026-12-08"),
-  ...dated(AUDIO_GUIDES, "2026-12-07"),
+  ...dated(AUDIO_GUIDES, "2026-12-08"),
   ...dated(PDF_GUIDES, "2026-12-08"),
   ...dated(IMAGE_GUIDES, "2026-12-08"),
   ...dated(MEDIA_GUIDES, "2026-12-08"),
   ...dated(DEV_GUIDES, "2026-12-08"),
   ...dated(EVERYDAY_GUIDES, "2026-12-08"),
   ...dated(WORK_GUIDES, "2026-12-08"),
+  ...dated(CONVERTER_GUIDES, "2026-12-08"),
 };

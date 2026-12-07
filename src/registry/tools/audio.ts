@@ -10,7 +10,7 @@ const channels: OptionSpec = opt.select("channels", "Channels", [["keep", "Keep 
 const rate: OptionSpec = opt.select("sampleRate", "Sample rate", [["0", "Keep original"], ["48000", "48 kHz"], ["44100", "44.1 kHz (CD)"], ["32000", "32 kHz"], ["22050", "22.05 kHz"], ["16000", "16 kHz (speech)"]], "0");
 const common = [format(), bitrate, channels, rate];
 const ENC = "Encoding uses the LAME MP3 encoder (compiled to JavaScript) and a WAV writer, both running in this tab.";
-const DEC = "Decoding uses your browser's own audio decoders, so supported input formats depend on the browser: MP3, WAV, AAC/M4A, OGG Vorbis/Opus and FLAC work in current Chrome, Edge and Firefox; Safari can't open OGG.";
+const DEC = "Decoding uses your browser's own audio decoders, so supported input formats depend on the browser: MP3, WAV, AAC/M4A, OGG Vorbis/Opus and FLAC work in current Chrome, Edge and Firefox. Safari's OGG support is recent and patchy, so use one of those browsers if an OGG file won't open.";
 
 const NAMES: Record<string, string> = { mp3: "MP3", wav: "WAV", m4a: "M4A", aac: "AAC", ogg: "OGG", flac: "FLAC", webm: "WebM", opus: "Opus", mp4: "MP4", mov: "MOV" };
 const conv = (from: string, to: "mp3" | "wav", accept: string, extra: Partial<ToolDef> = {}) =>
