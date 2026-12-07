@@ -1455,3 +1455,25 @@
     transition: none;
   }
 }
+
+/* Perf: below-the-fold chapters skip layout and paint until they near the
+   viewport. Intrinsic sizes are the measured heights (desktop / phone), and
+   "auto" remembers the real size once a chapter has rendered. */
+.hm .ch,
+.hm .fin {
+  content-visibility: auto;
+}
+.hm .ch--rc { contain-intrinsic-size: auto 814px; }
+.hm .ch--ev { contain-intrinsic-size: auto 932px; }
+.hm .ch--sd { contain-intrinsic-size: auto 2236px; }
+.hm .ch--ix { contain-intrinsic-size: auto 1203px; }
+.hm .ch--fp { contain-intrinsic-size: auto 1419px; }
+.hm .fin { contain-intrinsic-size: auto 834px; }
+@media (max-width: 700px) {
+  .hm .ch--rc { contain-intrinsic-size: auto 1233px; }
+  .hm .ch--ev { contain-intrinsic-size: auto 1157px; }
+  .hm .ch--sd { contain-intrinsic-size: auto 2825px; }
+  .hm .ch--ix { contain-intrinsic-size: auto 1374px; }
+  .hm .ch--fp { contain-intrinsic-size: auto 1703px; }
+  .hm .fin { contain-intrinsic-size: auto 682px; }
+}

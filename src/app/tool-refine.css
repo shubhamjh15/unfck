@@ -385,3 +385,10 @@
     transition: none;
   }
 }
+
+/* Perf: the article below the tool skips layout and paint until it nears the
+   viewport (anchor links and find-in-page still work). */
+.tread {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 3200px;
+}
