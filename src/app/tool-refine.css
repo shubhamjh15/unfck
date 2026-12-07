@@ -231,7 +231,13 @@
   border: 1px solid var(--line);
   border-radius: 12px;
   padding: 4px 16px 10px;
-  background: var(--ink-2);
+  /* scroll shadows: an edge glow appears only on a side with more table to scroll to */
+  background:
+    linear-gradient(to right, var(--ink-2) 40%, transparent) left / 32px 100% no-repeat local,
+    linear-gradient(to left, var(--ink-2) 40%, transparent) right / 32px 100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%, rgba(242, 235, 225, 0.14), transparent) left / 12px 100% no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%, rgba(242, 235, 225, 0.14), transparent) right / 12px 100% no-repeat scroll,
+    var(--ink-2);
 }
 .guide__table th {
   padding-top: 12px !important;

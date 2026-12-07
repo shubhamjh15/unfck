@@ -7,7 +7,7 @@ import { I } from "@/components/icons";
 import { JsonLd } from "@/components/JsonLd";
 import { GuideBlocks } from "@/components/tool/GuideBlocks";
 import { makeLinkify } from "@/components/tool/linkify";
-import { mentionedTools } from "@/registry/linker";
+import { mentionedTools, plainText } from "@/registry/linker";
 import { AppShell } from "@/components/shell/AppShell";
 import { ToolHeader } from "@/components/shell/ToolHeader";
 import ToolRunner from "@/components/tool/ToolRunner";
@@ -84,7 +84,7 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
         { "@type": "ListItem", position: 3, name: t.name, item: `${SITE.url}/tools/${t.id}` },
       ],
     },
-    { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: c.faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) },
+    { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: c.faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: plainText(f.a) } })) },
   ];
 
   const studio = t.layout === "studio";

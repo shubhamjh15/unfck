@@ -14,6 +14,10 @@ export function makeLinkify(selfId: string) {
     return parts.map((p, k) =>
       typeof p === "string" ? (
         p
+      ) : "code" in p ? (
+        <code key={k} className="ic">
+          {p.code}
+        </code>
       ) : (
         <Link key={k} className="ulink" href={`/tools/${p.id}`}>
           {p.text}

@@ -10,7 +10,7 @@ import type { Block, Guide } from "@/registry/guides";
  * parenthetical, e.g. "JWT Generator (HS256)" -> "JWT Generator"), whole words only, and
  * only for multi-word names, so ordinary prose ("compress", "merge") never matches.
  */
-export type Piece = string | { id: string; text: string };
+export type Piece = string | { id: string; text: string } | { code: string };
 
 let cache: { re: RegExp; byPhrase: Map<string, string> } | null = null;
 
@@ -34,8 +34,20 @@ function index() {
   return cache;
 }
 
-/** Split text into plain strings and links. `seen` is shared across a page so each tool links once. */
+/**
+ * Split text into plain strings, links and inline code. `seen` is shared across a page so each
+ * tool links once. Backtick spans (`like this`) are inline code and are never linked.
+ */
 export function splitLinks(text: string, selfId: string, seen: Set<string>): Piece[] {
+  const out: Piece[] = [];
+  text.split(/`([^`]+)`/).forEach((chunk, k) => {
+    if (k % 2) return void out.push({ code: chunk });
+    if (chunk) out.push(...linkProse(chunk, selfId, seen));
+  });
+  return out;
+}
+
+function linkProse(text: string, selfId: string, seen: Set<string>): Piece[] {
   const { re, byPhrase } = index();
   const out: Piece[] = [];
   let last = 0;
@@ -51,6 +63,9 @@ export function splitLinks(text: string, selfId: string, seen: Set<string>): Pie
   if (last < text.length) out.push(text.slice(last));
   return out;
 }
+
+/** Plain text with backticks removed, for JSON-LD and meta where markup can't go. */
+export const plainText = (s: string) => s.replace(/`([^`]+)`/g, "$1");
 
 const blockText = (b: Block): string[] =>
   typeof b === "string" ? [b] : "list" in b ? b.list : "code" in b ? [] : b.table.rows.flat().map(String);

@@ -290,7 +290,7 @@ export const processors: EngineModule = {
       out.push(p);
     }
     const bits = Math.round(words * Math.log2(WORDS.length) + (o.number ? Math.log2(100) : 0));
-    return { text: out.join("\n"), stats: [{ label: "Strength", value: `${bits} bits of entropy` }, { label: "Word list", value: `${WORDS.length.toLocaleString("en-US")} words` }], notes: ["Easy to type and remember. 6 words from this list beat most 12-character passwords."] };
+    return { text: out.join("\n"), stats: [{ label: "Strength", value: `${bits} bits of entropy` }, { label: "Word list", value: `${WORDS.length.toLocaleString("en-US")} words` }], notes: [`Easy to type and remember. Each word adds ${Math.log2(WORDS.length).toFixed(1)} bits; use 7 or more words for a master password or anything important.`] };
   },
   pin: (_i, o) => {
     const len = Math.max(3, Math.min(32, Math.floor(Number(o.length ?? 4))));

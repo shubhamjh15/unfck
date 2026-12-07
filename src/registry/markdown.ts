@@ -21,7 +21,7 @@ export function toolMarkdown(t: ToolDef): string {
   const url = `${SITE.url}/tools/${t.id}`;
   const seen = new Set<string>();
   /** same first-mention linking as the HTML page */
-  const L = (s: string) => splitLinks(s, t.id, seen).map((p) => (typeof p === "string" ? p : `[${p.text}](${SITE.url}/tools/${p.id})`)).join("");
+  const L = (s: string) => splitLinks(s, t.id, seen).map((p) => (typeof p === "string" ? p : "code" in p ? `\`${p.code}\`` : `[${p.text}](${SITE.url}/tools/${p.id})`)).join("");
   const out: string[] = [
     `# ${t.name}`,
     "",
