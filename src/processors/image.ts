@@ -777,6 +777,94 @@ export const processors: EngineModule = {
       }),
     };
   },
+  "transparent-bg": async (i, o, ctx) => {
+    const tol = Math.max(0, Math.min(100, Number(o.tolerance ?? 18)));
+    const edgesOnly = String(o.mode ?? "edges") === "edges";
+    const soft = o.soft !== false;
+    let detected = "";
+    let cleared = 0;
+    const out = await eachFile(i, ctx, async (f) => {
+      const { c } = await redraw(f, (w, h) => [w, h], (g, img) => g.drawImage(img, 0, 0));
+      const g = ctx2d(c);
+      const W = c.width, H = c.height;
+      const im = g.getImageData(0, 0, W, H);
+      const d = im.data;
+      // background colour: the chosen one, or the most common colour around the border
+      let bg: [number, number, number];
+      const pick = String(o.color ?? "auto");
+      if (pick !== "auto" && /^#?[0-9a-f]{6}$/i.test(pick.replace("#", ""))) {
+        const h = pick.replace("#", "");
+        bg = [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
+      } else {
+        const counts = new Map<number, [number, number, number, number]>();
+        const add = (x: number, y: number) => {
+          const k = (y * W + x) * 4;
+          if (d[k + 3] < 128) return;
+          const key = ((d[k] >> 3) << 10) | ((d[k + 1] >> 3) << 5) | (d[k + 2] >> 3);
+          const e = counts.get(key) ?? [0, 0, 0, 0];
+          e[0] += d[k]; e[1] += d[k + 1]; e[2] += d[k + 2]; e[3]++;
+          counts.set(key, e);
+        };
+        for (let x = 0; x < W; x++) { add(x, 0); add(x, H - 1); }
+        for (let y = 0; y < H; y++) { add(0, y); add(W - 1, y); }
+        if (!counts.size) throw new ToolError("This image's edges are already transparent.");
+        let best: [number, number, number, number] = [0, 0, 0, 0];
+        for (const e of counts.values()) if (e[3] > best[3]) best = e;
+        bg = [Math.round(best[0] / best[3]), Math.round(best[1] / best[3]), Math.round(best[2] / best[3])];
+      }
+      detected = "#" + bg.map((v) => v.toString(16).padStart(2, "0")).join("");
+      // colour distance, 0-255 scale
+      const T = tol * 2.55;
+      const dist = (k: number) => Math.sqrt(((d[k] - bg[0]) ** 2 + (d[k + 1] - bg[1]) ** 2 + (d[k + 2] - bg[2]) ** 2) / 3);
+      const gone = new Uint8Array(W * H);
+      if (edgesOnly) {
+        // flood fill inward from the border, so matching colour inside the subject is kept
+        const stack: number[] = [];
+        const seed = (p: number) => {
+          if (!gone[p] && dist(p * 4) <= T) { gone[p] = 1; stack.push(p); }
+        };
+        for (let x = 0; x < W; x++) { seed(x); seed((H - 1) * W + x); }
+        for (let y = 0; y < H; y++) { seed(y * W); seed(y * W + W - 1); }
+        while (stack.length) {
+          const p = stack.pop()!;
+          const x = p % W, y = (p / W) | 0;
+          if (x > 0) seed(p - 1);
+          if (x < W - 1) seed(p + 1);
+          if (y > 0) seed(p - W);
+          if (y < H - 1) seed(p + W);
+        }
+      } else {
+        for (let p = 0; p < W * H; p++) if (dist(p * 4) <= T) gone[p] = 1;
+      }
+      let n = 0;
+      for (let p = 0; p < W * H; p++) {
+        if (gone[p]) { d[p * 4 + 3] = 0; n++; continue; }
+        if (!soft) continue;
+        // anti-aliased edge: pixels next to the cleared area that are close to the background colour
+        const x = p % W, y = (p / W) | 0;
+        const near = (x > 0 && gone[p - 1]) || (x < W - 1 && gone[p + 1]) || (y > 0 && gone[p - W]) || (y < H - 1 && gone[p + W]);
+        if (!near) continue;
+        const k = p * 4;
+        const band = Math.max(24, T * 2.5);
+        const a = Math.min(1, (dist(k) - T) / band);
+        if (a >= 1) continue;
+        const alpha = Math.max(0.05, a);
+        // remove the background colour bleeding into the edge (de-fringe)
+        for (let ch = 0; ch < 3; ch++) d[k + ch] = Math.max(0, Math.min(255, Math.round((d[k + ch] - bg[ch] * (1 - alpha)) / alpha)));
+        d[k + 3] = Math.round(d[k + 3] * alpha);
+      }
+      cleared += n / (W * H);
+      g.putImageData(im, 0, 0);
+      return { name: named(f.name, "image/png", "-transparent"), blob: await encode(c, "image/png") };
+    });
+    const pct = Math.round((cleared / Math.max(1, files(i).length)) * 100);
+    return {
+      files: out,
+      stats: [{ label: "Made transparent", value: `${pct}% of pixels` }, { label: "Background colour", value: detected }],
+      warnings: pct === 0 ? ["Nothing matched the background colour. Raise the tolerance, or pick the colour yourself."] : pct > 90 ? ["Almost everything was removed. Lower the tolerance, or switch to “Only the background touching the edges”."] : [],
+      notes: ["Saved as PNG so the transparency is kept."],
+    };
+  },
   "rounded-corners": async (i, o, ctx) => ({
     files: await eachFile(i, ctx, async (f) => {
       const { c } = await redraw(f, (w, h) => [w, h], (g, img, w, h) => {

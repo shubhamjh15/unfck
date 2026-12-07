@@ -32,6 +32,6 @@ export const MOST_NEEDED = [
   "qr-code-generator",
   "word-counter",
   "password-generator",
-  "background-remover",
+  "make-background-transparent",
   "percentage-calculator",
 ];

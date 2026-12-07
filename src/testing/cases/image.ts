@@ -2,6 +2,26 @@ import type { ToolOutput } from "@/registry/types";
 import { alphaPng, bmpFile, tiffFile, garbageFile, gifFile, imageSize, isGif, isJpg, isPng, isWebp, jpgFile, pixelAt, pngFile, svgFile, webpFile } from "../fixtures";
 import { err, fn, type Case, type Suite } from "../types";
 
+/** white page with a black ring; the white inside the ring isn't connected to the edges */
+async function ringOnWhite(): Promise<File> {
+  const c = document.createElement("canvas");
+  c.width = c.height = 80;
+  const g = c.getContext("2d")!;
+  g.fillStyle = "#ffffff";
+  g.fillRect(0, 0, 80, 80);
+  g.strokeStyle = "#000000";
+  g.lineWidth = 10;
+  g.beginPath();
+  g.arc(40, 40, 25, 0, Math.PI * 2);
+  g.stroke();
+  const b: Blob = await new Promise((r) => c.toBlob((x) => r(x!), "image/png"));
+  return new File([b], "ring.png", { type: "image/png" });
+}
+const alphaIs = (x: number, y: number, want: "clear" | "solid") => async (b: Blob) => {
+  const a = (await pixelAt(b, x, y))[3];
+  return (want === "clear" ? a === 0 : a === 255) ? undefined : `alpha at ${x},${y} is ${a}, expected ${want}`;
+};
+
 type Fx = () => Promise<File> | File;
 const one = (o: ToolOutput) => (o.files?.length ? o.files[0].blob : null);
 
@@ -92,6 +112,13 @@ export const suite: Suite = {
   "image-sharpen": [img("sharpen", pngFile, size(64, 48), { format: "png" })],
   "image-pixelator": [img("pixelate", pngFile, size(64, 48), { block: 8, format: "png" })],
   "image-border": [img("border adds size", pngFile, both(size(84, 68), pixel(2, 2, [0, 255, 255], 10)), { width: 10, color: "#00ffff", format: "png" })],
+  "make-background-transparent": [
+    img("corner cleared", ringOnWhite, alphaIs(2, 2, "clear"), {}),
+    img("ring kept", ringOnWhite, alphaIs(40, 15, "solid"), {}),
+    img("inner white kept (edges mode)", ringOnWhite, alphaIs(40, 40, "solid"), { mode: "edges" }),
+    img("inner white removed (all mode)", ringOnWhite, alphaIs(40, 40, "clear"), { mode: "all" }),
+    img("chosen colour", ringOnWhite, alphaIs(2, 2, "clear"), { color: "#ffffff" }),
+  ],
   "image-rounded-corners": [img("corner transparent", pngFile, async (b) => ((await pixelAt(b, 0, 0))[3] === 0 ? undefined : "corner opaque"), { radius: 20 })],
   "image-padding": [img("padding", pngFile, size(104, 88), { padding: 20, format: "png" })],
   "image-aspect-ratio-converter": [img("to square", pngFile, size(64, 64), { ratio: "1:1", format: "png" }), err({ files: [] })],
