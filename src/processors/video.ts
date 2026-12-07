@@ -57,15 +57,31 @@ export const processors: EngineModule = {
     const audio = o.audio === "remove" ? null : String(o.audioBitrate ?? "96k");
     let vargs: string[];
     if (o.mode === "size") {
-      const target = Number(o.targetMB || 8) * 1048576 * 8 * 0.97; // bits, 3% container overhead
+      const target = Number(o.targetMB || 10) * 1_000_000 * 8 * 0.97; // bits: decimal MB (the stricter reading of a platform limit), 3% container overhead
       const ab = audio ? parseInt(audio) * 1000 : 0;
       const vbr = Math.floor(target / Math.max(1, info.duration) - ab);
-      if (vbr < 80_000) throw new ToolError(`${o.targetMB} MB is too small for a ${Math.round(info.duration)} s video. Try at least ${Math.ceil(((80_000 + ab) * info.duration) / 8 / 1048576)} MB, a lower resolution, or remove the audio.`);
+      if (vbr < 80_000) throw new ToolError(`${o.targetMB} MB is too small for a ${Math.round(info.duration)} s video. Try at least ${Math.ceil(((80_000 + ab) * info.duration) / 8 / 1_000_000)} MB, a lower resolution, or remove the audio.`);
       vargs = ["-c:v", "libx264", "-preset", "veryfast", "-b:v", String(vbr), "-maxrate", String(Math.round(vbr * 1.4)), "-bufsize", String(vbr * 2), "-pix_fmt", "yuv420p", "-movflags", "+faststart", ...(audio ? ["-c:a", "aac", "-b:a", audio] : ["-an"])];
     } else vargs = h264(Number(o.crf ?? 28), "veryfast", audio);
     const out = await runFF({ inputs: [f], args: (n) => ["-i", n[0], ...vf, ...vargs, "out.mp4"], output: "out.mp4", label: "Compressing video" }, ctx);
-    const b = blob(out, "video/mp4");
+    let b = blob(out, "video/mp4");
+    const limit = o.mode === "size" ? Number(o.targetMB || 10) * 1_000_000 : Infinity;
+    let over = false;
+    if (b.size > limit) {
+      // single-pass bitrate control can overshoot on hard-to-compress footage: retry once, scaled by the measured overshoot
+      const k = vargs.indexOf("-b:v");
+      const vbr = Math.floor((Number(vargs[k + 1]) * (limit / b.size)) * 0.92);
+      if (vbr >= 60_000) {
+        vargs[k + 1] = String(vbr);
+        vargs[vargs.indexOf("-maxrate") + 1] = String(Math.round(vbr * 1.2));
+        vargs[vargs.indexOf("-bufsize") + 1] = String(vbr * 2);
+        const again = await runFF({ inputs: [f], args: (n) => ["-i", n[0], ...vf, ...vargs, "out.mp4"], output: "out.mp4", label: "Second pass to fit the size limit" }, ctx);
+        b = blob(again, "video/mp4");
+      }
+      over = b.size > limit;
+    }
     return {
+      warnings: over ? [`The result is ${(b.size / 1_000_000).toFixed(1)} MB, still above ${o.targetMB} MB. Lower the resolution or remove the audio and try again.`] : undefined,
       files: [{ name: `${baseName(f.name)}-compressed.mp4`, blob: b }],
       stats: summary(f.size, b, [{ label: "Resolution", value: `${maxH && info.height > maxH ? `${even((info.width * maxH) / info.height)}\u00d7${maxH}` : `${info.width}\u00d7${info.height}`}` }]),
       notes: b.size >= f.size ? ["The result isn't smaller: this video was already efficiently compressed. Try a lower quality or resolution."] : undefined,

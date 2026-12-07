@@ -20,6 +20,7 @@ const one = async () => ({ files: [await vid()] });
 export const suite: Suite = {
   "video-compressor": [
     out("quality mode -> mp4 h264", one, (p) => (p.vcodec?.startsWith("h264") ? undefined : `codec ${p.vcodec}`), { mode: "quality", crf: "32" }),
+    out("target size lands under the limit", one, (_p, fs) => (fs[0].blob.size <= 1_000_000 ? undefined : `${fs[0].blob.size} bytes > 1 MB`), { mode: "size", targetMB: 1 }, false),
     out("caps resolution", one, (p) => (p.height === 120 || p.height <= 120 ? undefined : `height ${p.height}`), { mode: "quality", maxHeight: "120" }),
     err({ files: [] }, undefined, "no file"),
   ],

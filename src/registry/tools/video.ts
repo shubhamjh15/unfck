@@ -27,20 +27,20 @@ const conv = (from: string, to: string) =>
   });
 
 export const videoTools: ToolDef[] = [
-  vd("video-compressor", "Video Compressor", "Shrink MP4, MOV and other videos by quality or to an exact target size (e.g. under 8 MB for Discord).", {
+  vd("video-compressor", "Video Compressor", "Shrink MP4, MOV and other videos by quality or to an exact target size (e.g. under 10 MB for Discord).", {
     processor: "compress",
     isFeatured: true,
     options: [
       opt.select("mode", "Compress by", [["quality", "Quality"], ["size", "Target file size"]]),
       opt.select("crf", "Quality", [["24", "High"], ["28", "Balanced"], ["32", "Small"], ["36", "Smallest"]], "28"),
-      opt.num("targetMB", "Target size (MB)", 8, { min: 1, max: 4000, step: 1, help: "Used when compressing to a target size" }),
+      opt.num("targetMB", "Target size (MB)", 10, { min: 1, max: 4000, step: 1, help: "Used when compressing to a target size" }),
       height,
       opt.select("audio", "Audio", [["keep", "Keep"], ["remove", "Remove audio"]]),
       opt.select("audioBitrate", "Audio quality", [["64k", "64 kbps"], ["96k", "96 kbps"], ["128k", "128 kbps"]], "96k"),
     ],
-    keywords: ["compress video", "video compressor", "reduce video size", "shrink mp4", "compress mp4", "video size reducer", "discord 8mb", "email video"],
-    aliases: ["make video smaller", "video size reducer", "mp4 compressor", "compress video for whatsapp", "8mb video compressor"],
-    about: `Re-encodes with H.264 at a quality you pick (CRF) or calculates the exact bitrate needed to land under a target size such as 8, 25 or 50 MB, optionally lowering the resolution and audio bitrate. The report shows before/after sizes. ${ENGINE}`,
+    keywords: ["compress video", "video compressor", "reduce video size", "shrink mp4", "compress mp4", "video size reducer", "discord 10mb", "email video"],
+    aliases: ["make video smaller", "video size reducer", "mp4 compressor", "compress video for whatsapp", "10mb video compressor"],
+    about: `Re-encodes with H.264 at a quality you pick (CRF) or calculates the exact bitrate needed to land under a target size such as 10, 25 or 50 MB, optionally lowering the resolution and audio bitrate. The report shows before/after sizes. ${ENGINE}`,
     how: ["Drop a video.", "Choose Quality, or Target file size and enter the MB limit.", "Optionally cap the resolution (720p is a big saver).", "Compress and download the MP4."],
     limitations: LIMITS,
     related: ["video-converter", "video-trimmer", "video-to-gif", "mute-video"],
