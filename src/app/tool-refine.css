@@ -292,20 +292,20 @@
 }
 
 /* questions */
-.qa {
+.faqx {
   display: grid;
   gap: 8px;
 }
-.qa details {
+.faqx details {
   border: 1px solid var(--line);
   border-radius: 12px;
   background: var(--ink-2);
   transition: border-color 0.2s;
 }
-.qa details[open] {
+.faqx details[open] {
   border-color: var(--acc-line, var(--line-2));
 }
-.qa summary {
+.faqx summary {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -316,10 +316,10 @@
   font-weight: 650;
   color: var(--bone);
 }
-.qa summary::-webkit-details-marker {
+.faqx summary::-webkit-details-marker {
   display: none;
 }
-.qa summary::after {
+.faqx summary::after {
   content: "+";
   flex: none;
   display: grid;
@@ -332,11 +332,11 @@
   font-weight: 500;
   transition: transform 0.2s;
 }
-.qa details[open] summary::after {
+.faqx details[open] summary::after {
   transform: rotate(45deg);
   color: var(--acc, var(--bone));
 }
-.qa details p {
+.faqx details p {
   margin: 0;
   padding: 0 18px 18px;
 }
@@ -380,7 +380,7 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .qa summary::after,
+  .faqx summary::after,
   .toc a {
     transition: none;
   }

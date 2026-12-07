@@ -6,20 +6,38 @@ const out = (text: string, extra: Partial<ToolOutput> = {}): ToolOutput => ({ te
 const lines = (s: string) => (s === "" ? [] : s.split(/\r\n|\r|\n/));
 const nl = (s: string) => (s.includes("\r\n") ? "\r\n" : "\n");
 
+/**
+ * Words as word processors count them: Unicode word segmentation, with
+ * hyphenated compounds (well-known, e-mail, twenty-one) kept as one word the
+ * way Microsoft Word and Google Docs count them. Returns the original text of
+ * each word (hyphens intact).
+ */
 export function words(s: string): string[] {
   const Seg = (Intl as any).Segmenter;
   if (Seg) {
+    // same-length swap: "_" joins letters in Unicode segmentation, "-" does not
+    const joined = s.replace(/(?<=[\p{L}\p{N}])[-\u2010\u2011](?=[\p{L}\p{N}])/gu, "_");
     const seg = new Seg(undefined, { granularity: "word" });
     const r: string[] = [];
-    for (const p of seg.segment(s)) if (p.isWordLike) r.push(p.segment);
+    for (const p of seg.segment(joined)) if (p.isWordLike) r.push(s.slice(p.index, p.index + p.segment.length));
     return r;
   }
   return s.match(/[\p{L}\p{N}'\u2019_-]+/gu) ?? [];
 }
-const sentences = (s: string) => {
+/** a full stop after these is an abbreviation, not a sentence end */
+const ABBR = /(?:^|[\s(])(?:mr|mrs|ms|mx|dr|prof|sr|jr|st|vs|e\.g|i\.e|a\.m|p\.m|approx|inc|ltd|corp|dept|fig|vol|pp|ch|est|jan|feb|mar|apr|jun|jul|aug|sep|sept|oct|nov|dec)\.$/i;
+export const sentences = (s: string) => {
   const t = s.trim();
   if (!t) return [];
-  return t.split(/(?<=[.!?\u2026])\s+(?=[^\s])/u).filter((x) => /[\p{L}\p{N}]/u.test(x));
+  const parts = t.split(/(?<=[.!?\u2026])\s+(?=[^\s])/u);
+  const out: string[] = [];
+  for (const p of parts) {
+    const prev = out[out.length - 1];
+    // keep "Dr. Smith", "J. K. Rowling" and "3 p.m. today" together
+    if (prev !== undefined && (ABBR.test(prev) || /(?:^|\s)\p{Lu}\.$/u.test(prev) || /^\p{Ll}/u.test(p))) out[out.length - 1] = `${prev} ${p}`;
+    else out.push(p);
+  }
+  return out.filter((x) => /[\p{L}\p{N}]/u.test(x));
 };
 const paragraphs = (s: string) => s.split(/(?:\r?\n\s*){2,}/).filter((p) => p.trim());
 const chars = (s: string) => Array.from(s);

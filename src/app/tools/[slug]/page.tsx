@@ -255,7 +255,7 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
             </section>
             <section aria-labelledby="faq">
               <h2 id="faq">Questions</h2>
-              <div className="qa">
+              <div className="faqx">
                 {c.faq.map((f, k) => (
                   <details key={f.q} open={k < 2}>
                     <summary>{f.q}</summary>

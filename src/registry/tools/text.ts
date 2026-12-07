@@ -29,7 +29,7 @@ export const textTools: ToolDef[] = [
   t("sentence-counter", "Sentence Counter", "Count sentences and the average words per sentence.", {
     keywords: ["sentences", "average sentence length"],
     aliases: ["count sentences"],
-    limitations: ["Abbreviations like \u201ce.g.\u201d or \u201cDr.\u201d followed by a space and a word can be counted as a sentence end."],
+    limitations: ["Common abbreviations (Dr., Mr., e.g., p.m.) and initials are recognised. A rarer abbreviation followed by a capitalised word can still be counted as a sentence end."],
     related: ["word-counter", "paragraph-counter"],
   }),
   t("paragraph-counter", "Paragraph Counter", "Count paragraphs separated by blank lines.", { keywords: ["paragraphs"], aliases: ["count paragraphs"], related: ["sentence-counter", "word-counter"] }),
