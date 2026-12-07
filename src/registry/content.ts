@@ -1,5 +1,17 @@
 import { CATEGORY_MAP } from "./categories";
-import type { EngineId, ToolDef } from "./types";
+import { COPY } from "./copy";
+import EXAMPLES from "./examples.json";
+import type { EngineId, OptionSpec, ToolDef } from "./types";
+
+/** A real run of this tool, recorded from its test suite by scripts/examples (never hand-typed). */
+export interface ToolExample {
+  input: { text?: string; text2?: string; values?: Record<string, unknown> };
+  opts?: Record<string, unknown>;
+  text?: string;
+  stats?: { label: string; value: string }[];
+  table?: { columns: string[]; rows: (string | number)[][] };
+}
+const EX = EXAMPLES as unknown as Record<string, ToolExample>;
 
 /**
  * Builds the read-mode content for a tool page from its real definition.
@@ -30,6 +42,10 @@ const ENGINE_HOW: Record<EngineId, string> = {
 
 export interface ToolContent {
   about: string[];
+  uses: string[];
+  example?: ToolExample;
+  /** human labels for example input values and options */
+  exampleInputs: [string, string][];
   steps: string[];
   facts: [string, string][];
   limitations: string[];
@@ -43,7 +59,9 @@ const fmt = (f: string) => (f.length <= 5 ? f.toUpperCase() : f);
 export function toolContent(t: ToolDef): ToolContent {
   const cat = CATEGORY_MAP[t.category];
   const about: string[] = [];
-  about.push(t.about ?? `${t.name}: ${t.description.charAt(0).toLowerCase()}${t.description.slice(1)}`);
+  const copy = COPY[t.id];
+  about.push(t.about ?? copy?.intro ?? `${t.name}: ${t.description.charAt(0).toLowerCase()}${t.description.slice(1)}`);
+  if (t.about && copy?.intro) about.push(copy.intro);
   about.push(ENGINE_HOW[t.engine]);
   const optLabels = (t.options ?? []).map((o) => o.label.replace(/\s*\(.*\)$/, "").toLowerCase());
   if (optLabels.length) about.push(`You can adjust ${list(optLabels.slice(0, 5))}${optLabels.length > 5 ? " and more" : ""} before you run it; the defaults suit most cases.`);
@@ -99,5 +117,24 @@ export function toolContent(t: ToolDef): ToolContent {
   ];
   if (t.engine !== "media") faq.push({ q: "Does it work offline?", a: "Once this page has loaded, yes for most tools: the processing happens on your device. Heavier tools download their engine the first time you use them." });
 
-  return { about, steps, facts, limitations: t.limitations, privacy, faq };
+  const example = EX[t.id];
+  const exampleInputs: [string, string][] = [];
+  if (example) {
+    const label = (specs: OptionSpec[] | undefined, id: string, v: unknown): [string, string] | null => {
+      const s = specs?.find((o) => o.id === id);
+      if (v === "" || v === undefined || v === null) return null;
+      const shown = s?.options?.find((o) => o.value === String(v))?.label ?? (typeof v === "boolean" ? (v ? "Yes" : "No") : String(v));
+      return [s?.label ?? id, `${shown}${s?.unit && !s.options ? ` ${s.unit}` : ""}`];
+    };
+    for (const [k, v] of Object.entries(example.input.values ?? {})) {
+      const r = label(t.fields ?? t.options, k, v);
+      if (r) exampleInputs.push(r);
+    }
+    for (const [k, v] of Object.entries(example.opts ?? {})) {
+      const r = label(t.options, k, v);
+      if (r) exampleInputs.push(r);
+    }
+  }
+
+  return { about, uses: copy?.uses ?? [], example, exampleInputs, steps, facts, limitations: t.limitations, privacy, faq };
 }
