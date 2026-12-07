@@ -8,8 +8,8 @@
   // served on the real domains only (Cloudflare creates the DNS records + SSL)
   "workers_dev": false,
   "routes": [
-    { "pattern": "unfck.site", "custom_domain": true },
-    { "pattern": "www.unfck.site", "custom_domain": true }
+    // www.unfck.site is served by workers/www-redirect (301 to the apex)
+    { "pattern": "unfck.site", "custom_domain": true }
   ],
   "assets": {
     "directory": "./out",

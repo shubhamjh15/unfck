@@ -1,0 +1,9494 @@
+{
+ "word-counter": {
+  "input": {
+   "text": "Hello world. This is UNFCK!\n\nSecond paragraph here? Yes."
+  },
+  "stats": [
+   {
+    "label": "Words",
+    "value": "9"
+   },
+   {
+    "label": "Characters",
+    "value": "56"
+   },
+   {
+    "label": "Characters (no spaces)",
+    "value": "47"
+   },
+   {
+    "label": "Sentences",
+    "value": "4"
+   },
+   {
+    "label": "Paragraphs",
+    "value": "2"
+   },
+   {
+    "label": "Reading time",
+    "value": "2 s"
+   }
+  ]
+ },
+ "character-counter": {
+  "input": {
+   "text": "héllo 👋"
+  },
+  "stats": [
+   {
+    "label": "Characters",
+    "value": "7"
+   },
+   {
+    "label": "Characters (no spaces)",
+    "value": "6"
+   },
+   {
+    "label": "Code points",
+    "value": "7"
+   },
+   {
+    "label": "UTF-16 units (JS length)",
+    "value": "8"
+   },
+   {
+    "label": "UTF-8 bytes",
+    "value": "11"
+   },
+   {
+    "label": "Letters",
+    "value": "5"
+   }
+  ]
+ },
+ "character-counter-no-spaces": {
+  "input": {
+   "text": "a b\tc\nd"
+  },
+  "stats": [
+   {
+    "label": "Characters without spaces",
+    "value": "4"
+   },
+   {
+    "label": "Characters with spaces",
+    "value": "7"
+   },
+   {
+    "label": "Whitespace characters",
+    "value": "3"
+   }
+  ]
+ },
+ "sentence-counter": {
+  "input": {
+   "text": "One. Two! Three?"
+  },
+  "stats": [
+   {
+    "label": "Sentences",
+    "value": "3"
+   },
+   {
+    "label": "Average words per sentence",
+    "value": "1.0"
+   }
+  ]
+ },
+ "paragraph-counter": {
+  "input": {
+   "text": "a\n\nb\n\n\nc"
+  },
+  "stats": [
+   {
+    "label": "Paragraphs",
+    "value": "3"
+   }
+  ]
+ },
+ "line-counter": {
+  "input": {
+   "text": "a\n\nb"
+  },
+  "stats": [
+   {
+    "label": "Lines",
+    "value": "3"
+   },
+   {
+    "label": "Non-empty lines",
+    "value": "2"
+   },
+   {
+    "label": "Empty lines",
+    "value": "1"
+   },
+   {
+    "label": "Longest line (chars)",
+    "value": "1"
+   }
+  ]
+ },
+ "reading-time-calculator": {
+  "input": {
+   "text": "word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word"
+  },
+  "stats": [
+   {
+    "label": "Reading time",
+    "value": "1 min 0 s"
+   },
+   {
+    "label": "Words",
+    "value": "238"
+   },
+   {
+    "label": "Speed",
+    "value": "238 words/min"
+   }
+  ]
+ },
+ "speaking-time-calculator": {
+  "input": {
+   "text": "word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word"
+  },
+  "stats": [
+   {
+    "label": "Speaking time",
+    "value": "30 s"
+   },
+   {
+    "label": "Words",
+    "value": "70"
+   },
+   {
+    "label": "Pace",
+    "value": "140 words/min"
+   }
+  ]
+ },
+ "vowel-counter": {
+  "input": {
+   "text": "Banana"
+  },
+  "stats": [
+   {
+    "label": "Vowels",
+    "value": "3"
+   },
+   {
+    "label": "Consonants",
+    "value": "3"
+   }
+  ]
+ },
+ "text-statistics": {
+  "input": {
+   "text": "a b a"
+  },
+  "stats": [
+   {
+    "label": "Words",
+    "value": "3"
+   },
+   {
+    "label": "Unique words",
+    "value": "2"
+   },
+   {
+    "label": "Characters",
+    "value": "5"
+   },
+   {
+    "label": "Sentences",
+    "value": "1"
+   },
+   {
+    "label": "Paragraphs",
+    "value": "1"
+   },
+   {
+    "label": "Lines",
+    "value": "1"
+   }
+  ]
+ },
+ "count-occurrences": {
+  "input": {
+   "text": "Cat cat CAT category"
+  },
+  "opts": {
+   "find": "cat"
+  },
+  "stats": [
+   {
+    "label": "Occurrences of “cat”",
+    "value": "4"
+   }
+  ]
+ },
+ "case-converter": {
+  "input": {
+   "text": "hello World"
+  },
+  "opts": {
+   "mode": "upper"
+  },
+  "text": "HELLO WORLD"
+ },
+ "uppercase-converter": {
+  "input": {
+   "text": "straße ok"
+  },
+  "text": "STRASSE OK"
+ },
+ "lowercase-converter": {
+  "input": {
+   "text": "ÀB C"
+  },
+  "text": "àb c"
+ },
+ "title-case-converter": {
+  "input": {
+   "text": "the lord of the rings"
+  },
+  "text": "The Lord of the Rings"
+ },
+ "sentence-case-converter": {
+  "input": {
+   "text": "THIS IS LOUD. and this is not! i agree."
+  },
+  "text": "This is loud. And this is not! I agree."
+ },
+ "toggle-case-converter": {
+  "input": {
+   "text": "Hello"
+  },
+  "text": "hELLO"
+ },
+ "capitalize-words": {
+  "input": {
+   "text": "hELLO wORLD"
+  },
+  "text": "Hello World"
+ },
+ "alternating-case": {
+  "input": {
+   "text": "hello"
+  },
+  "text": "hElLo"
+ },
+ "camel-case-converter": {
+  "input": {
+   "text": "Hello big_world-now"
+  },
+  "text": "helloBigWorldNow"
+ },
+ "pascal-case-converter": {
+  "input": {
+   "text": "hello big world"
+  },
+  "text": "HelloBigWorld"
+ },
+ "snake-case-converter": {
+  "input": {
+   "text": "helloBigWorld"
+  },
+  "text": "hello_big_world"
+ },
+ "kebab-case-converter": {
+  "input": {
+   "text": "Hello Big World"
+  },
+  "text": "hello-big-world"
+ },
+ "constant-case-converter": {
+  "input": {
+   "text": "max retry count"
+  },
+  "text": "MAX_RETRY_COUNT"
+ },
+ "dot-case-converter": {
+  "input": {
+   "text": "helloWorld"
+  },
+  "text": "hello.world"
+ },
+ "remove-duplicate-lines": {
+  "input": {
+   "text": "a\nb\na\nB"
+  },
+  "opts": {
+   "caseSensitive": true,
+   "trim": true
+  },
+  "text": "a\nb\nB",
+  "stats": [
+   {
+    "label": "Lines removed",
+    "value": "1"
+   }
+  ]
+ },
+ "sort-lines": {
+  "input": {
+   "text": "b\na\nfile10\nfile2"
+  },
+  "text": "a\nb\nfile2\nfile10"
+ },
+ "reverse-lines": {
+  "input": {
+   "text": "1\n2\n3"
+  },
+  "text": "3\n2\n1"
+ },
+ "remove-empty-lines": {
+  "input": {
+   "text": "a\n\n  \nb"
+  },
+  "text": "a\nb"
+ },
+ "remove-extra-spaces": {
+  "input": {
+   "text": "  a   b  \nc  d"
+  },
+  "text": "a b\nc d"
+ },
+ "remove-line-breaks": {
+  "input": {
+   "text": "a\nb\r\nc"
+  },
+  "text": "a b c"
+ },
+ "remove-leading-spaces": {
+  "input": {
+   "text": "  a\n\tb"
+  },
+  "text": "a\nb"
+ },
+ "remove-trailing-spaces": {
+  "input": {
+   "text": "a  \nb\t"
+  },
+  "text": "a\nb"
+ },
+ "trim-lines": {
+  "input": {
+   "text": "  a  \n b "
+  },
+  "text": "a\nb"
+ },
+ "remove-all-spaces": {
+  "input": {
+   "text": "a b  c"
+  },
+  "text": "abc"
+ },
+ "add-line-numbers": {
+  "input": {
+   "text": "a\nb"
+  },
+  "text": "1. a\n2. b"
+ },
+ "remove-line-numbers": {
+  "input": {
+   "text": "1. a\n2) b\n03: c"
+  },
+  "text": "a\nb\nc"
+ },
+ "text-reverser": {
+  "input": {
+   "text": "abc 👍🏽"
+  },
+  "text": "👍🏽 cba"
+ },
+ "word-frequency-counter": {
+  "input": {
+   "text": "apple banana apple Apple"
+  },
+  "opts": {
+   "skipStop": true
+  },
+  "text": "apple\t3\nbanana\t1",
+  "table": {
+   "columns": [
+    "Word",
+    "Count",
+    "Share"
+   ],
+   "rows": [
+    [
+     "apple",
+     3,
+     "75.00%"
+    ],
+    [
+     "banana",
+     1,
+     "25.00%"
+    ]
+   ]
+  }
+ },
+ "find-and-replace": {
+  "input": {
+   "text": "cat Cat"
+  },
+  "opts": {
+   "find": "cat",
+   "replace": "dog"
+  },
+  "text": "dog dog",
+  "stats": [
+   {
+    "label": "Replacements",
+    "value": "2"
+   }
+  ]
+ },
+ "text-repeater": {
+  "input": {
+   "text": "ab"
+  },
+  "opts": {
+   "count": 3,
+   "separator": "-"
+  },
+  "text": "ab-ab-ab"
+ },
+ "duplicate-word-remover": {
+  "input": {
+   "text": "the the cat the"
+  },
+  "opts": {
+   "mode": "all"
+  },
+  "text": "the cat"
+ },
+ "repeated-character-remover": {
+  "input": {
+   "text": "soooo!!!"
+  },
+  "text": "so!"
+ },
+ "sort-words": {
+  "input": {
+   "text": "pear apple fig"
+  },
+  "text": "apple fig pear"
+ },
+ "unique-words": {
+  "input": {
+   "text": "A a b"
+  },
+  "text": "A\nb"
+ },
+ "diacritics-remover": {
+  "input": {
+   "text": "Crème brûlée ß Øre"
+  },
+  "text": "Creme brulee ss Ore"
+ },
+ "punctuation-remover": {
+  "input": {
+   "text": "Hi, it's me!"
+  },
+  "text": "Hi it's me"
+ },
+ "remove-emoji": {
+  "input": {
+   "text": "hi 👋🏽 there 🇮🇳!"
+  },
+  "text": "hi there !"
+ },
+ "remove-html-tags": {
+  "input": {
+   "text": "<p>Hi &amp; bye</p><script>x()</script>"
+  },
+  "text": "Hi & bye"
+ },
+ "number-extractor": {
+  "input": {
+   "text": "a 1, b -2.5 and 3e2"
+  },
+  "text": "1\n-2.5\n3e2",
+  "stats": [
+   {
+    "label": "Numbers found",
+    "value": "3"
+   }
+  ]
+ },
+ "email-extractor": {
+  "input": {
+   "text": "mail a@b.co or A@B.co and c.d@e-f.org"
+  },
+  "text": "a@b.co\nc.d@e-f.org",
+  "stats": [
+   {
+    "label": "Emails found",
+    "value": "2"
+   }
+  ]
+ },
+ "url-extractor": {
+  "input": {
+   "text": "see https://a.com/x?y=1, and http://b.org."
+  },
+  "text": "https://a.com/x?y=1\nhttp://b.org",
+  "stats": [
+   {
+    "label": "URLs found",
+    "value": "2"
+   }
+  ]
+ },
+ "hashtag-extractor": {
+  "input": {
+   "text": "#One two #three #one"
+  },
+  "text": "#One\n#three",
+  "stats": [
+   {
+    "label": "Hashtags found",
+    "value": "2"
+   }
+  ]
+ },
+ "mention-extractor": {
+  "input": {
+   "text": "hi @sam and @jo_x. mail a@b.com"
+  },
+  "text": "@sam\n@jo_x",
+  "stats": [
+   {
+    "label": "Mentions found",
+    "value": "2"
+   }
+  ]
+ },
+ "phone-number-extractor": {
+  "input": {
+   "text": "call +1 (555) 123-4567 or 12"
+  },
+  "text": "+1 (555) 123-4567",
+  "stats": [
+   {
+    "label": "Phone-like numbers",
+    "value": "1"
+   }
+  ]
+ },
+ "text-cleaner": {
+  "input": {
+   "text": "a​ b  “c”\n\n\n\nd"
+  },
+  "text": "a b \"c\"\n\nd"
+ },
+ "unicode-normalizer": {
+  "input": {
+   "text": "é"
+  },
+  "opts": {
+   "form": "NFD"
+  },
+  "text": "é"
+ },
+ "whitespace-normalizer": {
+  "input": {
+   "text": "a b\tc"
+  },
+  "text": "a b c"
+ },
+ "line-break-converter": {
+  "input": {
+   "text": "a\nb"
+  },
+  "opts": {
+   "to": "crlf"
+  },
+  "text": "a\r\nb"
+ },
+ "tab-to-spaces": {
+  "input": {
+   "text": "a\tb"
+  },
+  "opts": {
+   "size": 4
+  },
+  "text": "a   b"
+ },
+ "spaces-to-tabs": {
+  "input": {
+   "text": "        x"
+  },
+  "opts": {
+   "size": 4
+  },
+  "text": "\t\tx"
+ },
+ "smart-quotes": {
+  "input": {
+   "text": "\"Hi,\" she said. It's ok..."
+  },
+  "text": "“Hi,” she said. It’s ok…"
+ },
+ "straight-quotes": {
+  "input": {
+   "text": "“Hi” it’s"
+  },
+  "text": "\"Hi\" it's"
+ },
+ "add-prefix-suffix": {
+  "input": {
+   "text": "a\n\nb"
+  },
+  "opts": {
+   "prefix": "- ",
+   "suffix": ";",
+   "skipEmpty": true
+  },
+  "text": "- a;\n\n- b;"
+ },
+ "join-lines": {
+  "input": {
+   "text": "a\n b\n\nc"
+  },
+  "opts": {
+   "separator": ", ",
+   "quote": "'"
+  },
+  "text": "'a', 'b', 'c'"
+ },
+ "text-splitter": {
+  "input": {
+   "text": "a, b,,c"
+  },
+  "opts": {
+   "delimiter": ","
+  },
+  "text": "a\nb\nc",
+  "stats": [
+   {
+    "label": "Pieces",
+    "value": "3"
+   }
+  ]
+ },
+ "word-wrap": {
+  "input": {
+   "text": "aaa bbb ccc"
+  },
+  "opts": {
+   "width": 7
+  },
+  "text": "aaa bbb\nccc"
+ },
+ "filter-lines": {
+  "input": {
+   "text": "apple\nbanana\ncherry"
+  },
+  "opts": {
+   "query": "an",
+   "mode": "remove"
+  },
+  "text": "apple\ncherry",
+  "stats": [
+   {
+    "label": "Lines kept",
+    "value": "2 of 3"
+   }
+  ]
+ },
+ "column-extractor": {
+  "input": {
+   "text": "a,b,c\n1,2,3"
+  },
+  "opts": {
+   "delimiter": ",",
+   "column": 2
+  },
+  "text": "b\n2"
+ },
+ "palindrome-checker": {
+  "input": {
+   "text": "A man, a plan, a canal: Panama"
+  },
+  "stats": [
+   {
+    "label": "Palindrome",
+    "value": "Yes"
+   },
+   {
+    "label": "Compared (letters and digits only)",
+    "value": "amanaplanacanalpanama"
+   }
+  ]
+ },
+ "anagram-checker": {
+  "input": {
+   "text": "Listen",
+   "text2": "Silent"
+  },
+  "stats": [
+   {
+    "label": "Anagrams",
+    "value": "Yes"
+   }
+  ]
+ },
+ "upside-down-text": {
+  "input": {
+   "text": "hello"
+  },
+  "text": "ollǝɥ"
+ },
+ "small-caps-text": {
+  "input": {
+   "text": "Hi"
+  },
+  "text": "ʜɪ"
+ },
+ "bold-text-generator": {
+  "input": {
+   "text": "Ab1"
+  },
+  "text": "𝐀𝐛𝟏"
+ },
+ "italic-text-generator": {
+  "input": {
+   "text": "ah"
+  },
+  "text": "𝑎ℎ"
+ },
+ "cursive-text-generator": {
+  "input": {
+   "text": "A"
+  },
+  "text": "𝓐"
+ },
+ "monospace-text-generator": {
+  "input": {
+   "text": "a1"
+  },
+  "text": "𝚊𝟷"
+ },
+ "double-struck-text-generator": {
+  "input": {
+   "text": "CR"
+  },
+  "text": "ℂℝ"
+ },
+ "strikethrough-text-generator": {
+  "input": {
+   "text": "ab"
+  },
+  "text": "a̶b̶"
+ },
+ "underline-text-generator": {
+  "input": {
+   "text": "a"
+  },
+  "text": "a̲"
+ },
+ "text-template-replacer": {
+  "input": {
+   "text": "Hi {{name}}!",
+   "text2": "name = Sam"
+  },
+  "text": "Hi Sam!"
+ },
+ "base64-encoder": {
+  "input": {
+   "text": "héllo 👋"
+  },
+  "text": "aMOpbGxvIPCfkYs="
+ },
+ "base64-decoder": {
+  "input": {
+   "text": "aMOpbGxvIPCfkYs="
+  },
+  "text": "héllo 👋"
+ },
+ "url-encoder": {
+  "input": {
+   "text": "a b&c=ü"
+  },
+  "text": "a%20b%26c%3D%C3%BC"
+ },
+ "url-decoder": {
+  "input": {
+   "text": "a%20b%26c%3D%C3%BC+x"
+  },
+  "text": "a b&c=ü x"
+ },
+ "html-entity-encoder": {
+  "input": {
+   "text": "<a href=\"x\">'&'</a>"
+  },
+  "text": "&lt;a href=&quot;x&quot;&gt;&#39;&amp;&#39;&lt;/a&gt;"
+ },
+ "html-entity-decoder": {
+  "input": {
+   "text": "&lt;b&gt; &amp; &eacute; &#x1F44B; &#39;"
+  },
+  "text": "<b> & é 👋 '"
+ },
+ "text-to-binary": {
+  "input": {
+   "text": "Hi"
+  },
+  "text": "01001000 01101001"
+ },
+ "binary-to-text": {
+  "input": {
+   "text": "01001000 01101001"
+  },
+  "text": "Hi"
+ },
+ "text-to-hex": {
+  "input": {
+   "text": "Hi"
+  },
+  "text": "4869"
+ },
+ "hex-to-text": {
+  "input": {
+   "text": "48 69"
+  },
+  "text": "Hi"
+ },
+ "text-to-ascii": {
+  "input": {
+   "text": "Hi"
+  },
+  "text": "72 105"
+ },
+ "ascii-to-text": {
+  "input": {
+   "text": "72, 105"
+  },
+  "text": "Hi"
+ },
+ "unicode-escape": {
+  "input": {
+   "text": "aé"
+  },
+  "text": "a\\u00e9"
+ },
+ "unicode-unescape": {
+  "input": {
+   "text": "a\\u00e9 \\u{1f44b}"
+  },
+  "text": "aé 👋"
+ },
+ "unicode-inspector": {
+  "input": {
+   "text": "é"
+  },
+  "table": {
+   "columns": [
+    "Char",
+    "Code point",
+    "Decimal",
+    "UTF-8 bytes",
+    "UTF-16 units",
+    "Type"
+   ],
+   "rows": [
+    [
+     "é",
+     "U+00E9",
+     233,
+     "C3 A9",
+     "1",
+     "Letter"
+    ]
+   ]
+  }
+ },
+ "rot13": {
+  "input": {
+   "text": "Hello"
+  },
+  "text": "Uryyb"
+ },
+ "rot47": {
+  "input": {
+   "text": "Hello 123"
+  },
+  "text": "w6==@ `ab"
+ },
+ "caesar-cipher": {
+  "input": {
+   "text": "abc XYZ"
+  },
+  "text": "def ABC"
+ },
+ "vigenere-cipher": {
+  "input": {
+   "text": "ATTACKATDAWN"
+  },
+  "opts": {
+   "key": "LEMON"
+  },
+  "text": "LXFOPVEFRNHR"
+ },
+ "atbash-cipher": {
+  "input": {
+   "text": "Hello"
+  },
+  "text": "Svool"
+ },
+ "xor-cipher": {
+  "input": {
+   "text": "AB"
+  },
+  "opts": {
+   "key": "a"
+  },
+  "text": "2023"
+ },
+ "morse-code-translator": {
+  "input": {
+   "text": "SOS hi"
+  },
+  "text": "... --- ... / .... .."
+ },
+ "nato-phonetic-alphabet": {
+  "input": {
+   "text": "ab 1"
+  },
+  "text": "Alfa Bravo (space) One"
+ },
+ "string-escaper": {
+  "input": {
+   "text": "a\"b\n"
+  },
+  "text": "a\\\"b\\n"
+ },
+ "string-unescaper": {
+  "input": {
+   "text": "a\\\"b\\n"
+  },
+  "text": "a\"b\n"
+ },
+ "base32-encoder": {
+  "input": {
+   "text": "foobar"
+  },
+  "text": "MZXW6YTBOI======"
+ },
+ "base32-decoder": {
+  "input": {
+   "text": "MZXW6YTBOI======"
+  },
+  "text": "foobar"
+ },
+ "base58-encoder": {
+  "input": {
+   "text": "hello world"
+  },
+  "text": "StV1DL6CwTryKyV"
+ },
+ "base58-decoder": {
+  "input": {
+   "text": "StV1DL6CwTryKyV"
+  },
+  "text": "hello world"
+ },
+ "punycode-converter": {
+  "input": {
+   "text": "münchen.de"
+  },
+  "text": "xn--mnchen-3ya.de"
+ },
+ "quoted-printable-encoder": {
+  "input": {
+   "text": "café=ok"
+  },
+  "text": "caf=C3=A9=3Dok"
+ },
+ "quoted-printable-decoder": {
+  "input": {
+   "text": "caf=C3=A9=3Dok"
+  },
+  "text": "café=ok"
+ },
+ "utf8-encoder": {
+  "input": {
+   "text": "é"
+  },
+  "text": "C3 A9",
+  "stats": [
+   {
+    "label": "Bytes",
+    "value": "2"
+   }
+  ]
+ },
+ "utf8-decoder": {
+  "input": {
+   "text": "C3 A9"
+  },
+  "text": "é"
+ },
+ "hash-generator": {
+  "input": {
+   "text": "abc"
+  },
+  "text": "MD5: 900150983cd24fb0d6963f7d28e17f72\nSHA-1: a9993e364706816aba3e25717850c26c9cd0d89d\nSHA-224: 23097d223405d8228642a477bda255b32aadbce4bda0b3f7e36c9da7\nSHA-256: ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad\nSHA-384: cb00753f45a35e8bb5a03d699ac65007272c32ab0eded1631a8b605a43ff5bed8086072ba1e7cc2358baeca134c825a7\nSHA-512: ddaf35a193617abacc417349ae20413112e6fa4e89a97ea20a9eeee64b55d39a2192992a274fc1a836ba3c23a3feebbd454d4423643ce80e2a9ac94fa54ca49f\nSHA3-224: e642824c3f8cf24ad09234ee7d3c766fc9a3a5168d0c94ad73b46fdf\nSHA3-256: 3a985da74fe225b2045c172d6bd390bd855f086e3e9d525b46bfe24511431532\nSHA3-384: ec01498288516fc926459f58e2c6ad8df9b473cb0fc08c2596da7cf0e49be4b298d88cea927ac7",
+  "table": {
+   "columns": [
+    "Algorithm",
+    "Hash"
+   ],
+   "rows": [
+    [
+     "MD5",
+     "900150983cd24fb0d6963f7d28e17f72"
+    ],
+    [
+     "SHA-1",
+     "a9993e364706816aba3e25717850c26c9cd0d89d"
+    ],
+    [
+     "SHA-224",
+     "23097d223405d8228642a477bda255b32aadbce4bda0b3f7e36c9da7"
+    ],
+    [
+     "SHA-256",
+     "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+    ],
+    [
+     "SHA-384",
+     "cb00753f45a35e8bb5a03d699ac65007272c32ab0eded1631a8b605a43ff5bed8086072ba1e7cc2358baeca134c825a7"
+    ],
+    [
+     "SHA-512",
+     "ddaf35a193617abacc417349ae20413112e6fa4e89a97ea20a9eeee64b55d39a2192992a274fc1a836ba3c23a3feebbd454d4423643ce80e2a9ac94fa54ca49f"
+    ]
+   ]
+  }
+ },
+ "md5-hash-generator": {
+  "input": {
+   "text": "abc"
+  },
+  "text": "900150983cd24fb0d6963f7d28e17f72"
+ },
+ "sha1-hash-generator": {
+  "input": {
+   "text": "abc"
+  },
+  "text": "a9993e364706816aba3e25717850c26c9cd0d89d"
+ },
+ "sha224-hash-generator": {
+  "input": {
+   "text": "abc"
+  },
+  "text": "23097d223405d8228642a477bda255b32aadbce4bda0b3f7e36c9da7"
+ },
+ "sha256-hash-generator": {
+  "input": {
+   "text": "abc"
+  },
+  "text": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+ },
+ "sha384-hash-generator": {
+  "input": {
+   "text": "abc"
+  },
+  "text": "cb00753f45a35e8bb5a03d699ac65007272c32ab0eded1631a8b605a43ff5bed8086072ba1e7cc2358baeca134c825a7"
+ },
+ "sha512-hash-generator": {
+  "input": {
+   "text": "abc"
+  },
+  "text": "ddaf35a193617abacc417349ae20413112e6fa4e89a97ea20a9eeee64b55d39a2192992a274fc1a836ba3c23a3feebbd454d4423643ce80e2a9ac94fa54ca49f"
+ },
+ "sha3-256-hash-generator": {
+  "input": {
+   "text": "abc"
+  },
+  "text": "3a985da74fe225b2045c172d6bd390bd855f086e3e9d525b46bfe24511431532"
+ },
+ "sha3-512-hash-generator": {
+  "input": {
+   "text": "abc"
+  },
+  "text": "b751850b1a57168a5693cd924b6b096e08f621827444f70d884f5d0240d2712e10e116e9192af3c91a7ec57647e3934057340b4cf408d5a56592f8274eec53f0"
+ },
+ "blake2b-hash-generator": {
+  "input": {
+   "text": "abc"
+  },
+  "text": "ba80a53f981c4d0d6a2797b69f12f6e94c212f14685ac4b74b12bb6fdbffa2d17d87c5392aab792dc252d5de4533cc9518d38aa8dbf1925ab92386edd4009923"
+ },
+ "ripemd160-hash-generator": {
+  "input": {
+   "text": "abc"
+  },
+  "text": "8eb208f7e05d987a9b044a8e98c6b087f15a0bfc"
+ },
+ "whirlpool-hash-generator": {
+  "input": {
+   "text": "abc"
+  },
+  "text": "4e2448a4c6f486bb16b6562c73b4020bf3043e3a731bce721ae1b303d97e6d4c7181eebdb6c57e277d0e34957114cbd6c797fc9d95d8b582d225292076d4eef5"
+ },
+ "crc32-checksum-calculator": {
+  "input": {
+   "text": "123456789"
+  },
+  "text": "cbf43926"
+ },
+ "adler32-checksum-calculator": {
+  "input": {
+   "text": "Wikipedia"
+  },
+  "text": "11e60398"
+ },
+ "text-hash-comparator": {
+  "input": {
+   "text": "a",
+   "text2": "a"
+  },
+  "stats": [
+   {
+    "label": "Identical",
+    "value": "Yes"
+   },
+   {
+    "label": "Hash A",
+    "value": "ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb"
+   },
+   {
+    "label": "Hash B",
+    "value": "ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb"
+   }
+  ]
+ },
+ "hash-comparator": {
+  "input": {
+   "text": "ABC ",
+   "text2": "abc"
+  },
+  "stats": [
+   {
+    "label": "Match",
+    "value": "Yes ✓"
+   }
+  ]
+ },
+ "hmac-generator": {
+  "input": {
+   "text": "The quick brown fox jumps over the lazy dog"
+  },
+  "opts": {
+   "key": "key"
+  },
+  "text": "f7bc83f430538424b13298e6aa6fb143ef4d59a14946175997479dbc2d1a3cd8"
+ },
+ "bcrypt-verifier": {
+  "input": {
+   "text": "password",
+   "text2": "$2b$04$zQt2SgPqhLoAb4MvqgLwSupvtSnbFMz/QArNFk9ZKCDAJyO1lc6ze"
+  },
+  "stats": [
+   {
+    "label": "Password matches",
+    "value": "No ✗"
+   }
+  ]
+ },
+ "password-strength-checker": {
+  "input": {
+   "text": "password123"
+  },
+  "stats": [
+   {
+    "label": "Strength",
+    "value": "Very weak"
+   },
+   {
+    "label": "Estimated entropy",
+    "value": "20 bits"
+   },
+   {
+    "label": "Length",
+    "value": "11"
+   },
+   {
+    "label": "Offline crack time (10¹⁰ guesses/s)",
+    "value": "instantly"
+   }
+  ]
+ },
+ "json-formatter": {
+  "input": {
+   "text": "{\"b\":1,\"a\":[1,2,{\"c\":null}]}"
+  },
+  "text": "{\n  \"b\": 1,\n  \"a\": [\n    1,\n    2,\n    {\n      \"c\": null\n    }\n  ]\n}"
+ },
+ "json-validator": {
+  "input": {
+   "text": "{\"b\":1,\"a\":[1,2,{\"c\":null}]}"
+  },
+  "stats": [
+   {
+    "label": "Valid JSON",
+    "value": "Yes ✓"
+   },
+   {
+    "label": "Top level",
+    "value": "object with 2 keys"
+   },
+   {
+    "label": "Values (leaves)",
+    "value": "4"
+   }
+  ]
+ },
+ "json-minifier": {
+  "input": {
+   "text": "{ \"a\" : [ 1, 2 ] }"
+  },
+  "text": "{\"a\":[1,2]}",
+  "stats": [
+   {
+    "label": "Saved",
+    "value": "7 characters"
+   }
+  ]
+ },
+ "json-sorter": {
+  "input": {
+   "text": "{\"b\":{\"d\":1,\"c\":2},\"a\":0}"
+  },
+  "text": "{\n  \"a\": 0,\n  \"b\": {\n    \"c\": 2,\n    \"d\": 1\n  }\n}"
+ },
+ "json-array-sorter": {
+  "input": {
+   "text": "[{\"n\":\"b\",\"a\":3},{\"n\":\"a\",\"a\":10}]"
+  },
+  "opts": {
+   "key": "a"
+  },
+  "text": "[\n  {\n    \"n\": \"b\",\n    \"a\": 3\n  },\n  {\n    \"n\": \"a\",\n    \"a\": 10\n  }\n]"
+ },
+ "json-key-extractor": {
+  "input": {
+   "text": "{\"a\":{\"b\":[1]}}"
+  },
+  "text": "$.a.b[0]",
+  "table": {
+   "columns": [
+    "Path",
+    "Type",
+    "Value"
+   ],
+   "rows": [
+    [
+     "$.a.b[0]",
+     "number",
+     "1"
+    ]
+   ]
+  }
+ },
+ "json-value-search": {
+  "input": {
+   "text": "{\"name\":\"Ana\",\"x\":{\"name\":\"Bo\"}}"
+  },
+  "opts": {
+   "query": "name"
+  },
+  "stats": [
+   {
+    "label": "Matches",
+    "value": "2"
+   }
+  ],
+  "table": {
+   "columns": [
+    "Path",
+    "Value"
+   ],
+   "rows": [
+    [
+     "$.name",
+     "\"Ana\""
+    ],
+    [
+     "$.x.name",
+     "\"Bo\""
+    ]
+   ]
+  }
+ },
+ "json-duplicate-key-detector": {
+  "input": {
+   "text": "{\"a\":1,\"b\":{\"a\":2},\"a\":3}"
+  },
+  "text": "“a” on line 1",
+  "stats": [
+   {
+    "label": "Duplicate keys",
+    "value": "1"
+   }
+  ]
+ },
+ "json-to-yaml": {
+  "input": {
+   "text": "{\"a\":1,\"b\":[\"x\"]}"
+  },
+  "text": "a: 1\nb:\n  - x\n"
+ },
+ "yaml-to-json": {
+  "input": {
+   "text": "a: 1\nb:\n  - x\n"
+  },
+  "text": "{\n  \"a\": 1,\n  \"b\": [\n    \"x\"\n  ]\n}"
+ },
+ "yaml-formatter": {
+  "input": {
+   "text": "a:   1\nb:\n    - x"
+  },
+  "text": "a: 1\nb:\n  - x\n"
+ },
+ "yaml-validator": {
+  "input": {
+   "text": "a: 1\n---\nb: 2"
+  },
+  "stats": [
+   {
+    "label": "Valid YAML",
+    "value": "Yes ✓"
+   },
+   {
+    "label": "Documents",
+    "value": "2"
+   }
+  ]
+ },
+ "json-to-toml": {
+  "input": {
+   "text": "{\"title\":\"x\",\"owner\":{\"name\":\"Tom\"}}"
+  },
+  "text": "title = \"x\"\n\n[owner]\nname = \"Tom\"\n"
+ },
+ "toml-to-json": {
+  "input": {
+   "text": "a = 1\n[b]\nc = \"x\""
+  },
+  "text": "{\n  \"a\": 1,\n  \"b\": {\n    \"c\": \"x\"\n  }\n}"
+ },
+ "toml-formatter": {
+  "input": {
+   "text": "a=1\n[b]\nc='x'"
+  },
+  "text": "a = 1\n\n[b]\nc = \"x\"\n"
+ },
+ "json-to-xml": {
+  "input": {
+   "text": "{\"note\":{\"to\":\"Ana\",\"@_id\":\"1\"}}"
+  },
+  "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<note id=\"1\">\n  <to>Ana</to>\n</note>"
+ },
+ "xml-to-json": {
+  "input": {
+   "text": "<note id=\"7\"><to>Ana</to></note>"
+  },
+  "text": "{\n  \"note\": {\n    \"to\": \"Ana\",\n    \"@_id\": \"7\"\n  }\n}"
+ },
+ "xml-formatter": {
+  "input": {
+   "text": "<a><b>1</b><c/></a>"
+  },
+  "text": "<a>\n  <b>1</b>\n  <c/>\n</a>"
+ },
+ "xml-minifier": {
+  "input": {
+   "text": "<a>\n  <b>1</b>\n  <!-- x -->\n</a>"
+  },
+  "text": "<a><b>1</b></a>"
+ },
+ "xml-validator": {
+  "input": {
+   "text": "<a/>"
+  },
+  "stats": [
+   {
+    "label": "Well-formed XML",
+    "value": "Yes ✓"
+   }
+  ]
+ },
+ "html-formatter": {
+  "input": {
+   "text": "<div><p>Hi</p></div>"
+  },
+  "text": "<div><p>Hi</p></div>\n"
+ },
+ "html-minifier": {
+  "input": {
+   "text": "<div>\n  <!-- c -->\n  <p> Hi </p>\n</div>"
+  },
+  "text": "<div><p> Hi </p></div>",
+  "stats": [
+   {
+    "label": "Saved",
+    "value": "17 characters (44%)"
+   }
+  ]
+ },
+ "html-validator": {
+  "input": {
+   "text": "<div><img src=\"x\"><p id=\"a\"></p><p id=\"a\"></p>"
+  },
+  "stats": [
+   {
+    "label": "Issues",
+    "value": "3"
+   }
+  ],
+  "table": {
+   "columns": [
+    "Line",
+    "Issue"
+   ],
+   "rows": [
+    [
+     "1",
+     "<img> has no alt attribute"
+    ],
+    [
+     "1",
+     "Duplicate id=\"a\" (first on line 1)"
+    ],
+    [
+     "1",
+     "<div> is never closed"
+    ]
+   ]
+  }
+ },
+ "css-formatter": {
+  "input": {
+   "text": "a{color:red;margin:0}"
+  },
+  "text": "a {\n  color: red;\n  margin: 0;\n}\n"
+ },
+ "scss-formatter": {
+  "input": {
+   "text": "a{b{c:d}}"
+  },
+  "text": "a {\n  b {\n    c: d;\n  }\n}\n"
+ },
+ "less-formatter": {
+  "input": {
+   "text": "@x:1px;a{b:@x}"
+  },
+  "text": "@x: 1px;\na {\n  b: @x;\n}\n"
+ },
+ "css-minifier": {
+  "input": {
+   "text": "a { color: #ff0000; margin: 0px; }\n/* c */\nb{}"
+  },
+  "text": "a{color:red;margin:0}",
+  "stats": [
+   {
+    "label": "Saved",
+    "value": "25 characters (54%)"
+   }
+  ]
+ },
+ "css-validator": {
+  "input": {
+   "text": "a{color:red}"
+  },
+  "stats": [
+   {
+    "label": "Syntax errors",
+    "value": "0"
+   }
+  ]
+ },
+ "js-formatter": {
+  "input": {
+   "text": "const a={b:1}"
+  },
+  "text": "const a = { b: 1 };\n"
+ },
+ "typescript-formatter": {
+  "input": {
+   "text": "let a:number=1"
+  },
+  "text": "let a: number = 1;\n"
+ },
+ "js-minifier": {
+  "input": {
+   "text": "function add(first, second) { return first + second; }\nconsole.log(add(1, 2));"
+  },
+  "text": "function add(d,n){return d+n}console.log(add(1,2));",
+  "stats": [
+   {
+    "label": "Saved",
+    "value": "27 characters (35%)"
+   }
+  ]
+ },
+ "js-validator": {
+  "input": {
+   "text": "let x = 1;"
+  },
+  "stats": [
+   {
+    "label": "Valid syntax",
+    "value": "Yes ✓"
+   }
+  ]
+ },
+ "markdown-formatter": {
+  "input": {
+   "text": "#  Title\n*  a\n*  b"
+  },
+  "text": "# Title\n\n- a\n- b\n"
+ },
+ "graphql-formatter": {
+  "input": {
+   "text": "query{user(id:1){name}}"
+  },
+  "text": "query {\n  user(id: 1) {\n    name\n  }\n}\n"
+ },
+ "sql-formatter": {
+  "input": {
+   "text": "select a,b from t where x=1"
+  },
+  "text": "SELECT\n  a,\n  b\nFROM\n  t\nWHERE\n  x = 1"
+ },
+ "sql-minifier": {
+  "input": {
+   "text": "SELECT a, -- c\n  'x  y'\nFROM t ;"
+  },
+  "text": "SELECT a,'x  y' FROM t;"
+ },
+ "jwt-decoder": {
+  "input": {
+   "text": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c"
+  },
+  "text": "// Header\n{\n  \"alg\": \"HS256\",\n  \"typ\": \"JWT\"\n}\n\n// Payload\n{\n  \"sub\": \"1234567890\",\n  \"name\": \"John Doe\",\n  \"iat\": 1516239022\n}",
+  "stats": [
+   {
+    "label": "Algorithm",
+    "value": "HS256"
+   },
+   {
+    "label": "Issued at (iat)",
+    "value": "2018-01-18 01:30:22 UTC"
+   }
+  ]
+ },
+ "jwt-encoder": {
+  "input": {
+   "text": "{\"sub\":\"1234567890\",\"name\":\"John Doe\",\"iat\":1516239022}"
+  },
+  "opts": {
+   "secret": "your-256-bit-secret"
+  },
+  "text": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c"
+ },
+ "regex-tester": {
+  "input": {
+   "text": "a1 b22 c333"
+  },
+  "opts": {
+   "pattern": "\\d+",
+   "flags": "g"
+  },
+  "text": "1\n22\n333",
+  "stats": [
+   {
+    "label": "Matches",
+    "value": "3"
+   }
+  ],
+  "table": {
+   "columns": [
+    "#",
+    "Index",
+    "Match",
+    "Groups"
+   ],
+   "rows": [
+    [
+     1,
+     1,
+     "1",
+     ""
+    ],
+    [
+     2,
+     4,
+     "22",
+     ""
+    ],
+    [
+     3,
+     8,
+     "333",
+     ""
+    ]
+   ]
+  }
+ },
+ "regex-escape": {
+  "input": {
+   "text": "a.b*(c)"
+  },
+  "text": "a\\.b\\*\\(c\\)"
+ },
+ "url-parser": {
+  "input": {
+   "text": "https://u:p@ex.com:8080/a%20b?x=1#h"
+  },
+  "table": {
+   "columns": [
+    "Part",
+    "Value"
+   ],
+   "rows": [
+    [
+     "Protocol",
+     "https:"
+    ],
+    [
+     "Username",
+     "u"
+    ],
+    [
+     "Password",
+     "•••"
+    ],
+    [
+     "Hostname",
+     "ex.com"
+    ],
+    [
+     "Port",
+     "8080"
+    ],
+    [
+     "Path",
+     "/a b"
+    ]
+   ]
+  }
+ },
+ "query-string-parser": {
+  "input": {
+   "text": "https://x.com/?a=1&b=2&a=3"
+  },
+  "text": "{\n  \"a\": [\n    \"1\",\n    \"3\"\n  ],\n  \"b\": \"2\"\n}",
+  "table": {
+   "columns": [
+    "Key",
+    "Value"
+   ],
+   "rows": [
+    [
+     "a",
+     "1"
+    ],
+    [
+     "b",
+     "2"
+    ],
+    [
+     "a",
+     "3"
+    ]
+   ]
+  }
+ },
+ "query-string-builder": {
+  "input": {
+   "text": "{\"q\":\"cats & dogs\",\"p\":[1,2]}"
+  },
+  "text": "q=cats+%26+dogs&p=1&p=2"
+ },
+ "json-schema-validator": {
+  "input": {
+   "text": "{\"age\":5}",
+   "text2": "{\"type\":\"object\",\"properties\":{\"age\":{\"type\":\"string\"}}}"
+  },
+  "stats": [
+   {
+    "label": "Valid",
+    "value": "No ✗"
+   }
+  ],
+  "table": {
+   "columns": [
+    "Path",
+    "Problem"
+   ],
+   "rows": [
+    [
+     "/age",
+     "must be string {\"type\":\"string\"}"
+    ]
+   ]
+  }
+ },
+ "json-diff": {
+  "input": {
+   "text": "{\"a\":1,\"b\":2}",
+   "text2": "{\"a\":1,\"b\":3,\"c\":4}"
+  },
+  "stats": [
+   {
+    "label": "Differences",
+    "value": "2"
+   }
+  ],
+  "table": {
+   "columns": [
+    "Change",
+    "Path",
+    "Left",
+    "Right"
+   ],
+   "rows": [
+    [
+     "Changed",
+     "$.b",
+     "2",
+     "3"
+    ],
+    [
+     "Added",
+     "$.c",
+     "",
+     "4"
+    ]
+   ]
+  }
+ },
+ "diff-checker": {
+  "input": {
+   "text": "a\nb\nc\n",
+   "text2": "a\nB\nc\n"
+  },
+  "text": "===================================================================\n--- original\n+++ changed\n@@ -1,3 +1,3 @@\n a\n-b\n+B\n c\n",
+  "stats": [
+   {
+    "label": "Added lines",
+    "value": "1"
+   },
+   {
+    "label": "Removed lines",
+    "value": "1"
+   },
+   {
+    "label": "Identical",
+    "value": "No"
+   }
+  ]
+ },
+ "json-path-tester": {
+  "input": {
+   "text": "{\"s\":{\"b\":[{\"a\":\"X\"},{\"a\":\"Y\"}]}}"
+  },
+  "opts": {
+   "path": "$.s.b[*].a"
+  },
+  "text": "[\n  \"X\",\n  \"Y\"\n]",
+  "stats": [
+   {
+    "label": "Results",
+    "value": "2"
+   }
+  ]
+ },
+ "json-to-typescript": {
+  "input": {
+   "text": "{\"id\":1,\"tags\":[\"a\"],\"owner\":{\"name\":\"x\"}}"
+  },
+  "text": "export interface Owner {\n  name: string;\n}\n\nexport interface Root {\n  id: number;\n  tags: string[];\n  owner: Owner;\n}"
+ },
+ "html-to-jsx": {
+  "input": {
+   "text": "<div class=\"a\" style=\"font-size: 12px; color:red\" onclick=\"x()\"><img src=\"a.png\"><label for=\"f\">L</label></div>"
+  },
+  "text": "<div className=\"a\" style={{ fontSize: \"12px\", color: \"red\" }} onClick=\"x()\"><img src=\"a.png\" /><label htmlFor=\"f\">L</label></div>"
+ },
+ "cron-expression-explainer": {
+  "input": {
+   "text": "0 9 * * 1-5"
+  },
+  "text": "At 09:00, Monday through Friday",
+  "stats": []
+ },
+ "user-agent-parser": {
+  "input": {
+   "text": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+  },
+  "table": {
+   "columns": [
+    "Field",
+    "Value"
+   ],
+   "rows": [
+    [
+     "Browser",
+     "Chrome 120.0.0.0"
+    ],
+    [
+     "Engine",
+     "Blink 120.0.0.0"
+    ],
+    [
+     "OS",
+     "Windows 10"
+    ],
+    [
+     "Device",
+     "Desktop / unknown"
+    ],
+    [
+     "CPU",
+     "amd64"
+    ],
+    [
+     "Raw",
+     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+    ]
+   ]
+  }
+ },
+ "mime-type-lookup": {
+  "input": {
+   "text": "pdf"
+  },
+  "stats": [
+   {
+    "label": "Matches",
+    "value": "1"
+   }
+  ],
+  "table": {
+   "columns": [
+    "Extension",
+    "MIME type",
+    "Description"
+   ],
+   "rows": [
+    [
+     ".pdf",
+     "application/pdf",
+     "PDF"
+    ]
+   ]
+  }
+ },
+ "http-status-codes": {
+  "input": {
+   "text": "404"
+  },
+  "stats": [
+   {
+    "label": "Matches",
+    "value": "1"
+   }
+  ],
+  "table": {
+   "columns": [
+    "Code",
+    "Name",
+    "Meaning"
+   ],
+   "rows": [
+    [
+     "404",
+     "Not Found",
+     "Nothing exists at this URL."
+    ]
+   ]
+  }
+ },
+ "port-number-reference": {
+  "input": {
+   "text": "5432"
+  },
+  "stats": [
+   {
+    "label": "Matches",
+    "value": "1"
+   }
+  ],
+  "table": {
+   "columns": [
+    "Port",
+    "Protocol",
+    "Service"
+   ],
+   "rows": [
+    [
+     "5432",
+     "TCP",
+     "PostgreSQL"
+    ]
+   ]
+  }
+ },
+ "uuid-validator": {
+  "input": {
+   "text": "f47ac10b-58cc-4372-a567-0e02b2c3d479"
+  },
+  "stats": [
+   {
+    "label": "Valid UUID",
+    "value": "Yes ✓"
+   },
+   {
+    "label": "Version",
+    "value": "Version 4"
+   },
+   {
+    "label": "Variant",
+    "value": "RFC 9562 (10xx)"
+   }
+  ]
+ },
+ "color-converter": {
+  "input": {
+   "text": "#7cffc4"
+  },
+  "text": "HEX     #7cffc4\nRGB     rgb(124 255 196)\nRGB     rgb(124, 255, 196)\nHSL     hsl(153 100% 74.3%)\nHSV     hsv(153, 51.4%, 100%)\nHWB     hwb(153 48.6% 0%)\nCMYK    cmyk(51%, 0%, 23%, 0%)\nLAB     lab(91.6% -49.5 17.3)\nOKLCH   oklch(91% 0.144 162.1)\nOKLAB   oklab(91% -0.137 0.044)\nName    ≈ aquamarine",
+  "stats": [
+   {
+    "label": "HEX",
+    "value": "#7cffc4"
+   },
+   {
+    "label": "RGB",
+    "value": "rgb(124, 255, 196)"
+   },
+   {
+    "label": "HSL",
+    "value": "hsl(153 100% 74.3%)"
+   },
+   {
+    "label": "OKLCH",
+    "value": "oklch(91% 0.144 162.1)"
+   },
+   {
+    "label": "Contrast on white",
+    "value": "1.24:1"
+   },
+   {
+    "label": "Contrast on black",
+    "value": "16.96:1"
+   }
+  ]
+ },
+ "hex-to-rgb": {
+  "input": {
+   "text": "#7cffc4"
+  },
+  "text": "rgb(124, 255, 196)",
+  "stats": [
+   {
+    "label": "Result",
+    "value": "rgb(124, 255, 196)"
+   },
+   {
+    "label": "HEX",
+    "value": "#7cffc4"
+   }
+  ]
+ },
+ "rgb-to-hex": {
+  "input": {
+   "text": "rgb(124, 255, 196)"
+  },
+  "text": "#7cffc4",
+  "stats": [
+   {
+    "label": "Result",
+    "value": "#7cffc4"
+   },
+   {
+    "label": "HEX",
+    "value": "#7cffc4"
+   }
+  ]
+ },
+ "hex-to-hsl": {
+  "input": {
+   "text": "#008000"
+  },
+  "text": "hsl(120 100% 25.1%)",
+  "stats": [
+   {
+    "label": "Result",
+    "value": "hsl(120 100% 25.1%)"
+   },
+   {
+    "label": "HEX",
+    "value": "#008000"
+   }
+  ]
+ },
+ "hsl-to-hex": {
+  "input": {
+   "text": "hsl(0 100% 50%)"
+  },
+  "text": "#ff0000",
+  "stats": [
+   {
+    "label": "Result",
+    "value": "#ff0000"
+   },
+   {
+    "label": "HEX",
+    "value": "#ff0000"
+   }
+  ]
+ },
+ "rgb-to-hsl": {
+  "input": {
+   "text": "rgb(0, 0, 255)"
+  },
+  "text": "hsl(240 100% 50%)",
+  "stats": [
+   {
+    "label": "Result",
+    "value": "hsl(240 100% 50%)"
+   },
+   {
+    "label": "HEX",
+    "value": "#0000ff"
+   }
+  ]
+ },
+ "hsl-to-rgb": {
+  "input": {
+   "text": "hsl(240 100% 50%)"
+  },
+  "text": "rgb(0, 0, 255)",
+  "stats": [
+   {
+    "label": "Result",
+    "value": "rgb(0, 0, 255)"
+   },
+   {
+    "label": "HEX",
+    "value": "#0000ff"
+   }
+  ]
+ },
+ "hex-to-cmyk": {
+  "input": {
+   "text": "#ff0000"
+  },
+  "text": "cmyk(0%, 100%, 100%, 0%)",
+  "stats": [
+   {
+    "label": "Result",
+    "value": "cmyk(0%, 100%, 100%, 0%)"
+   },
+   {
+    "label": "HEX",
+    "value": "#ff0000"
+   }
+  ]
+ },
+ "cmyk-to-hex": {
+  "input": {
+   "text": "cmyk(0%, 100%, 100%, 0%)"
+  },
+  "text": "#ff0000",
+  "stats": [
+   {
+    "label": "Result",
+    "value": "#ff0000"
+   },
+   {
+    "label": "HEX",
+    "value": "#ff0000"
+   }
+  ]
+ },
+ "rgb-to-cmyk": {
+  "input": {
+   "text": "rgb(0, 255, 255)"
+  },
+  "text": "cmyk(100%, 0%, 0%, 0%)",
+  "stats": [
+   {
+    "label": "Result",
+    "value": "cmyk(100%, 0%, 0%, 0%)"
+   },
+   {
+    "label": "HEX",
+    "value": "#00ffff"
+   }
+  ]
+ },
+ "hex-to-oklch": {
+  "input": {
+   "text": "#000000"
+  },
+  "text": "oklch(0% 0 0)",
+  "stats": [
+   {
+    "label": "Result",
+    "value": "oklch(0% 0 0)"
+   },
+   {
+    "label": "HEX",
+    "value": "#000000"
+   }
+  ]
+ },
+ "hex-to-hsv": {
+  "input": {
+   "text": "#ff0000"
+  },
+  "text": "hsv(0, 100%, 100%)",
+  "stats": [
+   {
+    "label": "Result",
+    "value": "hsv(0, 100%, 100%)"
+   },
+   {
+    "label": "HEX",
+    "value": "#ff0000"
+   }
+  ]
+ },
+ "hex-to-lab": {
+  "input": {
+   "text": "#000000"
+  },
+  "text": "lab(0% 0 0)",
+  "stats": [
+   {
+    "label": "Result",
+    "value": "lab(0% 0 0)"
+   },
+   {
+    "label": "HEX",
+    "value": "#000000"
+   }
+  ]
+ },
+ "color-name-finder": {
+  "input": {
+   "text": "#ff7f50"
+  },
+  "text": "coral",
+  "stats": [
+   {
+    "label": "Nearest CSS name",
+    "value": "coral"
+   },
+   {
+    "label": "Match",
+    "value": "Exact"
+   },
+   {
+    "label": "Name's hex",
+    "value": "#ff7f50"
+   },
+   {
+    "label": "Your colour",
+    "value": "#ff7f50"
+   }
+  ]
+ },
+ "color-contrast-checker": {
+  "input": {
+   "values": {
+    "foreground": "#000000",
+    "background": "#ffffff"
+   }
+  },
+  "stats": [
+   {
+    "label": "Contrast ratio",
+    "value": "21.00:1"
+   },
+   {
+    "label": "AA normal text (4.5:1)",
+    "value": "Pass ✓"
+   },
+   {
+    "label": "AA large text (3:1)",
+    "value": "Pass ✓"
+   },
+   {
+    "label": "AAA normal text (7:1)",
+    "value": "Pass ✓"
+   },
+   {
+    "label": "AAA large text (4.5:1)",
+    "value": "Pass ✓"
+   },
+   {
+    "label": "UI components & icons (3:1)",
+    "value": "Pass ✓"
+   }
+  ]
+ },
+ "color-palette-generator": {
+  "input": {
+   "values": {
+    "base": "#ff0000",
+    "harmony": "triadic"
+   }
+  },
+  "text": "/* triadic palette from #ff0000 */\n:root {\n  --color-1: #ff0000;\n  --color-2: #00a447;\n  --color-3: #597bff;\n}\n\n#ff0000, #00a447, #597bff",
+  "table": {
+   "columns": [
+    "#",
+    "HEX",
+    "RGB",
+    "OKLCH",
+    "Name"
+   ],
+   "rows": [
+    [
+     1,
+     "#ff0000",
+     "rgb(255, 0, 0)",
+     "oklch(62.8% 0.258 29.2)",
+     "red"
+    ],
+    [
+     2,
+     "#00a447",
+     "rgb(0, 164, 71)",
+     "oklch(62.8% 0.176 149.2)",
+     "mediumseagreen"
+    ],
+    [
+     3,
+     "#597bff",
+     "rgb(89, 123, 255)",
+     "oklch(62.8% 0.199 269.2)",
+     "dodgerblue"
+    ]
+   ]
+  }
+ },
+ "tailwind-color-generator": {
+  "input": {
+   "values": {
+    "base": "#7cffc4",
+    "name": "mint"
+   }
+  },
+  "text": ":root {\n  --mint-50: #e2ffef;\n  --mint-100: #cef6e1;\n  --mint-200: #a3eac6;\n  --mint-300: #54daa1;\n  --mint-400: #2cbd86;\n  --mint-500: #009f6d;\n  --mint-600: #008057;\n  --mint-700: #006644;\n  --mint-800: #004d32;\n  --mint-900: #003521;\n  --mint-950: #001f12;\n}\n\n// tailwind.config.js\ncolors: {\n  'mint': {\n    50: '#e2ffef',\n    100: '#cef6e1',\n    200: '#a3eac6',\n    300: '#54daa1',\n    400: '#2cbd86',\n    500: '#009f6d',\n    600: '#008057',\n    700: '#006644',\n    800: '#004d32',\n    900: '#003521',\n    950: '#001f12',\n  },\n}",
+  "table": {
+   "columns": [
+    "Step",
+    "HEX",
+    "OKLCH",
+    "On white",
+    "On black"
+   ],
+   "rows": [
+    [
+     50,
+     "#e2ffef",
+     "oklch(97.5% 0.036 162.1)",
+     "1.06:1",
+     "19.79:1"
+    ],
+    [
+     100,
+     "#cef6e1",
+     "oklch(94% 0.05 162.1)",
+     "1.17:1",
+     "17.94:1"
+    ],
+    [
+     200,
+     "#a3eac6",
+     "oklch(88% 0.086 162.1)",
+     "1.39:1",
+     "15.13:1"
+    ],
+    [
+     300,
+     "#54daa1",
+     "oklch(80% 0.144 162.1)",
+     "1.76:1",
+     "11.93:1"
+    ],
+    [
+     400,
+     "#2cbd86",
+     "oklch(71% 0.144 162.1)",
+     "2.41:1",
+     "8.70:1"
+    ],
+    [
+     500,
+     "#009f6d",
+     "oklch(62% 0.136 162.1)",
+     "3.41:1",
+     "6.16:1"
+    ]
+   ]
+  }
+ },
+ "color-mixer": {
+  "input": {
+   "values": {
+    "a": "#000000",
+    "b": "#ffffff",
+    "ratio": 50,
+    "steps": 3
+   }
+  },
+  "text": "#636363",
+  "stats": [
+   {
+    "label": "Mix at 50%",
+    "value": "#636363"
+   },
+   {
+    "label": "RGB",
+    "value": "rgb(99, 99, 99)"
+   }
+  ],
+  "table": {
+   "columns": [
+    "Amount of B",
+    "HEX",
+    "RGB"
+   ],
+   "rows": [
+    [
+     "0%",
+     "#000000",
+     "rgb(0, 0, 0)"
+    ],
+    [
+     "50%",
+     "#636363",
+     "rgb(99, 99, 99)"
+    ],
+    [
+     "100%",
+     "#ffffff",
+     "rgb(255, 255, 255)"
+    ]
+   ]
+  }
+ },
+ "css-gradient-generator": {
+  "input": {
+   "values": {
+    "colors": "#7cffc4, #0b6e4f",
+    "type": "linear",
+    "angle": 90,
+    "space": "srgb"
+   }
+  },
+  "text": "background: #7cffc4;\nbackground: linear-gradient(90deg, #7cffc4 0%, #0b6e4f 100%);"
+ },
+ "box-shadow-generator": {
+  "input": {
+   "values": {
+    "x": 0,
+    "y": 8,
+    "blur": 24,
+    "spread": -4,
+    "color": "#000",
+    "opacity": 25,
+    "layers": 1
+   }
+  },
+  "text": "box-shadow:\n  0px 8px 24px -4px rgba(0, 0, 0, 0.25);"
+ },
+ "glassmorphism-generator": {
+  "input": {
+   "values": {
+    "color": "#fff",
+    "opacity": 20,
+    "blur": 10,
+    "border": 30,
+    "radius": 12
+   }
+  },
+  "text": ".glass {\n  background: rgba(255, 255, 255, 0.2);\n  backdrop-filter: blur(10px) saturate(160%);\n  -webkit-backdrop-filter: blur(10px) saturate(160%);\n  border: 1px solid rgba(255, 255, 255, 0.3);\n  border-radius: 12px;\n  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.18);\n}"
+ },
+ "unix-timestamp-converter": {
+  "input": {
+   "text": "1700000000"
+  },
+  "opts": {
+   "timezone": "UTC"
+  },
+  "text": "ISO 8601 (UTC)       2023-11-14T22:13:20.000Z\nISO 8601 (zone)      2023-11-14T22:13:20Z\nRFC 2822             Tue, 14 Nov 2023 22:13:20 +0000\nHTTP date            Tue, 14 Nov 2023 22:13:20 GMT\nSQL DATETIME         2023-11-14 22:13:20\nUnix seconds         1700000000\nUnix milliseconds    1700000000000\nExcel serial (UTC)   45244.925926\nJulian day           2460263.425926\nHuman                Tuesday, 14 November 2023 at 22:13:20",
+  "stats": [
+   {
+    "label": "Detected unit",
+    "value": "s"
+   },
+   {
+    "label": "ISO 8601 (UTC)",
+    "value": "2023-11-14T22:13:20.000Z"
+   },
+   {
+    "label": "ISO 8601 (zone)",
+    "value": "2023-11-14T22:13:20Z"
+   },
+   {
+    "label": "RFC 2822",
+    "value": "Tue, 14 Nov 2023 22:13:20 +0000"
+   },
+   {
+    "label": "HTTP date",
+    "value": "Tue, 14 Nov 2023 22:13:20 GMT"
+   },
+   {
+    "label": "SQL DATETIME",
+    "value": "2023-11-14 22:13:20"
+   }
+  ]
+ },
+ "date-to-timestamp": {
+  "input": {
+   "values": {
+    "datetime": "2023-11-14T22:13:20",
+    "timezone": "UTC"
+   }
+  },
+  "stats": [
+   {
+    "label": "Unix seconds",
+    "value": "1700000000"
+   },
+   {
+    "label": "Unix milliseconds",
+    "value": "1700000000000"
+   },
+   {
+    "label": "UTC",
+    "value": "2023-11-14T22:13:20.000Z"
+   },
+   {
+    "label": "Offset used",
+    "value": "UTC+00:00"
+   }
+  ]
+ },
+ "date-difference-calculator": {
+  "input": {
+   "values": {
+    "from": "2024-01-31",
+    "to": "2024-02-29"
+   }
+  },
+  "stats": [
+   {
+    "label": "Difference",
+    "value": "29 days"
+   },
+   {
+    "label": "Total days",
+    "value": "29"
+   },
+   {
+    "label": "Weeks",
+    "value": "4 weeks 1 days"
+   },
+   {
+    "label": "Business days (Mon–Fri)",
+    "value": "21"
+   },
+   {
+    "label": "Total hours",
+    "value": "696"
+   },
+   {
+    "label": "Total minutes",
+    "value": "41,760"
+   }
+  ]
+ },
+ "date-calculator": {
+  "input": {
+   "values": {
+    "date": "2024-01-31",
+    "op": "add",
+    "months": 1
+   }
+  },
+  "text": "2024-02-29",
+  "stats": [
+   {
+    "label": "Result",
+    "value": "Thursday, 29 February 2024"
+   },
+   {
+    "label": "ISO",
+    "value": "2024-02-29"
+   },
+   {
+    "label": "Days from start",
+    "value": "29"
+   },
+   {
+    "label": "ISO week",
+    "value": "W9"
+   }
+  ]
+ },
+ "business-days-calculator": {
+  "input": {
+   "values": {
+    "from": "2024-12-23",
+    "to": "2024-12-27",
+    "weekend": "sat-sun",
+    "holidays": "2024-12-25\n2024-12-26",
+    "includeEnd": true
+   }
+  },
+  "stats": [
+   {
+    "label": "Working days",
+    "value": "3"
+   },
+   {
+    "label": "Calendar days",
+    "value": "5"
+   },
+   {
+    "label": "Weekend days",
+    "value": "0"
+   },
+   {
+    "label": "Holidays on working days",
+    "value": "2"
+   },
+   {
+    "label": "Working hours (8 h/day)",
+    "value": "24"
+   }
+  ]
+ },
+ "week-number-calculator": {
+  "input": {
+   "values": {
+    "date": "2021-01-03"
+   }
+  },
+  "stats": [
+   {
+    "label": "ISO week",
+    "value": "W53 of 2020"
+   },
+   {
+    "label": "ISO week date",
+    "value": "2020-W53-7"
+   },
+   {
+    "label": "US week (starts Sunday)",
+    "value": "2"
+   },
+   {
+    "label": "Day of week",
+    "value": "Sunday"
+   },
+   {
+    "label": "Day of year",
+    "value": "3 of 365"
+   },
+   {
+    "label": "Quarter",
+    "value": "Q1"
+   }
+  ]
+ },
+ "day-of-the-week-calculator": {
+  "input": {
+   "values": {
+    "date": "1969-07-20"
+   }
+  },
+  "text": "Sunday",
+  "stats": [
+   {
+    "label": "Day of the week",
+    "value": "Sunday"
+   },
+   {
+    "label": "Date",
+    "value": "Sunday, 20 July 1969"
+   },
+   {
+    "label": "Leap year",
+    "value": "No"
+   }
+  ]
+ },
+ "timezone-converter": {
+  "input": {
+   "values": {
+    "datetime": "2024-01-15T09:00",
+    "from": "America/New_York",
+    "to": "Europe/London, Asia/Kolkata"
+   }
+  },
+  "text": "America/New_York: Mon, 15 Jan 2024, 09:00:00 (UTC-05:00)\nEurope/London: Mon, 15 Jan 2024, 14:00:00 (UTC+00:00)\nAsia/Kolkata: Mon, 15 Jan 2024, 19:30:00 (UTC+05:30)",
+  "table": {
+   "columns": [
+    "Time zone",
+    "Local time",
+    "Offset",
+    "Abbr."
+   ],
+   "rows": [
+    [
+     "America/New_York",
+     "Mon, 15 Jan 2024, 09:00:00",
+     "UTC-05:00",
+     "EST"
+    ],
+    [
+     "Europe/London",
+     "Mon, 15 Jan 2024, 14:00:00",
+     "UTC+00:00",
+     "GMT"
+    ],
+    [
+     "Asia/Kolkata",
+     "Mon, 15 Jan 2024, 19:30:00",
+     "UTC+05:30",
+     "GMT+5:30"
+    ]
+   ]
+  }
+ },
+ "time-duration-calculator": {
+  "input": {
+   "text": "1:30\n45m\n- 0:15"
+  },
+  "text": "2:00:00",
+  "stats": [
+   {
+    "label": "Total (h:mm:ss)",
+    "value": "2:00:00"
+   },
+   {
+    "label": "Decimal hours",
+    "value": "2"
+   },
+   {
+    "label": "Minutes",
+    "value": "120"
+   },
+   {
+    "label": "Seconds",
+    "value": "7200"
+   },
+   {
+    "label": "Days, hours, minutes",
+    "value": "0d 2h 0m"
+   }
+  ]
+ },
+ "leap-year-checker": {
+  "input": {
+   "values": {
+    "year": 2000
+   }
+  },
+  "text": "2000 is a leap year",
+  "stats": [
+   {
+    "label": "Leap year?",
+    "value": "Yes (366 days)"
+   },
+   {
+    "label": "Why",
+    "value": "Divisible by 400"
+   },
+   {
+    "label": "Previous leap year",
+    "value": "1996"
+   },
+   {
+    "label": "Next leap years",
+    "value": "2004, 2008, 2012, 2016, 2020"
+   }
+  ]
+ },
+ "date-format-converter": {
+  "input": {
+   "text": "2023-11-14T22:13:20Z"
+  },
+  "opts": {
+   "timezone": "UTC"
+  },
+  "text": "ISO 8601 (UTC)       2023-11-14T22:13:20.000Z\nISO 8601 (zone)      2023-11-14T22:13:20Z\nRFC 2822             Tue, 14 Nov 2023 22:13:20 +0000\nHTTP date            Tue, 14 Nov 2023 22:13:20 GMT\nSQL DATETIME         2023-11-14 22:13:20\nUnix seconds         1700000000\nUnix milliseconds    1700000000000\nExcel serial (UTC)   45244.925926\nJulian day           2460263.425926\nHuman                Tuesday, 14 November 2023 at 22:13:20",
+  "table": {
+   "columns": [
+    "Format",
+    "Value"
+   ],
+   "rows": [
+    [
+     "ISO 8601 (UTC)",
+     "2023-11-14T22:13:20.000Z"
+    ],
+    [
+     "ISO 8601 (zone)",
+     "2023-11-14T22:13:20Z"
+    ],
+    [
+     "RFC 2822",
+     "Tue, 14 Nov 2023 22:13:20 +0000"
+    ],
+    [
+     "HTTP date",
+     "Tue, 14 Nov 2023 22:13:20 GMT"
+    ],
+    [
+     "SQL DATETIME",
+     "2023-11-14 22:13:20"
+    ],
+    [
+     "Unix seconds",
+     "1700000000"
+    ]
+   ]
+  }
+ },
+ "excel-date-converter": {
+  "input": {
+   "text": "45658"
+  },
+  "text": "2025-01-01",
+  "stats": [
+   {
+    "label": "Date",
+    "value": "Wednesday, 1 January 2025"
+   },
+   {
+    "label": "ISO",
+    "value": "2025-01-01T00:00:00.000Z"
+   }
+  ]
+ },
+ "julian-date-converter": {
+  "input": {
+   "text": "2000-01-01T12:00:00Z"
+  },
+  "text": "2451545.000000",
+  "stats": [
+   {
+    "label": "Julian day",
+    "value": "2451545.000000"
+   },
+   {
+    "label": "Modified JD",
+    "value": "51544.500000"
+   },
+   {
+    "label": "Day of year (ordinal date)",
+    "value": "2000-001"
+   }
+  ]
+ },
+ "utm-builder": {
+  "input": {
+   "values": {
+    "url": "https://unfck.site/tools?x=1",
+    "source": "Newsletter",
+    "medium": "email",
+    "campaign": "Dec Launch",
+    "lowercase": true
+   }
+  },
+  "text": "https://unfck.site/tools?x=1&utm_source=newsletter&utm_medium=email&utm_campaign=dec+launch",
+  "stats": [
+   {
+    "label": "Length",
+    "value": "91 characters"
+   },
+   {
+    "label": "Parameters",
+    "value": "utm_source, utm_medium, utm_campaign"
+   }
+  ]
+ },
+ "url-cleaner": {
+  "input": {
+   "text": "https://example.com/p?utm_source=x&fbclid=abc&id=7#top"
+  },
+  "text": "https://example.com/p?id=7#top",
+  "table": {
+   "columns": [
+    "Clean URL",
+    "Removed",
+    "Count"
+   ],
+   "rows": [
+    [
+     "https://example.com/p?id=7#top",
+     "utm_source, fbclid",
+     2
+    ]
+   ]
+  }
+ },
+ "slug-generator": {
+  "input": {
+   "text": "10 Tips & Tricks for Crème Brûlée!"
+  },
+  "text": "10-tips-and-tricks-for-creme-brulee"
+ },
+ "keyword-density-calculator": {
+  "input": {
+   "text": "Privacy tools. Privacy matters. Free tools for privacy."
+  },
+  "stats": [
+   {
+    "label": "Words",
+    "value": "8"
+   },
+   {
+    "label": "Unique words",
+    "value": "5"
+   }
+  ],
+  "table": {
+   "columns": [
+    "Word",
+    "Count",
+    "Density"
+   ],
+   "rows": [
+    [
+     "privacy",
+     3,
+     "37.50%"
+    ],
+    [
+     "tools",
+     2,
+     "25.00%"
+    ],
+    [
+     "matters",
+     1,
+     "12.50%"
+    ],
+    [
+     "free",
+     1,
+     "12.50%"
+    ]
+   ]
+  }
+ },
+ "robots-txt-validator": {
+  "input": {
+   "text": "User-agent: *\nDisallow: /admin/\nAllow: /admin/public\nDisallow: /*.pdf$\n\nUser-agent: GPTBot\nDisallow: /\n\nSitemap: https://example.com/sitemap.xml",
+   "text2": "/admin/settings"
+  },
+  "stats": [
+   {
+    "label": "Groups",
+    "value": "2"
+   },
+   {
+    "label": "Rules",
+    "value": "4"
+   },
+   {
+    "label": "Sitemaps",
+    "value": "1"
+   },
+   {
+    "label": "Problems",
+    "value": "0"
+   }
+  ],
+  "table": {
+   "columns": [
+    "Path",
+    "Crawler",
+    "Result",
+    "Deciding rule"
+   ],
+   "rows": [
+    [
+     "/admin/settings",
+     "Googlebot",
+     "Blocked",
+     "Disallow: /admin/ (line 2)"
+    ],
+    [
+     "/admin/settings",
+     "Bingbot",
+     "Blocked",
+     "Disallow: /admin/ (line 2)"
+    ],
+    [
+     "/admin/settings",
+     "GPTBot",
+     "Blocked",
+     "Disallow: / (line 7)"
+    ],
+    [
+     "/admin/settings",
+     "Other bots (*)",
+     "Blocked",
+     "Disallow: /admin/ (line 2)"
+    ]
+   ]
+  }
+ },
+ "link-extractor": {
+  "input": {
+   "text": "see https://a.com/x, and https://b.com."
+  },
+  "opts": {
+   "base": ""
+  },
+  "text": "https://a.com/x\nhttps://b.com/",
+  "stats": [
+   {
+    "label": "Links",
+    "value": "2"
+   },
+   {
+    "label": "nofollow",
+    "value": "0"
+   },
+   {
+    "label": "External",
+    "value": "2"
+   }
+  ],
+  "table": {
+   "columns": [
+    "URL",
+    "Anchor text",
+    "rel",
+    "Type"
+   ],
+   "rows": [
+    [
+     "https://a.com/x",
+     "",
+     "",
+     "external"
+    ],
+    [
+     "https://b.com/",
+     "",
+     "",
+     "external"
+    ]
+   ]
+  }
+ },
+ "schema-markup-generator": {
+  "input": {
+   "values": {
+    "type": "FAQPage",
+    "items": "Is it free? | Yes.\nUploads? | Never."
+   }
+  },
+  "text": "<script type=\"application/ld+json\">\n{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"FAQPage\",\n  \"mainEntity\": [\n    {\n      \"@type\": \"Question\",\n      \"name\": \"Is it free?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"Yes.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"Uploads?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"Never.\"\n      }\n    }\n  ]\n}\n</script>"
+ },
+ "redirect-generator": {
+  "input": {
+   "text": "/old /new"
+  },
+  "text": "RewriteEngine On\nRewriteRule ^old$ /new [R=301,L]"
+ },
+ "hreflang-generator": {
+  "input": {
+   "text": "en https://e.com/\nde https://e.com/de/"
+  },
+  "text": "<!-- In the <head> of EVERY version -->\n<link rel=\"alternate\" hreflang=\"en\" href=\"https://e.com/\" />\n<link rel=\"alternate\" hreflang=\"de\" href=\"https://e.com/de/\" />\n\n<!-- Or in your sitemap (xmlns:xhtml=\"http://www.w3.org/1999/xhtml\") -->\n  <url>\n    <loc>https://e.com/</loc>\n    <xhtml:link rel=\"alternate\" hreflang=\"en\" href=\"https://e.com/\" />\n    <xhtml:link rel=\"alternate\" hreflang=\"de\" href=\"https://e.com/de/\" />\n  </url>\n  <url>\n    <loc>https://e.com/de/</loc>\n    <xhtml:link rel=\"alternate\" hreflang=\"en\" href=\"https://e.com/\" />\n    <xhtml:link rel=\"alternate\" hreflang=\"de\" href=\"https://e.com/de/\" />\n  </url>"
+ },
+ "csv-to-json": {
+  "input": {
+   "text": "name,age,city\nAna,31,\"Lisbon, PT\"\nBo,27,Oslo\nAna,31,\"Lisbon, PT\"\n"
+  },
+  "text": "[\n  {\n    \"name\": \"Ana\",\n    \"age\": 31,\n    \"city\": \"Lisbon, PT\"\n  },\n  {\n    \"name\": \"Bo\",\n    \"age\": 27,\n    \"city\": \"Oslo\"\n  },\n  {\n    \"name\": \"Ana\",\n    \"age\": 31,\n    \"city\": \"Lisbon, PT\"\n  }\n]",
+  "stats": [
+   {
+    "label": "Records",
+    "value": "3"
+   }
+  ]
+ },
+ "json-to-csv": {
+  "input": {
+   "text": "[{\"a\":1,\"b\":{\"c\":\"x,y\"}},{\"a\":2,\"d\":true}]"
+  },
+  "text": "a,b.c,d\n1,\"x,y\",\n2,,true",
+  "stats": [
+   {
+    "label": "Rows",
+    "value": "2 (+ header)"
+   },
+   {
+    "label": "Columns",
+    "value": "3"
+   }
+  ],
+  "table": {
+   "columns": [
+    "a",
+    "b.c",
+    "d"
+   ],
+   "rows": [
+    [
+     "1",
+     "x,y",
+     ""
+    ],
+    [
+     "2",
+     "",
+     "true"
+    ]
+   ]
+  }
+ },
+ "csv-to-tsv": {
+  "input": {
+   "text": "a,b\n1,2"
+  },
+  "text": "a\tb\n1\t2"
+ },
+ "tsv-to-csv": {
+  "input": {
+   "text": "a\tb\n1\tx,y"
+  },
+  "text": "a,b\n1,\"x,y\""
+ },
+ "csv-viewer": {
+  "input": {
+   "text": "name,age,city\nAna,31,\"Lisbon, PT\"\nBo,27,Oslo\nAna,31,\"Lisbon, PT\"\n"
+  },
+  "stats": [
+   {
+    "label": "Rows",
+    "value": "3"
+   },
+   {
+    "label": "Columns",
+    "value": "3"
+   }
+  ],
+  "table": {
+   "columns": [
+    "name",
+    "age",
+    "city"
+   ],
+   "rows": [
+    [
+     "Ana",
+     "31",
+     "Lisbon, PT"
+    ],
+    [
+     "Bo",
+     "27",
+     "Oslo"
+    ],
+    [
+     "Ana",
+     "31",
+     "Lisbon, PT"
+    ]
+   ]
+  }
+ },
+ "csv-formatter": {
+  "input": {
+   "text": "a ; b\n 1 ;2"
+  },
+  "opts": {
+   "delimiter": ";"
+  },
+  "text": "a,b\n1,2",
+  "stats": [
+   {
+    "label": "Rows",
+    "value": "1 (+ header)"
+   },
+   {
+    "label": "Columns",
+    "value": "2"
+   }
+  ],
+  "table": {
+   "columns": [
+    "a",
+    "b"
+   ],
+   "rows": [
+    [
+     "1",
+     "2"
+    ]
+   ]
+  }
+ },
+ "csv-validator": {
+  "input": {
+   "text": "a,b\n1,2\n3"
+  },
+  "stats": [
+   {
+    "label": "Valid",
+    "value": "No ✗"
+   },
+   {
+    "label": "Rows",
+    "value": "3"
+   },
+   {
+    "label": "Delimiter",
+    "value": "\",\""
+   }
+  ],
+  "table": {
+   "columns": [
+    "Row",
+    "Problem"
+   ],
+   "rows": [
+    [
+     1,
+     "Unable to auto-detect delimiting character; defaulted to ','"
+    ],
+    [
+     3,
+     "has 1 fields; header has 2"
+    ]
+   ]
+  }
+ },
+ "csv-splitter": {
+  "input": {
+   "text": "h\n1\n2\n3\n4\n5"
+  },
+  "opts": {
+   "rows": 2
+  },
+  "stats": [
+   {
+    "label": "Files",
+    "value": "3"
+   },
+   {
+    "label": "Rows per file",
+    "value": "2"
+   }
+  ]
+ },
+ "csv-duplicate-remover": {
+  "input": {
+   "text": "name,age,city\nAna,31,\"Lisbon, PT\"\nBo,27,Oslo\nAna,31,\"Lisbon, PT\"\n"
+  },
+  "text": "name,age,city\nAna,31,\"Lisbon, PT\"\nBo,27,Oslo",
+  "stats": [
+   {
+    "label": "Duplicates removed",
+    "value": "1"
+   },
+   {
+    "label": "Rows",
+    "value": "2 (+ header)"
+   },
+   {
+    "label": "Columns",
+    "value": "3"
+   }
+  ],
+  "table": {
+   "columns": [
+    "name",
+    "age",
+    "city"
+   ],
+   "rows": [
+    [
+     "Ana",
+     "31",
+     "Lisbon, PT"
+    ],
+    [
+     "Bo",
+     "27",
+     "Oslo"
+    ]
+   ]
+  }
+ },
+ "csv-column-extractor": {
+  "input": {
+   "text": "name,age,city\nAna,31,\"Lisbon, PT\"\nBo,27,Oslo\nAna,31,\"Lisbon, PT\"\n"
+  },
+  "opts": {
+   "columns": "city,1"
+  },
+  "text": "city,name\n\"Lisbon, PT\",Ana\nOslo,Bo\n\"Lisbon, PT\",Ana",
+  "stats": [
+   {
+    "label": "Rows",
+    "value": "3 (+ header)"
+   },
+   {
+    "label": "Columns",
+    "value": "2"
+   }
+  ],
+  "table": {
+   "columns": [
+    "city",
+    "name"
+   ],
+   "rows": [
+    [
+     "Lisbon, PT",
+     "Ana"
+    ],
+    [
+     "Oslo",
+     "Bo"
+    ],
+    [
+     "Lisbon, PT",
+     "Ana"
+    ]
+   ]
+  }
+ },
+ "csv-column-remover": {
+  "input": {
+   "text": "a,b,c\n1,2,3"
+  },
+  "opts": {
+   "columns": "b"
+  },
+  "text": "a,c\n1,3",
+  "stats": [
+   {
+    "label": "Rows",
+    "value": "1 (+ header)"
+   },
+   {
+    "label": "Columns",
+    "value": "2"
+   }
+  ],
+  "table": {
+   "columns": [
+    "a",
+    "c"
+   ],
+   "rows": [
+    [
+     "1",
+     "3"
+    ]
+   ]
+  }
+ },
+ "csv-column-reorderer": {
+  "input": {
+   "text": "a,b,c\n1,2,3"
+  },
+  "opts": {
+   "order": "c,a"
+  },
+  "text": "c,a,b\n3,1,2",
+  "stats": [
+   {
+    "label": "Rows",
+    "value": "1 (+ header)"
+   },
+   {
+    "label": "Columns",
+    "value": "3"
+   }
+  ],
+  "table": {
+   "columns": [
+    "c",
+    "a",
+    "b"
+   ],
+   "rows": [
+    [
+     "3",
+     "1",
+     "2"
+    ]
+   ]
+  }
+ },
+ "csv-row-filter": {
+  "input": {
+   "text": "name,age,city\nAna,31,\"Lisbon, PT\"\nBo,27,Oslo\nAna,31,\"Lisbon, PT\"\n"
+  },
+  "opts": {
+   "column": "age",
+   "op": "lt",
+   "value": "30"
+  },
+  "text": "name,age,city\nBo,27,Oslo",
+  "stats": [
+   {
+    "label": "Matching rows",
+    "value": "1 of 3"
+   },
+   {
+    "label": "Rows",
+    "value": "1 (+ header)"
+   },
+   {
+    "label": "Columns",
+    "value": "3"
+   }
+  ],
+  "table": {
+   "columns": [
+    "name",
+    "age",
+    "city"
+   ],
+   "rows": [
+    [
+     "Bo",
+     "27",
+     "Oslo"
+    ]
+   ]
+  }
+ },
+ "csv-sorter": {
+  "input": {
+   "text": "n,v\na,10\nb,9"
+  },
+  "opts": {
+   "column": "v"
+  },
+  "text": "n,v\nb,9\na,10",
+  "stats": [
+   {
+    "label": "Rows",
+    "value": "2 (+ header)"
+   },
+   {
+    "label": "Columns",
+    "value": "2"
+   }
+  ],
+  "table": {
+   "columns": [
+    "n",
+    "v"
+   ],
+   "rows": [
+    [
+     "b",
+     "9"
+    ],
+    [
+     "a",
+     "10"
+    ]
+   ]
+  }
+ },
+ "csv-transposer": {
+  "input": {
+   "text": "a,b\n1,2"
+  },
+  "text": "a,1\nb,2",
+  "table": {
+   "columns": [
+    "a",
+    "1"
+   ],
+   "rows": [
+    [
+     "b",
+     "2"
+    ]
+   ]
+  }
+ },
+ "csv-delimiter-converter": {
+  "input": {
+   "text": "a,b\n1,2"
+  },
+  "text": "a;b\n1;2"
+ },
+ "csv-empty-column-remover": {
+  "input": {
+   "text": "a,b,c\n1,,3"
+  },
+  "text": "a,c\n1,3",
+  "stats": [
+   {
+    "label": "Empty columns removed",
+    "value": "1"
+   },
+   {
+    "label": "Rows",
+    "value": "1 (+ header)"
+   },
+   {
+    "label": "Columns",
+    "value": "2"
+   }
+  ],
+  "table": {
+   "columns": [
+    "a",
+    "c"
+   ],
+   "rows": [
+    [
+     "1",
+     "3"
+    ]
+   ]
+  }
+ },
+ "csv-column-cleaner": {
+  "input": {
+   "text": "First Name ,Age\n  ann   lee ,3"
+  },
+  "opts": {
+   "case": "title",
+   "headers": "snake"
+  },
+  "text": "first_name,age\nAnn Lee,3",
+  "stats": [
+   {
+    "label": "Rows",
+    "value": "1 (+ header)"
+   },
+   {
+    "label": "Columns",
+    "value": "2"
+   }
+  ],
+  "table": {
+   "columns": [
+    "first_name",
+    "age"
+   ],
+   "rows": [
+    [
+     "Ann Lee",
+     "3"
+    ]
+   ]
+  }
+ },
+ "csv-type-inspector": {
+  "input": {
+   "text": "n,e,d\n1,a@b.co,2024-01-02\n2.5,c@d.io,2024-02-03"
+  },
+  "table": {
+   "columns": [
+    "Column",
+    "Detected type",
+    "Filled",
+    "Empty",
+    "Unique",
+    "Example"
+   ],
+   "rows": [
+    [
+     "n",
+     "decimal",
+     2,
+     0,
+     2,
+     "1"
+    ],
+    [
+     "e",
+     "email",
+     2,
+     0,
+     2,
+     "a@b.co"
+    ],
+    [
+     "d",
+     "date",
+     2,
+     0,
+     2,
+     "2024-01-02"
+    ]
+   ]
+  }
+ },
+ "csv-row-counter": {
+  "input": {
+   "text": "name,age,city\nAna,31,\"Lisbon, PT\"\nBo,27,Oslo\nAna,31,\"Lisbon, PT\"\n"
+  },
+  "stats": [
+   {
+    "label": "Data rows",
+    "value": "3"
+   },
+   {
+    "label": "Columns",
+    "value": "3"
+   },
+   {
+    "label": "Cells",
+    "value": "9"
+   }
+  ]
+ },
+ "csv-to-markdown-table": {
+  "input": {
+   "text": "a,b\n1,22"
+  },
+  "text": "| a   | b   |\n| --- | --- |\n| 1   | 22  |"
+ },
+ "csv-to-html-table": {
+  "input": {
+   "text": "a,b\n<1>,2"
+  },
+  "text": "<table>\n  <thead>\n    <tr><th>a</th><th>b</th></tr>\n  </thead>\n  <tbody>\n    <tr><td>&lt;1&gt;</td><td>2</td></tr>\n  </tbody>\n</table>"
+ },
+ "csv-to-sql": {
+  "input": {
+   "text": "id,name\n1,O'Neil"
+  },
+  "text": "CREATE TABLE \"my_table\" (\n  \"id\" INTEGER,\n  \"name\" TEXT\n);\n\nINSERT INTO \"my_table\" (\"id\", \"name\") VALUES\n  (1, 'O''Neil');"
+ },
+ "csv-to-xml": {
+  "input": {
+   "text": "a,b c\n1,<2>"
+  },
+  "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<rows>\n  <row>\n    <a>1</a>\n    <b_c>&lt;2&gt;</b_c>\n  </row>\n</rows>"
+ },
+ "markdown-table-to-csv": {
+  "input": {
+   "text": "| a | b |\n|---|:-:|\n| 1 | x\\|y |"
+  },
+  "text": "a,b\n1,x|y",
+  "table": {
+   "columns": [
+    "a",
+    "b"
+   ],
+   "rows": [
+    [
+     "1",
+     "x|y"
+    ]
+   ]
+  }
+ },
+ "table-to-json": {
+  "input": {
+   "text": "| a | b |\n|---|---|\n| 1 | x |"
+  },
+  "text": "[\n  {\n    \"a\": 1,\n    \"b\": \"x\"\n  }\n]"
+ },
+ "json-to-table": {
+  "input": {
+   "text": "[{\"a\":1},{\"a\":2,\"b\":3}]"
+  },
+  "text": "| a   | b   |\n| --- | --- |\n| 1   |     |\n| 2   | 3   |",
+  "table": {
+   "columns": [
+    "a",
+    "b"
+   ],
+   "rows": [
+    [
+     "1",
+     ""
+    ],
+    [
+     "2",
+     "3"
+    ]
+   ]
+  }
+ },
+ "json-array-flattener": {
+  "input": {
+   "text": "{\"a\":{\"b\":{\"c\":1}}}"
+  },
+  "text": "{\n  \"a.b.c\": 1\n}"
+ },
+ "json-unflattener": {
+  "input": {
+   "text": "{\"a.b.c\":1}"
+  },
+  "text": "{\n  \"a\": {\n    \"b\": {\n      \"c\": 1\n    }\n  }\n}"
+ },
+ "json-array-merger": {
+  "input": {
+   "text": "[1,2]",
+   "text2": "[2,3]"
+  },
+  "opts": {
+   "unique": true
+  },
+  "text": "[\n  1,\n  2,\n  3\n]",
+  "stats": [
+   {
+    "label": "Items",
+    "value": "3"
+   }
+  ]
+ },
+ "json-object-merger": {
+  "input": {
+   "text": "{\"a\":{\"x\":1,\"y\":2}}",
+   "text2": "{\"a\":{\"y\":3}}"
+  },
+  "text": "{\n  \"a\": {\n    \"x\": 1,\n    \"y\": 3\n  }\n}"
+ },
+ "json-key-renamer": {
+  "input": {
+   "text": "[{\"first_name\":\"a\"}]"
+  },
+  "opts": {
+   "map": "first_name = firstName"
+  },
+  "text": "[\n  {\n    \"firstName\": \"a\"\n  }\n]",
+  "stats": [
+   {
+    "label": "Keys renamed",
+    "value": "1"
+   }
+  ]
+ },
+ "json-key-remover": {
+  "input": {
+   "text": "{\"a\":1,\"password\":\"x\",\"n\":{\"password\":2}}"
+  },
+  "opts": {
+   "keys": "password"
+  },
+  "text": "{\n  \"a\": 1,\n  \"n\": {}\n}",
+  "stats": [
+   {
+    "label": "Keys removed",
+    "value": "2"
+   }
+  ]
+ },
+ "csv-to-excel": {
+  "input": {
+   "text": "a,b\n1,2"
+  },
+  "table": {
+   "columns": [
+    "a",
+    "b"
+   ],
+   "rows": [
+    [
+     "1",
+     "2"
+    ]
+   ]
+  }
+ },
+ "json-to-excel": {
+  "input": {
+   "text": "[{\"a\":1}]"
+  },
+  "table": {
+   "columns": [
+    "a"
+   ],
+   "rows": [
+    [
+     "1"
+    ]
+   ]
+  }
+ },
+ "percentage-calculator": {
+  "input": {
+   "values": {
+    "mode": "of",
+    "a": 20,
+    "b": 150
+   }
+  },
+  "stats": [
+   {
+    "label": "20% of 150",
+    "value": "30"
+   }
+  ]
+ },
+ "percentage-increase-calculator": {
+  "input": {
+   "values": {
+    "from": 200,
+    "percent": 15
+   }
+  },
+  "stats": [
+   {
+    "label": "New value",
+    "value": "230"
+   },
+   {
+    "label": "Amount added",
+    "value": "30"
+   }
+  ]
+ },
+ "percentage-decrease-calculator": {
+  "input": {
+   "values": {
+    "from": 200,
+    "percent": 15
+   }
+  },
+  "stats": [
+   {
+    "label": "New value",
+    "value": "170"
+   },
+   {
+    "label": "Amount removed",
+    "value": "30"
+   }
+  ]
+ },
+ "percentage-difference-calculator": {
+  "input": {
+   "values": {
+    "a": 40,
+    "b": 50
+   }
+  },
+  "stats": [
+   {
+    "label": "Percentage difference",
+    "value": "22.2222%"
+   },
+   {
+    "label": "Absolute difference",
+    "value": "10"
+   }
+  ]
+ },
+ "discount-calculator": {
+  "input": {
+   "values": {
+    "price": 80,
+    "discount": 25,
+    "extra": ""
+   }
+  },
+  "stats": [
+   {
+    "label": "Final price",
+    "value": "60.00"
+   },
+   {
+    "label": "You save",
+    "value": "20.00"
+   },
+   {
+    "label": "Effective discount",
+    "value": "25%"
+   }
+  ]
+ },
+ "sales-tax-calculator": {
+  "input": {
+   "values": {
+    "mode": "add",
+    "amount": 100,
+    "rate": 8.25
+   }
+  },
+  "stats": [
+   {
+    "label": "Total with tax",
+    "value": "108.25"
+   },
+   {
+    "label": "Tax",
+    "value": "8.25"
+   }
+  ]
+ },
+ "gst-calculator": {
+  "input": {
+   "values": {
+    "mode": "add",
+    "amount": 1000,
+    "rate": "18",
+    "split": true,
+    "currency": "₹"
+   }
+  },
+  "stats": [
+   {
+    "label": "Price including GST",
+    "value": "₹1,180.00"
+   },
+   {
+    "label": "GST amount",
+    "value": "₹180.00"
+   },
+   {
+    "label": "CGST (9%)",
+    "value": "₹90.00"
+   },
+   {
+    "label": "SGST/UTGST (9%)",
+    "value": "₹90.00"
+   },
+   {
+    "label": "or IGST (18%) for inter-state",
+    "value": "₹180.00"
+   }
+  ]
+ },
+ "reverse-gst-calculator": {
+  "input": {
+   "values": {
+    "amount": 1180,
+    "rate": "18",
+    "currency": ""
+   }
+  },
+  "stats": [
+   {
+    "label": "Price excluding GST",
+    "value": "1,000.00"
+   },
+   {
+    "label": "GST included",
+    "value": "180.00"
+   }
+  ]
+ },
+ "vat-calculator": {
+  "input": {
+   "values": {
+    "mode": "remove",
+    "amount": 120,
+    "rate": 20,
+    "currency": ""
+   }
+  },
+  "stats": [
+   {
+    "label": "Net (excl. VAT)",
+    "value": "100.00"
+   },
+   {
+    "label": "VAT",
+    "value": "20.00"
+   }
+  ]
+ },
+ "tip-calculator": {
+  "input": {
+   "values": {
+    "bill": 64,
+    "tip": 15,
+    "people": 2
+   }
+  },
+  "stats": [
+   {
+    "label": "Tip",
+    "value": "9.60"
+   },
+   {
+    "label": "Total",
+    "value": "73.60"
+   },
+   {
+    "label": "Per person",
+    "value": "36.80"
+   },
+   {
+    "label": "Tip per person",
+    "value": "4.80"
+   }
+  ]
+ },
+ "split-bill-calculator": {
+  "input": {
+   "values": {
+    "bill": 100,
+    "people": 3,
+    "tax": 0,
+    "tip": 0
+   }
+  },
+  "stats": [
+   {
+    "label": "Each person pays",
+    "value": "33.34"
+   },
+   {
+    "label": "Total",
+    "value": "100.00"
+   },
+   {
+    "label": "Rounding surplus",
+    "value": "0.02"
+   }
+  ]
+ },
+ "profit-calculator": {
+  "input": {
+   "values": {
+    "cost": 60,
+    "revenue": 100
+   }
+  },
+  "stats": [
+   {
+    "label": "Profit",
+    "value": "40.00"
+   },
+   {
+    "label": "Margin (of price)",
+    "value": "40%"
+   },
+   {
+    "label": "Markup (on cost)",
+    "value": "66.67%"
+   }
+  ]
+ },
+ "profit-margin-calculator": {
+  "input": {
+   "values": {
+    "cost": 60,
+    "margin": 40
+   }
+  },
+  "stats": [
+   {
+    "label": "Selling price",
+    "value": "100.00"
+   },
+   {
+    "label": "Profit per unit",
+    "value": "40.00"
+   },
+   {
+    "label": "Equivalent markup",
+    "value": "66.67%"
+   }
+  ]
+ },
+ "markup-calculator": {
+  "input": {
+   "values": {
+    "cost": 60,
+    "markup": 50
+   }
+  },
+  "stats": [
+   {
+    "label": "Selling price",
+    "value": "90.00"
+   },
+   {
+    "label": "Profit per unit",
+    "value": "30.00"
+   },
+   {
+    "label": "Equivalent margin",
+    "value": "33.33%"
+   }
+  ]
+ },
+ "break-even-calculator": {
+  "input": {
+   "values": {
+    "fixed": 10000,
+    "price": 50,
+    "variable": 30
+   }
+  },
+  "stats": [
+   {
+    "label": "Break-even units",
+    "value": "500"
+   },
+   {
+    "label": "Break-even revenue",
+    "value": "25,000.00"
+   },
+   {
+    "label": "Contribution per unit",
+    "value": "20.00"
+   },
+   {
+    "label": "Contribution margin",
+    "value": "40%"
+   }
+  ]
+ },
+ "simple-interest-calculator": {
+  "input": {
+   "values": {
+    "principal": 10000,
+    "rate": 6,
+    "years": 3
+   }
+  },
+  "stats": [
+   {
+    "label": "Interest",
+    "value": "1,800.00"
+   },
+   {
+    "label": "Total amount",
+    "value": "11,800.00"
+   }
+  ]
+ },
+ "compound-interest-calculator": {
+  "input": {
+   "values": {
+    "principal": 1000,
+    "rate": 10,
+    "years": 2,
+    "frequency": "yearly",
+    "contribution": 0
+   }
+  },
+  "stats": [
+   {
+    "label": "Future value",
+    "value": "1,210.00"
+   },
+   {
+    "label": "Total invested",
+    "value": "1,000.00"
+   },
+   {
+    "label": "Interest earned",
+    "value": "210.00"
+   },
+   {
+    "label": "Effective annual rate",
+    "value": "10%"
+   }
+  ],
+  "table": {
+   "columns": [
+    "Year",
+    "Invested",
+    "Balance"
+   ],
+   "rows": [
+    [
+     1,
+     "1,000.00",
+     "1,100.00"
+    ],
+    [
+     2,
+     "1,000.00",
+     "1,210.00"
+    ]
+   ]
+  }
+ },
+ "emi-calculator": {
+  "input": {
+   "values": {
+    "principal": 100000,
+    "rate": 10,
+    "tenure": 12,
+    "tenureUnit": "months",
+    "currency": ""
+   }
+  },
+  "stats": [
+   {
+    "label": "Monthly EMI",
+    "value": "8,791.59"
+   },
+   {
+    "label": "Total interest",
+    "value": "5,499.06"
+   },
+   {
+    "label": "Total payment",
+    "value": "105,499.06"
+   },
+   {
+    "label": "Interest share",
+    "value": "5.21%"
+   }
+  ],
+  "table": {
+   "columns": [
+    "Year",
+    "Paid",
+    "Principal",
+    "Interest",
+    "Balance"
+   ],
+   "rows": [
+    [
+     1,
+     "105,499.06",
+     "100,000.00",
+     "5,499.06",
+     "0.00"
+    ]
+   ]
+  }
+ },
+ "loan-calculator": {
+  "input": {
+   "values": {
+    "principal": 1200,
+    "rate": 0,
+    "tenure": 12,
+    "tenureUnit": "months"
+   }
+  },
+  "stats": [
+   {
+    "label": "Monthly payment",
+    "value": "100.00"
+   },
+   {
+    "label": "Total interest",
+    "value": "0.00"
+   },
+   {
+    "label": "Total paid",
+    "value": "1,200.00"
+   },
+   {
+    "label": "Payments",
+    "value": "12"
+   }
+  ],
+  "table": {
+   "columns": [
+    "Month",
+    "Payment",
+    "Principal",
+    "Interest",
+    "Balance"
+   ],
+   "rows": [
+    [
+     1,
+     "100.00",
+     "100.00",
+     "0.00",
+     "1,100.00"
+    ],
+    [
+     2,
+     "100.00",
+     "100.00",
+     "0.00",
+     "1,000.00"
+    ],
+    [
+     3,
+     "100.00",
+     "100.00",
+     "0.00",
+     "900.00"
+    ],
+    [
+     4,
+     "100.00",
+     "100.00",
+     "0.00",
+     "800.00"
+    ],
+    [
+     5,
+     "100.00",
+     "100.00",
+     "0.00",
+     "700.00"
+    ],
+    [
+     6,
+     "100.00",
+     "100.00",
+     "0.00",
+     "600.00"
+    ]
+   ]
+  }
+ },
+ "mortgage-calculator": {
+  "input": {
+   "values": {
+    "price": 400000,
+    "down": 20,
+    "downUnit": "percent",
+    "rate": 6.5,
+    "tenure": 30,
+    "tax": 0,
+    "insurance": 0
+   }
+  },
+  "stats": [
+   {
+    "label": "Monthly payment (principal + interest)",
+    "value": "2,022.62"
+   },
+   {
+    "label": "Monthly total incl. tax & insurance",
+    "value": "2,022.62"
+   },
+   {
+    "label": "Loan amount",
+    "value": "320,000.00"
+   },
+   {
+    "label": "Down payment",
+    "value": "80,000.00 (20%)"
+   },
+   {
+    "label": "Total interest",
+    "value": "408,142.36"
+   }
+  ],
+  "table": {
+   "columns": [
+    "Year",
+    "Paid",
+    "Principal",
+    "Interest",
+    "Balance"
+   ],
+   "rows": [
+    [
+     1,
+     "24,271.41",
+     "3,576.72",
+     "20,694.69",
+     "316,423.28"
+    ],
+    [
+     2,
+     "24,271.41",
+     "3,816.26",
+     "20,455.15",
+     "312,607.02"
+    ],
+    [
+     3,
+     "24,271.41",
+     "4,071.84",
+     "20,199.57",
+     "308,535.17"
+    ],
+    [
+     4,
+     "24,271.41",
+     "4,344.54",
+     "19,926.87",
+     "304,190.63"
+    ],
+    [
+     5,
+     "24,271.41",
+     "4,635.50",
+     "19,635.91",
+     "299,555.13"
+    ],
+    [
+     6,
+     "24,271.41",
+     "4,945.95",
+     "19,325.46",
+     "294,609.18"
+    ]
+   ]
+  }
+ },
+ "loan-payoff-calculator": {
+  "input": {
+   "values": {
+    "balance": 1000,
+    "rate": 0,
+    "payment": 100
+   }
+  },
+  "stats": [
+   {
+    "label": "Time to pay off",
+    "value": "0 years 10 months"
+   },
+   {
+    "label": "Payments",
+    "value": "10"
+   },
+   {
+    "label": "Total interest",
+    "value": "0.00"
+   }
+  ]
+ },
+ "credit-card-payoff-calculator": {
+  "input": {
+   "values": {
+    "balance": 1000,
+    "apr": 0,
+    "payment": 100
+   }
+  },
+  "stats": [
+   {
+    "label": "Months to pay off",
+    "value": "10"
+   },
+   {
+    "label": "Total interest",
+    "value": "0.00"
+   },
+   {
+    "label": "Total paid",
+    "value": "1,000.00"
+   }
+  ]
+ },
+ "sip-calculator": {
+  "input": {
+   "values": {
+    "monthly": 1000,
+    "rate": 12,
+    "years": 1,
+    "stepUp": 0,
+    "currency": ""
+   }
+  },
+  "stats": [
+   {
+    "label": "Maturity value",
+    "value": "12,809.33"
+   },
+   {
+    "label": "Total invested",
+    "value": "12,000.00"
+   },
+   {
+    "label": "Estimated returns",
+    "value": "809.33"
+   }
+  ]
+ },
+ "fd-calculator": {
+  "input": {
+   "values": {
+    "principal": 100000,
+    "rate": 7,
+    "years": 1,
+    "frequency": "quarterly",
+    "currency": ""
+   }
+  },
+  "stats": [
+   {
+    "label": "Maturity amount",
+    "value": "107,185.90"
+   },
+   {
+    "label": "Interest earned",
+    "value": "7,185.90"
+   }
+  ]
+ },
+ "rd-calculator": {
+  "input": {
+   "values": {
+    "monthly": 1000,
+    "rate": 0,
+    "months": 12,
+    "currency": ""
+   }
+  },
+  "stats": [
+   {
+    "label": "Maturity amount",
+    "value": "12,000.00"
+   },
+   {
+    "label": "Total deposited",
+    "value": "12,000.00"
+   },
+   {
+    "label": "Interest earned",
+    "value": "0.00"
+   }
+  ]
+ },
+ "savings-goal-calculator": {
+  "input": {
+   "values": {
+    "goal": 1200,
+    "current": 0,
+    "rate": 0,
+    "years": 1
+   }
+  },
+  "stats": [
+   {
+    "label": "Save each month",
+    "value": "100.00"
+   },
+   {
+    "label": "Your current savings will grow to",
+    "value": "0.00"
+   },
+   {
+    "label": "Total you'll contribute",
+    "value": "1,200.00"
+   }
+  ]
+ },
+ "cagr-calculator": {
+  "input": {
+   "values": {
+    "start": 1000,
+    "end": 2000,
+    "years": 5
+   }
+  },
+  "stats": [
+   {
+    "label": "CAGR",
+    "value": "14.87%"
+   },
+   {
+    "label": "Total growth",
+    "value": "100%"
+   }
+  ]
+ },
+ "roi-calculator": {
+  "input": {
+   "values": {
+    "invested": 1000,
+    "returned": 1300,
+    "years": 0
+   }
+  },
+  "stats": [
+   {
+    "label": "ROI",
+    "value": "30%"
+   },
+   {
+    "label": "Gain",
+    "value": "300.00"
+   }
+  ]
+ },
+ "inflation-calculator": {
+  "input": {
+   "values": {
+    "amount": 100,
+    "rate": 10,
+    "years": 1
+   }
+  },
+  "stats": [
+   {
+    "label": "Cost of the same things in 1 years",
+    "value": "110.00"
+   },
+   {
+    "label": "Today's money will be worth",
+    "value": "90.91"
+   },
+   {
+    "label": "Purchasing power lost",
+    "value": "9.09%"
+   }
+  ]
+ },
+ "depreciation-calculator": {
+  "input": {
+   "values": {
+    "cost": 10000,
+    "salvage": 1000,
+    "life": 5,
+    "method": "straight"
+   }
+  },
+  "stats": [
+   {
+    "label": "Year 1 depreciation",
+    "value": "1,800.00"
+   },
+   {
+    "label": "Book value at end",
+    "value": "1,000.00"
+   }
+  ],
+  "table": {
+   "columns": [
+    "Year",
+    "Depreciation",
+    "Book value"
+   ],
+   "rows": [
+    [
+     1,
+     "1,800.00",
+     "8,200.00"
+    ],
+    [
+     2,
+     "1,800.00",
+     "6,400.00"
+    ],
+    [
+     3,
+     "1,800.00",
+     "4,600.00"
+    ],
+    [
+     4,
+     "1,800.00",
+     "2,800.00"
+    ],
+    [
+     5,
+     "1,800.00",
+     "1,000.00"
+    ]
+   ]
+  }
+ },
+ "salary-calculator": {
+  "input": {
+   "values": {
+    "amount": 25,
+    "per": "hour",
+    "hours": 40,
+    "weeks": 52
+   }
+  },
+  "stats": [
+   {
+    "label": "Yearly",
+    "value": "52,000.00"
+   },
+   {
+    "label": "Monthly",
+    "value": "4,333.33"
+   },
+   {
+    "label": "Bi-weekly",
+    "value": "2,000.00"
+   },
+   {
+    "label": "Weekly",
+    "value": "1,000.00"
+   },
+   {
+    "label": "Daily (5-day week)",
+    "value": "200.00"
+   },
+   {
+    "label": "Hourly",
+    "value": "25.00"
+   }
+  ]
+ },
+ "hourly-to-annual-salary": {
+  "input": {
+   "values": {
+    "hourly": 20,
+    "hours": 40,
+    "weeks": 52
+   }
+  },
+  "stats": [
+   {
+    "label": "Annual salary",
+    "value": "41,600.00"
+   },
+   {
+    "label": "Monthly",
+    "value": "3,466.67"
+   },
+   {
+    "label": "Weekly",
+    "value": "800.00"
+   }
+  ]
+ },
+ "annual-to-monthly-salary": {
+  "input": {
+   "values": {
+    "annual": 60000
+   }
+  },
+  "stats": [
+   {
+    "label": "Monthly",
+    "value": "5,000.00"
+   },
+   {
+    "label": "Bi-weekly (26 pays)",
+    "value": "2,307.69"
+   },
+   {
+    "label": "Weekly",
+    "value": "1,153.85"
+   },
+   {
+    "label": "Hourly (40h week)",
+    "value": "28.85"
+   }
+  ]
+ },
+ "overtime-calculator": {
+  "input": {
+   "values": {
+    "rate": 20,
+    "regular": 40,
+    "overtime": 5,
+    "multiplier": 1.5
+   }
+  },
+  "stats": [
+   {
+    "label": "Total pay",
+    "value": "950.00"
+   },
+   {
+    "label": "Regular pay",
+    "value": "800.00"
+   },
+   {
+    "label": "Overtime pay",
+    "value": "150.00"
+   },
+   {
+    "label": "Overtime hourly rate",
+    "value": "30.00"
+   }
+  ]
+ },
+ "work-hours-calculator": {
+  "input": {
+   "values": {
+    "start": "09:00",
+    "end": "17:30",
+    "break": 30,
+    "days": 5
+   }
+  },
+  "stats": [
+   {
+    "label": "Per day",
+    "value": "8 h 0 min (8 h)"
+   },
+   {
+    "label": "Total for 5 days",
+    "value": "40 h 0 min (40 h)"
+   }
+  ]
+ },
+ "fuel-cost-calculator": {
+  "input": {
+   "values": {
+    "distance": 300,
+    "efficiency": 7,
+    "unit": "l100",
+    "price": 2,
+    "people": 2
+   }
+  },
+  "stats": [
+   {
+    "label": "Fuel cost",
+    "value": "42.00"
+   },
+   {
+    "label": "Fuel needed",
+    "value": "21 litres"
+   },
+   {
+    "label": "Per person",
+    "value": "21.00"
+   }
+  ]
+ },
+ "electricity-cost-calculator": {
+  "input": {
+   "values": {
+    "watts": 1000,
+    "hours": 1,
+    "price": 0.5
+   }
+  },
+  "stats": [
+   {
+    "label": "Per day",
+    "value": "0.50 (1 kWh)"
+   },
+   {
+    "label": "Per month (30 days)",
+    "value": "15.00"
+   },
+   {
+    "label": "Per year",
+    "value": "182.50"
+   }
+  ]
+ },
+ "unit-price-calculator": {
+  "input": {
+   "values": {
+    "price1": 5,
+    "qty1": 500,
+    "price2": 8,
+    "qty2": 1000
+   }
+  },
+  "stats": [
+   {
+    "label": "Unit price A",
+    "value": "0.01"
+   },
+   {
+    "label": "Unit price B",
+    "value": "0.01"
+   },
+   {
+    "label": "Better deal",
+    "value": "B is 20% cheaper per unit"
+   }
+  ]
+ },
+ "bmi-calculator": {
+  "input": {
+   "values": {
+    "units": "metric",
+    "weight": 70,
+    "height": 175
+   }
+  },
+  "stats": [
+   {
+    "label": "BMI",
+    "value": "22.9"
+   },
+   {
+    "label": "Category (WHO adult)",
+    "value": "Healthy weight"
+   },
+   {
+    "label": "Healthy weight range for your height",
+    "value": "56.7–76.3 kg"
+   }
+  ]
+ },
+ "bmr-calculator": {
+  "input": {
+   "values": {
+    "sex": "male",
+    "age": 30,
+    "weight": 70,
+    "height": 175,
+    "activity": "1.2"
+   }
+  },
+  "stats": [
+   {
+    "label": "BMR (at rest)",
+    "value": "1,649 kcal/day"
+   },
+   {
+    "label": "Maintenance (with activity)",
+    "value": "1,979 kcal/day"
+   },
+   {
+    "label": "Mild weight loss (−0.25 kg/wk)",
+    "value": "1,704 kcal/day"
+   },
+   {
+    "label": "Weight loss (−0.5 kg/wk)",
+    "value": "1,429 kcal/day"
+   }
+  ]
+ },
+ "body-fat-calculator": {
+  "input": {
+   "values": {
+    "sex": "male",
+    "height": 178,
+    "neck": 38,
+    "waist": 85
+   }
+  },
+  "stats": [
+   {
+    "label": "Body fat (US Navy method)",
+    "value": "16.4%"
+   }
+  ]
+ },
+ "body-surface-area-calculator": {
+  "input": {
+   "values": {
+    "weight": 70,
+    "height": 175
+   }
+  },
+  "stats": [
+   {
+    "label": "BSA (Mosteller)",
+    "value": "1.845 m²"
+   },
+   {
+    "label": "BSA (Du Bois)",
+    "value": "1.848 m²"
+   }
+  ]
+ },
+ "pregnancy-due-date-calculator": {
+  "input": {
+   "values": {
+    "lmp": "2026-01-01",
+    "cycle": 28
+   }
+  },
+  "stats": [
+   {
+    "label": "Estimated due date",
+    "value": "Thu, 8 October 2026"
+   },
+   {
+    "label": "Estimated conception",
+    "value": "Thu, 15 January 2026"
+   }
+  ]
+ },
+ "gpa-calculator": {
+  "input": {
+   "values": {
+    "courses": "A 3\nB 3"
+   }
+  },
+  "stats": [
+   {
+    "label": "GPA (4.0 scale)",
+    "value": "3.5"
+   },
+   {
+    "label": "Total credits",
+    "value": "6"
+   }
+  ],
+  "table": {
+   "columns": [
+    "Course",
+    "Grade",
+    "Credits",
+    "Points"
+   ],
+   "rows": [
+    [
+     "A 3",
+     "A",
+     3,
+     "12"
+    ],
+    [
+     "B 3",
+     "B",
+     3,
+     "9"
+    ]
+   ]
+  }
+ },
+ "grade-calculator": {
+  "input": {
+   "values": {
+    "current": 80,
+    "target": 85,
+    "weight": 50
+   }
+  },
+  "stats": [
+   {
+    "label": "You need on the final",
+    "value": "90%"
+   }
+  ]
+ },
+ "download-time-calculator": {
+  "input": {
+   "values": {
+    "size": 1,
+    "sizeUnit": "GB",
+    "speed": 8,
+    "speedUnit": "Mbps"
+   }
+  },
+  "stats": [
+   {
+    "label": "Download time",
+    "value": "16 min 40 s"
+   },
+   {
+    "label": "At 80% real-world efficiency",
+    "value": "0 h 20 min"
+   }
+  ]
+ },
+ "bandwidth-calculator": {
+  "input": {
+   "values": {
+    "views": 1000,
+    "pageSize": 1,
+    "redundancy": 1
+   }
+  },
+  "stats": [
+   {
+    "label": "Monthly bandwidth",
+    "value": "1 GB"
+   },
+   {
+    "label": "Average throughput",
+    "value": "0.003 Mbps"
+   }
+  ]
+ },
+ "compression-ratio-calculator": {
+  "input": {
+   "values": {
+    "original": 1000,
+    "compressed": 250
+   }
+  },
+  "stats": [
+   {
+    "label": "Compression ratio",
+    "value": "4 : 1"
+   },
+   {
+    "label": "Space saved",
+    "value": "75%"
+   }
+  ]
+ },
+ "length-converter": {
+  "input": {
+   "values": {
+    "value": 1,
+    "from": "mi",
+    "to": "ft"
+   }
+  },
+  "stats": [
+   {
+    "label": "1 mi =",
+    "value": "5,280 ft"
+   }
+  ],
+  "table": {
+   "columns": [
+    "Unit",
+    "Value"
+   ],
+   "rows": [
+    [
+     "Nanometre",
+     "1,609,344,000,000 nm"
+    ],
+    [
+     "Micrometre",
+     "1,609,344,000 µm"
+    ],
+    [
+     "Millimetre",
+     "1,609,344 mm"
+    ],
+    [
+     "Centimetre",
+     "160,934.4 cm"
+    ],
+    [
+     "Metre",
+     "1,609.344 m"
+    ],
+    [
+     "Kilometre",
+     "1.609344 km"
+    ]
+   ]
+  }
+ },
+ "weight-converter": {
+  "input": {
+   "values": {
+    "value": 1,
+    "from": "kg",
+    "to": "g"
+   }
+  },
+  "stats": [
+   {
+    "label": "1 kg =",
+    "value": "1,000 g"
+   }
+  ],
+  "table": {
+   "columns": [
+    "Unit",
+    "Value"
+   ],
+   "rows": [
+    [
+     "Milligram",
+     "1,000,000 mg"
+    ],
+    [
+     "Gram",
+     "1,000 g"
+    ],
+    [
+     "Tonne (metric)",
+     "0.001 t"
+    ],
+    [
+     "Ounce",
+     "35.27396195 oz"
+    ],
+    [
+     "Pound",
+     "2.204622622 lb"
+    ],
+    [
+     "Stone",
+     "0.1574730444 st"
+    ]
+   ]
+  }
+ },
+ "temperature-converter": {
+  "input": {
+   "values": {
+    "value": -40,
+    "from": "C",
+    "to": "F"
+   }
+  },
+  "stats": [
+   {
+    "label": "-40 °C =",
+    "value": "-40 °F"
+   }
+  ],
+  "table": {
+   "columns": [
+    "Unit",
+    "Value"
+   ],
+   "rows": [
+    [
+     "Fahrenheit",
+     "-40 °F"
+    ],
+    [
+     "Kelvin",
+     "233.15 K"
+    ],
+    [
+     "Rankine",
+     "419.67 °R"
+    ]
+   ]
+  }
+ },
+ "area-converter": {
+  "input": {
+   "values": {
+    "value": 1,
+    "from": "km2",
+    "to": "ha"
+   }
+  },
+  "stats": [
+   {
+    "label": "1 km² =",
+    "value": "100 ha"
+   }
+  ],
+  "table": {
+   "columns": [
+    "Unit",
+    "Value"
+   ],
+   "rows": [
+    [
+     "Square millimetre",
+     "1,000,000,000,000 mm²"
+    ],
+    [
+     "Square centimetre",
+     "10,000,000,000 cm²"
+    ],
+    [
+     "Square metre",
+     "1,000,000 m²"
+    ],
+    [
+     "Hectare",
+     "100 ha"
+    ],
+    [
+     "Square inch",
+     "1,550,003,100 in²"
+    ],
+    [
+     "Square foot",
+     "10,763,910.42 ft²"
+    ]
+   ]
+  }
+ },
+ "volume-converter": {
+  "input": {
+   "values": {
+    "value": 1,
+    "from": "gal_uk",
+    "to": "l"
+   }
+  },
+  "stats": [
+   {
+    "label": "1 UK gal =",
+    "value": "4.54609 L"
+   }
+  ],
+  "table": {
+   "columns": [
+    "Unit",
+    "Value"
+   ],
+   "rows": [
+    [
+     "Millilitre",
+     "4,546.09 mL"
+    ],
+    [
+     "Litre",
+     "4.54609 L"
+    ],
+    [
+     "Cubic metre",
+     "0.00454609 m³"
+    ],
+    [
+     "Cubic centimetre",
+     "4,546.09 cm³"
+    ],
+    [
+     "Teaspoon (US)",
+     "922.3295428 tsp"
+    ],
+    [
+     "Tablespoon (US)",
+     "307.4431809 tbsp"
+    ]
+   ]
+  }
+ },
+ "speed-converter": {
+  "input": {
+   "values": {
+    "value": 36,
+    "from": "kmh",
+    "to": "ms"
+   }
+  },
+  "stats": [
+   {
+    "label": "36 km/h =",
+    "value": "10 m/s"
+   }
+  ],
+  "table": {
+   "columns": [
+    "Unit",
+    "Value"
+   ],
+   "rows": [
+    [
+     "Metres per second",
+     "10 m/s"
+    ],
+    [
+     "Miles per hour",
+     "22.36936292 mph"
+    ],
+    [
+     "Knot",
+     "19.43844492 kn"
+    ],
+    [
+     "Feet per second",
+     "32.80839895 ft/s"
+    ],
+    [
+     "Mach (sea level, 15 °C)",
+     "0.02938669958 Mach"
+    ],
+    [
+     "Speed of light",
+     "0.00000003335640952 c"
+    ]
+   ]
+  }
+ },
+ "time-converter": {
+  "input": {
+   "values": {
+    "value": 1,
+    "from": "d",
+    "to": "min"
+   }
+  },
+  "stats": [
+   {
+    "label": "1 d =",
+    "value": "1,440 min"
+   }
+  ],
+  "table": {
+   "columns": [
+    "Unit",
+    "Value"
+   ],
+   "rows": [
+    [
+     "Nanosecond",
+     "86,400,000,000,000 ns"
+    ],
+    [
+     "Microsecond",
+     "86,400,000,000 µs"
+    ],
+    [
+     "Millisecond",
+     "86,400,000 ms"
+    ],
+    [
+     "Second",
+     "86,400 s"
+    ],
+    [
+     "Minute",
+     "1,440 min"
+    ],
+    [
+     "Hour",
+     "24 h"
+    ]
+   ]
+  }
+ },
+ "data-storage-converter": {
+  "input": {
+   "values": {
+    "value": 1,
+    "from": "TB",
+    "to": "GiB"
+   }
+  },
+  "stats": [
+   {
+    "label": "1 TB =",
+    "value": "931.3225746 GiB"
+   }
+  ],
+  "table": {
+   "columns": [
+    "Unit",
+    "Value"
+   ],
+   "rows": [
+    [
+     "Bit",
+     "8,000,000,000,000 bit"
+    ],
+    [
+     "Byte",
+     "1,000,000,000,000 B"
+    ],
+    [
+     "Kilobyte (1000)",
+     "1,000,000,000 kB"
+    ],
+    [
+     "Megabyte (1000²)",
+     "1,000,000 MB"
+    ],
+    [
+     "Gigabyte (1000³)",
+     "1,000 GB"
+    ],
+    [
+     "Petabyte",
+     "0.001 PB"
+    ]
+   ]
+  }
+ },
+ "pressure-converter": {
+  "input": {
+   "values": {
+    "value": 1,
+    "from": "atm",
+    "to": "kPa"
+   }
+  },
+  "stats": [
+   {
+    "label": "1 atm =",
+    "value": "101.325 kPa"
+   }
+  ],
+  "table": {
+   "columns": [
+    "Unit",
+    "Value"
+   ],
+   "rows": [
+    [
+     "Pascal",
+     "101,325 Pa"
+    ],
+    [
+     "Kilopascal",
+     "101.325 kPa"
+    ],
+    [
+     "Megapascal",
+     "0.101325 MPa"
+    ],
+    [
+     "Bar",
+     "1.01325 bar"
+    ],
+    [
+     "Millibar",
+     "1,013.25 mbar"
+    ],
+    [
+     "Pound per square inch",
+     "14.69594878 psi"
+    ]
+   ]
+  }
+ },
+ "energy-converter": {
+  "input": {
+   "values": {
+    "value": 1,
+    "from": "kWh",
+    "to": "J"
+   }
+  },
+  "stats": [
+   {
+    "label": "1 kWh =",
+    "value": "3,600,000 J"
+   }
+  ],
+  "table": {
+   "columns": [
+    "Unit",
+    "Value"
+   ],
+   "rows": [
+    [
+     "Joule",
+     "3,600,000 J"
+    ],
+    [
+     "Kilojoule",
+     "3,600 kJ"
+    ],
+    [
+     "Calorie (thermochemical)",
+     "860,420.6501 cal"
+    ],
+    [
+     "Kilocalorie (food Calorie)",
+     "860.4206501 kcal"
+    ],
+    [
+     "Watt-hour",
+     "1,000 Wh"
+    ],
+    [
+     "BTU (IT)",
+     "3,412.141633 BTU"
+    ]
+   ]
+  }
+ },
+ "power-converter": {
+  "input": {
+   "values": {
+    "value": 1,
+    "from": "kW",
+    "to": "W"
+   }
+  },
+  "stats": [
+   {
+    "label": "1 kW =",
+    "value": "1,000 W"
+   }
+  ],
+  "table": {
+   "columns": [
+    "Unit",
+    "Value"
+   ],
+   "rows": [
+    [
+     "Watt",
+     "1,000 W"
+    ],
+    [
+     "Megawatt",
+     "0.001 MW"
+    ],
+    [
+     "Horsepower (mechanical)",
+     "1.34102209 hp"
+    ],
+    [
+     "Metric horsepower (PS)",
+     "1.359621617 PS"
+    ],
+    [
+     "BTU per hour",
+     "3,412.141633 BTU/h"
+    ],
+    [
+     "Ton of refrigeration",
+     "0.2843451361 TR"
+    ]
+   ]
+  }
+ },
+ "angle-converter": {
+  "input": {
+   "values": {
+    "value": 1,
+    "from": "turn",
+    "to": "deg"
+   }
+  },
+  "stats": [
+   {
+    "label": "1 turn =",
+    "value": "360 °"
+   }
+  ],
+  "table": {
+   "columns": [
+    "Unit",
+    "Value"
+   ],
+   "rows": [
+    [
+     "Degree",
+     "360 °"
+    ],
+    [
+     "Radian",
+     "6.283185307 rad"
+    ],
+    [
+     "Gradian",
+     "400 gon"
+    ],
+    [
+     "Arcminute",
+     "21,600 ′"
+    ],
+    [
+     "Arcsecond",
+     "1,296,000 ″"
+    ]
+   ]
+  }
+ },
+ "frequency-converter": {
+  "input": {
+   "values": {
+    "value": 60,
+    "from": "rpm",
+    "to": "Hz"
+   }
+  },
+  "stats": [
+   {
+    "label": "60 rpm =",
+    "value": "1 Hz"
+   }
+  ],
+  "table": {
+   "columns": [
+    "Unit",
+    "Value"
+   ],
+   "rows": [
+    [
+     "Hertz",
+     "1 Hz"
+    ],
+    [
+     "Kilohertz",
+     "0.001 kHz"
+    ],
+    [
+     "Megahertz",
+     "0.000001 MHz"
+    ],
+    [
+     "Gigahertz",
+     "0.000000001 GHz"
+    ]
+   ]
+  }
+ },
+ "fuel-efficiency-converter": {
+  "input": {
+   "values": {
+    "value": 10,
+    "from": "l100",
+    "to": "kml"
+   }
+  },
+  "stats": [
+   {
+    "label": "10 L/100 km =",
+    "value": "10 km/L"
+   }
+  ],
+  "table": {
+   "columns": [
+    "Unit",
+    "Value"
+   ],
+   "rows": [
+    [
+     "Kilometres per litre",
+     "10 km/L"
+    ],
+    [
+     "Miles per gallon (US)",
+     "23.52145833 mpg"
+    ],
+    [
+     "Miles per gallon (UK)",
+     "28.24809363 mpg (UK)"
+    ]
+   ]
+  }
+ },
+ "cooking-measurement-converter": {
+  "input": {
+   "values": {
+    "value": 1,
+    "from": "tbsp",
+    "to": "tsp"
+   }
+  },
+  "stats": [
+   {
+    "label": "1 tbsp =",
+    "value": "3 tsp"
+   }
+  ],
+  "table": {
+   "columns": [
+    "Unit",
+    "Value"
+   ],
+   "rows": [
+    [
+     "Millilitre",
+     "14.78676478 mL"
+    ],
+    [
+     "Litre",
+     "0.01478676478 L"
+    ],
+    [
+     "Teaspoon",
+     "3 tsp"
+    ],
+    [
+     "Cup (US, 240 mL)",
+     "0.06161151992 cup"
+    ],
+    [
+     "Cup (metric, 250 mL)",
+     "0.05914705912 cup (metric)"
+    ],
+    [
+     "Fluid ounce (US)",
+     "0.5 fl oz"
+    ]
+   ]
+  }
+ },
+ "cm-to-inches": {
+  "input": {
+   "values": {
+    "value": 2.54
+   }
+  },
+  "stats": [
+   {
+    "label": "2.54 cm =",
+    "value": "1 in"
+   },
+   {
+    "label": "Reverse",
+    "value": "2.54 in = 6.4516 cm"
+   }
+  ],
+  "table": {
+   "columns": [
+    "cm",
+    "in"
+   ],
+   "rows": [
+    [
+     "1 cm",
+     "0.393701 in"
+    ],
+    [
+     "2 cm",
+     "0.787402 in"
+    ],
+    [
+     "5 cm",
+     "1.9685 in"
+    ],
+    [
+     "10 cm",
+     "3.93701 in"
+    ],
+    [
+     "20 cm",
+     "7.87402 in"
+    ],
+    [
+     "50 cm",
+     "19.685 in"
+    ]
+   ]
+  }
+ },
+ "inches-to-cm": {
+  "input": {
+   "values": {
+    "value": 1
+   }
+  },
+  "stats": [
+   {
+    "label": "1 in =",
+    "value": "2.54 cm"
+   },
+   {
+    "label": "Reverse",
+    "value": "1 cm = 0.3937007874 in"
+   }
+  ],
+  "table": {
+   "columns": [
+    "in",
+    "cm"
+   ],
+   "rows": [
+    [
+     "1 in",
+     "2.54 cm"
+    ],
+    [
+     "2 in",
+     "5.08 cm"
+    ],
+    [
+     "5 in",
+     "12.7 cm"
+    ],
+    [
+     "10 in",
+     "25.4 cm"
+    ],
+    [
+     "20 in",
+     "50.8 cm"
+    ],
+    [
+     "50 in",
+     "127 cm"
+    ]
+   ]
+  }
+ },
+ "meters-to-feet": {
+  "input": {
+   "values": {
+    "value": 0.3048
+   }
+  },
+  "stats": [
+   {
+    "label": "0.3048 m =",
+    "value": "1 ft"
+   },
+   {
+    "label": "Reverse",
+    "value": "0.3048 ft = 0.09290304 m"
+   }
+  ],
+  "table": {
+   "columns": [
+    "m",
+    "ft"
+   ],
+   "rows": [
+    [
+     "1 m",
+     "3.28084 ft"
+    ],
+    [
+     "2 m",
+     "6.56168 ft"
+    ],
+    [
+     "5 m",
+     "16.4042 ft"
+    ],
+    [
+     "10 m",
+     "32.8084 ft"
+    ],
+    [
+     "20 m",
+     "65.6168 ft"
+    ],
+    [
+     "50 m",
+     "164.042 ft"
+    ]
+   ]
+  }
+ },
+ "feet-to-meters": {
+  "input": {
+   "values": {
+    "value": 1
+   }
+  },
+  "stats": [
+   {
+    "label": "1 ft =",
+    "value": "0.3048 m"
+   },
+   {
+    "label": "Reverse",
+    "value": "1 m = 3.280839895 ft"
+   }
+  ],
+  "table": {
+   "columns": [
+    "ft",
+    "m"
+   ],
+   "rows": [
+    [
+     "1 ft",
+     "0.3048 m"
+    ],
+    [
+     "2 ft",
+     "0.6096 m"
+    ],
+    [
+     "5 ft",
+     "1.524 m"
+    ],
+    [
+     "10 ft",
+     "3.048 m"
+    ],
+    [
+     "20 ft",
+     "6.096 m"
+    ],
+    [
+     "50 ft",
+     "15.24 m"
+    ]
+   ]
+  }
+ },
+ "km-to-miles": {
+  "input": {
+   "values": {
+    "value": 1.609344
+   }
+  },
+  "stats": [
+   {
+    "label": "1.609344 km =",
+    "value": "1 mi"
+   },
+   {
+    "label": "Reverse",
+    "value": "1.609344 mi = 2.58998811 km"
+   }
+  ],
+  "table": {
+   "columns": [
+    "km",
+    "mi"
+   ],
+   "rows": [
+    [
+     "1 km",
+     "0.621371 mi"
+    ],
+    [
+     "2 km",
+     "1.24274 mi"
+    ],
+    [
+     "5 km",
+     "3.10686 mi"
+    ],
+    [
+     "10 km",
+     "6.21371 mi"
+    ],
+    [
+     "20 km",
+     "12.4274 mi"
+    ],
+    [
+     "50 km",
+     "31.0686 mi"
+    ]
+   ]
+  }
+ },
+ "miles-to-km": {
+  "input": {
+   "values": {
+    "value": 1
+   }
+  },
+  "stats": [
+   {
+    "label": "1 mi =",
+    "value": "1.609344 km"
+   },
+   {
+    "label": "Reverse",
+    "value": "1 km = 0.6213711922 mi"
+   }
+  ],
+  "table": {
+   "columns": [
+    "mi",
+    "km"
+   ],
+   "rows": [
+    [
+     "1 mi",
+     "1.60934 km"
+    ],
+    [
+     "2 mi",
+     "3.21869 km"
+    ],
+    [
+     "5 mi",
+     "8.04672 km"
+    ],
+    [
+     "10 mi",
+     "16.0934 km"
+    ],
+    [
+     "20 mi",
+     "32.1869 km"
+    ],
+    [
+     "50 mi",
+     "80.4672 km"
+    ]
+   ]
+  }
+ },
+ "mm-to-inches": {
+  "input": {
+   "values": {
+    "value": 25.4
+   }
+  },
+  "stats": [
+   {
+    "label": "25.4 mm =",
+    "value": "1 in"
+   },
+   {
+    "label": "Reverse",
+    "value": "25.4 in = 645.16 mm"
+   }
+  ],
+  "table": {
+   "columns": [
+    "mm",
+    "in"
+   ],
+   "rows": [
+    [
+     "1 mm",
+     "0.0393701 in"
+    ],
+    [
+     "2 mm",
+     "0.0787402 in"
+    ],
+    [
+     "5 mm",
+     "0.19685 in"
+    ],
+    [
+     "10 mm",
+     "0.393701 in"
+    ],
+    [
+     "20 mm",
+     "0.787402 in"
+    ],
+    [
+     "50 mm",
+     "1.9685 in"
+    ]
+   ]
+  }
+ },
+ "inches-to-mm": {
+  "input": {
+   "values": {
+    "value": 1
+   }
+  },
+  "stats": [
+   {
+    "label": "1 in =",
+    "value": "25.4 mm"
+   },
+   {
+    "label": "Reverse",
+    "value": "1 mm = 0.03937007874 in"
+   }
+  ],
+  "table": {
+   "columns": [
+    "in",
+    "mm"
+   ],
+   "rows": [
+    [
+     "1 in",
+     "25.4 mm"
+    ],
+    [
+     "2 in",
+     "50.8 mm"
+    ],
+    [
+     "5 in",
+     "127 mm"
+    ],
+    [
+     "10 in",
+     "254 mm"
+    ],
+    [
+     "20 in",
+     "508 mm"
+    ],
+    [
+     "50 in",
+     "1,270 mm"
+    ]
+   ]
+  }
+ },
+ "feet-to-cm": {
+  "input": {
+   "values": {
+    "value": 1
+   }
+  },
+  "stats": [
+   {
+    "label": "1 ft =",
+    "value": "30.48 cm"
+   },
+   {
+    "label": "Reverse",
+    "value": "1 cm = 0.03280839895 ft"
+   }
+  ],
+  "table": {
+   "columns": [
+    "ft",
+    "cm"
+   ],
+   "rows": [
+    [
+     "1 ft",
+     "30.48 cm"
+    ],
+    [
+     "2 ft",
+     "60.96 cm"
+    ],
+    [
+     "5 ft",
+     "152.4 cm"
+    ],
+    [
+     "10 ft",
+     "304.8 cm"
+    ],
+    [
+     "20 ft",
+     "609.6 cm"
+    ],
+    [
+     "50 ft",
+     "1,524 cm"
+    ]
+   ]
+  }
+ },
+ "yards-to-meters": {
+  "input": {
+   "values": {
+    "value": 1
+   }
+  },
+  "stats": [
+   {
+    "label": "1 yd =",
+    "value": "0.9144 m"
+   },
+   {
+    "label": "Reverse",
+    "value": "1 m = 1.093613298 yd"
+   }
+  ],
+  "table": {
+   "columns": [
+    "yd",
+    "m"
+   ],
+   "rows": [
+    [
+     "1 yd",
+     "0.9144 m"
+    ],
+    [
+     "2 yd",
+     "1.8288 m"
+    ],
+    [
+     "5 yd",
+     "4.572 m"
+    ],
+    [
+     "10 yd",
+     "9.144 m"
+    ],
+    [
+     "20 yd",
+     "18.288 m"
+    ],
+    [
+     "50 yd",
+     "45.72 m"
+    ]
+   ]
+  }
+ },
+ "meters-to-yards": {
+  "input": {
+   "values": {
+    "value": 0.9144
+   }
+  },
+  "stats": [
+   {
+    "label": "0.9144 m =",
+    "value": "1 yd"
+   },
+   {
+    "label": "Reverse",
+    "value": "0.9144 yd = 0.83612736 m"
+   }
+  ],
+  "table": {
+   "columns": [
+    "m",
+    "yd"
+   ],
+   "rows": [
+    [
+     "1 m",
+     "1.09361 yd"
+    ],
+    [
+     "2 m",
+     "2.18723 yd"
+    ],
+    [
+     "5 m",
+     "5.46807 yd"
+    ],
+    [
+     "10 m",
+     "10.9361 yd"
+    ],
+    [
+     "20 m",
+     "21.8723 yd"
+    ],
+    [
+     "50 m",
+     "54.6807 yd"
+    ]
+   ]
+  }
+ },
+ "kg-to-lbs": {
+  "input": {
+   "values": {
+    "value": 0.45359237
+   }
+  },
+  "stats": [
+   {
+    "label": "0.45359237 kg =",
+    "value": "1 lb"
+   },
+   {
+    "label": "Reverse",
+    "value": "0.45359237 lb = 0.2057460381 kg"
+   }
+  ],
+  "table": {
+   "columns": [
+    "kg",
+    "lb"
+   ],
+   "rows": [
+    [
+     "1 kg",
+     "2.20462 lb"
+    ],
+    [
+     "2 kg",
+     "4.40925 lb"
+    ],
+    [
+     "5 kg",
+     "11.0231 lb"
+    ],
+    [
+     "10 kg",
+     "22.0462 lb"
+    ],
+    [
+     "20 kg",
+     "44.0925 lb"
+    ],
+    [
+     "50 kg",
+     "110.231 lb"
+    ]
+   ]
+  }
+ },
+ "lbs-to-kg": {
+  "input": {
+   "values": {
+    "value": 1
+   }
+  },
+  "stats": [
+   {
+    "label": "1 lb =",
+    "value": "0.45359237 kg"
+   },
+   {
+    "label": "Reverse",
+    "value": "1 kg = 2.204622622 lb"
+   }
+  ],
+  "table": {
+   "columns": [
+    "lb",
+    "kg"
+   ],
+   "rows": [
+    [
+     "1 lb",
+     "0.453592 kg"
+    ],
+    [
+     "2 lb",
+     "0.907185 kg"
+    ],
+    [
+     "5 lb",
+     "2.26796 kg"
+    ],
+    [
+     "10 lb",
+     "4.53592 kg"
+    ],
+    [
+     "20 lb",
+     "9.07185 kg"
+    ],
+    [
+     "50 lb",
+     "22.6796 kg"
+    ]
+   ]
+  }
+ },
+ "grams-to-ounces": {
+  "input": {
+   "values": {
+    "value": 28.349523125
+   }
+  },
+  "stats": [
+   {
+    "label": "28.34952313 g =",
+    "value": "1 oz"
+   },
+   {
+    "label": "Reverse",
+    "value": "28.34952313 oz = 803.6954614 g"
+   }
+  ],
+  "table": {
+   "columns": [
+    "g",
+    "oz"
+   ],
+   "rows": [
+    [
+     "1 g",
+     "0.035274 oz"
+    ],
+    [
+     "2 g",
+     "0.0705479 oz"
+    ],
+    [
+     "5 g",
+     "0.17637 oz"
+    ],
+    [
+     "10 g",
+     "0.35274 oz"
+    ],
+    [
+     "20 g",
+     "0.705479 oz"
+    ],
+    [
+     "50 g",
+     "1.7637 oz"
+    ]
+   ]
+  }
+ },
+ "ounces-to-grams": {
+  "input": {
+   "values": {
+    "value": 1
+   }
+  },
+  "stats": [
+   {
+    "label": "1 oz =",
+    "value": "28.34952313 g"
+   },
+   {
+    "label": "Reverse",
+    "value": "1 g = 0.03527396195 oz"
+   }
+  ],
+  "table": {
+   "columns": [
+    "oz",
+    "g"
+   ],
+   "rows": [
+    [
+     "1 oz",
+     "28.3495 g"
+    ],
+    [
+     "2 oz",
+     "56.699 g"
+    ],
+    [
+     "5 oz",
+     "141.748 g"
+    ],
+    [
+     "10 oz",
+     "283.495 g"
+    ],
+    [
+     "20 oz",
+     "566.99 g"
+    ],
+    [
+     "50 oz",
+     "1,417.48 g"
+    ]
+   ]
+  }
+ },
+ "stone-to-kg": {
+  "input": {
+   "values": {
+    "value": 1
+   }
+  },
+  "stats": [
+   {
+    "label": "1 st =",
+    "value": "6.35029318 kg"
+   },
+   {
+    "label": "Reverse",
+    "value": "1 kg = 0.1574730444 st"
+   }
+  ],
+  "table": {
+   "columns": [
+    "st",
+    "kg"
+   ],
+   "rows": [
+    [
+     "1 st",
+     "6.35029 kg"
+    ],
+    [
+     "2 st",
+     "12.7006 kg"
+    ],
+    [
+     "5 st",
+     "31.7515 kg"
+    ],
+    [
+     "10 st",
+     "63.5029 kg"
+    ],
+    [
+     "20 st",
+     "127.006 kg"
+    ],
+    [
+     "50 st",
+     "317.515 kg"
+    ]
+   ]
+  }
+ },
+ "kg-to-stone": {
+  "input": {
+   "values": {
+    "value": 6.35029318
+   }
+  },
+  "stats": [
+   {
+    "label": "6.35029318 kg =",
+    "value": "1 st"
+   },
+   {
+    "label": "Reverse",
+    "value": "6.35029318 st = 40.32622347 kg"
+   }
+  ],
+  "table": {
+   "columns": [
+    "kg",
+    "st"
+   ],
+   "rows": [
+    [
+     "1 kg",
+     "0.157473 st"
+    ],
+    [
+     "2 kg",
+     "0.314946 st"
+    ],
+    [
+     "5 kg",
+     "0.787365 st"
+    ],
+    [
+     "10 kg",
+     "1.57473 st"
+    ],
+    [
+     "20 kg",
+     "3.14946 st"
+    ],
+    [
+     "50 kg",
+     "7.87365 st"
+    ]
+   ]
+  }
+ },
+ "grams-to-tola": {
+  "input": {
+   "values": {
+    "value": 11.6638038
+   }
+  },
+  "stats": [
+   {
+    "label": "11.6638038 g =",
+    "value": "1 tola"
+   },
+   {
+    "label": "Reverse",
+    "value": "11.6638038 tola = 136.0443191 g"
+   }
+  ],
+  "table": {
+   "columns": [
+    "g",
+    "tola"
+   ],
+   "rows": [
+    [
+     "1 g",
+     "0.0857353 tola"
+    ],
+    [
+     "2 g",
+     "0.171471 tola"
+    ],
+    [
+     "5 g",
+     "0.428677 tola"
+    ],
+    [
+     "10 g",
+     "0.857353 tola"
+    ],
+    [
+     "20 g",
+     "1.71471 tola"
+    ],
+    [
+     "50 g",
+     "4.28677 tola"
+    ]
+   ]
+  }
+ },
+ "celsius-to-fahrenheit": {
+  "input": {
+   "values": {
+    "value": 100
+   }
+  },
+  "stats": [
+   {
+    "label": "100 °C =",
+    "value": "212 °F"
+   },
+   {
+    "label": "Reverse",
+    "value": "100 °F = 37.77777778 °C"
+   }
+  ],
+  "table": {
+   "columns": [
+    "°C",
+    "°F"
+   ],
+   "rows": [
+    [
+     "1 °C",
+     "33.8 °F"
+    ],
+    [
+     "2 °C",
+     "35.6 °F"
+    ],
+    [
+     "5 °C",
+     "41 °F"
+    ],
+    [
+     "10 °C",
+     "50 °F"
+    ],
+    [
+     "20 °C",
+     "68 °F"
+    ],
+    [
+     "50 °C",
+     "122 °F"
+    ]
+   ]
+  }
+ },
+ "fahrenheit-to-celsius": {
+  "input": {
+   "values": {
+    "value": 32
+   }
+  },
+  "stats": [
+   {
+    "label": "32 °F =",
+    "value": "0 °C"
+   },
+   {
+    "label": "Reverse",
+    "value": "32 °C = 89.6 °F"
+   }
+  ],
+  "table": {
+   "columns": [
+    "°F",
+    "°C"
+   ],
+   "rows": [
+    [
+     "1 °F",
+     "-17.2222 °C"
+    ],
+    [
+     "2 °F",
+     "-16.6667 °C"
+    ],
+    [
+     "5 °F",
+     "-15 °C"
+    ],
+    [
+     "10 °F",
+     "-12.2222 °C"
+    ],
+    [
+     "20 °F",
+     "-6.66667 °C"
+    ],
+    [
+     "50 °F",
+     "10 °C"
+    ]
+   ]
+  }
+ },
+ "celsius-to-kelvin": {
+  "input": {
+   "values": {
+    "value": 0
+   }
+  },
+  "stats": [
+   {
+    "label": "0 °C =",
+    "value": "273.15 K"
+   },
+   {
+    "label": "Reverse",
+    "value": "0 K = -273.15 °C"
+   }
+  ],
+  "table": {
+   "columns": [
+    "°C",
+    "K"
+   ],
+   "rows": [
+    [
+     "1 °C",
+     "274.15 K"
+    ],
+    [
+     "2 °C",
+     "275.15 K"
+    ],
+    [
+     "5 °C",
+     "278.15 K"
+    ],
+    [
+     "10 °C",
+     "283.15 K"
+    ],
+    [
+     "20 °C",
+     "293.15 K"
+    ],
+    [
+     "50 °C",
+     "323.15 K"
+    ]
+   ]
+  }
+ },
+ "kelvin-to-celsius": {
+  "input": {
+   "values": {
+    "value": 0
+   }
+  },
+  "stats": [
+   {
+    "label": "0 K =",
+    "value": "-273.15 °C"
+   },
+   {
+    "label": "Reverse",
+    "value": "0 °C = 273.15 K"
+   }
+  ],
+  "table": {
+   "columns": [
+    "K",
+    "°C"
+   ],
+   "rows": [
+    [
+     "1 K",
+     "-272.15 °C"
+    ],
+    [
+     "2 K",
+     "-271.15 °C"
+    ],
+    [
+     "5 K",
+     "-268.15 °C"
+    ],
+    [
+     "10 K",
+     "-263.15 °C"
+    ],
+    [
+     "20 K",
+     "-253.15 °C"
+    ],
+    [
+     "50 K",
+     "-223.15 °C"
+    ]
+   ]
+  }
+ },
+ "liters-to-gallons": {
+  "input": {
+   "values": {
+    "value": 3.785411784
+   }
+  },
+  "stats": [
+   {
+    "label": "3.785411784 L =",
+    "value": "1 gal"
+   },
+   {
+    "label": "Reverse",
+    "value": "3.785411784 gal = 14.32934237 L"
+   }
+  ],
+  "table": {
+   "columns": [
+    "L",
+    "gal"
+   ],
+   "rows": [
+    [
+     "1 L",
+     "0.264172 gal"
+    ],
+    [
+     "2 L",
+     "0.528344 gal"
+    ],
+    [
+     "5 L",
+     "1.32086 gal"
+    ],
+    [
+     "10 L",
+     "2.64172 gal"
+    ],
+    [
+     "20 L",
+     "5.28344 gal"
+    ],
+    [
+     "50 L",
+     "13.2086 gal"
+    ]
+   ]
+  }
+ },
+ "gallons-to-liters": {
+  "input": {
+   "values": {
+    "value": 1
+   }
+  },
+  "stats": [
+   {
+    "label": "1 gal =",
+    "value": "3.785411784 L"
+   },
+   {
+    "label": "Reverse",
+    "value": "1 L = 0.2641720524 gal"
+   }
+  ],
+  "table": {
+   "columns": [
+    "gal",
+    "L"
+   ],
+   "rows": [
+    [
+     "1 gal",
+     "3.78541 L"
+    ],
+    [
+     "2 gal",
+     "7.57082 L"
+    ],
+    [
+     "5 gal",
+     "18.9271 L"
+    ],
+    [
+     "10 gal",
+     "37.8541 L"
+    ],
+    [
+     "20 gal",
+     "75.7082 L"
+    ],
+    [
+     "50 gal",
+     "189.271 L"
+    ]
+   ]
+  }
+ },
+ "ml-to-oz": {
+  "input": {
+   "values": {
+    "value": 29.5735295625
+   }
+  },
+  "stats": [
+   {
+    "label": "29.57352956 mL =",
+    "value": "1 fl oz"
+   },
+   {
+    "label": "Reverse",
+    "value": "29.57352956 fl oz = 874.5936508 mL"
+   }
+  ],
+  "table": {
+   "columns": [
+    "mL",
+    "fl oz"
+   ],
+   "rows": [
+    [
+     "1 mL",
+     "0.033814 fl oz"
+    ],
+    [
+     "2 mL",
+     "0.067628 fl oz"
+    ],
+    [
+     "5 mL",
+     "0.16907 fl oz"
+    ],
+    [
+     "10 mL",
+     "0.33814 fl oz"
+    ],
+    [
+     "20 mL",
+     "0.67628 fl oz"
+    ],
+    [
+     "50 mL",
+     "1.6907 fl oz"
+    ]
+   ]
+  }
+ },
+ "oz-to-ml": {
+  "input": {
+   "values": {
+    "value": 1
+   }
+  },
+  "stats": [
+   {
+    "label": "1 fl oz =",
+    "value": "29.57352956 mL"
+   },
+   {
+    "label": "Reverse",
+    "value": "1 mL = 0.0338140227 fl oz"
+   }
+  ],
+  "table": {
+   "columns": [
+    "fl oz",
+    "mL"
+   ],
+   "rows": [
+    [
+     "1 fl oz",
+     "29.5735 mL"
+    ],
+    [
+     "2 fl oz",
+     "59.1471 mL"
+    ],
+    [
+     "5 fl oz",
+     "147.868 mL"
+    ],
+    [
+     "10 fl oz",
+     "295.735 mL"
+    ],
+    [
+     "20 fl oz",
+     "591.471 mL"
+    ],
+    [
+     "50 fl oz",
+     "1,478.68 mL"
+    ]
+   ]
+  }
+ },
+ "liters-to-quarts": {
+  "input": {
+   "values": {
+    "value": 0.946352946
+   }
+  },
+  "stats": [
+   {
+    "label": "0.946352946 L =",
+    "value": "1 qt"
+   },
+   {
+    "label": "Reverse",
+    "value": "0.946352946 qt = 0.8955838984 L"
+   }
+  ],
+  "table": {
+   "columns": [
+    "L",
+    "qt"
+   ],
+   "rows": [
+    [
+     "1 L",
+     "1.05669 qt"
+    ],
+    [
+     "2 L",
+     "2.11338 qt"
+    ],
+    [
+     "5 L",
+     "5.28344 qt"
+    ],
+    [
+     "10 L",
+     "10.5669 qt"
+    ],
+    [
+     "20 L",
+     "21.1338 qt"
+    ],
+    [
+     "50 L",
+     "52.8344 qt"
+    ]
+   ]
+  }
+ },
+ "cubic-meters-to-cubic-feet": {
+  "input": {
+   "values": {
+    "value": 1
+   }
+  },
+  "stats": [
+   {
+    "label": "1 m³ =",
+    "value": "35.31466672 ft³"
+   },
+   {
+    "label": "Reverse",
+    "value": "1 ft³ = 0.02831684659 m³"
+   }
+  ],
+  "table": {
+   "columns": [
+    "m³",
+    "ft³"
+   ],
+   "rows": [
+    [
+     "1 m³",
+     "35.3147 ft³"
+    ],
+    [
+     "2 m³",
+     "70.6293 ft³"
+    ],
+    [
+     "5 m³",
+     "176.573 ft³"
+    ],
+    [
+     "10 m³",
+     "353.147 ft³"
+    ],
+    [
+     "20 m³",
+     "706.293 ft³"
+    ],
+    [
+     "50 m³",
+     "1,765.73 ft³"
+    ]
+   ]
+  }
+ },
+ "sqm-to-sqft": {
+  "input": {
+   "values": {
+    "value": 1
+   }
+  },
+  "stats": [
+   {
+    "label": "1 m² =",
+    "value": "10.76391042 ft²"
+   },
+   {
+    "label": "Reverse",
+    "value": "1 ft² = 0.09290304 m²"
+   }
+  ],
+  "table": {
+   "columns": [
+    "m²",
+    "ft²"
+   ],
+   "rows": [
+    [
+     "1 m²",
+     "10.7639 ft²"
+    ],
+    [
+     "2 m²",
+     "21.5278 ft²"
+    ],
+    [
+     "5 m²",
+     "53.8196 ft²"
+    ],
+    [
+     "10 m²",
+     "107.639 ft²"
+    ],
+    [
+     "20 m²",
+     "215.278 ft²"
+    ],
+    [
+     "50 m²",
+     "538.196 ft²"
+    ]
+   ]
+  }
+ },
+ "sqft-to-sqm": {
+  "input": {
+   "values": {
+    "value": 1
+   }
+  },
+  "stats": [
+   {
+    "label": "1 ft² =",
+    "value": "0.09290304 m²"
+   },
+   {
+    "label": "Reverse",
+    "value": "1 m² = 10.76391042 ft²"
+   }
+  ],
+  "table": {
+   "columns": [
+    "ft²",
+    "m²"
+   ],
+   "rows": [
+    [
+     "1 ft²",
+     "0.092903 m²"
+    ],
+    [
+     "2 ft²",
+     "0.185806 m²"
+    ],
+    [
+     "5 ft²",
+     "0.464515 m²"
+    ],
+    [
+     "10 ft²",
+     "0.92903 m²"
+    ],
+    [
+     "20 ft²",
+     "1.85806 m²"
+    ],
+    [
+     "50 ft²",
+     "4.64515 m²"
+    ]
+   ]
+  }
+ },
+ "acres-to-hectares": {
+  "input": {
+   "values": {
+    "value": 1
+   }
+  },
+  "stats": [
+   {
+    "label": "1 ac =",
+    "value": "0.4046856422 ha"
+   },
+   {
+    "label": "Reverse",
+    "value": "1 ha = 2.471053815 ac"
+   }
+  ],
+  "table": {
+   "columns": [
+    "ac",
+    "ha"
+   ],
+   "rows": [
+    [
+     "1 ac",
+     "0.404686 ha"
+    ],
+    [
+     "2 ac",
+     "0.809371 ha"
+    ],
+    [
+     "5 ac",
+     "2.02343 ha"
+    ],
+    [
+     "10 ac",
+     "4.04686 ha"
+    ],
+    [
+     "20 ac",
+     "8.09371 ha"
+    ],
+    [
+     "50 ac",
+     "20.2343 ha"
+    ]
+   ]
+  }
+ },
+ "hectares-to-acres": {
+  "input": {
+   "values": {
+    "value": 1
+   }
+  },
+  "stats": [
+   {
+    "label": "1 ha =",
+    "value": "2.471053815 ac"
+   },
+   {
+    "label": "Reverse",
+    "value": "1 ac = 0.4046856422 ha"
+   }
+  ],
+  "table": {
+   "columns": [
+    "ha",
+    "ac"
+   ],
+   "rows": [
+    [
+     "1 ha",
+     "2.47105 ac"
+    ],
+    [
+     "2 ha",
+     "4.94211 ac"
+    ],
+    [
+     "5 ha",
+     "12.3553 ac"
+    ],
+    [
+     "10 ha",
+     "24.7105 ac"
+    ],
+    [
+     "20 ha",
+     "49.4211 ac"
+    ],
+    [
+     "50 ha",
+     "123.553 ac"
+    ]
+   ]
+  }
+ },
+ "acres-to-sqft": {
+  "input": {
+   "values": {
+    "value": 1
+   }
+  },
+  "stats": [
+   {
+    "label": "1 ac =",
+    "value": "43,560 ft²"
+   },
+   {
+    "label": "Reverse",
+    "value": "1 ft² = 0.00002295684114 ac"
+   }
+  ],
+  "table": {
+   "columns": [
+    "ac",
+    "ft²"
+   ],
+   "rows": [
+    [
+     "1 ac",
+     "43,560 ft²"
+    ],
+    [
+     "2 ac",
+     "87,120 ft²"
+    ],
+    [
+     "5 ac",
+     "217,800 ft²"
+    ],
+    [
+     "10 ac",
+     "435,600 ft²"
+    ],
+    [
+     "20 ac",
+     "871,200 ft²"
+    ],
+    [
+     "50 ac",
+     "2,178,000 ft²"
+    ]
+   ]
+  }
+ },
+ "guntha-to-sqft": {
+  "input": {
+   "values": {
+    "value": 1
+   }
+  },
+  "stats": [
+   {
+    "label": "1 guntha =",
+    "value": "1,089 ft²"
+   },
+   {
+    "label": "Reverse",
+    "value": "1 ft² = 0.0009182736455 guntha"
+   }
+  ],
+  "table": {
+   "columns": [
+    "guntha",
+    "ft²"
+   ],
+   "rows": [
+    [
+     "1 guntha",
+     "1,089 ft²"
+    ],
+    [
+     "2 guntha",
+     "2,178 ft²"
+    ],
+    [
+     "5 guntha",
+     "5,445 ft²"
+    ],
+    [
+     "10 guntha",
+     "10,890 ft²"
+    ],
+    [
+     "20 guntha",
+     "21,780 ft²"
+    ],
+    [
+     "50 guntha",
+     "54,450 ft²"
+    ]
+   ]
+  }
+ },
+ "kmh-to-mph": {
+  "input": {
+   "values": {
+    "value": 1.609344
+   }
+  },
+  "stats": [
+   {
+    "label": "1.609344 km/h =",
+    "value": "1 mph"
+   },
+   {
+    "label": "Reverse",
+    "value": "1.609344 mph = 2.58998811 km/h"
+   }
+  ],
+  "table": {
+   "columns": [
+    "km/h",
+    "mph"
+   ],
+   "rows": [
+    [
+     "1 km/h",
+     "0.621371 mph"
+    ],
+    [
+     "2 km/h",
+     "1.24274 mph"
+    ],
+    [
+     "5 km/h",
+     "3.10686 mph"
+    ],
+    [
+     "10 km/h",
+     "6.21371 mph"
+    ],
+    [
+     "20 km/h",
+     "12.4274 mph"
+    ],
+    [
+     "50 km/h",
+     "31.0686 mph"
+    ]
+   ]
+  }
+ },
+ "mph-to-kmh": {
+  "input": {
+   "values": {
+    "value": 1
+   }
+  },
+  "stats": [
+   {
+    "label": "1 mph =",
+    "value": "1.609344 km/h"
+   },
+   {
+    "label": "Reverse",
+    "value": "1 km/h = 0.6213711922 mph"
+   }
+  ],
+  "table": {
+   "columns": [
+    "mph",
+    "km/h"
+   ],
+   "rows": [
+    [
+     "1 mph",
+     "1.60934 km/h"
+    ],
+    [
+     "2 mph",
+     "3.21869 km/h"
+    ],
+    [
+     "5 mph",
+     "8.04672 km/h"
+    ],
+    [
+     "10 mph",
+     "16.0934 km/h"
+    ],
+    [
+     "20 mph",
+     "32.1869 km/h"
+    ],
+    [
+     "50 mph",
+     "80.4672 km/h"
+    ]
+   ]
+  }
+ },
+ "knots-to-kmh": {
+  "input": {
+   "values": {
+    "value": 1
+   }
+  },
+  "stats": [
+   {
+    "label": "1 kn =",
+    "value": "1.852 km/h"
+   },
+   {
+    "label": "Reverse",
+    "value": "1 km/h = 0.5399568035 kn"
+   }
+  ],
+  "table": {
+   "columns": [
+    "kn",
+    "km/h"
+   ],
+   "rows": [
+    [
+     "1 kn",
+     "1.852 km/h"
+    ],
+    [
+     "2 kn",
+     "3.704 km/h"
+    ],
+    [
+     "5 kn",
+     "9.26 km/h"
+    ],
+    [
+     "10 kn",
+     "18.52 km/h"
+    ],
+    [
+     "20 kn",
+     "37.04 km/h"
+    ],
+    [
+     "50 kn",
+     "92.6 km/h"
+    ]
+   ]
+  }
+ },
+ "ms-to-kmh": {
+  "input": {
+   "values": {
+    "value": 1
+   }
+  },
+  "stats": [
+   {
+    "label": "1 m/s =",
+    "value": "3.6 km/h"
+   },
+   {
+    "label": "Reverse",
+    "value": "1 km/h = 0.2777777778 m/s"
+   }
+  ],
+  "table": {
+   "columns": [
+    "m/s",
+    "km/h"
+   ],
+   "rows": [
+    [
+     "1 m/s",
+     "3.6 km/h"
+    ],
+    [
+     "2 m/s",
+     "7.2 km/h"
+    ],
+    [
+     "5 m/s",
+     "18 km/h"
+    ],
+    [
+     "10 m/s",
+     "36 km/h"
+    ],
+    [
+     "20 m/s",
+     "72 km/h"
+    ],
+    [
+     "50 m/s",
+     "180 km/h"
+    ]
+   ]
+  }
+ },
+ "mb-to-gb": {
+  "input": {
+   "values": {
+    "value": 1000
+   }
+  },
+  "stats": [
+   {
+    "label": "1,000 MB =",
+    "value": "1 GB"
+   },
+   {
+    "label": "Reverse",
+    "value": "1,000 GB = 1,000,000 MB"
+   }
+  ],
+  "table": {
+   "columns": [
+    "MB",
+    "GB"
+   ],
+   "rows": [
+    [
+     "1 MB",
+     "0.001 GB"
+    ],
+    [
+     "2 MB",
+     "0.002 GB"
+    ],
+    [
+     "5 MB",
+     "0.005 GB"
+    ],
+    [
+     "10 MB",
+     "0.01 GB"
+    ],
+    [
+     "20 MB",
+     "0.02 GB"
+    ],
+    [
+     "50 MB",
+     "0.05 GB"
+    ]
+   ]
+  }
+ },
+ "gb-to-mb": {
+  "input": {
+   "values": {
+    "value": 1
+   }
+  },
+  "stats": [
+   {
+    "label": "1 GB =",
+    "value": "1,000 MB"
+   },
+   {
+    "label": "Reverse",
+    "value": "1 MB = 0.001 GB"
+   }
+  ],
+  "table": {
+   "columns": [
+    "GB",
+    "MB"
+   ],
+   "rows": [
+    [
+     "1 GB",
+     "1,000 MB"
+    ],
+    [
+     "2 GB",
+     "2,000 MB"
+    ],
+    [
+     "5 GB",
+     "5,000 MB"
+    ],
+    [
+     "10 GB",
+     "10,000 MB"
+    ],
+    [
+     "20 GB",
+     "20,000 MB"
+    ],
+    [
+     "50 GB",
+     "50,000 MB"
+    ]
+   ]
+  }
+ },
+ "gb-to-gib": {
+  "input": {
+   "values": {
+    "value": 1
+   }
+  },
+  "stats": [
+   {
+    "label": "1 GB =",
+    "value": "0.9313225746 GiB"
+   },
+   {
+    "label": "Reverse",
+    "value": "1 GiB = 1.073741824 GB"
+   }
+  ],
+  "table": {
+   "columns": [
+    "GB",
+    "GiB"
+   ],
+   "rows": [
+    [
+     "1 GB",
+     "0.931323 GiB"
+    ],
+    [
+     "2 GB",
+     "1.86265 GiB"
+    ],
+    [
+     "5 GB",
+     "4.65661 GiB"
+    ],
+    [
+     "10 GB",
+     "9.31323 GiB"
+    ],
+    [
+     "20 GB",
+     "18.6265 GiB"
+    ],
+    [
+     "50 GB",
+     "46.5661 GiB"
+    ]
+   ]
+  }
+ },
+ "mbps-to-mbs": {
+  "input": {
+   "values": {
+    "value": 8
+   }
+  },
+  "stats": [
+   {
+    "label": "8 Mbit =",
+    "value": "1 MB"
+   },
+   {
+    "label": "Reverse",
+    "value": "8 MB = 64 Mbit"
+   }
+  ],
+  "table": {
+   "columns": [
+    "Mbit",
+    "MB"
+   ],
+   "rows": [
+    [
+     "1 Mbit",
+     "0.125 MB"
+    ],
+    [
+     "2 Mbit",
+     "0.25 MB"
+    ],
+    [
+     "5 Mbit",
+     "0.625 MB"
+    ],
+    [
+     "10 Mbit",
+     "1.25 MB"
+    ],
+    [
+     "20 Mbit",
+     "2.5 MB"
+    ],
+    [
+     "50 Mbit",
+     "6.25 MB"
+    ]
+   ]
+  }
+ },
+ "psi-to-bar": {
+  "input": {
+   "values": {
+    "value": 14.503773773
+   }
+  },
+  "stats": [
+   {
+    "label": "14.50377377 psi =",
+    "value": "1 bar"
+   },
+   {
+    "label": "Reverse",
+    "value": "14.50377377 bar = 210.3594537 psi"
+   }
+  ],
+  "table": {
+   "columns": [
+    "psi",
+    "bar"
+   ],
+   "rows": [
+    [
+     "1 psi",
+     "0.0689476 bar"
+    ],
+    [
+     "2 psi",
+     "0.137895 bar"
+    ],
+    [
+     "5 psi",
+     "0.344738 bar"
+    ],
+    [
+     "10 psi",
+     "0.689476 bar"
+    ],
+    [
+     "20 psi",
+     "1.37895 bar"
+    ],
+    [
+     "50 psi",
+     "3.44738 bar"
+    ]
+   ]
+  }
+ },
+ "bar-to-psi": {
+  "input": {
+   "values": {
+    "value": 1
+   }
+  },
+  "stats": [
+   {
+    "label": "1 bar =",
+    "value": "14.50377377 psi"
+   },
+   {
+    "label": "Reverse",
+    "value": "1 psi = 0.06894757293 bar"
+   }
+  ],
+  "table": {
+   "columns": [
+    "bar",
+    "psi"
+   ],
+   "rows": [
+    [
+     "1 bar",
+     "14.5038 psi"
+    ],
+    [
+     "2 bar",
+     "29.0075 psi"
+    ],
+    [
+     "5 bar",
+     "72.5189 psi"
+    ],
+    [
+     "10 bar",
+     "145.038 psi"
+    ],
+    [
+     "20 bar",
+     "290.075 psi"
+    ],
+    [
+     "50 bar",
+     "725.189 psi"
+    ]
+   ]
+  }
+ },
+ "calories-to-kilojoules": {
+  "input": {
+   "values": {
+    "value": 1
+   }
+  },
+  "stats": [
+   {
+    "label": "1 kcal =",
+    "value": "4.184 kJ"
+   },
+   {
+    "label": "Reverse",
+    "value": "1 kJ = 0.2390057361 kcal"
+   }
+  ],
+  "table": {
+   "columns": [
+    "kcal",
+    "kJ"
+   ],
+   "rows": [
+    [
+     "1 kcal",
+     "4.184 kJ"
+    ],
+    [
+     "2 kcal",
+     "8.368 kJ"
+    ],
+    [
+     "5 kcal",
+     "20.92 kJ"
+    ],
+    [
+     "10 kcal",
+     "41.84 kJ"
+    ],
+    [
+     "20 kcal",
+     "83.68 kJ"
+    ],
+    [
+     "50 kcal",
+     "209.2 kJ"
+    ]
+   ]
+  }
+ },
+ "kilojoules-to-calories": {
+  "input": {
+   "values": {
+    "value": 4.184
+   }
+  },
+  "stats": [
+   {
+    "label": "4.184 kJ =",
+    "value": "1 kcal"
+   },
+   {
+    "label": "Reverse",
+    "value": "4.184 kcal = 17.505856 kJ"
+   }
+  ],
+  "table": {
+   "columns": [
+    "kJ",
+    "kcal"
+   ],
+   "rows": [
+    [
+     "1 kJ",
+     "0.239006 kcal"
+    ],
+    [
+     "2 kJ",
+     "0.478011 kcal"
+    ],
+    [
+     "5 kJ",
+     "1.19503 kcal"
+    ],
+    [
+     "10 kJ",
+     "2.39006 kcal"
+    ],
+    [
+     "20 kJ",
+     "4.78011 kcal"
+    ],
+    [
+     "50 kJ",
+     "11.9503 kcal"
+    ]
+   ]
+  }
+ },
+ "hp-to-kw": {
+  "input": {
+   "values": {
+    "value": 1
+   }
+  },
+  "stats": [
+   {
+    "label": "1 hp =",
+    "value": "0.7456998716 kW"
+   },
+   {
+    "label": "Reverse",
+    "value": "1 kW = 1.34102209 hp"
+   }
+  ],
+  "table": {
+   "columns": [
+    "hp",
+    "kW"
+   ],
+   "rows": [
+    [
+     "1 hp",
+     "0.7457 kW"
+    ],
+    [
+     "2 hp",
+     "1.4914 kW"
+    ],
+    [
+     "5 hp",
+     "3.7285 kW"
+    ],
+    [
+     "10 hp",
+     "7.457 kW"
+    ],
+    [
+     "20 hp",
+     "14.914 kW"
+    ],
+    [
+     "50 hp",
+     "37.285 kW"
+    ]
+   ]
+  }
+ },
+ "kw-to-hp": {
+  "input": {
+   "values": {
+    "value": 1
+   }
+  },
+  "stats": [
+   {
+    "label": "1 kW =",
+    "value": "1.34102209 hp"
+   },
+   {
+    "label": "Reverse",
+    "value": "1 hp = 0.7456998716 kW"
+   }
+  ],
+  "table": {
+   "columns": [
+    "kW",
+    "hp"
+   ],
+   "rows": [
+    [
+     "1 kW",
+     "1.34102 hp"
+    ],
+    [
+     "2 kW",
+     "2.68204 hp"
+    ],
+    [
+     "5 kW",
+     "6.70511 hp"
+    ],
+    [
+     "10 kW",
+     "13.4102 hp"
+    ],
+    [
+     "20 kW",
+     "26.8204 hp"
+    ],
+    [
+     "50 kW",
+     "67.0511 hp"
+    ]
+   ]
+  }
+ },
+ "degrees-to-radians": {
+  "input": {
+   "values": {
+    "value": 180
+   }
+  },
+  "stats": [
+   {
+    "label": "180 ° =",
+    "value": "3.141592654 rad"
+   },
+   {
+    "label": "Reverse",
+    "value": "180 rad = 10,313.24031 °"
+   }
+  ],
+  "table": {
+   "columns": [
+    "°",
+    "rad"
+   ],
+   "rows": [
+    [
+     "1 °",
+     "0.0174533 rad"
+    ],
+    [
+     "2 °",
+     "0.0349066 rad"
+    ],
+    [
+     "5 °",
+     "0.0872665 rad"
+    ],
+    [
+     "10 °",
+     "0.174533 rad"
+    ],
+    [
+     "20 °",
+     "0.349066 rad"
+    ],
+    [
+     "50 °",
+     "0.872665 rad"
+    ]
+   ]
+  }
+ },
+ "radians-to-degrees": {
+  "input": {
+   "values": {
+    "value": 3.141592653589793
+   }
+  },
+  "stats": [
+   {
+    "label": "3.141592654 rad =",
+    "value": "180 °"
+   },
+   {
+    "label": "Reverse",
+    "value": "3.141592654 ° = 0.05483113556 rad"
+   }
+  ],
+  "table": {
+   "columns": [
+    "rad",
+    "°"
+   ],
+   "rows": [
+    [
+     "1 rad",
+     "57.2958 °"
+    ],
+    [
+     "2 rad",
+     "114.592 °"
+    ],
+    [
+     "5 rad",
+     "286.479 °"
+    ],
+    [
+     "10 rad",
+     "572.958 °"
+    ],
+    [
+     "20 rad",
+     "1,145.92 °"
+    ],
+    [
+     "50 rad",
+     "2,864.79 °"
+    ]
+   ]
+  }
+ },
+ "cups-to-ml": {
+  "input": {
+   "values": {
+    "value": 1
+   }
+  },
+  "stats": [
+   {
+    "label": "1 cup =",
+    "value": "240 mL"
+   },
+   {
+    "label": "Reverse",
+    "value": "1 mL = 0.004166666667 cup"
+   }
+  ],
+  "table": {
+   "columns": [
+    "cup",
+    "mL"
+   ],
+   "rows": [
+    [
+     "1 cup",
+     "240 mL"
+    ],
+    [
+     "2 cup",
+     "480 mL"
+    ],
+    [
+     "5 cup",
+     "1,200 mL"
+    ],
+    [
+     "10 cup",
+     "2,400 mL"
+    ],
+    [
+     "20 cup",
+     "4,800 mL"
+    ],
+    [
+     "50 cup",
+     "12,000 mL"
+    ]
+   ]
+  }
+ },
+ "tablespoons-to-ml": {
+  "input": {
+   "values": {
+    "value": 1
+   }
+  },
+  "stats": [
+   {
+    "label": "1 tbsp =",
+    "value": "14.78676478 mL"
+   },
+   {
+    "label": "Reverse",
+    "value": "1 mL = 0.0676280454 tbsp"
+   }
+  ],
+  "table": {
+   "columns": [
+    "tbsp",
+    "mL"
+   ],
+   "rows": [
+    [
+     "1 tbsp",
+     "14.7868 mL"
+    ],
+    [
+     "2 tbsp",
+     "29.5735 mL"
+    ],
+    [
+     "5 tbsp",
+     "73.9338 mL"
+    ],
+    [
+     "10 tbsp",
+     "147.868 mL"
+    ],
+    [
+     "20 tbsp",
+     "295.735 mL"
+    ],
+    [
+     "50 tbsp",
+     "739.338 mL"
+    ]
+   ]
+  }
+ },
+ "mpg-to-l100km": {
+  "input": {
+   "values": {
+    "value": 23.5214583333
+   }
+  },
+  "stats": [
+   {
+    "label": "23.52145833 mpg =",
+    "value": "10 L/100 km"
+   },
+   {
+    "label": "Reverse",
+    "value": "23.52145833 L/100 km = 10 mpg"
+   }
+  ],
+  "table": {
+   "columns": [
+    "mpg",
+    "L/100 km"
+   ],
+   "rows": [
+    [
+     "1 mpg",
+     "235.215 L/100 km"
+    ],
+    [
+     "2 mpg",
+     "117.607 L/100 km"
+    ],
+    [
+     "5 mpg",
+     "47.0429 L/100 km"
+    ],
+    [
+     "10 mpg",
+     "23.5215 L/100 km"
+    ],
+    [
+     "20 mpg",
+     "11.7607 L/100 km"
+    ],
+    [
+     "50 mpg",
+     "4.70429 L/100 km"
+    ]
+   ]
+  }
+ },
+ "statistics-calculator": {
+  "input": {
+   "text": "2 4 4 4 5 5 7 9"
+  },
+  "stats": [
+   {
+    "label": "Count",
+    "value": "8"
+   },
+   {
+    "label": "Sum",
+    "value": "40"
+   },
+   {
+    "label": "Mean",
+    "value": "5"
+   },
+   {
+    "label": "Median",
+    "value": "4.5"
+   },
+   {
+    "label": "Mode",
+    "value": "4"
+   },
+   {
+    "label": "Min",
+    "value": "2"
+   }
+  ]
+ },
+ "average-calculator": {
+  "input": {
+   "text": "1, 2, 3, 4"
+  },
+  "stats": [
+   {
+    "label": "Mean (average)",
+    "value": "2.5"
+   },
+   {
+    "label": "Count",
+    "value": "4"
+   },
+   {
+    "label": "Sum",
+    "value": "10"
+   },
+   {
+    "label": "Geometric mean",
+    "value": "2.2133638394"
+   },
+   {
+    "label": "Harmonic mean",
+    "value": "1.92"
+   }
+  ]
+ },
+ "median-calculator": {
+  "input": {
+   "text": "3 1 2"
+  },
+  "stats": [
+   {
+    "label": "Median",
+    "value": "2"
+   },
+   {
+    "label": "Sorted",
+    "value": "1, 2, 3"
+   }
+  ]
+ },
+ "mode-calculator": {
+  "input": {
+   "text": "1 2 2 3 3"
+  },
+  "stats": [
+   {
+    "label": "Mode",
+    "value": "2, 3"
+   },
+   {
+    "label": "Appears",
+    "value": "2 times"
+   }
+  ]
+ },
+ "standard-deviation-calculator": {
+  "input": {
+   "text": "2 4 4 4 5 5 7 9"
+  },
+  "opts": {
+   "type": "population"
+  },
+  "stats": [
+   {
+    "label": "Standard deviation (population, n)",
+    "value": "2"
+   },
+   {
+    "label": "Variance",
+    "value": "4"
+   },
+   {
+    "label": "Mean",
+    "value": "5"
+   },
+   {
+    "label": "Count",
+    "value": "8"
+   }
+  ]
+ },
+ "variance-calculator": {
+  "input": {
+   "text": "2 4 4 4 5 5 7 9"
+  },
+  "opts": {
+   "type": "population"
+  },
+  "stats": [
+   {
+    "label": "Variance (population)",
+    "value": "4"
+   },
+   {
+    "label": "Mean",
+    "value": "5"
+   }
+  ]
+ },
+ "range-calculator": {
+  "input": {
+   "text": "3 9 -2"
+  },
+  "stats": [
+   {
+    "label": "Range",
+    "value": "11"
+   },
+   {
+    "label": "Min",
+    "value": "-2"
+   },
+   {
+    "label": "Max",
+    "value": "9"
+   }
+  ]
+ },
+ "quartile-calculator": {
+  "input": {
+   "text": "1 2 3 4 5 6 7 8 9"
+  },
+  "stats": [
+   {
+    "label": "Q1 (25th percentile)",
+    "value": "3"
+   },
+   {
+    "label": "Q2 (median)",
+    "value": "5"
+   },
+   {
+    "label": "Q3 (75th percentile)",
+    "value": "7"
+   },
+   {
+    "label": "Interquartile range",
+    "value": "4"
+   },
+   {
+    "label": "Outliers (1.5 × IQR)",
+    "value": "None"
+   }
+  ]
+ },
+ "percentile-calculator": {
+  "input": {
+   "text": "1 2 3 4 5"
+  },
+  "opts": {
+   "p": 90
+  },
+  "stats": [
+   {
+    "label": "90th percentile",
+    "value": "4.6"
+   }
+  ]
+ },
+ "mean-absolute-deviation-calculator": {
+  "input": {
+   "text": "1 2 3 4 5"
+  },
+  "stats": [
+   {
+    "label": "Mean absolute deviation",
+    "value": "1.2"
+   },
+   {
+    "label": "Mean",
+    "value": "3"
+   }
+  ]
+ },
+ "weighted-average-calculator": {
+  "input": {
+   "text": "80 1\n90 3"
+  },
+  "stats": [
+   {
+    "label": "Weighted average",
+    "value": "87.5"
+   },
+   {
+    "label": "Total weight",
+    "value": "4"
+   }
+  ]
+ },
+ "sum-calculator": {
+  "input": {
+   "text": "1.5, 2.5\n3"
+  },
+  "stats": [
+   {
+    "label": "Sum",
+    "value": "7"
+   },
+   {
+    "label": "Count",
+    "value": "3"
+   }
+  ]
+ },
+ "z-score-calculator": {
+  "input": {
+   "values": {
+    "x": 85,
+    "mean": 70,
+    "sd": 10
+   }
+  },
+  "stats": [
+   {
+    "label": "Z-score",
+    "value": "1.5"
+   },
+   {
+    "label": "P(X < x)",
+    "value": "0.9332"
+   },
+   {
+    "label": "P(X > x)",
+    "value": "0.0668"
+   },
+   {
+    "label": "Percentile",
+    "value": "93.32%"
+   }
+  ]
+ },
+ "probability-calculator": {
+  "input": {
+   "values": {
+    "pa": 0.5,
+    "pb": 0.5
+   }
+  },
+  "stats": [
+   {
+    "label": "P(A and B)",
+    "value": "0.25"
+   },
+   {
+    "label": "P(A or B)",
+    "value": "0.75"
+   },
+   {
+    "label": "P(not A)",
+    "value": "0.5"
+   },
+   {
+    "label": "P(not B)",
+    "value": "0.5"
+   },
+   {
+    "label": "P(exactly one)",
+    "value": "0.5"
+   },
+   {
+    "label": "P(neither)",
+    "value": "0.25"
+   }
+  ]
+ },
+ "fraction-calculator": {
+  "input": {
+   "values": {
+    "a": "1/2",
+    "op": "+",
+    "b": "1/3"
+   }
+  },
+  "stats": [
+   {
+    "label": "Result",
+    "value": "5/6"
+   },
+   {
+    "label": "Mixed number",
+    "value": "5/6"
+   },
+   {
+    "label": "Decimal",
+    "value": "0.83333333333333"
+   }
+  ]
+ },
+ "fraction-simplifier": {
+  "input": {
+   "values": {
+    "fraction": "42/56"
+   }
+  },
+  "stats": [
+   {
+    "label": "Simplified",
+    "value": "3/4"
+   },
+   {
+    "label": "Mixed number",
+    "value": "3/4"
+   },
+   {
+    "label": "Decimal",
+    "value": "0.75"
+   }
+  ]
+ },
+ "decimal-to-fraction": {
+  "input": {
+   "values": {
+    "decimal": "0.375"
+   }
+  },
+  "stats": [
+   {
+    "label": "Fraction",
+    "value": "3/8"
+   },
+   {
+    "label": "Mixed number",
+    "value": "3/8"
+   }
+  ]
+ },
+ "fraction-to-decimal": {
+  "input": {
+   "values": {
+    "fraction": "1/7"
+   }
+  },
+  "stats": [
+   {
+    "label": "Decimal",
+    "value": "0.(142857)"
+   },
+   {
+    "label": "Rounded",
+    "value": "0.14285714285714"
+   }
+  ]
+ },
+ "ratio-simplifier": {
+  "input": {
+   "values": {
+    "ratio": "1920:1080"
+   }
+  },
+  "stats": [
+   {
+    "label": "Simplified ratio",
+    "value": "16 : 9"
+   },
+   {
+    "label": "As fractions of the whole",
+    "value": "16/25, 9/25"
+   }
+  ]
+ },
+ "ratio-calculator": {
+  "input": {
+   "values": {
+    "a": 3,
+    "b": 6,
+    "target": 5
+   }
+  },
+  "stats": [
+   {
+    "label": "Ratio",
+    "value": "1 : 2"
+   },
+   {
+    "label": "Decimal (A ÷ B)",
+    "value": "0.5"
+   },
+   {
+    "label": "B when A = 5",
+    "value": "10"
+   }
+  ]
+ },
+ "proportion-calculator": {
+  "input": {
+   "values": {
+    "a": 2,
+    "b": 5,
+    "c": 8
+   }
+  },
+  "stats": [
+   {
+    "label": "X",
+    "value": "20"
+   }
+  ]
+ },
+ "gcd-calculator": {
+  "input": {
+   "values": {
+    "numbers": "48, 180, 300"
+   }
+  },
+  "stats": [
+   {
+    "label": "Greatest common divisor",
+    "value": "12"
+   }
+  ]
+ },
+ "lcm-calculator": {
+  "input": {
+   "values": {
+    "numbers": "4, 6, 15"
+   }
+  },
+  "stats": [
+   {
+    "label": "Least common multiple",
+    "value": "60"
+   }
+  ]
+ },
+ "prime-checker": {
+  "input": {
+   "values": {
+    "n": "104729"
+   }
+  },
+  "stats": [
+   {
+    "label": "Prime",
+    "value": "Yes ✓"
+   }
+  ]
+ },
+ "prime-number-generator": {
+  "input": {
+   "values": {
+    "from": 1,
+    "to": 30
+   }
+  },
+  "text": "2, 3, 5, 7, 11, 13, 17, 19, 23, 29",
+  "stats": [
+   {
+    "label": "Primes found",
+    "value": "10"
+   }
+  ]
+ },
+ "prime-factorization": {
+  "input": {
+   "values": {
+    "n": "360"
+   }
+  },
+  "stats": [
+   {
+    "label": "Prime factors",
+    "value": "2³ × 3² × 5"
+   },
+   {
+    "label": "Expanded",
+    "value": "2 × 2 × 2 × 3 × 3 × 5"
+   },
+   {
+    "label": "Number of divisors",
+    "value": "24"
+   }
+  ]
+ },
+ "factor-calculator": {
+  "input": {
+   "values": {
+    "n": "12"
+   }
+  },
+  "text": "1, 2, 3, 4, 6, 12",
+  "stats": [
+   {
+    "label": "Number of factors",
+    "value": "6"
+   },
+   {
+    "label": "Factor pairs",
+    "value": "1 × 12, 2 × 6, 3 × 4"
+   }
+  ]
+ },
+ "fibonacci-generator": {
+  "input": {
+   "values": {
+    "count": 8
+   }
+  },
+  "text": "0, 1, 1, 2, 3, 5, 8, 13",
+  "stats": [
+   {
+    "label": "Term 8",
+    "value": "13"
+   }
+  ]
+ },
+ "factorial-calculator": {
+  "input": {
+   "values": {
+    "n": "10"
+   }
+  },
+  "text": "3628800",
+  "stats": [
+   {
+    "label": "10!",
+    "value": "3,628,800"
+   },
+   {
+    "label": "Digits",
+    "value": "7"
+   },
+   {
+    "label": "Trailing zeros",
+    "value": "2"
+   }
+  ]
+ },
+ "permutation-calculator": {
+  "input": {
+   "values": {
+    "n": "10",
+    "r": "3"
+   }
+  },
+  "stats": [
+   {
+    "label": "nPr (order matters)",
+    "value": "720"
+   },
+   {
+    "label": "With repetition (n^r)",
+    "value": "1,000"
+   }
+  ]
+ },
+ "combination-calculator": {
+  "input": {
+   "values": {
+    "n": "49",
+    "r": "6"
+   }
+  },
+  "stats": [
+   {
+    "label": "nCr (order doesn't matter)",
+    "value": "13,983,816"
+   },
+   {
+    "label": "With repetition",
+    "value": "25,827,165"
+   }
+  ]
+ },
+ "number-base-converter": {
+  "input": {
+   "values": {
+    "value": "255",
+    "from": "10"
+   }
+  },
+  "stats": [
+   {
+    "label": "Binary (2)",
+    "value": "11111111"
+   },
+   {
+    "label": "Octal (8)",
+    "value": "377"
+   },
+   {
+    "label": "Decimal (10)",
+    "value": "255"
+   },
+   {
+    "label": "Hexadecimal (16)",
+    "value": "FF"
+   },
+   {
+    "label": "Base 36",
+    "value": "73"
+   }
+  ]
+ },
+ "decimal-to-binary": {
+  "input": {
+   "values": {
+    "value": "42"
+   }
+  },
+  "stats": [
+   {
+    "label": "Base 2",
+    "value": "101010"
+   }
+  ]
+ },
+ "binary-to-decimal": {
+  "input": {
+   "values": {
+    "value": "101010"
+   }
+  },
+  "stats": [
+   {
+    "label": "Base 10",
+    "value": "42"
+   }
+  ]
+ },
+ "decimal-to-hex": {
+  "input": {
+   "values": {
+    "value": "48879"
+   }
+  },
+  "stats": [
+   {
+    "label": "Base 16",
+    "value": "beef"
+   }
+  ]
+ },
+ "hex-to-decimal": {
+  "input": {
+   "values": {
+    "value": "0xFF"
+   }
+  },
+  "stats": [
+   {
+    "label": "Base 10",
+    "value": "255"
+   }
+  ]
+ },
+ "decimal-to-octal": {
+  "input": {
+   "values": {
+    "value": "493"
+   }
+  },
+  "stats": [
+   {
+    "label": "Base 8",
+    "value": "755"
+   }
+  ]
+ },
+ "octal-to-decimal": {
+  "input": {
+   "values": {
+    "value": "755"
+   }
+  },
+  "stats": [
+   {
+    "label": "Base 10",
+    "value": "493"
+   }
+  ]
+ },
+ "binary-to-hex": {
+  "input": {
+   "values": {
+    "value": "11111111"
+   }
+  },
+  "stats": [
+   {
+    "label": "Base 16",
+    "value": "ff"
+   }
+  ]
+ },
+ "hex-to-binary": {
+  "input": {
+   "values": {
+    "value": "f0"
+   }
+  },
+  "stats": [
+   {
+    "label": "Base 2",
+    "value": "11110000"
+   }
+  ]
+ },
+ "roman-numeral-converter": {
+  "input": {
+   "values": {
+    "value": "2026"
+   }
+  },
+  "stats": [
+   {
+    "label": "Roman numeral",
+    "value": "MMXXVI"
+   }
+  ]
+ },
+ "number-to-words": {
+  "input": {
+   "values": {
+    "value": "1234567",
+    "system": "intl"
+   }
+  },
+  "text": "one million two hundred and thirty-four thousand five hundred and sixty-seven",
+  "stats": [
+   {
+    "label": "In words",
+    "value": "one million two hundred and thirty-four thousand five hundred and sixty-seven"
+   },
+   {
+    "label": "Capitalised",
+    "value": "One Million Two Hundred And Thirty-Four Thousand Five Hundred And Sixty-Seven"
+   }
+  ]
+ },
+ "words-to-number": {
+  "input": {
+   "text": "twelve thousand three hundred and forty-five"
+  },
+  "text": "12345",
+  "stats": [
+   {
+    "label": "Number",
+    "value": "12,345"
+   }
+  ]
+ },
+ "scientific-notation-converter": {
+  "input": {
+   "values": {
+    "value": "0.000045"
+   }
+  },
+  "stats": [
+   {
+    "label": "Scientific",
+    "value": "4.5 × 10⁻⁵"
+   },
+   {
+    "label": "E notation",
+    "value": "4.5e-5"
+   },
+   {
+    "label": "Engineering",
+    "value": "45 × 10⁻⁶"
+   },
+   {
+    "label": "Decimal",
+    "value": "0.000045"
+   }
+  ]
+ },
+ "significant-figures-calculator": {
+  "input": {
+   "values": {
+    "value": "0.004560",
+    "sig": 2
+   }
+  },
+  "stats": [
+   {
+    "label": "Significant figures",
+    "value": "4"
+   },
+   {
+    "label": "Rounded to 2 s.f.",
+    "value": "0.0046"
+   }
+  ]
+ },
+ "rounding-calculator": {
+  "input": {
+   "values": {
+    "value": 2.675,
+    "places": 2
+   }
+  },
+  "stats": [
+   {
+    "label": "Round half away from zero",
+    "value": "2.68"
+   },
+   {
+    "label": "Round half to even (banker's)",
+    "value": "2.68"
+   },
+   {
+    "label": "Round up (ceiling)",
+    "value": "2.68"
+   },
+   {
+    "label": "Round down (floor)",
+    "value": "2.67"
+   },
+   {
+    "label": "Truncate",
+    "value": "2.67"
+   }
+  ]
+ },
+ "scientific-calculator": {
+  "input": {
+   "text": "2 + 3 * 4"
+  },
+  "text": "14",
+  "stats": [
+   {
+    "label": "Result",
+    "value": "14"
+   }
+  ]
+ },
+ "matrix-calculator": {
+  "input": {
+   "text": "1 2\n3 4",
+   "text2": "5 6\n7 8"
+  },
+  "text": "19\t22\n43\t50"
+ },
+ "matrix-determinant": {
+  "input": {
+   "text": "2 -3 1\n2 0 -1\n1 4 5"
+  },
+  "stats": [
+   {
+    "label": "Determinant",
+    "value": "49"
+   }
+  ]
+ },
+ "matrix-transpose": {
+  "input": {
+   "text": "1 2 3\n4 5 6"
+  },
+  "text": "1\t4\n2\t5\n3\t6"
+ },
+ "matrix-inverse": {
+  "input": {
+   "text": "4 7\n2 6"
+  },
+  "text": "0.6\t-0.7\n-0.2\t0.4",
+  "stats": [
+   {
+    "label": "Determinant",
+    "value": "10"
+   }
+  ]
+ },
+ "quadratic-equation-solver": {
+  "input": {
+   "values": {
+    "a": 1,
+    "b": -3,
+    "c": 2
+   }
+  },
+  "stats": [
+   {
+    "label": "x₁",
+    "value": "2"
+   },
+   {
+    "label": "x₂",
+    "value": "1"
+   },
+   {
+    "label": "Discriminant",
+    "value": "1"
+   },
+   {
+    "label": "Vertex",
+    "value": "(1.5, -0.25)"
+   }
+  ]
+ },
+ "linear-equation-solver": {
+  "input": {
+   "values": {
+    "a1": 2,
+    "b1": 3,
+    "c1": 8,
+    "a2": 1,
+    "b2": -1,
+    "c2": -1
+   }
+  },
+  "stats": [
+   {
+    "label": "x",
+    "value": "1"
+   },
+   {
+    "label": "y",
+    "value": "2"
+   }
+  ]
+ },
+ "circle-calculator": {
+  "input": {
+   "values": {
+    "value": 1,
+    "by": "radius"
+   }
+  },
+  "stats": [
+   {
+    "label": "Radius",
+    "value": "1"
+   },
+   {
+    "label": "Diameter",
+    "value": "2"
+   },
+   {
+    "label": "Circumference",
+    "value": "6.2831853072"
+   },
+   {
+    "label": "Area",
+    "value": "3.1415926536"
+   }
+  ]
+ },
+ "triangle-calculator": {
+  "input": {
+   "values": {
+    "a": 3,
+    "b": 4,
+    "c": 5
+   }
+  },
+  "stats": [
+   {
+    "label": "Area",
+    "value": "6"
+   },
+   {
+    "label": "Perimeter",
+    "value": "12"
+   },
+   {
+    "label": "Angle A",
+    "value": "36.8699°"
+   },
+   {
+    "label": "Angle B",
+    "value": "53.1301°"
+   },
+   {
+    "label": "Angle C",
+    "value": "90°"
+   },
+   {
+    "label": "Type",
+    "value": "Scalene, right"
+   }
+  ]
+ },
+ "rectangle-calculator": {
+  "input": {
+   "values": {
+    "w": 3,
+    "h": 4
+   }
+  },
+  "stats": [
+   {
+    "label": "Area",
+    "value": "12"
+   },
+   {
+    "label": "Perimeter",
+    "value": "14"
+   },
+   {
+    "label": "Diagonal",
+    "value": "5"
+   }
+  ]
+ },
+ "square-calculator": {
+  "input": {
+   "values": {
+    "side": 5
+   }
+  },
+  "stats": [
+   {
+    "label": "Area",
+    "value": "25"
+   },
+   {
+    "label": "Perimeter",
+    "value": "20"
+   },
+   {
+    "label": "Diagonal",
+    "value": "7.0710678119"
+   }
+  ]
+ },
+ "pythagorean-calculator": {
+  "input": {
+   "values": {
+    "a": 3,
+    "b": 4,
+    "c": ""
+   }
+  },
+  "stats": [
+   {
+    "label": "c (hypotenuse)",
+    "value": "5"
+   }
+  ]
+ },
+ "volume-calculator": {
+  "input": {
+   "values": {
+    "shape": "box",
+    "x": 2,
+    "y": 3,
+    "z": 4
+   }
+  },
+  "stats": [
+   {
+    "label": "Volume",
+    "value": "24"
+   }
+  ]
+ },
+ "surface-area-calculator": {
+  "input": {
+   "values": {
+    "shape": "cube",
+    "x": 2
+   }
+  },
+  "stats": [
+   {
+    "label": "Surface area",
+    "value": "24"
+   }
+  ]
+ },
+ "logarithm-calculator": {
+  "input": {
+   "values": {
+    "x": 1000,
+    "base": 10
+   }
+  },
+  "stats": [
+   {
+    "label": "log₁₀(1,000)",
+    "value": "3"
+   },
+   {
+    "label": "Natural log ln",
+    "value": "6.9077552789821"
+   },
+   {
+    "label": "log₂",
+    "value": "9.9657842846621"
+   }
+  ]
+ },
+ "exponent-calculator": {
+  "input": {
+   "values": {
+    "base": 2,
+    "exp": 10
+   }
+  },
+  "stats": [
+   {
+    "label": "2^10",
+    "value": "1024"
+   }
+  ]
+ },
+ "root-calculator": {
+  "input": {
+   "values": {
+    "x": 27,
+    "n": 3
+   }
+  },
+  "stats": [
+   {
+    "label": "Cube root",
+    "value": "3"
+   },
+   {
+    "label": "Perfect power",
+    "value": "Yes"
+   }
+  ]
+ },
+ "percent-error-calculator": {
+  "input": {
+   "values": {
+    "measured": 9,
+    "actual": 10
+   }
+  },
+  "stats": [
+   {
+    "label": "Percent error",
+    "value": "10%"
+   },
+   {
+    "label": "Absolute error",
+    "value": "1"
+   }
+  ]
+ },
+ "average-speed-calculator": {
+  "input": {
+   "values": {
+    "solve": "speed",
+    "distance": 120,
+    "time": 1.5
+   }
+  },
+  "stats": [
+   {
+    "label": "Speed",
+    "value": "80"
+   }
+  ]
+ },
+ "pace-calculator": {
+  "input": {
+   "values": {
+    "distance": 10,
+    "unit": "km",
+    "time": "0:50:00"
+   }
+  },
+  "stats": [
+   {
+    "label": "Pace per km",
+    "value": "5:00"
+   },
+   {
+    "label": "Speed",
+    "value": "12 km/h"
+   },
+   {
+    "label": "Pace per mile",
+    "value": "8:03"
+   }
+  ]
+ }
+}

@@ -1,18 +1,32 @@
+import { execSync } from "node:child_process";
 import type { MetadataRoute } from "next";
 import { SITE } from "@/config/site";
 import { ACTIVE_CATEGORIES, TOOLS } from "@/registry";
 
 export const dynamic = "force-static";
 
+/**
+ * lastmod must be honest or Google ignores it: use the date of the last commit
+ * (when the content really changed), not the build time, which would mark every
+ * URL as changed on every deploy. Google ignores changefreq and priority.
+ */
+function lastCommit(): Date {
+  try {
+    return new Date(execSync("git log -1 --format=%cI", { stdio: ["ignore", "pipe", "ignore"] }).toString().trim());
+  } catch {
+    return new Date();
+  }
+}
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
-  const page = (path: string, priority: number, changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"] = "monthly") => ({ url: `${SITE.url}${path}`, lastModified: now, changeFrequency, priority });
+  const lastModified = lastCommit();
+  const page = (path: string) => ({ url: `${SITE.url}${path}`, lastModified });
   return [
-    page("/", 1, "weekly"),
-    page("/tools", 0.9, "weekly"),
-    page("/categories", 0.8, "weekly"),
-    ...ACTIVE_CATEGORIES.map((c) => page(`/categories/${c.id}`, 0.8, "weekly")),
-    ...TOOLS.map((t) => page(`/tools/${t.id}`, t.isFeatured ? 0.8 : 0.6)),
-    ...["/about", "/privacy", "/terms", "/contact", "/support"].map((p) => page(p, 0.3, "yearly")),
+    page("/"),
+    page("/tools"),
+    page("/categories"),
+    ...ACTIVE_CATEGORIES.map((c) => page(`/categories/${c.id}`)),
+    ...TOOLS.map((t) => page(`/tools/${t.id}`)),
+    ...["/about", "/privacy", "/terms", "/contact", "/support"].map((p) => page(p)),
   ];
 }

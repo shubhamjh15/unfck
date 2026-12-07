@@ -1,0 +1,10 @@
+{
+  // Separate tiny Worker so only www traffic runs code; the main site stays
+  // pure static assets (no per-request Worker cost).
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "unfck-www-redirect",
+  "main": "index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "routes": [{ "pattern": "www.unfck.site", "custom_domain": true }]
+}

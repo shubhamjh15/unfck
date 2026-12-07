@@ -95,6 +95,75 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
                 <p key={k}>{p}</p>
               ))}
             </section>
+            {c.uses.length > 0 && (
+              <section aria-labelledby="uses">
+                <h2 id="uses">When you&rsquo;d use it</h2>
+                <ul className="bullets">
+                  {c.uses.map((u) => (
+                    <li key={u}>{u}</li>
+                  ))}
+                </ul>
+              </section>
+            )}
+            {c.example && (
+              <section aria-labelledby="example">
+                <h2 id="example">Example</h2>
+                <p className="ex__note">A real run of this tool, recorded when the page was built.</p>
+                <div className="ex">
+                  <div className="ex__side">
+                    <span className="ex__label">Input</span>
+                    {c.example.input.text !== undefined && <pre className="ex__pre">{c.example.input.text}</pre>}
+                    {c.example.input.text2 !== undefined && <pre className="ex__pre">{c.example.input.text2}</pre>}
+                    {c.exampleInputs.length > 0 && (
+                      <dl className="facts">
+                        {c.exampleInputs.map(([k, v]) => (
+                          <div key={k} style={{ display: "contents" }}>
+                            <dt>{k}</dt>
+                            <dd>{v}</dd>
+                          </div>
+                        ))}
+                      </dl>
+                    )}
+                  </div>
+                  <div className="ex__side">
+                    <span className="ex__label">Result</span>
+                    {c.example.text && <pre className="ex__pre">{c.example.text}</pre>}
+                    {c.example.stats && c.example.stats.length > 0 && (
+                      <dl className="facts">
+                        {c.example.stats.map((st) => (
+                          <div key={st.label} style={{ display: "contents" }}>
+                            <dt>{st.label}</dt>
+                            <dd>{st.value}</dd>
+                          </div>
+                        ))}
+                      </dl>
+                    )}
+                    {c.example.table && (
+                      <div className="ex__table">
+                        <table>
+                          <thead>
+                            <tr>
+                              {c.example.table.columns.map((col) => (
+                                <th key={col}>{col}</th>
+                              ))}
+                            </tr>
+                          </thead>
+                          <tbody>
+                            {c.example.table.rows.map((r, k) => (
+                              <tr key={k}>
+                                {r.map((v, j) => (
+                                  <td key={j}>{v}</td>
+                                ))}
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              </section>
+            )}
             <section aria-labelledby="how">
               <h2 id="how">How to use it</h2>
               <ol className="steps">
