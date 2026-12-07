@@ -102,6 +102,7 @@ export function Hero({ total }: { total: number }) {
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const coarse = matchMedia("(pointer: coarse)").matches;
     let W = 0, H = 0, raf = 0, visible = true;
+    let ready = false;
     let alive = true; // fonts/timers can resolve after unmount (client navigation away)
     const mask = document.createElement("canvas");
     const mg = mask.getContext("2d", { willReadFrequently: true })!;
@@ -140,13 +141,17 @@ export function Hero({ total }: { total: number }) {
       } else fileGlyph(mg, cx, cy, H * 0.3);
       const data = mg.getImageData(0, 0, mask.width, mask.height).data;
       const old = dots.current;
+      // phones: the first word appears already formed. The dot-by-dot fade-in
+      // costs ~60 frames of work on a slow CPU right while the page hydrates.
+      const instant = coarse && old.length === 0;
       const list: Dot[] = [];
       let k = 0;
       for (let y = GAP / 2; y < H; y += GAP)
         for (let x = GAP / 2; x < W; x += GAP) {
           const a = data[(Math.round(y) * mask.width + Math.round(x)) * 4 + 3];
           const p = old[k];
-          list.push({ x: p?.x ?? x, y: p?.y ?? y, ox: x, oy: y, vx: p?.vx ?? 0, vy: p?.vy ?? 0, b: p?.b ?? 0, t: a > 70 ? 1 : 0 });
+          const t = a > 70 ? 1 : 0;
+          list.push({ x: p?.x ?? x, y: p?.y ?? y, ox: x, oy: y, vx: p?.vx ?? 0, vy: p?.vy ?? 0, b: p?.b ?? (instant ? t : 0), t });
           k++;
         }
       dots.current = list;
@@ -239,14 +244,20 @@ export function Hero({ total }: { total: number }) {
     };
     wakeRef.current = wake;
 
-    (document.fonts?.ready ?? Promise.resolve()).then(() => {
-      if (!alive) return;
-      const h = document.querySelector(".h-l1");
-      if (h) fontRef.current = getComputedStyle(h).fontFamily;
-      layout();
-      frame();
-    });
+    // start drawing once the browser is idle, so it never competes with hydration
+    const idle = (fn: () => void) => ("requestIdleCallback" in window ? requestIdleCallback(fn, { timeout: 1200 }) : setTimeout(fn, 150));
+    (document.fonts?.ready ?? Promise.resolve()).then(() =>
+      idle(() => {
+        if (!alive) return;
+        const h = document.querySelector(".h-l1");
+        if (h) fontRef.current = getComputedStyle(h).fontFamily;
+        ready = true;
+        layout();
+        frame();
+      }),
+    );
     const ro = new ResizeObserver(() => {
+      if (!ready) return; // the first layout happens in the idle start above
       layout();
       wake();
     });

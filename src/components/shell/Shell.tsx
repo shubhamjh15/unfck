@@ -13,10 +13,10 @@ import type { NavCat } from "./nav-data";
  * App shell: collapsible sidebar (Home · Recent · Favorites · categories that
  * expand into their top tools) + top bar with keyboard hints and search.
  */
-export function Shell({ cats, total, children, crumb }: { cats: NavCat[]; total: number; children: React.ReactNode; crumb?: React.ReactNode }) {
+export function Shell({ cats, total, children, crumb, studio: initialStudio = false }: { cats: NavCat[]; total: number; children: React.ReactNode; crumb?: React.ReactNode; studio?: boolean }) {
   const path = usePathname() ?? "";
   const [collapsed, setCollapsed] = useState(false);
-  const [studio, setStudio] = useState(false);
+  const [studio, setStudio] = useState(initialStudio);
   const [mobileOpen, setMobileOpen] = useState(false);
   const activeCat = cats.find((c) => path === `/categories/${c.id}` || c.top.some((t) => path === `/tools/${t.id}`))?.id;
   const [open, setOpen] = useState<string | null>(activeCat ?? null);

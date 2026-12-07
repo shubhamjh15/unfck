@@ -98,6 +98,7 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
   ];
   return (
     <AppShell
+      studio={studio}
       crumb={
         <>
           <Link href={`/categories/${cat.id}`}>{cat.nav}</Link>
