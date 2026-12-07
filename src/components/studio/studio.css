@@ -49,9 +49,8 @@
   background: var(--st-raise-2);
 }
 .st-home__mark {
-  display: grid;
-  grid-template-columns: 7px 7px;
-  gap: 2.5px;
+  flex: none;
+  display: block;
 }
 .st-home__mark i {
   width: 7px;

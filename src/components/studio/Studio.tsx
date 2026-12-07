@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { LogoMark } from "@/components/brand/LogoMark";
 import { StarButton } from "@/components/shell/ToolHeader";
 import type { ToolDef } from "@/registry/types";
 import { takeHandoff } from "@/runtime/handoff";
@@ -117,12 +118,7 @@ export function Studio({ tool, rail, inspector, children, status, center, action
       <header className="st-top">
         <div className="st-top__title">
           <button type="button" className="st-home st-home--tools" onClick={openDrawer} aria-label="Open the tools menu" data-tip="All tools">
-            <span className="st-home__mark" aria-hidden="true">
-              <i />
-              <i />
-              <i />
-              <i />
-            </span>
+            <LogoMark size={22} className="st-home__mark" />
             <span className="st-home__label">Tools</span>
           </button>
           <nav className="st-crumb" aria-label="Breadcrumb">

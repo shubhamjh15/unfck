@@ -39,9 +39,8 @@
   text-decoration: none;
 }
 .sh-logo__mark {
-  display: grid;
-  grid-template-columns: 8px 8px;
-  gap: 3px;
+  flex: none;
+  display: block;
 }
 .sh-logo__mark i {
   width: 8px;

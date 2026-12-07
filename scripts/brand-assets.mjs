@@ -9,19 +9,16 @@ import path from "node:path";
 
 const pub = path.resolve("public");
 const font = (f) => `data:font/woff2;base64,${fs.readFileSync(path.resolve("src/fonts", f)).toString("base64")}`;
-const INK = "#0b0b0c",
-  BONE = "#f1eee6",
-  MINT = "#7cffc4";
+import { logoSvg } from "./logo-svg.mjs";
 
-// 2x2 mark: bone, mint, slate, bone (matches the sidebar logo)
-const mark = (size, r = 0.22) => {
-  const g = size * 0.1,
-    c = (size - g * 3) / 2,
-    rr = c * r;
-  const sq = (x, y, fill) => `<rect x="${x}" y="${y}" width="${c}" height="${c}" rx="${rr}" fill="${fill}"/>`;
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${size}" width="${size}" height="${size}"><rect width="${size}" height="${size}" rx="${size * 0.22}" fill="${INK}"/>${sq(g, g, BONE)}${sq(g * 2 + c, g, MINT)}${sq(g, g * 2 + c, "#3a3d3c")}${sq(g * 2 + c, g * 2 + c, BONE)}</svg>`;
-};
-fs.writeFileSync(path.join(pub, "favicon.svg"), mark(64));
+const INK = "#0c0a0a",
+  BONE = "#f2ebe1",
+  RED = "#ff3b47";
+
+// the dot-matrix U on a warm-black tile; coarser grids at small sizes stay legible
+const mark = (size, level = "medium", radius = 0.22) => logoSvg({ level, size, bg: INK, pad: level === "small" ? 1.1 : 1.6, radius });
+fs.writeFileSync(path.join(pub, "favicon.svg"), mark(64, "small"));
+fs.writeFileSync(path.join(pub, "logo.svg"), logoSvg({ level: "full", size: 512, pad: 0.6 }));
 
 const b = await chromium.launch();
 const p = await b.newPage();
@@ -35,13 +32,14 @@ async function png(html, w, h, file) {
 }
 const svgImg = (s) => `<img src="data:image/svg+xml;base64,${Buffer.from(s).toString("base64")}" width="100%" height="100%" style="display:block">`;
 
-await png(svgImg(mark(180, 0.2).replace(`rx="${180 * 0.22}"`, 'rx="0"')), 180, 180, "apple-touch-icon.png");
-await png(svgImg(mark(192)), 192, 192, "icon-192.png");
-await png(svgImg(mark(512)), 512, 512, "icon-512.png");
+await png(svgImg(mark(180, "full", 0)), 180, 180, "apple-touch-icon.png");
+await png(svgImg(mark(192, "full")), 192, 192, "icon-192.png");
+await png(svgImg(mark(512, "full")), 512, 512, "icon-512.png");
+await png(svgImg(logoSvg({ level: "full", size: 1024, pad: 0.6 })), 1024, 1024, "logo.png");
 
 // ICO with 16 and 32 px PNG frames
-const p16 = await png(svgImg(mark(16, 0.15)), 16, 16);
-const p32 = await png(svgImg(mark(32, 0.18)), 32, 32);
+const p16 = await png(svgImg(mark(16, "small", 0.15)), 16, 16);
+const p32 = await png(svgImg(mark(32, "small", 0.18)), 32, 32);
 const frames = [
   [16, p16],
   [32, p32],
@@ -65,35 +63,27 @@ frames.forEach(([s, d], i) => {
 });
 fs.writeFileSync(path.join(pub, "favicon.ico"), Buffer.concat([head, ...frames.map((f) => f[1])]));
 
-// Open Graph image: matte black, grain, dot-matrix field, big headline
-const dots = [];
-for (let y = 18; y < 630; y += 24)
-  for (let x = 18; x < 1200; x += 24) {
-    const d = Math.hypot(x - 960, y - 320);
-    const o = Math.max(0.05, 0.55 - d / 900);
-    dots.push(`<circle cx="${x}" cy="${y}" r="2.2" fill="${d < 200 ? MINT : BONE}" opacity="${(d < 200 ? 0.9 : o).toFixed(2)}"/>`);
-  }
+// Open Graph image: warm black, the big dot-matrix U on the right, headline on the left
 const og = `
 <style>
 @font-face{font-family:Clash;src:url(${font("clash-display.woff2")}) format("woff2");font-weight:200 700}
 @font-face{font-family:Satoshi;src:url(${font("satoshi.woff2")}) format("woff2");font-weight:300 900}
 @font-face{font-family:Plex;src:url(${font("plex-mono-500.woff2")}) format("woff2");font-weight:500}
-.og{position:relative;width:1200px;height:630px;background:${INK};overflow:hidden;color:${BONE};font-family:Satoshi}
-.og svg.f{position:absolute;inset:0}
-.grain{position:absolute;inset:0;opacity:.08;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
-.t{position:absolute;left:72px;top:150px}
+.og{position:relative;width:1200px;height:630px;background:radial-gradient(90% 90% at 80% 40%,#26171a 0%,${INK} 62%);overflow:hidden;color:${BONE};font-family:Satoshi}
+.grain{position:absolute;inset:0;opacity:.07;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.u{position:absolute;right:48px;top:55px;width:500px;height:520px}
+.t{position:absolute;left:72px;top:92px}
 .logo{display:flex;align-items:center;gap:14px;font:700 34px Clash;letter-spacing:-.02em}
-.logo i{display:grid;grid-template-columns:14px 14px;gap:5px}.logo i b{width:14px;height:14px;border-radius:3px;background:${BONE}}.logo i b:nth-child(2){background:${MINT}}.logo i b:nth-child(3){background:#3a3d3c}
-.logo s{text-decoration:none;position:relative}.logo s::after{content:"";position:absolute;left:-1px;right:-1px;top:52%;height:4px;background:${MINT}}
-h1{margin:46px 0 0;font:600 104px/0.92 Clash;letter-spacing:-.035em}
-h1 em{font-style:normal;color:${MINT}}
-p{margin:30px 0 0;font:500 30px Satoshi;color:#a7a398}
+.logo s{text-decoration:none;position:relative}.logo s::after{content:"";position:absolute;left:-1px;right:-1px;top:52%;height:4px;background:${RED}}
+h1{margin:64px 0 0;font:600 88px/0.92 Clash;letter-spacing:-.035em}
+h1 em{font-style:normal;color:${RED}}
+p{margin:28px 0 0;font:500 28px Satoshi;color:#a89d92;max-width:560px}
 .k{position:absolute;left:72px;bottom:56px;display:flex;gap:12px}
-.k span{padding:10px 16px;border:1.5px solid #3a3a35;border-radius:999px;font:500 19px Plex;letter-spacing:.06em;text-transform:uppercase;color:#d8d4ca}
+.k span{padding:10px 16px;border:1.5px solid #3a3031;border-radius:999px;font:500 18px Plex;letter-spacing:.06em;text-transform:uppercase;color:#d8cfc4}
 </style>
-<div class="og"><svg class="f" width="1200" height="630">${dots.join("")}</svg><div class="grain"></div>
-<div class="t"><div class="logo"><i><b></b><b></b><b></b><b></b></i><span>UN<s>F</s>CK</span></div>
-<h1>The internet,<br><em>unfcked.</em></h1><p>Stop paying for basic tools.</p></div>
+<div class="og"><div class="grain"></div><div class="u">${logoSvg({ level: "full", size: 500, pad: 0.4 })}</div>
+<div class="t"><div class="logo">${logoSvg({ level: "small", size: 38, pad: 0.4 })}<span>UN<s>F</s>CK</span></div>
+<h1>Free tools.<br><em>Zero uploads.</em></h1><p>PDF, image, audio, video and code tools that run in your browser.</p></div>
 <div class="k"><span>No accounts</span><span>No paywalls</span><span>No uploads</span></div></div>`;
 await png(og, 1200, 630, "og.png");
 

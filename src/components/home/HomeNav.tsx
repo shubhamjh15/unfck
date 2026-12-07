@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { LogoMark } from "@/components/brand/LogoMark";
 import { useEffect, useState } from "react";
 import { Ink } from "@/components/brand/Ink";
 import { supportExternal, supportHref } from "@/config/site";
@@ -17,7 +18,10 @@ export function HomeNav() {
   return (
     <header className="hn" data-solid={solid}>
       <Link href="/" className="hn__logo" aria-label="UNFCK home">
-        UN<span>F</span>CK
+        <LogoMark size={26} className="hn__mark" />
+        <span className="hn__word">
+          UN<span>F</span>CK
+        </span>
       </Link>
       <nav aria-label="Main">
         <Link href="/categories">Categories</Link>

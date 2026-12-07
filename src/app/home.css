@@ -111,6 +111,9 @@
   -webkit-backdrop-filter: blur(12px);
 }
 .hn__logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
   font-family: var(--f-display);
   font-weight: 700;
   font-size: 21px;
@@ -118,10 +121,10 @@
   color: var(--fg);
   text-decoration: none;
 }
-.hn__logo span {
+.hn__word > span {
   position: relative;
 }
-.hn__logo span::after {
+.hn__word > span::after {
   content: "";
   position: absolute;
   left: -2px;
@@ -1476,4 +1479,9 @@
   .hm .ch--ix { contain-intrinsic-size: auto 1374px; }
   .hm .ch--fp { contain-intrinsic-size: auto 1703px; }
   .hm .fin { contain-intrinsic-size: auto 682px; }
+}
+
+.hn__mark {
+  flex: none;
+  display: block;
 }

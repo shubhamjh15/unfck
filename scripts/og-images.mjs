@@ -6,6 +6,7 @@
 import { chromium } from "@playwright/test";
 import fs from "node:fs";
 import path from "node:path";
+import { logoSvg } from "./logo-svg.mjs";
 
 const root = path.resolve(".");
 // fonts as data URIs (a setContent page cannot load file:// URLs)
@@ -24,7 +25,8 @@ const html = (c, n, examples) => `<!doctype html><html><head><style>
 *{margin:0;box-sizing:border-box}
 body{width:1200px;height:630px;background:radial-gradient(110% 80% at 15% 0%,#241718 0%,#0c0a0a 60%);color:#f2ebe1;font-family:Satoshi;position:relative;overflow:hidden}
 .dots{position:absolute;inset:0;background-image:radial-gradient(circle at 1.5px 1.5px,rgba(242,235,225,.08) 1.6px,transparent 0);background-size:22px 22px}
-.brand{position:absolute;left:72px;top:60px;font:600 34px Clash;letter-spacing:-.02em}.brand b{color:#e11d2a}
+.brand{position:absolute;left:72px;top:60px;display:flex;align-items:center;gap:12px;font:600 34px Clash;letter-spacing:-.02em}.brand b{color:#e11d2a}
+.u{position:absolute;right:-60px;bottom:-90px;width:520px;height:520px;opacity:.22}
 .kick{position:absolute;left:72px;top:190px;font:500 22px Plex;letter-spacing:.16em;color:#ff3b47}
 .h{position:absolute;left:72px;top:232px;font:600 ${c.name.length > 18 ? 96 : 118}px/0.92 Clash;letter-spacing:-.045em;max-width:1060px}
 .plate{position:absolute;left:79px;top:239px;font:600 ${c.name.length > 18 ? 96 : 118}px/0.92 Clash;letter-spacing:-.045em;color:transparent;-webkit-text-stroke:2px rgba(242,235,225,.35);max-width:1060px}
@@ -33,7 +35,8 @@ body{width:1200px;height:630px;background:radial-gradient(110% 80% at 15% 0%,#24
 .foot span:last-child{color:#f2ebe1}
 .slab{position:absolute;right:72px;top:56px;padding:12px 22px;background:#efe6d8;color:#140d0e;font:600 24px Clash;clip-path:polygon(1% 7%,99% 2%,100% 95%,0% 98%)}
 </style></head><body><div class="dots"></div>
-<div class="brand">UN<b>F</b>CK</div><div class="slab">${n} free tools</div>
+<div class="u">${logoSvg({ level: "full", size: 520, pad: 0 })}</div>
+<div class="brand">${logoSvg({ level: "small", size: 36, pad: 0.4 })}<span>UN<b>F</b>CK</span></div><div class="slab">${n} free tools</div>
 <div class="kick">FREE · NO UPLOAD · NO ACCOUNT</div>
 <div class="plate">${c.name}</div><div class="h">${c.name}</div>
 <div class="ex">${examples}</div>

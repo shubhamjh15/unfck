@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { CommandPalette } from "@/components/app/CommandPalette";
 import { CAT_ICON, I } from "@/components/icons";
+import { LogoMark } from "@/components/brand/LogoMark";
 import { SITE, supportExternal, supportHref } from "@/config/site";
 import { useFavorites, useRecent } from "@/runtime/local";
 import type { NavCat } from "./nav-data";
@@ -55,12 +56,7 @@ export function Shell({ cats, total, children, crumb, studio: initialStudio = fa
       <aside className="sh-side" aria-label="Sidebar">
         <div className="sh-side__head">
           <Link href="/" className="sh-logo" aria-label="UNFCK home">
-            <span className="sh-logo__mark" aria-hidden="true">
-              <i />
-              <i />
-              <i />
-              <i />
-            </span>
+            <LogoMark size={26} className="sh-logo__mark" />
             <span className="sh-logo__word">
               UN<span>F</span>CK
             </span>
