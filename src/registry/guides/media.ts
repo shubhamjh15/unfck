@@ -106,6 +106,7 @@ export const MEDIA_GUIDES: Record<string, Guide> = {
       { q: "Will my metadata be kept?", a: "WAV files rarely carry tags, and none are copied. Add title, artist and artwork afterwards in a music app such as Apple Music or the free Mp3tag." },
       { q: "Can I convert many WAV files at once?", a: "Yes. Drop them all and download the MP3s together as a ZIP." },
       { q: "Mono or stereo?", a: "Keep stereo for music. For voice recordings choose mono: both channels usually carry the same sound, so mono spends the whole bitrate on one clean channel." },
+      { q: "Can I convert other formats to MP3 the same way?", a: "Yes. FLAC to MP3, M4A to MP3 and OGG to MP3 work the same way, on your device. If the result is too quiet, run it through the Audio Normalizer, which raises the loudest peak to a target level without clipping." },
     ],
   },
 
@@ -175,6 +176,7 @@ export const MEDIA_GUIDES: Record<string, Guide> = {
       { q: "Is there a file size limit?", a: "There's no upload limit, because nothing is uploaded. Videos over about 2 GB can exceed what a browser tab is allowed to hold in memory." },
       { q: "Does it add a watermark?", a: "No. There's no watermark, no sign-up and no limit on how many videos you compress." },
       { q: "How do I get a video under 10 MB for Discord?", a: "Choose Target file size, type 9.5 to leave a margin, and set Max resolution to 720p for clips longer than about a minute. Removing audio saves a little more if the clip doesn't need sound." },
+      { q: "What else makes a video smaller without hurting quality?", a: "Cut what you don't need first: the Video Trimmer removes the start and end, the Video Resizer drops a 4K clip to 1080p or 720p, and Mute Video removes the audio track without re-encoding. A shorter, smaller clip needs far less compression to hit a size limit." },
     ],
   },
 
@@ -312,6 +314,7 @@ export const MEDIA_GUIDES: Record<string, Guide> = {
       { q: "Is it safe to convert a CV or contract here?", a: "Yes. The file is read and converted in your browser and never uploaded." },
       { q: "Can I convert a PDF back to Word?", a: "Not reliably in a browser. PDF to Text extracts the text, which you can paste into a new document." },
       { q: "How do I convert Word to PDF on my phone?", a: "In the Word app, use Share or Export → PDF. Without the app, open this page in your phone's browser and choose the file." },
+      { q: "What if I need the text, or need to go the other way?", a: "Word to Text pulls the plain text out of a .docx, Markdown to Word builds an editable .docx from Markdown, and Compress PDF shrinks the finished PDF if it's too large to email." },
     ],
   },
 };

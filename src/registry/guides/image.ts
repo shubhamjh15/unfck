@@ -234,6 +234,7 @@ export const IMAGE_GUIDES: Record<string, Guide> = {
       { q: "Why won't one of my HEIC files convert?", a: "Some burst, depth or Live Photo files store their images in an unusual layout that the browser decoder can't read. Exporting that photo from the iPhone as JPG works around it." },
       { q: "Is location data kept in the JPG?", a: "No. The JPG is written from the image pixels only, so GPS location and camera details aren't carried over. That makes converted photos safer to post." },
       { q: "Do I need to convert HEIC to PNG instead?", a: "Only if you'll edit the image heavily or need a lossless copy. Use HEIC to PNG for that; JPG is better for sharing." },
+      { q: "How do I make converted iPhone photos smaller?", a: "iPhone photos are 12 MP or more, so converted JPGs are often 3 to 5 MB. Use the Image Resizer to bring them down to the size you need, or the Image Compressor to cut the file size while keeping the dimensions." },
     ],
   },
 
@@ -286,6 +287,7 @@ export const IMAGE_GUIDES: Record<string, Guide> = {
       { q: "Can I compress to 20 KB without the photo looking bad?", a: "For a passport-size photo, yes. For a full-size phone photo, 20 KB means shrinking it a lot. Crop to the face and resize first for the best result." },
       { q: "Does it work for PNG files?", a: "Yes, any image format can go in. The output is JPG or WebP, since those are the formats that can be tuned to a size." },
       { q: "Is it safe for ID photos and signatures?", a: "Yes. The image is processed in your browser and never uploaded." },
+      { q: "What if the image still won't get small enough?", a: "Very large dimensions are usually the reason. Shrink the pixel dimensions first with the Image Resizer, or convert it with JPG to WebP: WebP is often noticeably smaller than JPG at similar quality, if the site accepts WebP." },
     ],
   },
 };

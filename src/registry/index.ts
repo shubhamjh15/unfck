@@ -20,8 +20,9 @@ export const ACTIVE_CATEGORIES = CATEGORIES.filter((c) => TOOLS.some((t) => t.ca
 
 export const categoryCount = (c: CategoryId) => TOOLS.filter((t) => t.category === c).length;
 
-export const relatedTools = (t: ToolDef, n = 6): ToolDef[] => {
-  const picked = t.related.map((id) => TOOL_MAP[id]).filter(Boolean);
+/** Hand-picked related ids first, then tools the page's guide names, then same-category fill. */
+export const relatedTools = (t: ToolDef, n = 6, mentioned: string[] = []): ToolDef[] => {
+  const picked = [...new Set([...t.related, ...mentioned])].filter((id) => id !== t.id).map((id) => TOOL_MAP[id]).filter(Boolean);
   if (picked.length < n) {
     for (const x of TOOLS) {
       if (picked.length >= n) break;

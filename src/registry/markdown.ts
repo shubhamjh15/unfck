@@ -1,6 +1,8 @@
 import { SITE } from "@/config/site";
 import { CATEGORY_MAP, relatedTools } from "@/registry";
 import { toolContent } from "@/registry/content";
+import { GUIDES } from "@/registry/guides";
+import { mentionedTools, splitLinks } from "@/registry/linker";
 import type { ToolDef } from "@/registry/types";
 
 const fence = (s: string) => {
@@ -17,6 +19,9 @@ export function toolMarkdown(t: ToolDef): string {
   const c = toolContent(t);
   const cat = CATEGORY_MAP[t.category];
   const url = `${SITE.url}/tools/${t.id}`;
+  const seen = new Set<string>();
+  /** same first-mention linking as the HTML page */
+  const L = (s: string) => splitLinks(s, t.id, seen).map((p) => (typeof p === "string" ? p : `[${p.text}](${SITE.url}/tools/${p.id})`)).join("");
   const out: string[] = [
     `# ${t.name}`,
     "",
@@ -28,9 +33,9 @@ export function toolMarkdown(t: ToolDef): string {
     "",
     "## About this tool",
     "",
-    ...c.about.flatMap((p) => [p, ""]),
+    ...c.about.flatMap((p) => [L(p), ""]),
   ];
-  if (c.uses.length) out.push("## When you'd use it", "", ...c.uses.map((u) => `- ${u}`), "");
+  if (c.uses.length) out.push("## When you'd use it", "", ...c.uses.map((u) => `- ${L(u)}`), "");
   const ex = c.example;
   if (ex) {
     out.push("## Example", "", "A real run of this tool, recorded when the page was built.", "", "Input:", "");
@@ -47,18 +52,19 @@ export function toolMarkdown(t: ToolDef): string {
   for (const sec of c.sections) {
     out.push(`## ${sec.h}`, "");
     for (const b of sec.body) {
-      if (typeof b === "string") out.push(b, "");
-      else if ("list" in b) out.push(...b.list.map((x, i) => (b.ordered ? `${i + 1}. ${x}` : `- ${x}`)), "");
+      if (typeof b === "string") out.push(L(b), "");
+      else if ("list" in b) out.push(...b.list.map((x, i) => (b.ordered ? `${i + 1}. ${L(x)}` : `- ${L(x)}`)), "");
       else if ("code" in b) out.push(fence(b.code), "");
-      else out.push(`| ${b.table.columns.map(cell).join(" | ")} |`, `| ${b.table.columns.map(() => "---").join(" | ")} |`, ...b.table.rows.map((r) => `| ${r.map(cell).join(" | ")} |`), "");
+      else out.push(`| ${b.table.columns.map(cell).join(" | ")} |`, `| ${b.table.columns.map(() => "---").join(" | ")} |`, ...b.table.rows.map((r) => `| ${r.map((v) => (typeof v === "string" ? L(cell(v)) : cell(v))).join(" | ")} |`), "");
     }
   }
-  out.push("## How to use it", "", ...c.steps.map((s, i) => `${i + 1}. ${s}`), "");
+  out.push("## How to use it", "", ...c.steps.map((s, i) => `${i + 1}. ${L(s)}`), "");
   out.push("## At a glance", "", ...c.facts.map(([k, v]) => `- ${k}: ${v}`), "");
-  if (c.limitations.length) out.push("## Limitations", "", ...c.limitations.map((l) => `- ${l}`), "");
+  if (c.limitations.length) out.push("## Limitations", "", ...c.limitations.map((l) => `- ${L(l)}`), "");
   out.push("## Privacy", "", c.privacy, "");
-  if (c.faq.length) out.push("## Questions", "", ...c.faq.flatMap((f) => [`### ${f.q}`, "", f.a, ""]));
-  const rel = relatedTools(t, 6);
+  if (c.faq.length) out.push("## Questions", "", ...c.faq.flatMap((f) => [`### ${f.q}`, "", L(f.a), ""]));
+  const g = GUIDES[t.id];
+  const rel = relatedTools(t, 6, g ? mentionedTools(g, t.id) : []);
   if (rel.length) out.push("## Related tools", "", ...rel.map((r) => `- [${r.name}](${SITE.url}/tools/${r.id}): ${r.description}`), "");
   out.push("---", "", `Source: ${url} · ${SITE.name}, ${SITE.description}`, "");
   return out.join("\n");

@@ -68,6 +68,7 @@ export const TEXT_GUIDES: Record<string, Guide> = {
       { q: "How many words is a 5-minute speech?", a: "About 650 to 750 words at a typical speaking pace of 130 to 150 words per minute. Paste your script here for the exact count." },
       { q: "How many pages is 1,000 words?", a: "About 2 pages single-spaced or 4 pages double-spaced, in a 12 pt font with normal margins. Font, spacing and headings change this." },
       { q: "Can I count words in a PDF or Word document?", a: "Copy the text out of the document and paste it here. For a .docx file, the DOCX to Text tool extracts the text first, without uploading the file." },
+      { q: "Can I count characters, sentences or the most-used words instead?", a: "Yes. The Character Counter counts characters with and without spaces, the Sentence Counter counts sentences, and the Word Frequency Counter ranks your most-used words, which is handy for spotting repetition before you submit." },
     ],
   },
 
@@ -135,6 +136,7 @@ export const TEXT_GUIDES: Record<string, Guide> = {
       { q: "Why does my emoji count as 2 somewhere else?", a: "Many systems count UTF-16 units, and most emoji take two of them. X also counts emoji as two on purpose. This counter shows both the visible count and the UTF-16 count so you can match either." },
       { q: "How many characters is 100 words?", a: "In English, roughly 500 to 600 characters including spaces, since the average word is about 4.7 letters plus a space. Paste your text for the exact figure." },
       { q: "How do I count characters in Word or Google Docs?", a: "In Word: Review → Word Count. In Google Docs: Tools → Word count (Ctrl + Shift + C). Both show characters with and without spaces. This page gives the same numbers plus bytes and code points." },
+      { q: "How do I count characters without spaces, or count words?", a: "Use the Character Counter Without Spaces when a form or brief excludes spaces, tabs and line breaks, and the Word Counter when the limit is in words rather than characters." },
     ],
   },
 
@@ -192,6 +194,7 @@ export const TEXT_GUIDES: Record<string, Guide> = {
       { q: "Does a line break end a sentence?", a: "No. Only sentence-ending punctuation followed by a space does. A heading or list item without a full stop is joined to the sentence after it, and the last piece of text counts as a sentence even without closing punctuation." },
       { q: "How many sentences are in a paragraph?", a: "Typically 3 to 5 in essays and articles, and often 1 to 3 on the web, where short paragraphs are easier to scan. There's no fixed rule." },
       { q: "How long should a sentence be?", a: "Aim for an average of 15 to 20 words and keep most sentences under 25. If a sentence needs a second reading, split it." },
+      { q: "Can I count words and paragraphs or estimate reading time too?", a: "Yes. The Word Counter gives the word count, the Paragraph Counter counts paragraphs separated by blank lines, and the Reading Time Calculator estimates how long the text takes to read." },
     ],
   },
 };

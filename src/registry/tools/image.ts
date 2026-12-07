@@ -34,7 +34,7 @@ const conv = (from: string, to: string, accept: string, extra: Partial<ToolDef> 
     aliases: [`${from} to ${to} converter`, `change ${from} to ${to}`, `${from}2${to}`],
     about: `Converts ${F} to ${T} on your device. ${notes[to] ?? ""} Several files at once are fine; with more than one you can download them all as a ZIP.`,
     limitations: [reencode, ...(from === "heic" ? ["HEIC decoding uses a WebAssembly decoder (about 1.3 MB) that loads the first time. Some HEIC burst or depth files may not decode."] : []), ...(from === "svg" ? ["SVGs that load external images or fonts render without them, because the browser blocks outside resources."] : [])],
-    related: [`${to}-to-${from}`, "image-converter", "image-compressor"],
+    related: ["image-converter", "image-compressor"],
     ...extra,
   });
 };

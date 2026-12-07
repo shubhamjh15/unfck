@@ -77,6 +77,7 @@ export const MATH_GUIDES: Record<string, Guide> = {
       { q: "What is the largest known prime number?", a: "As of October 2024 it was 2^136,279,841 − 1, a Mersenne prime with 41,024,320 digits found by the GIMPS project. Primes that large are found with special tests for Mersenne numbers and are far beyond this tool's 10²⁴ limit." },
       { q: "How do I check if a large number is prime?", a: "Paste it into the box: anything up to 10²⁴ gets an exact answer instantly. Beyond that you need software such as PARI/GP or Mathematica, which use proving algorithms like ECPP." },
       { q: "What is the difference between prime and composite numbers?", a: "A prime has exactly two divisors (1 and itself). A composite number has more, so it can be split into smaller factors: 15 = 3 × 5. The numbers 0 and 1 are neither prime nor composite." },
+      { q: "How do I list primes or find all the factors of a number?", a: "The Prime Number Generator lists every prime in a range using the sieve of Eratosthenes. For a number that isn't prime, the Prime Factorization Calculator breaks it into prime factors, and the Factor Calculator lists every factor and factor pair." },
     ],
   },
 };

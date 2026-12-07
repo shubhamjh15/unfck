@@ -6,6 +6,8 @@ import { ToolCard } from "@/components/app/ToolCard";
 import { I } from "@/components/icons";
 import { JsonLd } from "@/components/JsonLd";
 import { GuideBlocks } from "@/components/tool/GuideBlocks";
+import { makeLinkify } from "@/components/tool/linkify";
+import { mentionedTools } from "@/registry/linker";
 import { AppShell } from "@/components/shell/AppShell";
 import { ToolHeader } from "@/components/shell/ToolHeader";
 import ToolRunner from "@/components/tool/ToolRunner";
@@ -51,7 +53,9 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
   if (!t) notFound();
   const cat = CATEGORY_MAP[t.category];
   const c = toolContent(t);
-  const rel = relatedTools(t, 6);
+  const guide = GUIDES[t.id];
+  const rel = relatedTools(t, 6, guide ? mentionedTools(guide, t.id) : []);
+  const lk = makeLinkify(t.id);
   const jsonLd = [
     {
       "@context": "https://schema.org",
@@ -138,7 +142,7 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
             <section aria-labelledby="about">
               <h2 id="about">About this tool</h2>
               {c.about.map((p, k) => (
-                <p key={k}>{p}</p>
+                <p key={k}>{lk(p)}</p>
               ))}
             </section>
             {c.uses.length > 0 && (
@@ -146,7 +150,7 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
                 <h2 id="uses">When you&rsquo;d use it</h2>
                 <ul className="bullets">
                   {c.uses.map((u) => (
-                    <li key={u}>{u}</li>
+                    <li key={u}>{lk(u)}</li>
                   ))}
                 </ul>
               </section>
@@ -213,14 +217,14 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
             {c.sections.map((sec, k) => (
               <section key={sec.h} aria-labelledby={`g${k}`}>
                 <h2 id={`g${k}`}>{sec.h}</h2>
-                <GuideBlocks body={sec.body} />
+                {GuideBlocks({ body: sec.body, lk })}
               </section>
             ))}
             <section aria-labelledby="how">
               <h2 id="how">How to use it</h2>
               <ol className="steps">
                 {c.steps.map((s, k) => (
-                  <li key={k}>{s}</li>
+                  <li key={k}>{lk(s)}</li>
                 ))}
               </ol>
             </section>
@@ -240,7 +244,7 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
                 <h2 id="limits">Limitations</h2>
                 <ul className="bullets">
                   {c.limitations.map((l) => (
-                    <li key={l}>{l}</li>
+                    <li key={l}>{lk(l)}</li>
                   ))}
                 </ul>
               </section>
@@ -260,7 +264,7 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
                 {c.faq.map((f, k) => (
                   <details key={f.q} open={k < 2}>
                     <summary>{f.q}</summary>
-                    <p>{f.a}</p>
+                    <p>{lk(f.a)}</p>
                   </details>
                 ))}
               </div>

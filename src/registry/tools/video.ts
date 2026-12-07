@@ -83,7 +83,7 @@ export const videoTools: ToolDef[] = [
     aliases: ["mp4 to gif converter", "gif creator", "movie to gif"],
     about: `Uses FFmpeg's two-pass palette generation, so colours are chosen for your clip (much better than a fixed web palette), then dithers for smooth gradients. Keep it short and small: GIFs get big fast. ${ENGINE}`,
     limitations: ["GIFs have no sound and only 256 colours per frame.", ...LIMITS],
-    related: ["video-trimmer", "gif-compressor", "video-compressor"],
+    related: ["video-trimmer", "image-sequence-to-gif", "video-compressor"],
   }),
   vd("mute-video", "Mute Video (Remove Audio)", "Remove the sound from a video instantly without re-encoding.", {
     processor: "mute",
