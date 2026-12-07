@@ -1,5 +1,6 @@
 import { CATEGORY_MAP } from "./categories";
 import { COPY } from "./copy";
+import { GUIDES, type Guide } from "./guides";
 import EXAMPLES from "./examples.json";
 import type { EngineId, OptionSpec, ToolDef } from "./types";
 
@@ -43,6 +44,8 @@ const ENGINE_HOW: Record<EngineId, string> = {
 export interface ToolContent {
   about: string[];
   uses: string[];
+  /** hand-written explainer sections (only for tools with a guide) */
+  sections: Guide["sections"];
   example?: ToolExample;
   /** human labels for example input values and options */
   exampleInputs: [string, string][];
@@ -60,14 +63,17 @@ export function toolContent(t: ToolDef): ToolContent {
   const cat = CATEGORY_MAP[t.category];
   const about: string[] = [];
   const copy = COPY[t.id];
-  about.push(t.about ?? copy?.intro ?? `${t.name}: ${t.description.charAt(0).toLowerCase()}${t.description.slice(1)}`);
-  if (t.about && copy?.intro) about.push(copy.intro);
+  const guide = GUIDES[t.id];
+  if (guide) about.push(...guide.intro);
+  else about.push(t.about ?? copy?.intro ?? `${t.name}: ${t.description.charAt(0).toLowerCase()}${t.description.slice(1)}`);
+  if (!guide && t.about && copy?.intro) about.push(copy.intro);
   about.push(ENGINE_HOW[t.engine]);
   const optLabels = (t.options ?? []).map((o) => o.label.replace(/\s*\(.*\)$/, "").toLowerCase());
   if (optLabels.length) about.push(`You can adjust ${list(optLabels.slice(0, 5))}${optLabels.length > 5 ? " and more" : ""} before you run it; the defaults suit most cases.`);
 
   const steps: string[] = [];
-  if (t.kind === "file") {
+  if (guide?.steps) steps.push(...guide.steps);
+  else if (t.kind === "file") {
     steps.push(t.multiple ? `Drop your ${t.inputFormats.filter((f) => f !== "any").map(fmt).join(" or ") || ""} files onto the box, or choose them (you can also paste with Ctrl + V).`.replace("your  files", "your files") : `Drop your ${t.inputFormats.filter((f) => f !== "any").map(fmt).join(" or ") || ""} file onto the box, or choose it.`.replace("your  file", "your file"));
     if (t.multiple && /merge|join|combine|sequence|collage|to-pdf/.test(t.id)) steps.push("Put them in the order you want with the up and down arrows.");
     if (t.options?.length) steps.push(`Set the options (${list(optLabels.slice(0, 3))}).`);
@@ -109,13 +115,14 @@ export function toolContent(t: ToolDef): ToolContent {
       : "What you enter stays in this tab. Nothing is sent to a server, logged or stored, and it's gone when you close the page.";
 
   const faq = [
+    ...(guide?.faq ?? []),
     ...(t.faq ?? []),
     { q: `Is ${t.name} free?`, a: "Yes. No account, no trial, no daily limit and no watermark. UNFCK is kept running by voluntary support and clearly marked sponsors." },
     t.kind === "file"
       ? { q: "Are my files uploaded?", a: `No. ${ENGINE_HOW[t.engine]}` }
       : { q: "Is my input sent anywhere?", a: `No. ${ENGINE_HOW[t.engine]}` },
   ];
-  if (t.engine !== "media") faq.push({ q: "Does it work offline?", a: "Once this page has loaded, yes for most tools: the processing happens on your device. Heavier tools download their engine the first time you use them." });
+  if (t.engine !== "media" && !guide) faq.push({ q: "Does it work offline?", a: "Once this page has loaded, yes for most tools: the processing happens on your device. Heavier tools download their engine the first time you use them." });
 
   const example = EX[t.id];
   const exampleInputs: [string, string][] = [];
@@ -136,5 +143,5 @@ export function toolContent(t: ToolDef): ToolContent {
     }
   }
 
-  return { about, uses: copy?.uses ?? [], example, exampleInputs, steps, facts, limitations: t.limitations, privacy, faq };
+  return { about, uses: copy?.uses ?? [], sections: guide?.sections ?? [], example, exampleInputs, steps, facts, limitations: t.limitations, privacy, faq };
 }

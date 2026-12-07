@@ -8755,6 +8755,14 @@
    {
     "label": "Prime",
     "value": "Yes ✓"
+   },
+   {
+    "label": "Previous prime",
+    "value": "104,723"
+   },
+   {
+    "label": "Next prime",
+    "value": "104,743"
    }
   ]
  },

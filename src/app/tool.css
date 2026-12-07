@@ -896,3 +896,17 @@
 .stats:has(> .stat:nth-child(2):last-child) > .stat--hero + .stat {
   border-left: 1px solid var(--line);
 }
+.guide__table {
+  margin: 4px 0 8px;
+}
+.guide__table caption {
+  caption-side: bottom;
+  text-align: left;
+  padding-top: 8px;
+  font-size: 0.8rem;
+  color: var(--bone-3);
+}
+.guide__table td {
+  font-variant-numeric: tabular-nums;
+  white-space: normal;
+}

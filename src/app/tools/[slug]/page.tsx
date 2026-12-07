@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { ToolCard } from "@/components/app/ToolCard";
 import { I } from "@/components/icons";
 import { JsonLd } from "@/components/JsonLd";
+import { GuideBlocks } from "@/components/tool/GuideBlocks";
 import { AppShell } from "@/components/shell/AppShell";
 import { ToolHeader } from "@/components/shell/ToolHeader";
 import ToolRunner from "@/components/tool/ToolRunner";
@@ -12,7 +13,9 @@ import { ORG_ID, WEBSITE_ID } from "@/config/schema";
 import { SITE } from "@/config/site";
 import { CATEGORY_MAP, TOOLS, TOOL_MAP, relatedTools } from "@/registry";
 import { toolContent } from "@/registry/content";
+import { GUIDES } from "@/registry/guides";
 import "../../tool.css";
+import "../../tool-refine.css";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -23,8 +26,16 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const t = TOOL_MAP[slug];
   if (!t) return {};
-  const title = fitTitle([`${t.name}: free, online, no upload`, `${t.name}: free, no upload`, `${t.name}, free online`, t.name]);
-  const description = fitDescription(`${t.description} Free, no sign-up, and it runs in your browser so your ${t.kind === "file" ? "files never leave" : "data never leaves"} your device.`);
+  const g = GUIDES[t.id];
+  // "no upload" only means something for tools that take a file
+  const title =
+    g?.title ??
+    (t.kind === "file"
+      ? fitTitle([`${t.name}: free, online, no upload`, `${t.name}: free, no upload`, `${t.name}, free online`, t.name])
+      : fitTitle([`${t.name}: free online, instant results`, `${t.name}: free, instant`, `${t.name}, free online`, t.name]));
+  const description =
+    g?.description ??
+    fitDescription(t.kind === "file" ? `${t.description} Free, no sign-up, and it runs in your browser so your files never leave your device.` : `${t.description} Free and instant, no sign-up. Works in any browser, and what you type never leaves your device.`);
   const meta = pageMeta({ title, description, path: `/tools/${t.id}`, image: `/og/${t.category}.png`, imageAlt: `${t.name} on UNFCK` });
   return {
     ...meta,
@@ -73,6 +84,18 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
   ];
 
   const studio = t.layout === "studio";
+  const toc: [string, string][] = [
+    ["about", "About this tool"],
+    ...(c.uses.length ? [["uses", "When you’d use it"] as [string, string]] : []),
+    ...(c.example ? [["example", "Example"] as [string, string]] : []),
+    ...c.sections.map((sec, k) => [`g${k}`, sec.h] as [string, string]),
+    ["how", "How to use it"],
+    ["facts", "At a glance"],
+    ...(c.limitations.length ? [["limits", "Limitations"] as [string, string]] : []),
+    ["privacy", "Privacy"],
+    ["faq", "Questions"],
+    ...(rel.length ? [["related", "Related tools"] as [string, string]] : []),
+  ];
   return (
     <AppShell
       crumb={
@@ -91,7 +114,7 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
           <ToolRunner tool={t} />
         </div>
       )}
-      <div className={`tool tool--shell${studio ? " tool--after" : ""}`}>
+      <div className={`tool tool--shell${studio ? " tool--after" : ""}`} data-cat={cat.id}>
         <main id={studio ? undefined : "main"} className="tool__main">
           {!studio && (
             <>
@@ -99,6 +122,17 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
               <ToolRunner tool={t} />
             </>
           )}
+          <div className="tread">
+          <nav className="toc" aria-label="On this page">
+            <p className="toc__title">On this page</p>
+            <ol>
+              {toc.map(([id, label]) => (
+                <li key={id}>
+                  <a href={`#${id}`}>{label}</a>
+                </li>
+              ))}
+            </ol>
+          </nav>
           <div className="tool__content">
             <section aria-labelledby="about">
               <h2 id="about">About this tool</h2>
@@ -175,6 +209,12 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
                 </div>
               </section>
             )}
+            {c.sections.map((sec, k) => (
+              <section key={sec.h} aria-labelledby={`g${k}`}>
+                <h2 id={`g${k}`}>{sec.h}</h2>
+                <GuideBlocks body={sec.body} />
+              </section>
+            ))}
             <section aria-labelledby="how">
               <h2 id="how">How to use it</h2>
               <ol className="steps">
@@ -185,9 +225,9 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
             </section>
             <section aria-labelledby="facts">
               <h2 id="facts">At a glance</h2>
-              <dl className="facts">
+              <dl className="glance">
                 {c.facts.map(([k, v]) => (
-                  <div key={k} style={{ display: "contents" }}>
+                  <div key={k}>
                     <dt>{k}</dt>
                     <dd>{v}</dd>
                   </div>
@@ -215,14 +255,14 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
             </section>
             <section aria-labelledby="faq">
               <h2 id="faq">Questions</h2>
-              <dl className="faq">
-                {c.faq.map((f) => (
-                  <div key={f.q}>
-                    <dt>{f.q}</dt>
-                    <dd>{f.a}</dd>
-                  </div>
+              <div className="qa">
+                {c.faq.map((f, k) => (
+                  <details key={f.q} open={k < 2}>
+                    <summary>{f.q}</summary>
+                    <p>{f.a}</p>
+                  </details>
                 ))}
-              </dl>
+              </div>
             </section>
             {rel.length > 0 && (
               <section aria-labelledby="related">
@@ -234,6 +274,7 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
                 </div>
               </section>
             )}
+          </div>
           </div>
         </main>
       </div>

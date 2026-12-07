@@ -27,7 +27,7 @@ export const suite: Suite = {
   "proportion-calculator": [V({ a: 2, b: 5, c: 8 }, "X", "20")],
   "gcd-calculator": [V({ numbers: "48, 180, 300" }, "Greatest common divisor", "12")],
   "lcm-calculator": [V({ numbers: "4, 6, 15" }, "Least common multiple", "60")],
-  "prime-checker": [V({ n: "104729" }, "Prime", "Yes \u2713"), V({ n: "1000000016000000063" }, "Prime", "No"), V({ n: "2305843009213693951" }, "Prime", "Yes \u2713")],
+  "prime-checker": [V({ n: "104729" }, "Prime", "Yes \u2713"), V({ n: "1000000016000000063" }, "Prime", "No"), V({ n: "2305843009213693951" }, "Prime", "Yes \u2713"), V({ n: "360" }, "Prime factorization", "2^3 \u00d7 3^2 \u00d7 5"), V({ n: "100" }, "Previous prime", "97"), V({ n: "100" }, "Next prime", "101"), V({ n: "1" }, "Next prime", "2"), V({ n: "1" }, "Prime", "No")],
   "prime-number-generator": [fn("primes to 30", { values: { from: 1, to: 30 } }, (o) => (o.text === "2, 3, 5, 7, 11, 13, 17, 19, 23, 29" ? undefined : o.text))],
   "prime-factorization": [V({ n: "360" }, "Prime factors", "2\u00b3 \u00d7 3\u00b2 \u00d7 5"), V({ n: "360" }, "Number of divisors", "24")],
   "factor-calculator": [fn("factors of 12", { values: { n: "12" } }, (o) => (o.text === "1, 2, 3, 4, 6, 12" ? undefined : o.text))],

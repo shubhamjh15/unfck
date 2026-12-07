@@ -660,17 +660,36 @@ export const processors: EngineModule = {
   },
   "prime-checker": ({ values: v = {} }) => {
     const n = big(v.n, "Number");
-    if (n > 10n ** 24n) throw new ToolError("Enter a number up to 10\u00b2\u2074 for a guaranteed answer.");
+    if (n > 10n ** 24n) throw new ToolError("Enter a number up to 10²⁴ for a guaranteed answer.");
     const p = isPrime(n);
-    const stats = [S("Prime", p ? "Yes \u2713" : "No")];
-    if (!p && n > 1n) {
+    const ds = (x: bigint) => groupDigits(x.toString());
+    const stats = [S("Prime", p ? "Yes ✓" : "No")];
+    const notes: string[] = [];
+    if (n < 2n) notes.push(n === 1n ? "1 is not prime: a prime needs exactly two divisors (1 and itself), and 1 has only one." : "Primes are whole numbers greater than 1, so 0 and negative numbers are never prime.");
+    else if (p) notes.push(`${ds(n)} has exactly two divisors: 1 and ${ds(n)}.`);
+    else {
       try {
-        stats.push(S("Smallest factor", factorize(n)[0].toString()));
+        const f = factorize(n);
+        stats.push(S("Smallest factor", ds(f[0])));
+        const pw = new Map<bigint, number>();
+        for (const x of f) pw.set(x, (pw.get(x) ?? 0) + 1);
+        stats.push(S("Prime factorization", [...pw].map(([b, e]) => (e > 1 ? `${ds(b)}^${e}` : ds(b))).join(" × ")));
+        notes.push(`${ds(n)} = ${ds(f[0])} × ${ds(n / f[0])}, so it has divisors other than 1 and itself.`);
       } catch {
-        stats.push(S("Smallest factor", "Too large to find quickly (no factor below ~10\u00b9\u2070)"));
+        stats.push(S("Smallest factor", "Too large to find quickly (no factor below ~10¹⁰)"));
       }
     }
-    return { stats, notes: ["Uses a deterministic Miller\u2013Rabin test, exact for every number up to 3.3 \u00d7 10\u00b2\u2074."] };
+    // nearest primes: gaps below 10^24 are under ~1,500, so this is a few hundred fast tests at most
+    if (n > 2n) {
+      let q = n - 1n;
+      while (q >= 2n && !isPrime(q)) q--;
+      if (q >= 2n) stats.push(S("Previous prime", ds(q)));
+    }
+    let r = n < 2n ? 2n : n + 1n;
+    while (!isPrime(r)) r++;
+    stats.push(S("Next prime", ds(r)));
+    notes.push("Uses a deterministic Miller–Rabin test, exact for every number up to 3.3 × 10²⁴.");
+    return { stats, notes };
   },
   "prime-number-generator": ({ values: v = {} }) => {
     const a = Math.max(0, Math.floor(num(v, "from", "From"))), b = Math.floor(num(v, "to", "To"));

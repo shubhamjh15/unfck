@@ -44,6 +44,15 @@ export function toolMarkdown(t: ToolDef): string {
       out.push(`| ${ex.table.columns.map(cell).join(" | ")} |`, `| ${ex.table.columns.map(() => "---").join(" | ")} |`, ...ex.table.rows.map((r) => `| ${r.map(cell).join(" | ")} |`), "");
     }
   }
+  for (const sec of c.sections) {
+    out.push(`## ${sec.h}`, "");
+    for (const b of sec.body) {
+      if (typeof b === "string") out.push(b, "");
+      else if ("list" in b) out.push(...b.list.map((x, i) => (b.ordered ? `${i + 1}. ${x}` : `- ${x}`)), "");
+      else if ("code" in b) out.push(fence(b.code), "");
+      else out.push(`| ${b.table.columns.map(cell).join(" | ")} |`, `| ${b.table.columns.map(() => "---").join(" | ")} |`, ...b.table.rows.map((r) => `| ${r.map(cell).join(" | ")} |`), "");
+    }
+  }
   out.push("## How to use it", "", ...c.steps.map((s, i) => `${i + 1}. ${s}`), "");
   out.push("## At a glance", "", ...c.facts.map(([k, v]) => `- ${k}: ${v}`), "");
   if (c.limitations.length) out.push("## Limitations", "", ...c.limitations.map((l) => `- ${l}`), "");

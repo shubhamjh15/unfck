@@ -47,15 +47,23 @@ function useObjectUrls(blobs: Blob[]) {
   return urls;
 }
 
+/** yes/no style verdicts get a colour; everything else stays neutral */
+const tone = (v: string) => {
+  const s = v.trim();
+  if (/^(yes|valid|pass|passes|match|matches)\b|✓/i.test(s)) return "good";
+  if (/^(no|invalid|fail|fails|mismatch)\b|✗/i.test(s)) return "bad";
+  return undefined;
+};
+
 export function Stats({ stats }: { stats: NonNullable<ToolOutput["stats"]> }) {
   // a hero only when the headline result is actually a number
-  const hero = stats.length <= 3 && /\d/.test(String(stats[0]?.value ?? "")) ? 0 : -1;
+  const hero = (stats.length <= 3 && /\d/.test(String(stats[0]?.value ?? ""))) || tone(String(stats[0]?.value ?? "")) ? 0 : -1;
   return (
     <dl className="stats">
       {stats.map((s, k) => {
         const long = s.value.length > 42 || /^[0-9a-f]{32,}$/i.test(s.value) || s.value.includes("$2") || s.value.startsWith("$argon");
         return (
-          <div key={k} className={`stat ${k === hero && !long ? "stat--hero" : ""}`}>
+          <div key={k} className={`stat ${k === hero && !long ? "stat--hero" : ""}`} data-tone={tone(s.value)}>
             <dt>
               {long && <CopyButton text={s.value} label="" className="iconbtn stat__copy" />}
               {s.label}
