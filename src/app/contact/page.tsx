@@ -3,14 +3,15 @@ import { pageMeta } from "@/config/seo";
 import { InfoPage } from "@/components/shell/InfoPage";
 import { SITE } from "@/config/site";
 
-export const metadata: Metadata = pageMeta({ title: "Contact UNFCK: bugs, tool ideas and sponsorship", description: "Report a bug, suggest a new tool or ask about sponsoring UNFCK. Every message is read by a person, and every tool comes with a template.", path: "/contact" });
+const DESC = "Report a bug, suggest a new tool or ask about sponsoring UNFCK. Every message is read by a person, and every tool comes with a template.";
+export const metadata: Metadata = pageMeta({ title: "Contact UNFCK: bugs, tool ideas and sponsorship", description: DESC, path: "/contact" });
 
 const bug = `mailto:${SITE.email}?subject=${encodeURIComponent("Bug report")}&body=${encodeURIComponent("Tool:\nWhat I did:\nWhat happened:\nWhat I expected:\nBrowser and device:\n\n(Please don't attach private files.)")}`;
 const idea = `mailto:${SITE.email}?subject=${encodeURIComponent("Tool suggestion")}&body=${encodeURIComponent("The tool I want:\nWhat I'd use it for:\nWhere I currently pay for it (if anywhere):")}`;
 
 export default function Contact() {
   return (
-    <InfoPage crumb="Contact" title="Contact" lede="Found a bug, want a tool that doesn't exist yet, or want to sponsor? We read everything.">
+    <InfoPage schema={{ type: "ContactPage", name: "Contact UNFCK", path: "/contact", description: DESC }} crumb="Contact" title="Contact" lede="Found a bug, want a tool that doesn't exist yet, or want to sponsor? We read everything.">
       <div className="info__cards">
         <a className="info__card" href={bug}>
           <b>Report a bug</b>

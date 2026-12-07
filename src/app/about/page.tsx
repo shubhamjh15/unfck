@@ -5,12 +5,13 @@ import { InfoPage } from "@/components/shell/InfoPage";
 import { SITE } from "@/config/site";
 import { ACTIVE_CATEGORIES, TOOLS } from "@/registry";
 
-export const metadata: Metadata = pageMeta({ title: "About UNFCK: free tools that never upload your files", description: "Why UNFCK exists, how 759 browser tools work without servers or uploads, and how the site stays free without ads tracking you.", path: "/about" });
+const DESC = `Why UNFCK exists, how ${TOOLS.length} browser tools work without servers or uploads, and how the site stays free without ads tracking you.`;
+export const metadata: Metadata = pageMeta({ title: "About UNFCK: free tools that never upload your files", description: DESC, path: "/about" });
 
 export default function About() {
   const studios = TOOLS.filter((t) => t.layout === "studio").length;
   return (
-    <InfoPage crumb="About" title="The internet, unfcked." lede="Basic tools shouldn't need an account, a subscription or your files on someone else's server. UNFCK is the toolbox we wanted.">
+    <InfoPage schema={{ type: "AboutPage", name: "About UNFCK", path: "/about", description: DESC }} crumb="About" title="The internet, unfcked." lede="Basic tools shouldn't need an account, a subscription or your files on someone else's server. UNFCK is the toolbox we wanted.">
       <h2>What it is</h2>
       <p>
         {TOOLS.length} free tools across {ACTIVE_CATEGORIES.length} categories, including {studios} full editors (studios) for screenshots, photos, PDFs, audio, code images, memes, invoices and whiteboards. Every one runs in your browser tab.

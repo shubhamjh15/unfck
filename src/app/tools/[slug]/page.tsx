@@ -4,9 +4,11 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ToolCard } from "@/components/app/ToolCard";
 import { I } from "@/components/icons";
+import { JsonLd } from "@/components/JsonLd";
 import { AppShell } from "@/components/shell/AppShell";
 import { ToolHeader } from "@/components/shell/ToolHeader";
 import ToolRunner from "@/components/tool/ToolRunner";
+import { ORG_ID, WEBSITE_ID } from "@/config/schema";
 import { SITE } from "@/config/site";
 import { CATEGORY_MAP, TOOLS, TOOL_MAP, relatedTools } from "@/registry";
 import { toolContent } from "@/registry/content";
@@ -23,8 +25,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!t) return {};
   const title = fitTitle([`${t.name}: free, online, no upload`, `${t.name}: free, no upload`, `${t.name}, free online`, t.name]);
   const description = fitDescription(`${t.description} Free, no sign-up, and it runs in your browser so your ${t.kind === "file" ? "files never leave" : "data never leaves"} your device.`);
+  const meta = pageMeta({ title, description, path: `/tools/${t.id}`, image: `/og/${t.category}.png`, imageAlt: `${t.name} on UNFCK` });
   return {
-    ...pageMeta({ title, description, path: `/tools/${t.id}`, image: `/og/${t.category}.png`, imageAlt: `${t.name} on UNFCK` }),
+    ...meta,
+    // plain-Markdown twin for AI assistants and agents (built by src/app/md)
+    alternates: { ...meta.alternates, types: { "text/markdown": `/tools/${t.id}.md` } },
     keywords: [...t.keywords, ...t.aliases].slice(0, 20),
   };
 }
@@ -40,6 +45,7 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
     {
       "@context": "https://schema.org",
       "@type": "WebApplication",
+      "@id": `${SITE.url}/tools/${t.id}#app`,
       name: t.name,
       description: t.description,
       url: `${SITE.url}/tools/${t.id}`,
@@ -48,6 +54,11 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
       browserRequirements: "Requires a modern browser with JavaScript",
       isAccessibleForFree: true,
       offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+      image: `${SITE.url}/og/${t.category}.png`,
+      inLanguage: "en",
+      ...(c.uses.length ? { featureList: c.uses } : {}),
+      publisher: { "@id": ORG_ID },
+      isPartOf: { "@id": WEBSITE_ID },
     },
     {
       "@context": "https://schema.org",
@@ -72,7 +83,7 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
         </>
       }
     >
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <JsonLd data={jsonLd} />
       {studio && (
         <div className="studio-host" id="main">
           {/* studios render client-side; the page heading must exist in the static HTML */}

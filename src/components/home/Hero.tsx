@@ -384,8 +384,10 @@ export function Hero({ total }: { total: number }) {
           <span>Drop it. It stays on your device.</span>
         </div>
       )}
-      <h1 id="h-title" className="h-top" aria-label="The internet, unfcked.">
+      <h1 id="h-title" className="h-top">
         <span className="h-l1">The internet,</span>
+        {/* the visible word is drawn by .h-l2; real text so crawlers and screen readers get the whole heading */}
+        <span className="sr-only"> unfcked.</span>
         <span className="h-l2" aria-hidden="true" />
       </h1>
       <div className="h-copy">

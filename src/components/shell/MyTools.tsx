@@ -11,9 +11,11 @@ export function MyTools({ mode = "both", hideEmpty = false }: { mode?: "both" | 
   const recent = useRecent();
   const { favs, toggle } = useFavorites();
   const [map, setMap] = useState<Record<string, CatalogItem>>({});
+  const hasAny = recent.length > 0 || favs.length > 0;
   useEffect(() => {
-    loadCatalog().then((items) => setMap(Object.fromEntries(items.map((i) => [i.id, i]))));
-  }, []);
+    // only fetch the search index when there is history to resolve
+    if (hasAny) loadCatalog().then((items) => setMap(Object.fromEntries(items.map((i) => [i.id, i]))));
+  }, [hasAny]);
   const rec = recent.filter((r) => map[r.id]);
   const fav = favs.filter((f) => map[f]);
   if (hideEmpty && !rec.length && !fav.length) return null;

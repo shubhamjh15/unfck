@@ -5,13 +5,15 @@ import { Ink } from "@/components/brand/Ink";
 import { InfoPage } from "@/components/shell/InfoPage";
 import { SITE, supportExternal, supportHref } from "@/config/site";
 import { SPONSOR_SLOTS, STANDARD_SLOTS } from "@/config/sponsors";
+import { TOOLS } from "@/registry";
 
-export const metadata: Metadata = pageMeta({ title: "Support UNFCK: keep 759 free tools free", description: "Keep UNFCK free for everyone: buy a coffee, or sponsor one quiet, clearly labelled slot that never tracks visitors.", path: "/support" });
+const DESC = "Keep UNFCK free for everyone: buy a coffee, or sponsor one quiet, clearly labelled slot that never tracks visitors.";
+export const metadata: Metadata = pageMeta({ title: `Support UNFCK: keep ${TOOLS.length} free tools free`, description: DESC, path: "/support" });
 
 export default function Support() {
   const open = SPONSOR_SLOTS.filter((s) => !s).length;
   return (
-    <InfoPage crumb="Support" title="Keep it free." lede="No paywalls, no ads tracking you, no accounts. That works because people who find it useful chip in.">
+    <InfoPage schema={{ type: "WebPage", name: "Support UNFCK", path: "/support", description: DESC }} crumb="Support" title="Keep it free." lede="No paywalls, no ads tracking you, no accounts. That works because people who find it useful chip in.">
       <div className="tip tip--page paper">
         <CoffeeCup className="tip__cup" />
         <div className="tip__body">

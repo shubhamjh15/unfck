@@ -3,7 +3,8 @@ import { pageMeta } from "@/config/seo";
 import { ClearData } from "@/components/shell/ClearData";
 import { InfoPage } from "@/components/shell/InfoPage";
 
-export const metadata: Metadata = pageMeta({ title: "Privacy policy: your files never leave your device", description: "UNFCK processes files inside your browser, so nothing is uploaded or stored on a server. Here's exactly what is kept on your device, and why.", path: "/privacy" });
+const DESC = "UNFCK processes files inside your browser, so nothing is uploaded or stored on a server. Here's exactly what is kept on your device, and why.";
+export const metadata: Metadata = pageMeta({ title: "Privacy policy: your files never leave your device", description: DESC, path: "/privacy" });
 
 const STORED: [string, string][] = [
   ["Favorites and recently used tools", "Tool names only, so the sidebar and dashboard can show them."],
@@ -15,7 +16,7 @@ const STORED: [string, string][] = [
 
 export default function Privacy() {
   return (
-    <InfoPage crumb="Privacy" title="Privacy" lede="Short version: your files and everything you type stay on your device. We don't have a server that could receive them.">
+    <InfoPage schema={{ type: "WebPage", name: "Privacy policy", path: "/privacy", description: DESC }} crumb="Privacy" title="Privacy" lede="Short version: your files and everything you type stay on your device. We don't have a server that could receive them.">
       <h2>Your files</h2>
       <p>Files are opened by your browser and processed inside the page. Nothing you drop, paste or type is uploaded, stored or logged by UNFCK. Results are created in memory and handed to you as downloads; closing the tab discards everything.</p>
       <h2>Network requests</h2>

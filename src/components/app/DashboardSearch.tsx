@@ -18,7 +18,8 @@ interface Props {
 function Inner({ children, category, placeholder, categories }: Props) {
   const router = useRouter();
   const params = useSearchParams();
-  const { engine, items, want } = useCatalog(undefined, true);
+  // the 49 KB search index loads on first focus or a ?q= deep link, not on every listing view
+  const { engine, items, want } = useCatalog();
   const [cat, setCat] = useState<string>(category ?? "all");
   const [sort, setSort] = useState<"relevance" | "az">("relevance");
   const box = useSearchBox(engine, { limit: 200, onPick: (it) => router.push(`/tools/${it.id}`) });

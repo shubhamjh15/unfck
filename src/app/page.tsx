@@ -10,6 +10,8 @@ import { HomeNav } from "@/components/home/HomeNav";
 import { Index, type IndexRow } from "@/components/home/Index";
 import { Receipt } from "@/components/home/Receipt";
 import { Studios } from "@/components/home/Studios";
+import { JsonLd } from "@/components/JsonLd";
+import { ORG_ID, WEBSITE_ID } from "@/config/schema";
 import { SITE, supportExternal, supportHref } from "@/config/site";
 import { ACTIVE_CATEGORIES, TOOLS, toolsByCategory } from "@/registry";
 import "./app.css";
@@ -35,7 +37,7 @@ export default function Home() {
     "@graph": [
       {
         "@type": "Organization",
-        "@id": `${SITE.url}/#org`,
+        "@id": ORG_ID,
         name: SITE.name,
         url: SITE.url,
         logo: { "@type": "ImageObject", url: `${SITE.url}/icon-512.png`, width: 512, height: 512 },
@@ -44,18 +46,18 @@ export default function Home() {
       },
       {
         "@type": "WebSite",
-        "@id": `${SITE.url}/#website`,
+        "@id": WEBSITE_ID,
         name: SITE.name,
         url: SITE.url,
         description: SITE.description,
-        publisher: { "@id": `${SITE.url}/#org` },
+        publisher: { "@id": ORG_ID },
         potentialAction: { "@type": "SearchAction", target: `${SITE.url}/tools?q={search_term_string}`, "query-input": "required name=search_term_string" },
       },
     ],
   };
   return (
     <div className="hm">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <JsonLd data={jsonLd} />
       <div className="hm-grain" aria-hidden="true" />
       <HomeNav />
       <main id="main">

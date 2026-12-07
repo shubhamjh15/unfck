@@ -10,7 +10,8 @@ export interface CardData {
 
 export function ToolCard({ t, showCategory = false }: { t: CardData; showCategory?: boolean }) {
   return (
-    <Link className="card" href={`/tools/${t.id}`}>
+    // grids show 30-200 cards: viewport prefetch fired one RSC request per card
+    <Link className="card" href={`/tools/${t.id}`} prefetch={false}>
       {showCategory && t.categoryName ? <span className="card__cat">{t.categoryName.replace(" Tools", "")}</span> : null}
       <span className="card__name">{t.name}</span>
       <span className="card__desc">{t.description}</span>

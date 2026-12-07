@@ -38,12 +38,31 @@ let flattened = 0;
 })(out);
 console.log(`postbuild: flattened ${flattened} segment prefetch files`);
 
+/**
+ * Markdown twins: src/app/md/[slug]/route.ts exports to out/md/<id>
+ * (no extension); publish them at out/tools/<id>.md, next to each page.
+ */
+let md = 0;
+const mdDir = path.join(out, "md");
+if (fs.existsSync(mdDir)) {
+  for (const e of fs.readdirSync(mdDir, { withFileTypes: true })) {
+    if (!e.isFile()) continue;
+    fs.renameSync(path.join(mdDir, e.name), path.join(out, "tools", `${e.name.replace(/\.(md|body)$/, "")}.md`));
+    md++;
+  }
+  fs.rmSync(mdDir, { recursive: true, force: true });
+}
+console.log(`postbuild: published ${md} markdown tool pages`);
+
 const has = (p) => fs.existsSync(path.join(out, p)) || fs.existsSync(path.join(out, `${p}.html`)) || fs.existsSync(path.join(out, p, "index.html"));
 const catalog = JSON.parse(fs.readFileSync(path.join(out, "catalog.json"), "utf8"));
 const items = Array.isArray(catalog) ? catalog : (catalog.items ?? catalog.tools ?? []);
 const missing = [];
-for (const t of items) if (!has(`tools/${t.id}`)) missing.push(`tools/${t.id}`);
-for (const f of ["index.html", "404.html", "sitemap.xml", "robots.txt", "manifest.webmanifest", "og.png", "favicon.svg", "_headers", "vendor/pdf.worker.min.mjs", "vendor/ffmpeg/index.js"]) if (!fs.existsSync(path.join(out, f))) missing.push(f);
+for (const t of items) {
+  if (!has(`tools/${t.id}`)) missing.push(`tools/${t.id}`);
+  if (!fs.existsSync(path.join(out, "tools", `${t.id}.md`))) missing.push(`tools/${t.id}.md`);
+}
+for (const f of ["index.html", "404.html", "sitemap.xml", "robots.txt", "llms.txt", "llms-full.txt", ".well-known/security.txt", "manifest.webmanifest", "og.png", "favicon.svg", "_headers", "vendor/pdf.worker.min.mjs", "vendor/ffmpeg/index.js"]) if (!fs.existsSync(path.join(out, f))) missing.push(f);
 for (const p of ["tools", "about", "privacy", "terms", "contact", "support"]) if (!has(p)) missing.push(p);
 
 let files = 0,

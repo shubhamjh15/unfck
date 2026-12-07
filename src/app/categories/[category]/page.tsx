@@ -5,6 +5,8 @@ import { notFound } from "next/navigation";
 import { DashboardSearch } from "@/components/app/DashboardSearch";
 import { ToolCard } from "@/components/app/ToolCard";
 import { CAT_ICON } from "@/components/icons";
+import { JsonLd } from "@/components/JsonLd";
+import { breadcrumb, collectionPage, graph } from "@/config/schema";
 import { AppShell } from "@/components/shell/AppShell";
 import { ACTIVE_CATEGORIES, CATEGORY_MAP, toolsByCategory } from "@/registry";
 import type { CategoryId } from "@/registry/types";
@@ -33,18 +35,15 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
   if (!c || !ACTIVE_CATEGORIES.includes(c)) notFound();
   const list = toolsByCategory(c.id);
   const Icon = CAT_ICON[c.id];
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Tools", item: "https://unfck.site/tools" },
-      { "@type": "ListItem", position: 2, name: c.name, item: `https://unfck.site/categories/${c.id}` },
-    ],
-  };
+  const jsonLd = graph(
+    collectionPage({ name: c.name, description: c.description, path: `/categories/${c.id}`, items: list.map((t) => ({ name: t.name, path: `/tools/${t.id}` })) }),
+    breadcrumb([["Tools", "/tools"], [c.name, `/categories/${c.id}`]]),
+    ...(c.faq.length ? [{ "@type": "FAQPage", mainEntity: c.faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }] : []),
+  );
   return (
     <AppShell crumb={c.name}>
         <main id="main" className="dash2 dash2--cat">
-          <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+          <JsonLd data={jsonLd} />
           <header className="dhero dhero--sm dhero--cat">
             <span className="qa__icon" data-cat={c.id}>
               <Icon size={22} />

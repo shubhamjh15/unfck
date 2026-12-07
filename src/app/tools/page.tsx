@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import { pageMeta } from "@/config/seo";
 import Link from "next/link";
+import { DashboardSearch } from "@/components/app/DashboardSearch";
 import { CAT_ICON } from "@/components/icons";
+import { JsonLd } from "@/components/JsonLd";
+import { breadcrumb, collectionPage, graph } from "@/config/schema";
 import { AppShell } from "@/components/shell/AppShell";
 import { MyTools } from "@/components/shell/MyTools";
 import { Sponsors } from "@/components/shell/Sponsors";
@@ -32,9 +35,19 @@ const SHOT: Record<string, string> = {
 export default function ToolsPage() {
   const most = [...MOST_NEEDED, ...TOOLS.filter((t) => t.isFeatured).map((t) => t.id)].filter((id, k, a) => TOOL_MAP[id] && a.indexOf(id) === k).slice(0, 12);
   const studios = TOOLS.filter((t) => t.layout === "studio");
+  const jsonLd = graph(
+    collectionPage({
+      name: `All ${TOOLS.length} free online tools`,
+      description: `${TOOLS.length} free tools for PDFs, images, text, code, data and more, grouped into ${ACTIVE_CATEGORIES.length} categories. Everything runs in the browser.`,
+      path: "/tools",
+      items: ACTIVE_CATEGORIES.map((c) => ({ name: c.name, path: `/categories/${c.id}` })),
+    }),
+    breadcrumb([["Home", "/"], ["Tools", "/tools"]]),
+  );
   return (
     <AppShell crumb="Home">
       <main id="main" className="dash2">
+        <JsonLd data={jsonLd} />
         <header className="dhero">
           <h1>
             What are we <em>unfcking</em> today?
@@ -44,6 +57,7 @@ export default function ToolsPage() {
           </p>
         </header>
 
+        <DashboardSearch placeholder={`Search ${TOOLS.length} tools: “compress pdf”, “png to webp”…`} categories={ACTIVE_CATEGORIES.map((c) => ({ id: c.id, short: c.short }))}>
         <UniversalDrop />
 
         <Sponsors total={TOOLS.length} />
@@ -126,6 +140,7 @@ export default function ToolsPage() {
             })}
           </ul>
         </section>
+        </DashboardSearch>
       </main>
     </AppShell>
   );
