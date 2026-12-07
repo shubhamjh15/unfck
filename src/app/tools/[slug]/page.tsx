@@ -3,6 +3,7 @@ import { fitDescription, fitTitle, pageMeta } from "@/config/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ToolCard } from "@/components/app/ToolCard";
+import { I } from "@/components/icons";
 import { AppShell } from "@/components/shell/AppShell";
 import { ToolHeader } from "@/components/shell/ToolHeader";
 import ToolRunner from "@/components/tool/ToolRunner";
@@ -65,7 +66,9 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
     <AppShell
       crumb={
         <>
-          <Link href={`/categories/${cat.id}`}>{cat.nav}</Link> / {t.name}
+          <Link href={`/categories/${cat.id}`}>{cat.nav}</Link>
+          <I.chevRight size={14} aria-hidden="true" />
+          <span>{t.name}</span>
         </>
       }
     >

@@ -29,7 +29,7 @@ function InputPane({ id, label, value, onChange, placeholder, accept, onRun, exa
         <div className="pane__actions">
           {example && !value && (
             <button type="button" className="btn btn--quiet btn--sm" onClick={() => onChange(example)}>
-              Example
+              <I.spark size={15} /> Example
             </button>
           )}
           <button
@@ -43,14 +43,14 @@ function InputPane({ id, label, value, onChange, placeholder, accept, onRun, exa
               }
             }}
           >
-            Paste
+            <I.copy size={15} /> Paste
           </button>
           <button type="button" className="btn btn--quiet btn--sm" onClick={() => file.current?.click()}>
-            Open file
+            <I.upload size={15} /> Open file
           </button>
           {value && (
             <button type="button" className="btn btn--quiet btn--sm" onClick={() => onChange("")} aria-label={`Clear ${label}`}>
-              Clear
+              <I.close size={15} /> Clear
             </button>
           )}
           <input

@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { ToolDef } from "@/registry/types";
 import { AnnoInspector, AnnoLayer, type AnnoStyle, type AnnoTool } from "../AnnoLayer";
 import { ANNO_TOOLS, drawAnno, type Anno } from "../annotate";
@@ -335,14 +335,7 @@ export default function PhotoEditor({ tool }: { tool: ToolDef }) {
     cropInspector
   ) : (
     <>
-      <Section
-        title="Histogram"
-        right={
-          <button type="button" className="sbtn sbtn--icon" title="Auto enhance" aria-label="Auto enhance (icon)" onClick={auto}>
-            <SI.wand size={16} />
-          </button>
-        }
-      >
+      <Section title="Histogram">
         <Histogram data={hist} />
         <div className="sbtnrow">
           <button type="button" className="sbtn" onClick={auto}>
@@ -429,7 +422,11 @@ export default function PhotoEditor({ tool }: { tool: ToolDef }) {
       <RailButton icon="hand" label="Pan (or hold Space)" active={mode === "hand"} onClick={() => setMode("hand")} />
       <RailSep />
       {ANNO_TOOLS.map((t) => (
-        <RailButton key={t.kind} icon={t.icon} label={t.label} kbd={t.key.toUpperCase()} active={mode === t.kind} onClick={() => setMode(t.kind)} />
+        <Fragment key={t.kind}>
+          {/* clusters: shapes | markup | freehand */}
+          {(t.kind === "highlight" || t.kind === "pen") && <RailSep />}
+          <RailButton icon={t.icon} label={t.label} kbd={t.key.toUpperCase()} active={mode === t.kind} onClick={() => setMode(t.kind)} />
+        </Fragment>
       ))}
       <RailButton icon="eraser" label="Eraser" kbd="E" active={mode === "eraser"} onClick={() => setMode("eraser")} />
     </>

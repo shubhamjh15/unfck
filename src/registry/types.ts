@@ -78,6 +78,8 @@ export interface OptionSpec {
   placeholder?: string;
   /** form tools: field is required for a result */
   required?: boolean;
+  /** only show this field while another option has one of these values */
+  showIf?: { id: string; is: string | string[] };
 }
 
 /** Browser capabilities a tool needs; checked before the run button is enabled. */

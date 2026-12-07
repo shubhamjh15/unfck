@@ -409,13 +409,13 @@ export const processors: EngineModule = {
   },
   "bmi-calculator": ({ values: v = {} }) => {
     const metric = v.units !== "imperial";
-    const w = num(v, "weight", "Weight", { min: 1 });
+    const w = metric || v.weightLb === undefined || v.weightLb === "" ? num(v, "weight", "Weight", { min: 1 }) : num(v, "weightLb", "Weight (lb)", { min: 1 });
     const kg = metric ? w : w * 0.45359237;
     const m = metric ? num(v, "height", "Height (cm)", { min: 30 }) / 100 : (num(v, "feet", "Feet", { min: 0 }) * 12 + num(v, "inches", "Inches", { min: 0, optional: true })) * 0.0254;
     if (m <= 0.3) throw new ToolError("Enter your height.");
     const bmi = kg / (m * m);
     const cat = bmi < 18.5 ? "Underweight" : bmi < 25 ? "Healthy weight" : bmi < 30 ? "Overweight" : "Obesity";
-    return out([S("BMI", f(bmi, 1)), S("Category (WHO adult)", cat), S("Healthy weight range for your height", `${f(18.5 * m * m, 1)}\u2013${f(24.9 * m * m, 1)} kg`)], ["BMI is a population screening measure for adults. It doesn't account for muscle, age, sex or ethnicity, and isn't a diagnosis. Talk to a clinician about your health."]);
+    return out([S("BMI", f(bmi, 1)), S("Category (WHO)", cat), S("Healthy range", metric ? `${f(18.5 * m * m, 1)}\u2013${f(24.9 * m * m, 1)} kg` : `${f((18.5 * m * m) / 0.45359237, 0)}\u2013${f((24.9 * m * m) / 0.45359237, 0)} lb`)], ["BMI is a population screening measure for adults. It doesn't account for muscle, age, sex or ethnicity, and isn't a diagnosis. Talk to a clinician about your health."]);
   },
   "bmr-calculator": ({ values: v = {} }) => {
     const kg = num(v, "weight", "Weight (kg)", { min: 1 });

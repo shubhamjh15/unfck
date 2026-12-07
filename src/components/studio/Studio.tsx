@@ -14,7 +14,7 @@ import "./studio.css";
 
 export interface StudioProps {
   tool: ToolDef;
-  /** left rail (tools) */
+  /** tool palette (rendered in the top bar) */
   rail?: React.ReactNode;
   /** right inspector */
   inspector?: React.ReactNode;
@@ -31,40 +31,65 @@ export interface StudioProps {
   wide?: boolean;
 }
 
+const CAT_LABEL: Record<string, string> = { image: "Images", pdf: "PDF", audio: "Audio", video: "Video", developer: "Developer", productivity: "Productivity", document: "Documents", color: "Colour", device: "Device", generators: "Generators" };
+
+/** opens the global Ctrl+K palette (it lives in the app shell) */
+const openSearch = () => dispatchEvent(new KeyboardEvent("keydown", { key: "k", ctrlKey: true, bubbles: true }));
+
 export function Studio({ tool, rail, inspector, children, status, center, actions, ready = true, wide = false }: StudioProps) {
   const [panel, setPanel] = useState(false);
-  // give the canvas the room: ask the app shell to tuck its sidebar away while a studio is open
+  // studios run full-bleed: the app shell hides its sidebar and top bar while one is open
   useEffect(() => {
     dispatchEvent(new CustomEvent("unfck:studio", { detail: true }));
     return () => void dispatchEvent(new CustomEvent("unfck:studio", { detail: false }));
   }, []);
+  const hasRail = !!rail && ready;
   return (
-    <div className="st" data-ready={ready} data-panel={panel} data-wide={wide}>
-      <div className="st-top">
+    <div className="st" data-ready={ready} data-panel={panel} data-wide={wide} data-rail={hasRail}>
+      <header className="st-top">
         <div className="st-top__title">
-          <Link href={`/categories/${tool.category}`} className="st-top__cat">
-            {tool.category}
+          <Link href="/tools" className="st-home" aria-label="All tools" data-tip="All tools">
+            <span className="st-home__mark" aria-hidden="true">
+              <i />
+              <i />
+              <i />
+              <i />
+            </span>
           </Link>
-          <span className="st-top__name">{tool.name}</span>
+          <nav className="st-crumb" aria-label="Breadcrumb">
+            <Link href={`/categories/${tool.category}`}>{CAT_LABEL[tool.category] ?? tool.category}</Link>
+            <svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+            <span className="st-top__name">{tool.name}</span>
+          </nav>
           <StarButton id={tool.id} />
         </div>
-        <div className="st-top__center">{center}</div>
+        <div className="st-top__center">
+          {hasRail && (
+            <nav className="st-tools" aria-label="Tools">
+              {rail}
+            </nav>
+          )}
+        </div>
         <div className="st-top__actions">
+          <button type="button" className="sbtn sbtn--icon st-top__search" onClick={openSearch} aria-label="Search all tools" data-tip="Search tools · Ctrl K">
+            <SI.search size={17} />
+          </button>
           {inspector && ready && (
             <button type="button" className="sbtn sbtn--icon st-panel-toggle" onClick={() => setPanel((p) => !p)} aria-label="Toggle settings panel" aria-expanded={panel}>
               <SI.sliders />
             </button>
           )}
+          <span className="st-top__div" aria-hidden="true" />
           {actions}
         </div>
-      </div>
+      </header>
       <div className="st-body">
-        {rail && ready && (
-          <nav className="st-rail" aria-label="Tools">
-            {rail}
-          </nav>
-        )}
-        <div className="st-canvas">{children}</div>
+        <div className="st-canvas">
+          {children}
+          {center && <div className="st-dock">{center}</div>}
+        </div>
         {inspector && ready && (
           <aside className="st-insp" aria-label="Settings">
             {inspector}
@@ -75,7 +100,7 @@ export function Studio({ tool, rail, inspector, children, status, center, action
         <div className="st-status">
           {status}
           <span className="st-status__local">
-            <i /> Processed on this device
+            <i /> On this device
           </span>
         </div>
       )}
@@ -84,15 +109,14 @@ export function Studio({ tool, rail, inspector, children, status, center, action
 }
 
 /* ------------------------------------------------------------------ */
-/* Rail + buttons                                                      */
+/* Tool palette (top bar) + buttons                                    */
 /* ------------------------------------------------------------------ */
 
 export function RailButton({ icon, label, active, onClick, kbd }: { icon: SIName; label: string; active?: boolean; onClick: () => void; kbd?: string }) {
   const Icon = SI[icon];
   return (
-    <button type="button" className="st-railbtn" aria-pressed={!!active} onClick={onClick} title={kbd ? `${label} (${kbd})` : label} aria-label={label}>
+    <button type="button" className="st-railbtn" aria-pressed={!!active} onClick={onClick} aria-label={kbd ? `${label} (${kbd})` : label} data-tip={label} data-kbd={kbd}>
       <Icon size={19} />
-      {kbd && <kbd>{kbd}</kbd>}
     </button>
   );
 }
@@ -101,7 +125,7 @@ export const RailSep = () => <span className="st-railsep" aria-hidden="true" />;
 export function IconBtn({ icon, label, onClick, disabled, active }: { icon: SIName; label: string; onClick: () => void; disabled?: boolean; active?: boolean }) {
   const Icon = SI[icon];
   return (
-    <button type="button" className="sbtn sbtn--icon" onClick={onClick} disabled={disabled} title={label} aria-label={label} aria-pressed={active}>
+    <button type="button" className="sbtn sbtn--icon" onClick={onClick} disabled={disabled} aria-label={label} data-tip={label} aria-pressed={active}>
       <Icon size={17} />
     </button>
   );
@@ -244,7 +268,7 @@ export function EmptyDrop({ title, sub, formats, onOpen, onDrop, extra }: { titl
     >
       <div className="st-empty__card">
         <span className="st-empty__icon">
-          <SI.plus size={28} />
+          <SI.upload size={30} />
         </span>
         <h2>{over ? "Drop it." : title}</h2>
         <p>{sub}</p>
@@ -256,14 +280,19 @@ export function EmptyDrop({ title, sub, formats, onOpen, onDrop, extra }: { titl
         </div>
         <p className="st-empty__keys">
           <span>
-            <kbd>Ctrl</kbd> <kbd>V</kbd> paste
+            <kbd>Ctrl</kbd>
+            <kbd>V</kbd> paste
           </span>
           <span>
-            <kbd>Ctrl</kbd> <kbd>O</kbd> open
+            <kbd>Ctrl</kbd>
+            <kbd>O</kbd> open
           </span>
-          <span>{formats}</span>
+          <span>or drop a file anywhere</span>
         </p>
-        <p className="st-empty__privacy">Your file is opened by your browser and never uploaded.</p>
+        <p className="st-empty__formats">{formats}</p>
+        <p className="st-empty__privacy">
+          <SI.shield size={15} /> Opened by your browser. Never uploaded.
+        </p>
       </div>
     </div>
   );
@@ -320,9 +349,12 @@ export function Viewport({
     setSize({ w: el.clientWidth, h: el.clientHeight });
     return () => ro.disconnect();
   }, []);
-  const pad = 48;
+  // tighter gutters on phones so the document isn't lost in a void
+  const pad = size.w && size.w < 640 ? 14 : 48;
+  // the floating dock sits over the bottom of the canvas: keep the fitted document clear of it
+  const dock = 52;
   // floor + 1px slack: a fitted document can never be bigger than its box
-  const fit = Math.max(0.02, Math.min((size.w - pad * 2 - 1) / docW, (size.h - pad * 2 - 1) / docH, 4));
+  const fit = Math.max(0.02, Math.min((size.w - pad * 2 - 1) / docW, (size.h - pad * 2 - dock - 1) / docH, 4));
   const scale = zoom === "fit" ? fit : zoom;
   useEffect(() => onScale?.(scale), [scale, onScale]);
 
@@ -381,7 +413,7 @@ export function Viewport({
       }}
       onPointerUp={() => (drag.current = null)}
     >
-      <div className="st-vp__stage" style={{ width: Math.max(w + pad * 2, size.w), height: Math.max(h + pad * 2, size.h) }}>
+      <div className="st-vp__stage" style={{ width: Math.max(w + pad * 2, size.w), height: Math.max(h + pad * 2 + dock, size.h), paddingBottom: dock }}>
         <div className={`st-vp__doc${checker ? " is-checker" : ""}`} style={{ width: w, height: h }}>
           {children(scale)}
         </div>
@@ -461,7 +493,13 @@ export function Slider({ label, value, min, max, step = 1, unit = "", onChange, 
 
 export function Seg<T extends string>({ label, name, value, options, onChange, cols }: { label?: string; name?: string; value: T; options: { value: T; label: React.ReactNode; title?: string }[]; onChange: (v: T) => void; cols?: number }) {
   const body = (
-    <div className="sseg" role="radiogroup" aria-label={label ?? name} style={cols ? { gridTemplateColumns: `repeat(${cols}, 1fr)` } : { gridTemplateColumns: `repeat(${options.length}, 1fr)` }}>
+    <div
+      className="sseg"
+      role="radiogroup"
+      aria-label={label ?? name}
+      data-wrap={cols && options.length > cols ? "" : undefined}
+      style={cols && options.length > cols ? ({ "--cols": cols } as React.CSSProperties) : { gridTemplateColumns: `repeat(${cols ?? options.length}, 1fr)` }}
+    >
       {options.map((o) => (
         <button key={o.value} type="button" role="radio" aria-checked={o.value === value} title={o.title} onClick={() => onChange(o.value)}>
           {o.label}

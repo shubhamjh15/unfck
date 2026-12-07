@@ -16,6 +16,7 @@ import type { NavCat } from "./nav-data";
 export function Shell({ cats, total, children, crumb }: { cats: NavCat[]; total: number; children: React.ReactNode; crumb?: React.ReactNode }) {
   const path = usePathname() ?? "";
   const [collapsed, setCollapsed] = useState(false);
+  const [studio, setStudio] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const activeCat = cats.find((c) => path === `/categories/${c.id}` || c.top.some((t) => path === `/tools/${t.id}`))?.id;
   const [open, setOpen] = useState<string | null>(activeCat ?? null);
@@ -24,8 +25,8 @@ export function Shell({ cats, total, children, crumb }: { cats: NavCat[]; total:
 
   useEffect(() => {
     setCollapsed(localStorage.getItem("unfck:sidebar") === "1");
-    // studios temporarily collapse the sidebar (not persisted)
-    const onStudio = (e: Event) => setCollapsed((e as CustomEvent<boolean>).detail || localStorage.getItem("unfck:sidebar") === "1");
+    // studios run full-bleed: sidebar and top bar step aside (not persisted)
+    const onStudio = (e: Event) => setStudio(!!(e as CustomEvent<boolean>).detail);
     addEventListener("unfck:studio", onStudio);
     return () => removeEventListener("unfck:studio", onStudio);
   }, []);
@@ -38,7 +39,7 @@ export function Shell({ cats, total, children, crumb }: { cats: NavCat[]; total:
   };
 
   return (
-    <div className="sh" data-collapsed={collapsed} data-mobile-open={mobileOpen}>
+    <div className="sh" data-collapsed={collapsed} data-studio={studio} data-mobile-open={mobileOpen}>
       <aside className="sh-side" aria-label="Sidebar">
         <div className="sh-side__head">
           <Link href="/" className="sh-logo" aria-label="UNFCK home">
@@ -133,19 +134,9 @@ export function Shell({ cats, total, children, crumb }: { cats: NavCat[]; total:
             <I.menu size={20} />
           </button>
           <div className="sh-top__crumb">{crumb}</div>
-          <div className="sh-top__keys" aria-hidden="true">
-            <span>
-              <kbd>Ctrl</kbd>
-              <kbd>K</kbd> search
-            </span>
-            <span>
-              <kbd>Ctrl</kbd>
-              <kbd>V</kbd> paste a file
-            </span>
-          </div>
           <CommandPalette />
           <span className="sh-local" title="Everything runs on this device. Nothing is uploaded.">
-            <i /> Local
+            <i /> On this device
           </span>
         </header>
         <div className="sh-content">{children}</div>

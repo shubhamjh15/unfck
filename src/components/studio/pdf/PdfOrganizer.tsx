@@ -426,7 +426,7 @@ export default function PdfOrganizer({ tool }: { tool: ToolDef }) {
           />
         ) : (
           <div className="pg-scroll" onPointerDown={(e) => e.target === e.currentTarget && setSel(new Set())}>
-            <div ref={gridRef} className="pg-grid" style={{ gridTemplateColumns: `repeat(auto-fill, minmax(${size}px, 1fr))` }} onPointerDown={(e) => e.target === e.currentTarget && setSel(new Set())}>
+            <div ref={gridRef} className="pg-grid" style={{ gridTemplateColumns: `repeat(auto-fit, ${size + 20}px)`, justifyContent: "center" }} onPointerDown={(e) => e.target === e.currentTarget && setSel(new Set())}>
               {pages.map((p, i) => {
                 const s = srcMap.get(p.src);
                 const dragging = drag?.keys.includes(p.key);
@@ -450,7 +450,7 @@ export default function PdfOrganizer({ tool }: { tool: ToolDef }) {
                     <div className="pg-card__meta">
                       <b>{i + 1}</b>
                       {s && <i className="pg-dot" style={{ background: s.color }} title={s.name} />}
-                      <span>{s ? `${s.kind === "image" ? "image" : `p.${p.index + 1}`}` : "blank"}</span>
+                      <span>{s ? (s.kind === "image" ? "Image" : `Page ${p.index + 1}`) : "Blank"}</span>
                       {p.rot ? <em>{p.rot}°</em> : null}
                     </div>
                     <div className="pg-card__acts">

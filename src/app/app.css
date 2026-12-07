@@ -26,10 +26,8 @@
   align-items: center;
   font-family: var(--f-display);
   font-weight: 800;
-  font-stretch: 75%;
-  font-variation-settings: "wdth" 75, "opsz" 96;
   font-size: 1.5rem;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.008em;
   line-height: 1;
   text-decoration: none;
   color: var(--bone);
@@ -196,11 +194,9 @@
   white-space: nowrap;
 }
 .sresult__cat {
-  font-size: 0.72rem;
+  font-size: 0.8rem;
   color: var(--bone-3);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  font-weight: 600;
+  font-weight: 500;
 }
 .sempty {
   padding: 28px 18px;
@@ -290,10 +286,8 @@
 .dash__head h1 {
   font-size: var(--t-h2);
   font-weight: 750;
-  font-stretch: 85%;
-  font-variation-settings: "wdth" 85;
   line-height: 1.02;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.008em;
 }
 .dash__head p {
   margin-top: 10px;
@@ -339,9 +333,10 @@
   border-bottom: 1px solid var(--line);
 }
 .section__head h2 {
-  font-size: 1.25rem;
-  font-weight: 700;
-  letter-spacing: -0.015em;
+  font-family: var(--f-text);
+  font-size: 1.15rem;
+  font-weight: 650;
+  letter-spacing: -0.012em;
   display: flex;
   align-items: center;
   gap: 10px;
@@ -400,11 +395,9 @@
   overflow: hidden;
 }
 .card__cat {
-  font-size: 0.7rem;
+  font-size: 0.78rem;
   color: var(--bone-3);
-  text-transform: uppercase;
-  letter-spacing: 0.07em;
-  font-weight: 600;
+  font-weight: 500;
   margin-bottom: 2px;
 }
 .card__new {
@@ -558,9 +551,7 @@
 .coffee h3 {
   font-size: 1.35rem;
   font-weight: 800;
-  font-stretch: 80%;
-  font-variation-settings: "wdth" 80;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.008em;
   line-height: 1;
 }
 .coffee p {

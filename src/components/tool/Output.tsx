@@ -37,13 +37,19 @@ export function CopyButton({ text, label = "Copy", className = "btn btn--quiet b
 
 /** Object URLs for previews, revoked on change/unmount (PRD §6.5). */
 function useObjectUrls(blobs: Blob[]) {
-  const urls = useMemo(() => blobs.map((b) => URL.createObjectURL(b)), [blobs]);
-  useEffect(() => () => urls.forEach((u) => URL.revokeObjectURL(u)), [urls]);
+  // created inside the effect so React's dev double-mount can't leave revoked URLs behind
+  const [urls, setUrls] = useState<string[]>([]);
+  useEffect(() => {
+    const made = blobs.map((b) => URL.createObjectURL(b));
+    setUrls(made);
+    return () => made.forEach((u) => URL.revokeObjectURL(u));
+  }, [blobs]);
   return urls;
 }
 
 export function Stats({ stats }: { stats: NonNullable<ToolOutput["stats"]> }) {
-  const hero = stats.length <= 3 ? 0 : -1;
+  // a hero only when the headline result is actually a number
+  const hero = stats.length <= 3 && /\d/.test(String(stats[0]?.value ?? "")) ? 0 : -1;
   return (
     <dl className="stats">
       {stats.map((s, k) => {
@@ -103,7 +109,7 @@ export function Diff({ diff }: { diff: NonNullable<ToolOutput["diff"]> }) {
 
 function Previews({ blobs }: { blobs: Blob[] }) {
   const urls = useObjectUrls(blobs);
-  if (!blobs.length) return null;
+  if (!blobs.length || urls.length !== blobs.length) return null;
   return (
     <div className={`previews ${blobs.length === 1 ? "previews--single" : ""}`}>
       {blobs.slice(0, 60).map((b, k) => (

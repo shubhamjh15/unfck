@@ -28,7 +28,7 @@
   --f-display: var(--font-clash), "Arial", sans-serif;
   --f-text: var(--font-satoshi), "Segoe UI", sans-serif;
   --f-mono: var(--font-plex), ui-monospace, monospace;
-  --f-code: ui-monospace, "SFMono-Regular", "Cascadia Mono", Consolas, monospace;
+  --f-code: var(--font-plex), ui-monospace, "SFMono-Regular", monospace;
 
   --t-mega: clamp(3.5rem, 11vw, 12.5rem);
   --t-xl: clamp(2.5rem, 6.4vw, 6.5rem);
@@ -120,7 +120,8 @@ h4 {
   font-family: var(--f-display);
   font-weight: 700;
   text-wrap: balance;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.008em;
+  word-spacing: 0.06em;
 }
 p {
   margin: 0;
@@ -214,11 +215,17 @@ kbd {
 }
 
 .label {
-  font-size: var(--t-label);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  font-size: 13px;
+  letter-spacing: 0;
   font-weight: 600;
   color: var(--bone-3);
+}
+h3,
+h4 {
+  font-family: var(--f-text);
+  font-weight: 650;
+  letter-spacing: -0.012em;
+  word-spacing: normal;
 }
 
 /* ---------- buttons ---------- */
@@ -253,6 +260,14 @@ kbd {
 .btn[aria-disabled="true"] {
   opacity: 0.4;
   cursor: not-allowed;
+}
+.btn--primary:disabled,
+.btn--primary[aria-disabled="true"] {
+  opacity: 1;
+  background: transparent;
+  border-color: var(--line-2);
+  color: var(--bone-3);
+  box-shadow: none;
 }
 .btn--primary {
   background: var(--acid);

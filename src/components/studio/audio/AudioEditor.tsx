@@ -475,6 +475,28 @@ export default function AudioEditor({ tool }: { tool: ToolDef }) {
           </button>
         </div>
       </Section>
+      <Section title="Shortcuts" open={false}>
+        <dl className="skeys">
+          {[
+            ["Play / pause", "Space"],
+            ["Extend selection", "Shift click"],
+            ["Zoom", "Ctrl wheel"],
+            ["Cut · copy · paste", "Ctrl X C V"],
+            ["Delete selection", "Del"],
+            ["Trim to selection", "Ctrl T"],
+            ["Loop selection", "L"],
+          ].map(([a, k]) => (
+            <div key={a}>
+              <dt>{a}</dt>
+              <dd>
+                {k.split(" ").map((x) => (
+                  <kbd key={x}>{x}</kbd>
+                ))}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </Section>
       <Section title="Export">
         <Seg name="Audio format" value={fmt} options={[{ value: "mp3", label: "MP3" }, { value: "wav", label: "WAV" }]} onChange={setFmt} />
         {fmt === "mp3" ? (
@@ -571,9 +593,6 @@ export default function AudioEditor({ tool }: { tool: ToolDef }) {
               aria-label="Scroll waveform"
               disabled={n <= W * view.spp}
             />
-            <p className="ae-keys">
-              <kbd>Space</kbd> play · drag to select · <kbd>Shift</kbd>+click extend · <kbd>Ctrl</kbd>+wheel zoom · <kbd>Ctrl</kbd> <kbd>X</kbd>/<kbd>C</kbd>/<kbd>V</kbd> · <kbd>Del</kbd> · <kbd>Ctrl</kbd> <kbd>T</kbd> trim
-            </p>
           </div>
         )}
         {toast.node}

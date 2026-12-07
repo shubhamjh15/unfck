@@ -357,13 +357,21 @@ export const processors: EngineModule = {
   "compress-pdf": async (i, o, ctx) => {
     const [f] = files(i);
     const mode = String(o.mode ?? "strong");
+    const kb = (n: number) => (n < 1024 * 1024 ? `${Math.max(1, Math.round(n / 1024))} KB` : `${(n / 1048576).toFixed(2)} MB`);
+    const sizeStats = (after: number) => {
+      const pct = (1 - after / f.size) * 100;
+      return [{ label: "Saved", value: pct >= 0.5 ? `${pct.toFixed(0)}% smaller` : "Already minimal" }, { label: "Before", value: kb(f.size) }, { label: "After", value: kb(after) }];
+    };
+    const original = new Uint8Array(await f.arrayBuffer());
+    const src = await load(f, f.name);
     if (mode === "lossless") {
-      const doc = await load(f, f.name);
       ctx.progress(null, "Rewriting structure");
-      const bytes = await doc.save({ useObjectStreams: true });
+      const packed = await src.save({ useObjectStreams: true });
+      const best = packed.length < f.size ? packed : original;
       return {
-        files: [{ name: `${baseName(f.name)}-compressed.pdf`, blob: pdfBlob(bytes) }],
-        warnings: bytes.length >= f.size ? ["Lossless mode couldn't make this PDF smaller: its contents are already compact. Try \u201cStrong\u201d mode, which recompresses pages as images."] : [],
+        files: [{ name: `${baseName(f.name)}-compressed.pdf`, blob: pdfBlob(best) }],
+        stats: sizeStats(best.length),
+        warnings: best === original ? ["This PDF is already as compact as lossless repacking gets, so you get the original back. \u201cStrong\u201d mode recompresses scanned or image-heavy pages."] : [],
         notes: ["Lossless mode repacks the file's internal structure. Text stays selectable and quality is unchanged."],
       };
     }
@@ -371,7 +379,6 @@ export const processors: EngineModule = {
     const quality = mode === "extreme" ? 0.45 : mode === "balanced" ? 0.78 : 0.62;
     const { PDFDocument } = await lib();
     const out = await PDFDocument.create();
-    const src = await load(f, f.name);
     const sizes = src.getPages().map((p) => {
       const r = p.getRotation().angle % 180 !== 0;
       const { width, height } = p.getSize();
@@ -383,12 +390,20 @@ export const processors: EngineModule = {
       const [w, h] = sizes[n];
       out.addPage([w, h]).drawImage(img, { x: 0, y: 0, width: w, height: h });
     });
-    const bytes = await out.save({ useObjectStreams: true });
-    const pct = (1 - bytes.length / f.size) * 100;
+    const rendered = await out.save({ useObjectStreams: true });
+    ctx.progress(null, "Comparing results");
+    const packed = await src.save({ useObjectStreams: true });
+    // never hand back a bigger file: keep whichever is smallest
+    const best = [rendered, packed, original].reduce((x, y) => (y.length < x.length ? y : x));
+    const kind = best === rendered ? "rendered" : best === packed ? "packed" : "original";
     return {
-      files: [{ name: `${baseName(f.name)}-compressed.pdf`, blob: pdfBlob(bytes) }],
-      stats: [{ label: "Before", value: `${(f.size / 1024).toFixed(0)} KB` }, { label: "After", value: `${(bytes.length / 1024).toFixed(0)} KB` }, { label: "Change", value: pct > 0 ? `${pct.toFixed(0)}% smaller` : `${(-pct).toFixed(0)}% larger` }],
-      warnings: [...(pct <= 0 ? ["The compressed file isn't smaller. This PDF is mostly text or already optimised; keep the original or use Lossless mode."] : []), "Pages were re-rendered as images at " + dpi + " DPI, so text is no longer selectable or searchable."],
+      files: [{ name: `${baseName(f.name)}-compressed.pdf`, blob: pdfBlob(best) }],
+      stats: sizeStats(best.length),
+      warnings: kind === "rendered" ? ["Pages were re-rendered as images at " + dpi + " DPI, so text is no longer selectable or searchable."] : [],
+      notes:
+        kind === "rendered"
+          ? []
+          : [kind === "packed" ? "Re-rendering pages made this PDF bigger (it\u2019s mostly text), so it was repacked losslessly instead. Text stays selectable." : "This PDF is already smaller than any recompression could make it, so you get the original back unchanged."],
     };
   },
   "pdf-to-image": async (i, o, ctx) => {

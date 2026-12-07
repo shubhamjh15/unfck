@@ -22,10 +22,16 @@ function acceptLabel(accept?: string) {
 }
 
 function Thumb({ file }: { file: File }) {
-  const url = useMemo(() => (file.type.startsWith("image/") && file.size < 30 * 1024 * 1024 ? URL.createObjectURL(file) : null), [file]);
-  useEffect(() => () => {
-    if (url) URL.revokeObjectURL(url);
-  }, [url]);
+  const [url, setUrl] = useState<string | null>(null);
+  useEffect(() => {
+    if (!file.type.startsWith("image/") || file.size >= 30 * 1024 * 1024) return;
+    const u = URL.createObjectURL(file);
+    setUrl(u);
+    return () => {
+      URL.revokeObjectURL(u);
+      setUrl(null);
+    };
+  }, [file]);
   // eslint-disable-next-line @next/next/no-img-element
   return <span className="fileitem__thumb">{url ? <img src={url} alt="" /> : (file.name.split(".").pop() ?? "file").slice(0, 4)}</span>;
 }
@@ -208,7 +214,7 @@ export function FileTool({ tool }: { tool: ToolDef }) {
 
       <div className="runbar">
         <button type="button" className="btn btn--primary" disabled={processing || files.length < minFiles} onClick={() => r.run({ files }, opts)}>
-          {processing ? "Working…" : r.state === "done" ? "Run again" : tool.outputFormats.length === 1 && tool.outputFormats[0] !== "info" ? `Convert to ${tool.outputFormats[0].toUpperCase()}` : "Run"}
+          {processing ? "Working…" : r.state === "done" ? "Run again" : runLabel(tool)}
         </button>
         {processing && (
           <button type="button" className="btn btn--ghost" onClick={r.cancel}>
@@ -249,4 +255,11 @@ export function FileTool({ tool }: { tool: ToolDef }) {
       )}
     </div>
   );
+}
+
+/** Primary action label: a real conversion says what it converts to; same-format jobs (compress, merge, rotate…) use the tool's own name. */
+function runLabel(tool: { name: string; inputFormats: string[]; outputFormats: string[] }) {
+  const out = tool.outputFormats.length === 1 ? tool.outputFormats[0] : "";
+  if (out && out !== "info" && !tool.inputFormats.includes(out)) return `Convert to ${out.toUpperCase()}`;
+  return tool.name.length <= 28 ? tool.name : "Run";
 }

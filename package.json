@@ -14,7 +14,8 @@
     "predev": "node scripts/copy-assets.mjs",
     "prebuild": "node scripts/copy-assets.mjs",
     "test:e2e": "node scripts/studio-e2e.mjs",
-    "brand": "node scripts/brand-assets.mjs"
+    "brand": "node scripts/brand-assets.mjs",
+    "deploy": "npm run build && npx wrangler deploy"
   },
   "dependencies": {
     "@breezystack/lamejs": "^1.2.7",
@@ -90,6 +91,7 @@
     "@types/turndown": "^5.0.6",
     "node-html-parser": "^9.0.10",
     "typescript": "^7.0.2",
-    "vitest": "^5.1.2"
+    "vitest": "^5.1.2",
+    "wrangler": "^4.171.0"
   }
 }

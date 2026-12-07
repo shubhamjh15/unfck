@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef, useState, Fragment } from "react";
 import { annoBounds, annoId, ANNO_COLORS, ANNO_TOOLS, eraseAt, hitAnno, moveAnno, TWO_POINT, type Anno, type AnnoKind } from "./annotate";
 import { ColorField, Slider, TextField, Toggle, useKeys } from "./Studio";
 import { SI } from "./icons";
@@ -254,7 +254,11 @@ export function AnnoRail({ tool, setTool, RailButton }: { tool: AnnoTool; setToo
       <RailButton icon="hand" label="Pan (or hold Space)" active={tool === "hand"} onClick={() => setTool("hand")} />
       <span className="st-railsep" aria-hidden="true" />
       {ANNO_TOOLS.map((t) => (
-        <RailButton key={t.kind} icon={t.icon} label={t.label} kbd={t.key.toUpperCase()} active={tool === t.kind} onClick={() => setTool(t.kind)} />
+        <Fragment key={t.kind}>
+          {/* clusters: shapes | markup | freehand */}
+          {(t.kind === "highlight" || t.kind === "pen") && <span className="st-railsep" aria-hidden="true" />}
+          <RailButton icon={t.icon} label={t.label} kbd={t.key.toUpperCase()} active={tool === t.kind} onClick={() => setTool(t.kind)} />
+        </Fragment>
       ))}
       <RailButton icon="eraser" label="Eraser" kbd="E" active={tool === "eraser"} onClick={() => setTool("eraser")} />
     </>
@@ -280,7 +284,7 @@ export function AnnoInspector({ sel, style, setStyle, onChange, onDelete, onDupl
     if (sel) onChange({ ...sel, ...patch }, key);
     setStyle({ ...style, ...(patch as Partial<AnnoStyle>) });
   };
-  if (!kind) return <p className="shint">Pick a tool on the left (arrow, box, text, redact, steps…) and drag on the image. Select a shape to edit it; Delete removes it.</p>;
+  if (!kind) return <p className="shint">Pick a tool in the top bar (arrow, box, text, redact, steps…) and drag on the image. Select a shape to edit it; Delete removes it.</p>;
   return (
     <>
       {sel?.kind === "text" && (

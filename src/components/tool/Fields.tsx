@@ -14,6 +14,10 @@ export function Fields({ specs, values, onChange, idPrefix }: Props) {
   return (
     <>
       {specs.map((s) => {
+        if (s.showIf) {
+          const want = Array.isArray(s.showIf.is) ? s.showIf.is : [s.showIf.is];
+          if (!want.includes(String(values[s.showIf.id] ?? specs.find((o) => o.id === s.showIf!.id)?.default ?? ""))) return null;
+        }
         const id = `${idPrefix}-${s.id}`;
         const v = values[s.id];
         if (s.type === "checkbox")

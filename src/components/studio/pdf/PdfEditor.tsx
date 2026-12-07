@@ -583,7 +583,7 @@ export default function PdfEditor({ tool }: { tool: ToolDef }) {
       {!selObj && (
         <Section title="Tool">
           {tool_ === "select" ? (
-            <p className="shint">Pick a tool on the left, then click or drag on a page. Select anything to move, resize or edit it. Double-click text to type.</p>
+            <p className="shint">Pick a tool in the top bar, then click or drag on a page. Select anything to move, resize or edit it. Double-click text to type.</p>
           ) : tool_ === "eraser" ? (
             <p className="shint">Eraser: rub over a drawing to cut it; touch any other object you added to remove it. It never touches the original PDF content. Ctrl+Z brings things back.</p>
           ) : (

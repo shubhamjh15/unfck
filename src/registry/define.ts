@@ -59,7 +59,7 @@ export const opt = {
     step,
     ...extra,
   }),
-  color: (id: string, label: string, def: string): OptionSpec => ({ id, label, type: "color", default: def }),
+  color: (id: string, label: string, def: string, extra: Partial<OptionSpec> = {}): OptionSpec => ({ id, label, type: "color", default: def, ...extra }),
   area: (id: string, label: string, def = "", extra: Partial<OptionSpec> = {}): OptionSpec => ({ id, label, type: "textarea", default: def, ...extra }),
   date: (id: string, label: string, def = "", extra: Partial<OptionSpec> = {}): OptionSpec => ({ id, label, type: "date", default: def, ...extra }),
   time: (id: string, label: string, def = "", extra: Partial<OptionSpec> = {}): OptionSpec => ({ id, label, type: "time", default: def, ...extra }),
