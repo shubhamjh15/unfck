@@ -1,6 +1,7 @@
 "use client";
 
 import DOMPurify from "dompurify";
+import { Compare } from "./Compare";
 import { useEffect, useMemo, useState } from "react";
 import { I } from "@/components/icons";
 import type { OutFile, ToolOutput } from "@/registry/types";
@@ -216,8 +217,10 @@ export function HtmlPreview({ html }: { html: string }) {
 }
 
 /** Everything except text (text tools place text in their own pane). */
-export function OutputExtras({ out, inputSize, skipFiles = false }: { out: ToolOutput; inputSize?: number; skipFiles?: boolean }) {
+export function OutputExtras({ out, inputSize, input, skipFiles = false }: { out: ToolOutput; inputSize?: number; input?: File; skipFiles?: boolean }) {
   const previews = useMemo(() => out.previews ?? (out.files ?? []).filter((f) => /^(image|video|audio)\//.test(f.blob.type)).slice(0, 60).map((f) => f.blob), [out]);
+  // one browser-viewable image in, one image out: show a before/after slider instead of a plain preview
+  const compare = input && out.files?.length === 1 && /^image\/(png|jpeg|webp|gif|avif|bmp)$/.test(input.type) && /^image\/(png|jpeg|webp|gif|avif|bmp)$/.test(out.files[0].blob.type) ? out.files[0].blob : null;
   return (
     <>
       {out.stats && out.stats.length > 0 && <Stats stats={out.stats} />}
@@ -225,7 +228,7 @@ export function OutputExtras({ out, inputSize, skipFiles = false }: { out: ToolO
       {out.html && <HtmlPreview html={out.html} />}
       {out.table && out.table.rows.length > 0 && <Table table={out.table} />}
       {!skipFiles && out.files && out.files.length > 0 && <OutFiles files={out.files} inputSize={inputSize} />}
-      {previews.length > 0 && <Previews blobs={previews} />}
+      {compare && input ? <Compare before={input} after={compare} /> : previews.length > 0 && <Previews blobs={previews} />}
       <Messages out={out} />
     </>
   );

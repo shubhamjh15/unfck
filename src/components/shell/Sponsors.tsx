@@ -118,3 +118,91 @@ export function Sponsors({ total }: { total: number }) {
     </section>
   );
 }
+
+/**
+ * The first fold of the dashboard: three premium sponsor posters and the
+ * tip jar. Clearly labelled, plain links, no tracking, never inside a tool.
+ */
+const PITCH = [
+  ["Your brand, first thing on the page.", (n: number) => `Above all ${n} tools. One logo, one line, one link.`],
+  ["Sit above every PDF, image and video tool.", () => "Shown on the dashboard people start from. Clearly labelled, never in the way."],
+  ["One logo. One line. No tracking.", () => "A plain link: no scripts, no cookies, no pixels. Your brand next to a tool people trust."],
+] as const;
+
+export function SponsorStage({ total }: { total: number }) {
+  return (
+    <section className="stage" aria-labelledby="stage-h">
+      <header className="stage__head">
+        <h2 id="stage-h">Kept free by</h2>
+        <p>
+          No paywall, no daily limit, no upload queue. These slots pay for that. <a {...DM}>Put your brand here →</a>
+        </p>
+      </header>
+      <div className="stage__board">
+        {SPONSOR_SLOTS.map((s, k) => {
+          const no = String(k + 1).padStart(2, "0");
+          return s ? (
+            <a key={k} className="poster" href={s.url} target="_blank" rel="sponsored noopener">
+              <span className="poster__top">
+                <span>Sponsor</span>
+                <span>{no}</span>
+              </span>
+              <span className="poster__logo">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                {s.logo ? <img src={s.logo} alt="" width={88} height={88} /> : s.name[0]}
+              </span>
+              <b className="poster__h">{s.name}</b>
+              <span className="poster__p">{s.tagline}</span>
+              <span className="poster__cta">Visit {s.name} →</span>
+            </a>
+          ) : (
+            <a key={k} className="poster poster--open" {...DM} aria-label={`Premium sponsor slot ${no} is open: message the founder on LinkedIn`}>
+              <span className="poster__top">
+                <span>Premium slot</span>
+                <span>{no}</span>
+              </span>
+              <span className="poster__logo" aria-hidden="true">
+                <span>Your
+                  <br />
+                  logo</span>
+              </span>
+              <b className="poster__h">{PITCH[k % 3][0]}</b>
+              <span className="poster__p">{PITCH[k % 3][1](total)}</span>
+              <span className="poster__cta">Claim slot {no} →</span>
+            </a>
+          );
+        })}
+        <a className="poster poster--tip paper" href={supportHref()} {...(supportExternal() ? { target: "_blank", rel: "noopener" } : {})}>
+          <span className="poster__top">
+            <span>Tip jar</span>
+            <span>☕</span>
+          </span>
+          <CoffeeCup className="poster__cup" />
+          <b className="poster__h">Saved you a subscription?</b>
+          <span className="poster__p">A coffee keeps all {total} tools free for everyone.</span>
+          <span className="poster__cta">{SITE.supportLabel} →</span>
+        </a>
+      </div>
+      <p className="stage__fine">Sponsors are plain links. They never see your files and never appear inside a tool.</p>
+    </section>
+  );
+}
+
+/** Standard slots: a slim row of tickets at the foot of the dashboard. */
+export function SponsorTickets() {
+  return (
+    <section className="dsec tix" aria-labelledby="tx">
+      <div className="dsec__head">
+        <h2 id="tx">Also keeping it free</h2>
+        <span className="dsec__note">
+          Want a slot? <a {...DM}>Message me on LinkedIn</a> or email <a href={`mailto:${SITE.sponsorEmail}`}>{SITE.sponsorEmail}</a>.
+        </span>
+      </div>
+      <div className="wall__row" aria-label="Standard sponsor slots">
+        {STANDARD_SLOTS.map((_, k) => (
+          <Ticket key={k} k={k} />
+        ))}
+      </div>
+    </section>
+  );
+}

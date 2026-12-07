@@ -8,6 +8,7 @@ import { track } from "@/runtime/analytics";
 import { bytes, plural } from "@/runtime/format";
 import { defaultOptions, LARGE_FILE_WARN } from "@/runtime/run";
 import { Fields } from "./Fields";
+import { FileThumb, useFileInfo } from "./FilePreview";
 import { OutputExtras } from "./Output";
 import { useRun } from "./useRun";
 
@@ -21,19 +22,52 @@ function acceptLabel(accept?: string) {
     .join(", ");
 }
 
-function Thumb({ file }: { file: File }) {
-  const [url, setUrl] = useState<string | null>(null);
-  useEffect(() => {
-    if (!file.type.startsWith("image/") || file.size >= 30 * 1024 * 1024) return;
-    const u = URL.createObjectURL(file);
-    setUrl(u);
-    return () => {
-      URL.revokeObjectURL(u);
-      setUrl(null);
-    };
-  }, [file]);
-  // eslint-disable-next-line @next/next/no-img-element
-  return <span className="fileitem__thumb">{url ? <img src={url} alt="" /> : (file.name.split(".").pop() ?? "file").slice(0, 4)}</span>;
+/** One selected file: real preview, size and the fact that matters (pages, pixels, duration). */
+function FileRow({ f, k, ordered, count, processing, onMove, onRemove, drag }: { f: File; k: number; ordered: boolean; count: number; processing: boolean; onMove: (k: number, d: -1 | 1) => void; onRemove: (k: number) => void; drag: DragProps }) {
+  const info = useFileInfo(f);
+  return (
+    <li className="fileitem" data-dragging={drag.dragging === k || undefined} data-target={drag.target === k || undefined} {...drag.bind(k)}>
+      {ordered && (
+        <span className="fileitem__grip" aria-hidden="true">
+          <I.grip size={16} />
+        </span>
+      )}
+      <FileThumb file={f} info={info} />
+      <span style={{ minWidth: 0 }}>
+        <span className="fileitem__name" title={f.name}>
+          {ordered ? `${k + 1}. ` : ""}
+          {f.name}
+        </span>
+        <span className="fileitem__meta">
+          {bytes(f.size)}
+          {info.detail ? ` · ${info.detail}` : ""}
+          {f.size > LARGE_FILE_WARN ? " · very large: your browser may run out of memory" : ""}
+        </span>
+        {info.warn && <span className="fileitem__warn">{info.warn}</span>}
+      </span>
+      <span className="fileitem__actions">
+        {ordered && (
+          <>
+            <button type="button" className="iconbtn" disabled={k === 0 || processing} onClick={() => onMove(k, -1)} aria-label={`Move ${f.name} up`}>
+              <I.up size={16} />
+            </button>
+            <button type="button" className="iconbtn" disabled={k === count - 1 || processing} onClick={() => onMove(k, 1)} aria-label={`Move ${f.name} down`}>
+              <I.down size={16} />
+            </button>
+          </>
+        )}
+        <button type="button" className="iconbtn" disabled={processing} onClick={() => onRemove(k)} aria-label={`Remove ${f.name}`}>
+          <I.close size={16} />
+        </button>
+      </span>
+    </li>
+  );
+}
+
+interface DragProps {
+  dragging: number | null;
+  target: number | null;
+  bind: (k: number) => React.LiHTMLAttributes<HTMLLIElement>;
 }
 
 export function FileTool({ tool }: { tool: ToolDef }) {
@@ -84,7 +118,53 @@ export function FileTool({ tool }: { tool: ToolDef }) {
     [n[k], n[k + d]] = [n[k + d], n[k]];
     return n;
   });
+  const remove = (k: number) => {
+    setFiles((fs) => fs.filter((_x, j) => j !== k));
+    r.reset();
+  };
   const processing = r.state === "processing";
+  // drag a row onto another to reorder (ordered tools); arrows stay for keyboards
+  const dragFrom = useRef<number | null>(null);
+  const [dragging, setDragging] = useState<number | null>(null);
+  const [target, setTarget] = useState<number | null>(null);
+  const drag: DragProps = {
+    dragging,
+    target,
+    bind: (k) =>
+      ordered && !processing
+        ? {
+            draggable: true,
+            onDragStart: (e) => {
+              dragFrom.current = k;
+              setDragging(k);
+              e.dataTransfer.effectAllowed = "move";
+              e.dataTransfer.setData("text/plain", String(k));
+            },
+            onDragOver: (e) => {
+              if (dragFrom.current === null) return;
+              e.preventDefault();
+              setTarget(k);
+            },
+            onDrop: (e) => {
+              if (dragFrom.current === null) return;
+              e.preventDefault();
+              const from = dragFrom.current;
+              setFiles((fs) => {
+                const n = fs.slice();
+                const [it] = n.splice(from, 1);
+                n.splice(k, 0, it);
+                return n;
+              });
+              r.reset();
+            },
+            onDragEnd: () => {
+              dragFrom.current = null;
+              setDragging(null);
+              setTarget(null);
+            },
+          }
+        : {},
+  };
   const minFiles = tool.minFiles ?? 1;
 
   return (
@@ -129,45 +209,25 @@ export function FileTool({ tool }: { tool: ToolDef }) {
         </div>
       ) : (
         <>
-          <ul className="files" aria-label="Selected files">
+          <ul
+            className="files"
+            aria-label="Selected files"
+            data-over={over}
+            onDragOver={(e) => {
+              if (dragFrom.current !== null || !e.dataTransfer.types.includes("Files")) return;
+              e.preventDefault();
+              setOver(true);
+            }}
+            onDragLeave={() => setOver(false)}
+            onDrop={(e) => {
+              if (dragFrom.current !== null || !e.dataTransfer.files.length) return;
+              e.preventDefault();
+              setOver(false);
+              add(e.dataTransfer.files);
+            }}
+          >
             {files.map((f, k) => (
-              <li key={`${f.name}-${k}-${f.size}`} className="fileitem">
-                <Thumb file={f} />
-                <span style={{ minWidth: 0 }}>
-                  <span className="fileitem__name" title={f.name}>
-                    {ordered ? `${k + 1}. ` : ""}
-                    {f.name}
-                  </span>
-                  <span className="fileitem__meta">
-                    {bytes(f.size)}
-                    {f.size > LARGE_FILE_WARN ? " · very large: your browser may run out of memory" : ""}
-                  </span>
-                </span>
-                <span className="fileitem__actions">
-                  {ordered && (
-                    <>
-                      <button type="button" className="iconbtn" disabled={k === 0 || processing} onClick={() => move(k, -1)} aria-label={`Move ${f.name} up`}>
-                        <I.up size={16} />
-                      </button>
-                      <button type="button" className="iconbtn" disabled={k === files.length - 1 || processing} onClick={() => move(k, 1)} aria-label={`Move ${f.name} down`}>
-                        <I.down size={16} />
-                      </button>
-                    </>
-                  )}
-                  <button
-                    type="button"
-                    className="iconbtn"
-                    disabled={processing}
-                    onClick={() => {
-                      setFiles((fs) => fs.filter((_x, j) => j !== k));
-                      r.reset();
-                    }}
-                    aria-label={`Remove ${f.name}`}
-                  >
-                    <I.close size={16} />
-                  </button>
-                </span>
-              </li>
+              <FileRow key={`${f.name}-${f.size}-${f.lastModified}-${k}`} f={f} k={k} ordered={ordered} count={files.length} processing={processing} onMove={move} onRemove={remove} drag={drag} />
             ))}
           </ul>
           <div className="files__bar">
@@ -245,7 +305,7 @@ export function FileTool({ tool }: { tool: ToolDef }) {
       )}
       {r.output && r.state === "done" && (
         <div className="results" aria-live="polite">
-          <OutputExtras out={r.output} inputSize={files.length === 1 ? files[0].size : undefined} />
+          <OutputExtras out={r.output} inputSize={files.length === 1 ? files[0].size : undefined} input={files.length === 1 ? files[0] : undefined} />
           {r.output.text && !r.output.table && (
             <pre className="out-code" style={{ borderTop: "1px solid var(--line)", maxHeight: "60vh", overflow: "auto" }} tabIndex={0}>
               {r.output.text}

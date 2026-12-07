@@ -13,9 +13,13 @@ interface Props {
   category?: string;
   placeholder?: string;
   categories: { id: string; short: string }[];
+  /** content above the search box (headline, sponsor stage) */
+  lead?: React.ReactNode;
+  /** content beside the search box (drop zone) */
+  below?: React.ReactNode;
 }
 
-function Inner({ children, category, placeholder, categories }: Props) {
+function Inner({ children, category, placeholder, categories, lead, below }: Props) {
   const router = useRouter();
   const params = useSearchParams();
   // the 49 KB search index loads on first focus or a ?q= deep link, not on every listing view
@@ -45,32 +49,44 @@ function Inner({ children, category, placeholder, categories }: Props) {
   const present = useMemo(() => new Set((box.results.length ? box.results : box.suggestions).map((x) => x.category)), [box.results, box.suggestions]);
   const searching = box.q.trim().length > 0;
 
+  const searchBox = (
+    <div className="bigsearch" role="search">
+      <label className="sfield">
+        <I.search size={20} />
+        <span className="sr-only">Search tools</span>
+        <input
+          ref={input}
+          value={box.q}
+          onChange={(e) => box.setQ(e.target.value)}
+          onKeyDown={box.onKeyDown}
+          onFocus={want}
+          placeholder={placeholder ?? `Search ${items?.length ?? ""} tools: “compress pdf”, “png to webp”…`}
+          autoComplete="off"
+          spellCheck={false}
+          enterKeyHint="search"
+        />
+        {searching ? (
+          <button type="button" className="btn btn--quiet btn--sm" onClick={() => box.setQ("")} aria-label="Clear search">
+            <I.close size={16} />
+          </button>
+        ) : (
+          <kbd aria-hidden="true">/</kbd>
+        )}
+      </label>
+    </div>
+  );
+
   return (
     <>
-      <div className="bigsearch" role="search">
-        <label className="sfield">
-          <I.search size={20} />
-          <span className="sr-only">Search tools</span>
-          <input
-            ref={input}
-            value={box.q}
-            onChange={(e) => box.setQ(e.target.value)}
-            onKeyDown={box.onKeyDown}
-            onFocus={want}
-            placeholder={placeholder ?? `Search ${items?.length ?? ""} tools: “compress pdf”, “png to webp”…`}
-            autoComplete="off"
-            spellCheck={false}
-            enterKeyHint="search"
-          />
-          {searching ? (
-            <button type="button" className="btn btn--quiet btn--sm" onClick={() => box.setQ("")} aria-label="Clear search">
-              <I.close size={16} />
-            </button>
-          ) : (
-            <kbd aria-hidden="true">/</kbd>
-          )}
-        </label>
-      </div>
+      {lead}
+      {below ? (
+        <div className="finder">
+          {searchBox}
+          {!searching && below}
+        </div>
+      ) : (
+        searchBox
+      )}
       {searching ? (
         <section aria-live="polite">
           <div className="resbar">
@@ -114,9 +130,37 @@ function Inner({ children, category, placeholder, categories }: Props) {
   );
 }
 
+/** static HTML (before hydration): same layout, inert search box */
+function Fallback({ children, placeholder, lead, below }: Props) {
+  const searchBox = (
+    <div className="bigsearch" role="search">
+      <label className="sfield">
+        <I.search size={20} />
+        <span className="sr-only">Search tools</span>
+        <input placeholder={placeholder} autoComplete="off" spellCheck={false} enterKeyHint="search" readOnly />
+        <kbd aria-hidden="true">/</kbd>
+      </label>
+    </div>
+  );
+  return (
+    <>
+      {lead}
+      {below ? (
+        <div className="finder">
+          {searchBox}
+          {below}
+        </div>
+      ) : (
+        searchBox
+      )}
+      {children}
+    </>
+  );
+}
+
 export function DashboardSearch(props: Props) {
   return (
-    <Suspense fallback={props.children}>
+    <Suspense fallback={<Fallback {...props} />}>
       <Inner {...props} />
     </Suspense>
   );

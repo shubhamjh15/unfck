@@ -9,7 +9,8 @@ import { bytes } from "@/runtime/format";
 import { setHandoff } from "@/runtime/handoff";
 import { sniff } from "@/runtime/sniff";
 
-const KINDS = ["Image", "PDF", "CSV", "JSON", "ZIP", "Text", "Audio", "Video", "SVG", "Excel"];
+/** format chips, tinted with the accent of the shelf that handles them */
+const KINDS: [string, string][] = [["PDF", "pdf"], ["JPG", "image"], ["PNG", "image"], ["HEIC", "image"], ["MP4", "video"], ["MP3", "audio"], ["DOCX", "document"], ["XLSX", "data"], ["CSV", "data"], ["JSON", "developer"], ["ZIP", "files"], ["SVG", "image"]];
 const ALIAS: Record<string, string> = { jpg: "jpg jpeg image", png: "png image", webp: "webp image", gif: "gif", heic: "heic", mp4: "mp4 video", webm: "webm video", mov: "mov video", wav: "wav audio", mp3: "mp3 audio", ogg: "ogg audio", flac: "flac audio", m4a: "m4a audio", txt: "text", gz: "gzip", svg: "svg", zip: "zip", pdf: "pdf", csv: "csv", json: "json", xml: "xml", xlsx: "excel xlsx", docx: "docx word", md: "markdown" };
 
 /** Drop / choose / paste any file: it's identified locally and the fitting tools appear. */
@@ -70,24 +71,27 @@ export function UniversalDrop() {
       {!file ? (
         <>
           <div className="ud__glyph" aria-hidden="true">
-            <I.plus size={30} />
+            <I.plus size={26} />
           </div>
           <div className="ud__body">
-            <p className="ud__title">{over ? "Drop it." : "Drop anything."}</p>
-            <p className="ud__sub">We&apos;ll figure out what it is and show the tools that fit. It never leaves this device.</p>
-            <div className="ud__kinds" aria-label="Supported kinds">
-              {KINDS.map((k) => (
-                <span key={k}>{k}</span>
+            <p className="ud__title">{over ? "Let go. We'll take it from here." : "Or drop a file. We'll find the tool."}</p>
+            <p className="ud__sub">It's identified right here on your device, then you pick what to do with it. Nothing is uploaded.</p>
+            <div className="ud__kinds" aria-label="Some of the formats it recognises">
+              {KINDS.map(([k, c]) => (
+                <span key={k} data-cat={c}>
+                  {k}
+                </span>
               ))}
+              <span className="ud__more">and more</span>
             </div>
-            <div className="ud__actions">
-              <button type="button" className="btn btn--primary" onClick={() => input.current?.click()}>
-                Choose a file
-              </button>
-              <span className="ud__hint">
-                or paste with <kbd>Ctrl</kbd> <kbd>V</kbd>
-              </span>
-            </div>
+          </div>
+          <div className="ud__actions">
+            <button type="button" className="btn btn--primary" onClick={() => input.current?.click()}>
+              Choose a file
+            </button>
+            <span className="ud__hint">
+              or paste <kbd>Ctrl</kbd> <kbd>V</kbd>
+            </span>
           </div>
         </>
       ) : (

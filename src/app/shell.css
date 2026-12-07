@@ -442,3 +442,44 @@ li[data-open="true"] .sh-tile {
   overflow: hidden;
   text-overflow: ellipsis;
 }
+
+/* ---------- category accents: one hue per shelf, shared app-wide ---------- */
+[data-cat] {
+  --acc: #e9d8bd;
+}
+[data-cat="pdf"] { --acc: #ff7a5c; }
+[data-cat="image"] { --acc: #b99bff; }
+[data-cat="video"] { --acc: #ffb454; }
+[data-cat="audio"] { --acc: #4fd1c5; }
+[data-cat="document"] { --acc: #7fb2ff; }
+[data-cat="developer"] { --acc: #8bdc7f; }
+[data-cat="text"] { --acc: #f2c879; }
+[data-cat="data"] { --acc: #6fd3a8; }
+[data-cat="security"] { --acc: #ff8fa3; }
+[data-cat="web"] { --acc: #6cc6ff; }
+[data-cat="calculators"] { --acc: #ffd166; }
+[data-cat="math"] { --acc: #e58fff; }
+[data-cat="units"] { --acc: #5ad7e6; }
+[data-cat="datetime"] { --acc: #9fb8ff; }
+[data-cat="color"] { --acc: #ff9ad5; }
+[data-cat="generators"] { --acc: #c4e06b; }
+[data-cat="files"] { --acc: #d8b58a; }
+[data-cat="productivity"] { --acc: #ffa07a; }
+[data-cat="device"] { --acc: #8fd1ff; }
+
+
+.sh-tile[data-cat] {
+  color: var(--acc);
+  background: color-mix(in srgb, var(--acc) 11%, #161718);
+  border-color: color-mix(in srgb, var(--acc) 24%, #26282a);
+}
+.sh-item:hover .sh-tile[data-cat] {
+  color: var(--acc);
+  background: color-mix(in srgb, var(--acc) 18%, #161718);
+}
+.sh-item[aria-current="page"] .sh-tile[data-cat],
+li[data-open="true"] .sh-tile[data-cat] {
+  background: var(--acc);
+  border-color: var(--acc);
+  color: #120e0e;
+}

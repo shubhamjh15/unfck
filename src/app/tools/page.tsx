@@ -7,7 +7,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { breadcrumb, collectionPage, graph } from "@/config/schema";
 import { AppShell } from "@/components/shell/AppShell";
 import { MyTools } from "@/components/shell/MyTools";
-import { Sponsors } from "@/components/shell/Sponsors";
+import { SponsorStage, SponsorTickets } from "@/components/shell/Sponsors";
 import { UniversalDrop } from "@/components/shell/UniversalDrop";
 import { MOST_NEEDED } from "@/config/sponsors";
 import { ACTIVE_CATEGORIES, TOOLS, TOOL_MAP, toolsByCategory } from "@/registry";
@@ -34,6 +34,7 @@ const SHOT: Record<string, string> = {
 
 export default function ToolsPage() {
   const most = [...MOST_NEEDED, ...TOOLS.filter((t) => t.isFeatured).map((t) => t.id)].filter((id, k, a) => TOOL_MAP[id] && a.indexOf(id) === k).slice(0, 12);
+  const CAT_NAME = Object.fromEntries(ACTIVE_CATEGORIES.map((c) => [c.id, c.short])) as Record<string, string>;
   const studios = TOOLS.filter((t) => t.layout === "studio");
   const jsonLd = graph(
     collectionPage({
@@ -48,26 +49,62 @@ export default function ToolsPage() {
     <AppShell crumb="Home">
       <main id="main" className="dash2">
         <JsonLd data={jsonLd} />
-        <header className="dhero">
-          <h1>
-            What are we <em>unfcking</em> today?
-          </h1>
-          <p>
-            {TOOLS.length} tools that run on your device. Drop a file below, or press <kbd>Ctrl</kbd> <kbd>K</kbd> and type what you need.
-          </p>
-        </header>
-
-        <DashboardSearch placeholder={`Search ${TOOLS.length} tools: “compress pdf”, “png to webp”…`} categories={ACTIVE_CATEGORIES.map((c) => ({ id: c.id, short: c.short }))}>
-        <UniversalDrop />
-
-        <Sponsors total={TOOLS.length} />
+        <DashboardSearch
+          placeholder={`Search ${TOOLS.length} tools: “compress pdf”, “png to webp”…`}
+          categories={ACTIVE_CATEGORIES.map((c) => ({ id: c.id, short: c.short }))}
+          lead={
+            <>
+              <header className="dh__head">
+                <p className="dh__eyebrow">
+                  <span className="dh__pulse" aria-hidden="true" /> Runs in this tab · nothing gets uploaded
+                </p>
+                <h1>
+                  {TOOLS.length} tools. <em>Zero uploads.</em>
+                </h1>
+                <p className="dh__sub">
+                  Edit PDFs, shrink images, cut audio, convert video and clean up code, right here in your browser. No sign-up, no paywall, no daily limit, and your files never leave this device.
+                </p>
+              </header>
+              <SponsorStage total={TOOLS.length} />
+            </>
+          }
+          below={<UniversalDrop />}
+        >
+        <section className="dsec" aria-labelledby="mu">
+          <div className="dsec__head">
+            <h2 id="mu">Start with these</h2>
+            <span className="dsec__note">Merge, compress, convert, count. The everyday jobs, one click each.</span>
+          </div>
+          <ul className="launch">
+            {most.map((id) => {
+              const t = TOOL_MAP[id];
+              const Icon = CAT_ICON[t.category];
+              return (
+                <li key={id}>
+                  <Link href={`/tools/${id}`} data-cat={t.category} prefetch={false}>
+                    <span className="launch__icon" aria-hidden="true">
+                      <Icon size={18} />
+                    </span>
+                    <span className="launch__txt">
+                      <b>{t.name}</b>
+                      <span>{CAT_NAME[t.category]}</span>
+                    </span>
+                    <span className="launch__go" aria-hidden="true">
+                      →
+                    </span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
 
         <MyTools hideEmpty />
 
         <section className="dsec" aria-labelledby="st">
           <div className="dsec__head">
             <h2 id="st">Studios</h2>
-            <span className="dsec__note">Full editors with undo, shortcuts and real export settings. Still 100% on your device.</span>
+            <span className="dsec__note">Full editors, not one-click converters: layers, undo, shortcuts and proper export settings. Still 100% on your device.</span>
           </div>
           <ul className="shelf">
             {studios.map((t) => (
@@ -89,37 +126,10 @@ export default function ToolsPage() {
           </ul>
         </section>
 
-        <section className="dsec" aria-labelledby="mu">
-          <div className="dsec__head">
-            <h2 id="mu">Everyday tools</h2>
-            <Link href="/categories" className="dsec__more">
-              All categories →
-            </Link>
-          </div>
-          <ul className="daily">
-            {most.map((id) => {
-              const t = TOOL_MAP[id];
-              const Icon = CAT_ICON[t.category];
-              return (
-                <li key={id}>
-                  <Link href={`/tools/${id}`}>
-                    <span className="daily__icon" aria-hidden="true">
-                      <Icon size={18} />
-                    </span>
-                    <b>{t.name}</b>
-                    <span className="daily__arrow" aria-hidden="true">
-                      →
-                    </span>
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-        </section>
-
         <section className="dsec" aria-labelledby="ba">
           <div className="dsec__head">
-            <h2 id="ba">Browse all {TOOLS.length}</h2>
+            <h2 id="ba">Every category</h2>
+            <span className="dsec__note">{TOOLS.length} tools in {ACTIVE_CATEGORIES.length} shelves.</span>
           </div>
           <ul className="cgrid">
             {ACTIVE_CATEGORIES.map((c) => {
@@ -127,7 +137,7 @@ export default function ToolsPage() {
               const list = toolsByCategory(c.id);
               return (
                 <li key={c.id}>
-                  <Link href={`/categories/${c.id}`}>
+                  <Link href={`/categories/${c.id}`} data-cat={c.id}>
                     <span className="qa__icon" data-cat={c.id}>
                       <Icon size={20} />
                     </span>
@@ -140,6 +150,8 @@ export default function ToolsPage() {
             })}
           </ul>
         </section>
+
+        <SponsorTickets />
         </DashboardSearch>
       </main>
     </AppShell>
