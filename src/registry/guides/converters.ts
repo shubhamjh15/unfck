@@ -336,7 +336,7 @@ export const CONVERTER_GUIDES: Record<string, Guide> = {
               "95–100%: for text, fine detail or files that will be edited again. 100% is much bigger than 95% for very little gain.",
             ],
           },
-          "To hit an exact limit, like “under 200 KB”, use Compress Image to Size, which finds the right quality for you.",
+          "To hit an exact limit, like “under 200 KB”, use Compress Image to Exact Size, which finds the right quality for you.",
         ],
       },
     ],

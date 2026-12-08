@@ -3,6 +3,7 @@ import { DEV_GUIDES } from "./dev";
 import { EVERYDAY_GUIDES } from "./everyday";
 import { WORK_GUIDES } from "./work";
 import { CONVERTER_GUIDES } from "./converters";
+import { CONVERTER_GUIDES_2 } from "./converters2";
 import { IMAGE_GUIDES } from "./image";
 import { MATH_GUIDES } from "./math";
 import { MEDIA_GUIDES } from "./media";
@@ -27,4 +28,5 @@ export const GUIDES: Record<string, Guide> = {
   ...dated(EVERYDAY_GUIDES, "2026-12-08"),
   ...dated(WORK_GUIDES, "2026-12-08"),
   ...dated(CONVERTER_GUIDES, "2026-12-08"),
+  ...dated(CONVERTER_GUIDES_2, "2026-12-08"),
 };

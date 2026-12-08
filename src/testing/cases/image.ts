@@ -79,7 +79,11 @@ export const suite: Suite = {
   "jpg-to-bmp": [img("converts", jpgFile, both(fmt(isBmp, "BMP"), size(64, 48)))],
   "tiff-to-png": [img("decodes tiff", () => tiffFile(), both(fmt(isPng, "PNG"), size(20, 10), pixel(5, 5, [255, 0, 0]))), err({ files: [garbageFile("x.tiff", "image/tiff")] }, undefined, "garbage tiff rejected")],
   "tiff-to-jpg": [img("decodes tiff", () => tiffFile(), both(fmt(isJpg, "JPG"), size(20, 10))), err({ files: [garbageFile("x.tiff", "image/tiff")] }, undefined, "garbage tiff rejected")],
-  "svg-to-png": [img("renders svg", () => svgFile(40, 30), both(fmt(isPng, "PNG"), size(40, 30), pixel(2, 2, [255, 0, 0]), pixel(20, 15, [0, 0, 255])))],
+  "svg-to-png": [
+    img("renders svg", () => svgFile(40, 30), both(fmt(isPng, "PNG"), size(40, 30), pixel(2, 2, [255, 0, 0]), pixel(20, 15, [0, 0, 255]))),
+    img("renders svg at 4x", () => svgFile(40, 30), both(fmt(isPng, "PNG"), size(160, 120), pixel(8, 8, [255, 0, 0]), pixel(80, 60, [0, 0, 255])), { scale: "4" }),
+    img("renders svg at exact width", () => svgFile(40, 30), both(fmt(isPng, "PNG"), size(400, 300)), { width: 400 }),
+  ],
   "svg-to-jpg": [img("renders svg", () => svgFile(40, 30), both(fmt(isJpg, "JPG"), size(40, 30)))],
   "svg-to-webp": [img("renders svg", () => svgFile(40, 30), both(fmt(isWebp, "WebP"), size(40, 30)))],
   "heic-to-jpg": [err({ files: [garbageFile("x.heic", "image/heic")] }, undefined, "garbage heic rejected")],

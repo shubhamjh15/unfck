@@ -8,6 +8,8 @@ const one = (extra: Partial<ToolDef> = {}): Partial<ToolDef> => ({ multiple: fal
 const quality = (d = 90): OptionSpec => opt.range("quality", "Quality", d, 1, 100, 1, { unit: "%" });
 const PX = { id: "mode", is: "pixels" };
 const format: OptionSpec = opt.select("format", "Save as", [["same", "Same as original"], ["jpg", "JPG"], ["png", "PNG"], ["webp", "WebP"], ["avif", "AVIF"]]);
+/** SVG sources: render at a multiple of the SVG's own size, or an exact width. */
+const svgSize: OptionSpec[] = [opt.select("scale", "Size", [["1", "1× (the SVG's own size)"], ["2", "2×"], ["3", "3×"], ["4", "4×"], ["8", "8×"]], "1"), opt.num("width", "Or exact width in px (0 = use size)", 0, { min: 0, max: 8192 })];
 const reencode = "The image is re-encoded, which removes EXIF data such as camera details and GPS location.";
 const EXTS: Record<string, string> = { jpg: "JPG", png: "PNG", webp: "WebP", avif: "AVIF", bmp: "BMP", gif: "GIF", ico: "ICO" };
 
@@ -28,7 +30,7 @@ const conv = (from: string, to: string, accept: string, extra: Partial<ToolDef> 
     accept,
     inputFormats: [from],
     outputFormats: [to],
-    options: lossy ? [quality(to === "avif" ? 60 : 90)] : [],
+    options: [...(lossy ? [quality(to === "avif" ? 60 : 90)] : []), ...(from === "svg" ? svgSize : [])],
     capabilities: to === "webp" ? ["canvas", "webp-encode"] : from === "avif" ? ["canvas", "avif-decode"] : ["canvas"],
     keywords: [`${from} ${to}`, `convert ${from}`, `${F} converter`, "image converter", "batch"],
     aliases: [`${from} to ${to} converter`, `change ${from} to ${to}`, `${from}2${to}`],
@@ -67,7 +69,7 @@ export const imageTools: ToolDef[] = [
   conv("jpg", "bmp", ".jpg,.jpeg,image/jpeg"),
   conv("tiff", "png", ".tif,.tiff,image/tiff"),
   conv("tiff", "jpg", ".tif,.tiff,image/tiff"),
-  conv("svg", "png", ".svg,image/svg+xml", { options: [], about: "Renders the SVG at its own size and saves a PNG with transparency. Scripts inside the SVG never run: it's drawn as an image, not opened as a page." }),
+  conv("svg", "png", ".svg,image/svg+xml", { options: svgSize, about: "Renders the SVG at its own size or any multiple of it (up to 8192 px), and saves a PNG with transparency. Because SVG is vector, larger sizes stay perfectly sharp. Scripts inside the SVG never run: it's drawn as an image, not opened as a page." }),
   conv("svg", "jpg", ".svg,image/svg+xml"),
   conv("svg", "webp", ".svg,image/svg+xml"),
   conv("heic", "jpg", ".heic,.heif,image/heic,image/heif", { isFeatured: true, keywords: ["iphone photo", "heic jpg", "apple photo convert"], aliases: ["iphone photo to jpg", "heif to jpg"] }),

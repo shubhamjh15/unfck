@@ -67,7 +67,7 @@ export const TEXT_GUIDES: Record<string, Guide> = {
       { q: "Are spaces counted as characters?", a: "The “Characters” figure includes spaces and line breaks. “Characters (no spaces)” excludes every kind of whitespace: spaces, tabs and line breaks." },
       { q: "How many words is a 5-minute speech?", a: "About 650 to 750 words at a typical speaking pace of 130 to 150 words per minute. Paste your script here for the exact count." },
       { q: "How many pages is 1,000 words?", a: "About 2 pages single-spaced or 4 pages double-spaced, in a 12 pt font with normal margins. Font, spacing and headings change this." },
-      { q: "Can I count words in a PDF or Word document?", a: "Copy the text out of the document and paste it here. For a .docx file, the DOCX to Text tool extracts the text first, without uploading the file." },
+      { q: "Can I count words in a PDF or Word document?", a: "Copy the text out of the document and paste it here. For a .docx file, Word to Text extracts the text first, and PDF to Text does the same for PDFs, without uploading either." },
       { q: "Can I count characters, sentences or the most-used words instead?", a: "Yes. The Character Counter counts characters with and without spaces, the Sentence Counter counts sentences, and the Word Frequency Counter ranks your most-used words, which is handy for spotting repetition before you submit." },
     ],
   },

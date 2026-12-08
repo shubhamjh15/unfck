@@ -455,7 +455,16 @@ export const processors: EngineModule = {
     if (to === "ico") return processors["png-to-ico"](i, o, ctx);
     return {
       files: await eachFile(i, ctx, async (f) => {
-        const { c } = await redraw(f, (w, h) => [w, h], (g, img) => g.drawImage(img, 0, 0));
+        // SVGs are vectors: render them at the requested size so large outputs stay sharp
+        const svg = f.type === "image/svg+xml" || /\.svg$/i.test(f.name);
+        const size = (w: number, h: number): [number, number] => {
+          if (!svg) return [w, h];
+          const width = Number(o.width ?? 0);
+          const k = width > 0 ? width / w : Math.max(0.1, Number(o.scale ?? 1));
+          const lim = Math.min(1, 8192 / Math.max(w * k, h * k));
+          return [Math.max(1, Math.round(w * k * lim)), Math.max(1, Math.round(h * k * lim))];
+        };
+        const { c } = await redraw(f, size, (g, img, _w, _h, W, H) => g.drawImage(img, 0, 0, W, H));
         return { name: named(f.name, mime), blob: await finish(c, mime, q(o, 0.92)) };
       }),
       notes: mime === "image/jpeg" ? ["JPG has no transparency, so transparent areas are filled with white."] : [],
