@@ -7,6 +7,7 @@ import { CONVERTER_GUIDES_2 } from "./converters2";
 import { HASH_GUIDES } from "./hashes";
 import { HASH_GUIDES_2 } from "./hashes2";
 import { UNIT_GUIDES } from "./units";
+import { MONEY_GUIDES } from "./money";
 import { IMAGE_GUIDES } from "./image";
 import { MATH_GUIDES } from "./math";
 import { MEDIA_GUIDES } from "./media";
@@ -31,5 +32,5 @@ export const GUIDES: Record<string, Guide> = {
   ...dated(EVERYDAY_GUIDES, "2026-12-08"),
   ...dated(WORK_GUIDES, "2026-12-08"),
   ...dated(CONVERTER_GUIDES, "2026-12-08"),
-  ...dated(CONVERTER_GUIDES_2, "2026-12-08"), ...dated(HASH_GUIDES, "2026-12-08"), ...dated(HASH_GUIDES_2, "2026-12-09"), ...dated(UNIT_GUIDES, "2026-12-09"),
+  ...dated(CONVERTER_GUIDES_2, "2026-12-08"), ...dated(HASH_GUIDES, "2026-12-08"), ...dated(HASH_GUIDES_2, "2026-12-09"), ...dated(UNIT_GUIDES, "2026-12-09"), ...dated(MONEY_GUIDES, "2026-12-09"),
 };
