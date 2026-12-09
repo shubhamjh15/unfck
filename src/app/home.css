@@ -1485,3 +1485,11 @@
   flex: none;
   display: block;
 }
+
+/* Listed on: directory strip above the footer */
+.listed { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px 28px; padding: 28px 20px 40px; border-top: 1px solid rgba(241, 238, 230, 0.08); }
+.listed__h { margin: 0; font: 500 11px/1 var(--font-mono, ui-monospace, monospace); letter-spacing: 0.14em; text-transform: uppercase; color: rgba(241, 238, 230, 0.5); }
+.listed__list { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 26px; margin: 0; padding: 0; list-style: none; }
+.listed__a { display: inline-flex; align-items: center; min-height: 40px; color: rgba(241, 238, 230, 0.78); font-size: 15px; text-decoration: none; transition: color 0.15s; }
+.listed__a:hover { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+.listed__a img { display: block; height: 40px; width: auto; }

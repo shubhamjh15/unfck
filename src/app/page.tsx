@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { pageMeta } from "@/config/seo";
 import { Footer } from "@/components/app/Footer";
+import { ListedOn } from "@/components/home/ListedOn";
 import { Misprint } from "@/components/brand/Misprint";
 import { Ink } from "@/components/brand/Ink";
 import { Evidence } from "@/components/home/Evidence";
@@ -99,6 +100,7 @@ export default function Home() {
             </Ink>
           </div>
         </section>
+        <ListedOn />
       </main>
       <Footer />
     </div>

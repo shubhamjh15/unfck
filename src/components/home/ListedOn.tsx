@@ -1,0 +1,29 @@
+/**
+ * "Listed on" strip: only directories where UNFCK actually has a public
+ * listing. Add an entry when a submission goes live (see
+ * unfck.site-audit/directories.md), never before.
+ */
+const LISTINGS: { name: string; href: string; badge?: { src: string; w: number; h: number } }[] = [
+  { name: "Peerlist", href: "https://peerlist.io/shubhamjh175/project/unfck" },
+  { name: "PeerPush", href: "https://peerpush.com/p/unfck" },
+  { name: "Smol Launch", href: "https://smollaunch.com", badge: { src: "https://smollaunch.com/badges/featured-dark.svg", w: 150, h: 40 } },
+];
+
+export function ListedOn() {
+  return (
+    <section className="listed" aria-labelledby="listed-h">
+      <h2 id="listed-h" className="listed__h">
+        Listed on
+      </h2>
+      <ul className="listed__list">
+        {LISTINGS.map((l) => (
+          <li key={l.name}>
+            <a href={l.href} target="_blank" rel="noopener" className="listed__a">
+              {l.badge ? <img src={l.badge.src} alt={`UNFCK – Featured on ${l.name}`} width={l.badge.w} height={l.badge.h} /> : l.name}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
