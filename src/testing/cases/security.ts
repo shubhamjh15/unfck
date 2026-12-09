@@ -72,7 +72,7 @@ export const suite: Suite = {
   ],
   "duplicate-file-checker": [fn("finds dup", () => ({ files: [textFile("x", "1.txt"), textFile("y", "2.txt"), textFile("x", "3.txt")] }), (o) => (o.stats?.[1].value === "1" ? undefined : JSON.stringify(o.stats)))],
   "text-hash-comparator": [stat({ text: "a", text2: "a" }, "Identical", "Yes"), stat({ text: "a", text2: "b" }, "Identical", "No")],
-  "hash-comparator": [stat({ text: "ABC ", text2: "abc" }, "Match", "Yes \u2713"), err({ text: "", text2: "a" })],
+  "hash-comparator": [stat({ text: "ABC ", text2: "abc" }, "Match", "Yes \u2713"), stat({ text: "AB:CD:EF 01", text2: "abcdef01" }, "Match", "Yes \u2713"),err({ text: "", text2: "a" })],
   "hmac-generator": [eq("The quick brown fox jumps over the lazy dog", "f7bc83f430538424b13298e6aa6fb143ef4d59a14946175997479dbc2d1a3cd8", { key: "key" }), err("x", { key: "" })],
   "bcrypt-generator": [fn("produces $2 hash", { text: "secret" }, (o) => (/^\$2[aby]\$04\$/.test(o.text ?? "") ? undefined : o.text), { cost: 4 }), err("")],
   "bcrypt-verifier": [stat({ text: "password", text2: "$2b$04$zQt2SgPqhLoAb4MvqgLwSupvtSnbFMz/QArNFk9ZKCDAJyO1lc6ze" }, "Password matches", "No \u2717"), err({ text: "a", text2: "nope" })],

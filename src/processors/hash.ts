@@ -179,8 +179,9 @@ export const processors: EngineModule = {
     return { stats: [{ label: "Identical", value: a === b ? "Yes" : "No" }, { label: "Hash A", value: a }, { label: "Hash B", value: b }] };
   },
   "hash-comparator": (i) => {
-    const a = T(i).trim().toLowerCase();
-    const b = (i.text2 ?? "").trim().toLowerCase();
+    const norm = (x: string) => x.replace(/[\s:]+/g, "").toLowerCase();
+    const a = norm(T(i));
+    const b = norm(i.text2 ?? "");
     if (!a || !b) throw new ToolError("Paste a hash in each box.");
     return { stats: [{ label: "Match", value: a === b ? "Yes \u2713" : "No \u2717" }] };
   },
