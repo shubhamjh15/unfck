@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { ToolDef, ToolInput, ToolOutput } from "@/registry/types";
 import { isToolError, runTool } from "@/runtime/run";
+import { loadProcessor } from "@/processors";
 
 export type RunState = "idle" | "processing" | "done" | "failed" | "cancelled";
 
@@ -15,6 +16,19 @@ export function useRun(tool: ToolDef) {
   const [ms, setMs] = useState(0);
   const ctrl = useRef<AbortController | null>(null);
   const seq = useRef(0);
+
+  // Warm this tool's engine once the page is idle, so a run doesn't wait on a
+  // chunk download and still works if the connection drops after the page loads.
+  useEffect(() => {
+    const w = window as Window & { requestIdleCallback?: (cb: () => void) => number; cancelIdleCallback?: (id: number) => void };
+    const warm = () => void loadProcessor(tool).catch(() => {});
+    if (w.requestIdleCallback) {
+      const id = w.requestIdleCallback(warm);
+      return () => w.cancelIdleCallback?.(id);
+    }
+    const t = setTimeout(warm, 1500);
+    return () => clearTimeout(t);
+  }, [tool]);
 
   const run = useCallback(
     async (input: ToolInput, opts: Record<string, unknown>, { quiet = false }: { quiet?: boolean } = {}) => {
