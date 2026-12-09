@@ -62,7 +62,11 @@ for (const t of items) {
   if (!has(`tools/${t.id}`)) missing.push(`tools/${t.id}`);
   if (!fs.existsSync(path.join(out, "tools", `${t.id}.md`))) missing.push(`tools/${t.id}.md`);
 }
-for (const f of ["index.html", "404.html", "sitemap.xml", "robots.txt", "llms.txt", "llms-full.txt", ".well-known/security.txt", "manifest.webmanifest", "og.png", "favicon.svg", "_headers", "vendor/pdf.worker.min.mjs", "vendor/ffmpeg/index.js"]) if (!fs.existsSync(path.join(out, f))) missing.push(f);
+// Markdown twin of the homepage for agents that send Accept: text/markdown
+// (a Cloudflare URL Rewrite rule maps "/" to /index.md). llms.txt is already
+// Markdown, so it doubles as the homepage's Markdown version.
+if (fs.existsSync(path.join(out, "llms.txt"))) fs.copyFileSync(path.join(out, "llms.txt"), path.join(out, "index.md"));
+for (const f of ["index.html", "index.md", "404.html", "sitemap.xml", "robots.txt", "llms.txt", "llms-full.txt", ".well-known/security.txt", "manifest.webmanifest", "og.png", "favicon.svg", "_headers", "vendor/pdf.worker.min.mjs", "vendor/ffmpeg/index.js"]) if (!fs.existsSync(path.join(out, f))) missing.push(f);
 for (const p of ["tools", "about", "privacy", "terms", "contact", "support"]) if (!has(p)) missing.push(p);
 
 let files = 0,
