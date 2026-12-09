@@ -88,7 +88,7 @@ export const audioTools: ToolDef[] = [
     about: "Keeps the part of the recording between the start and end you type, optionally with fades, and saves it as MP3 or WAV.",
     related: ["mp3-cutter", "audio-editor"],
   }),
-  au("audio-joiner", "Audio Joiner", "Join several audio files into one, in your order, with optional gaps or crossfades.", {
+  au("audio-joiner", "Audio Joiner", "Join several audio files into one, in your order, with optional gaps or fades between tracks.", {
     processor: "join",
     minFiles: 2,
     options: [opt.num("gap", "Silence between files (seconds)", 0, { min: 0, max: 10, step: 0.5 }), opt.num("crossfade", "Fade between files (seconds)", 0, { min: 0, max: 10, step: 0.5 }), ...common],

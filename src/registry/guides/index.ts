@@ -12,6 +12,7 @@ import { TEXT_GUIDES_2 } from "./text2";
 import { PDF_GUIDES_2 } from "./pdf2";
 import { IMAGE_GUIDES_2 } from "./image2";
 import { VIDEO_GUIDES_2 } from "./video2";
+import { AUDIO_GUIDES_2 } from "./audio2";
 import { IMAGE_GUIDES } from "./image";
 import { MATH_GUIDES } from "./math";
 import { MEDIA_GUIDES } from "./media";
@@ -36,5 +37,5 @@ export const GUIDES: Record<string, Guide> = {
   ...dated(EVERYDAY_GUIDES, "2026-12-08"),
   ...dated(WORK_GUIDES, "2026-12-08"),
   ...dated(CONVERTER_GUIDES, "2026-12-08"),
-  ...dated(CONVERTER_GUIDES_2, "2026-12-08"), ...dated(HASH_GUIDES, "2026-12-08"), ...dated(HASH_GUIDES_2, "2026-12-09"), ...dated(UNIT_GUIDES, "2026-12-09"), ...dated(MONEY_GUIDES, "2026-12-09"), ...dated(TEXT_GUIDES_2, "2026-12-09"), ...dated(PDF_GUIDES_2, "2026-12-09"), ...dated(IMAGE_GUIDES_2, "2026-12-09"), ...dated(VIDEO_GUIDES_2, "2026-12-09"),
+  ...dated(CONVERTER_GUIDES_2, "2026-12-08"), ...dated(HASH_GUIDES, "2026-12-08"), ...dated(HASH_GUIDES_2, "2026-12-09"), ...dated(UNIT_GUIDES, "2026-12-09"), ...dated(MONEY_GUIDES, "2026-12-09"), ...dated(TEXT_GUIDES_2, "2026-12-09"), ...dated(PDF_GUIDES_2, "2026-12-09"), ...dated(IMAGE_GUIDES_2, "2026-12-09"), ...dated(VIDEO_GUIDES_2, "2026-12-09"), ...dated(AUDIO_GUIDES_2, "2026-12-09"),
 };

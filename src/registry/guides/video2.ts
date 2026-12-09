@@ -299,8 +299,7 @@ export const VIDEO_GUIDES_2: Record<string, Guide> = {
           {
             list: [
               "Music longer than the video: keep \"stop at the shorter\" on and it's cut to fit.",
-              "Music too short: loop or extend it first in the Audio Editor, or join tracks with the Audio Joiner.",
-              "Need the music to start later: add silence at the start of the audio in the Audio Editor.",
+              "Music too short: join two copies (or two songs) into one track with the Audio Joiner, then add it.",
               "Want a fade-out at the end: apply Audio Fade to the music before adding it.",
             ],
           },
@@ -314,7 +313,7 @@ export const VIDEO_GUIDES_2: Record<string, Guide> = {
       },
     ],
     faq: [
-      { q: "Can I keep the original sound and add music on top?", a: "No, this replaces the soundtrack. Mixing two tracks needs the Audio Editor first, then add the mix here." },
+      { q: "Can I keep the original sound and add music on top?", a: "No, this replaces the soundtrack. Mixing the original voice with music needs a multitrack editor; once you have the mixed audio file, add it here." },
       { q: "Does it reduce video quality?", a: "No. The video stream is copied untouched." },
       { q: "How do I remove the sound entirely?", a: "Use Mute Video." },
     ],
