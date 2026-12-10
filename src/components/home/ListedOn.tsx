@@ -9,6 +9,7 @@ const LISTINGS: { name: string; href: string; badge?: { src: string; w: number; 
   { name: "Smol Launch", href: "https://smollaunch.com", badge: { src: "https://smollaunch.com/badges/featured-dark.svg", w: 150, h: 40 } },
   { name: "CapyLaunch", href: "https://capylaunch.com/tools/unfck", badge: { src: "https://capylaunch.com/badge.svg?site=716935f9-777d-4f71-a0a7-6d85a7c553af&theme=dark", w: 200, h: 48 } },
   { name: "ShipNLaunch", href: "https://www.shipnlaunch.com/", badge: { src: "https://www.shipnlaunch.com/badges/featured-dark.svg", w: 240, h: 56 } },
+  { name: "ListBulb", href: "https://www.listbulb.com/tools/unfck", badge: { src: "https://www.listbulb.com/featured-on-listbulb-dark.svg", w: 168, h: 56 } },
 ];
 
 export function ListedOn() {
