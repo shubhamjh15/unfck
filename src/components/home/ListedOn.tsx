@@ -7,6 +7,7 @@ const LISTINGS: { name: string; href: string; badge?: { src: string; w: number; 
   { name: "Peerlist", href: "https://peerlist.io/shubhamjh175/project/unfck" },
   { name: "PeerPush", href: "https://peerpush.com/p/unfck" },
   { name: "Smol Launch", href: "https://smollaunch.com", badge: { src: "https://smollaunch.com/badges/featured-dark.svg", w: 150, h: 40 } },
+  { name: "CapyLaunch", href: "https://capylaunch.com/tools/unfck", badge: { src: "https://capylaunch.com/badge.svg?site=716935f9-777d-4f71-a0a7-6d85a7c553af&theme=dark", w: 200, h: 48 } },
 ];
 
 export function ListedOn() {
