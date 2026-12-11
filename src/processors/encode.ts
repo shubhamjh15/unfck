@@ -403,7 +403,9 @@ export const processors: EngineModule = {
     const lang = String(o.lang || "json");
     if (lang === "json" || lang === "js") {
       try {
-        return { text: JSON.parse(`"${s.replace(/\\'/g, "'").replace(/\\`/g, "`").replace(/\\\$/g, "$").replace(/(?<!\\)"/g, '\\"').replace(/\n/g, "\\n")}"`) };
+        // JS also allows \xNN; JSON doesn't, so rewrite it as \u00NN (only when the backslash itself isn't escaped)
+        const js = lang === "js" ? s.replace(/(?<!\\)((?:\\\\)*)\\x([0-9a-fA-F]{2})/g, "$1\\u00$2") : s;
+        return { text: JSON.parse(`"${js.replace(/\\'/g, "'").replace(/\\`/g, "`").replace(/\\\$/g, "$").replace(/(?<!\\)"/g, '\\"').replace(/\n/g, "\\n")}"`) };
       } catch {
         throw new ToolError("This contains an invalid escape sequence (for example a lone backslash at the end).");
       }

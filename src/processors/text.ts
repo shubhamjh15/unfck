@@ -369,7 +369,8 @@ export const processors: EngineModule = {
   },
   "duplicate-word-remover": (i, o) => {
     const seen = new Set<string>();
-    if (o.mode === "adjacent") return out(T(i).replace(/\b([\p{L}\p{N}'\u2019]+)(\s+\1\b)+/giu, "$1"));
+    // Unicode-aware boundaries: \b only knows ASCII, so "caf\u00e9 caf\u00e9" would slip through.
+    if (o.mode === "adjacent") return out(T(i).replace(/(?<![\p{L}\p{N}_'\u2019])([\p{L}\p{N}'\u2019]+)(?:\s+\1(?![\p{L}\p{N}_'\u2019]))+/giu, "$1"));
     return out(
       T(i).replace(/([\p{L}\p{N}'\u2019]+)(\s*)/gu, (m, w, sp) => {
         const k = o.caseSensitive ? w : w.toLocaleLowerCase();
@@ -477,6 +478,8 @@ export const processors: EngineModule = {
         .replace(/(^|[\s(\[{<\u2014\u2013-])"/g, "$1\u201c")
         .replace(/"/g, "\u201d")
         .replace(/(\p{L})'(\p{L})/gu, "$1\u2019$2")
+        // abbreviated years ('90s, '26) take an apostrophe, not an opening quote
+        .replace(/(^|[\s(\[{<\u2014\u2013-])'(?=\d)/g, "$1\u2019")
         .replace(/(^|[\s(\[{<\u2014\u2013-])'/g, "$1\u2018")
         .replace(/'/g, "\u2019")
         .replace(/\.\.\./g, "\u2026")
