@@ -18,6 +18,24 @@ import { MATH_GUIDES } from "./math";
 import { MEDIA_GUIDES } from "./media";
 import { PDF_GUIDES } from "./pdf";
 import { TEXT_GUIDES } from "./text";
+import { TOP_GUIDES_1 } from "./top1";
+import { TOP_GUIDES_2 } from "./top2";
+import { TOP_GUIDES_3 } from "./top3";
+import { TOP_GUIDES_4 } from "./top4";
+import { TOP_GUIDES_5 } from "./top5";
+import { TOP_GUIDES_6 } from "./top6";
+import { TOP_GUIDES_7 } from "./top7";
+import { TOP_GUIDES_8 } from "./top8";
+import { TOP_GUIDES_9 } from "./top9";
+import { TOP_GUIDES_10 } from "./top10";
+import { TOP_GUIDES_11 } from "./top11";
+import { TOP_GUIDES_12 } from "./top12";
+import { TOP_GUIDES_13 } from "./top13";
+import { TOP_GUIDES_14 } from "./top14";
+import { TOP_GUIDES_15 } from "./top15";
+import { TOP_GUIDES_16 } from "./top16";
+import { TOP_GUIDES_17 } from "./top17";
+import { TOP_GUIDES_18 } from "./top18";
 import type { Guide } from "./types";
 
 export type { Block, Guide } from "./types";
@@ -38,4 +56,22 @@ export const GUIDES: Record<string, Guide> = {
   ...dated(WORK_GUIDES, "2026-12-08"),
   ...dated(CONVERTER_GUIDES, "2026-12-08"),
   ...dated(CONVERTER_GUIDES_2, "2026-12-08"), ...dated(HASH_GUIDES, "2026-12-08"), ...dated(HASH_GUIDES_2, "2026-12-09"), ...dated(UNIT_GUIDES, "2026-12-09"), ...dated(MONEY_GUIDES, "2026-12-09"), ...dated(TEXT_GUIDES_2, "2026-12-09"), ...dated(PDF_GUIDES_2, "2026-12-09"), ...dated(IMAGE_GUIDES_2, "2026-12-09"), ...dated(VIDEO_GUIDES_2, "2026-12-09"), ...dated(AUDIO_GUIDES_2, "2026-12-09"),
+  ...dated(TOP_GUIDES_1, "2026-12-11"),
+  ...dated(TOP_GUIDES_2, "2026-12-11"),
+  ...dated(TOP_GUIDES_3, "2026-12-11"),
+  ...dated(TOP_GUIDES_4, "2026-12-11"),
+  ...dated(TOP_GUIDES_5, "2026-12-11"),
+  ...dated(TOP_GUIDES_6, "2026-12-11"),
+  ...dated(TOP_GUIDES_7, "2026-12-11"),
+  ...dated(TOP_GUIDES_8, "2026-12-11"),
+  ...dated(TOP_GUIDES_9, "2026-12-11"),
+  ...dated(TOP_GUIDES_10, "2026-12-11"),
+  ...dated(TOP_GUIDES_11, "2026-12-11"),
+  ...dated(TOP_GUIDES_12, "2026-12-11"),
+  ...dated(TOP_GUIDES_13, "2026-12-11"),
+  ...dated(TOP_GUIDES_14, "2026-12-11"),
+  ...dated(TOP_GUIDES_15, "2026-12-11"),
+  ...dated(TOP_GUIDES_16, "2026-12-11"),
+  ...dated(TOP_GUIDES_17, "2026-12-11"),
+  ...dated(TOP_GUIDES_18, "2026-12-11"),
 };
