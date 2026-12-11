@@ -264,13 +264,14 @@ export const processors: EngineModule = {
     if (!Array.isArray(v)) throw new ToolError("The top level must be an array, like [ {\u2026}, {\u2026} ].");
     const key = String(o.key ?? "");
     const get = (x: any) => (key ? key.split(".").reduce((a, k) => (a == null ? a : a[k]), x) : x);
+    const dir = o.order === "desc" ? -1 : 1;
+    // missing/null values always sort last, in either direction
     const r = v.slice().sort((a, b) => {
       const x = get(a), y = get(b);
-      if (x == null) return 1;
+      if (x == null) return y == null ? 0 : 1;
       if (y == null) return -1;
-      return typeof x === "number" && typeof y === "number" ? x - y : String(x).localeCompare(String(y), undefined, { numeric: true });
+      return dir * (typeof x === "number" && typeof y === "number" ? x - y : String(x).localeCompare(String(y), undefined, { numeric: true }));
     });
-    if (o.order === "desc") r.reverse();
     return { text: JSON.stringify(r, null, 2), lang: "json" };
   },
   "json-key-extractor": (i) => {
@@ -356,7 +357,7 @@ export const processors: EngineModule = {
     const { parse } = await import("smol-toml");
     need(T(i), "Paste TOML to convert.");
     try {
-      return { text: JSON.stringify(parse(T(i)), (_k, v) => (typeof v === "bigint" ? v.toString() : v), indentOf(o)), lang: "json" };
+      return { text: JSON.stringify(parse(T(i), { integersAsBigInt: "asNeeded" }), (_k, v) => (typeof v === "bigint" ? v.toString() : v), indentOf(o)), lang: "json" };
     } catch (e) {
       throw new ToolError(`Invalid TOML: ${(e as Error).message.split("\n")[0]}`);
     }
@@ -365,7 +366,7 @@ export const processors: EngineModule = {
     const { parse, stringify } = await import("smol-toml");
     need(T(i), "Paste TOML to format.");
     try {
-      return { text: stringify(parse(T(i))), lang: "toml", notes: ["Comments are not preserved when reformatting TOML."] };
+      return { text: stringify(parse(T(i), { integersAsBigInt: "asNeeded" })), lang: "toml", notes: ["Comments are not preserved when reformatting TOML."] };
     } catch (e) {
       throw new ToolError(`Invalid TOML: ${(e as Error).message.split("\n")[0]}`);
     }
