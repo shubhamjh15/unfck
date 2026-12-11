@@ -66,6 +66,7 @@ export const EVERYDAY_GUIDES: Record<string, Guide> = {
       { q: "How do I work out percentage increase?", a: "Subtract the old value from the new one, divide by the old value and multiply by 100. From 80 to 92: (92 − 80) ÷ 80 × 100 = 15%. To add a percentage to a number instead, use the Percentage Increase Calculator." },
       { q: "How do I find the original price before a discount?", a: "Divide the sale price by (1 − discount ÷ 100). A £45 item after 25% off was £45 ÷ 0.75 = £60. For sale prices and stacked deals, the Discount Calculator does it in one step." },
       { q: "What's the difference between percentage change and percentage difference?", a: "Percentage change measures from a starting value, so the direction matters. Percentage difference compares two values as equals, dividing by their average, so it's the same either way round." },
+      { q: "How do I convert a percent to a decimal or a fraction?", a: "Divide by 100. 45% = 0.45 = 45/100 = 9/20, and 7.5% = 0.075. Going the other way, multiply a decimal by 100: 0.375 = 37.5%. For a fraction, divide top by bottom first: 3/8 = 0.375 = 37.5%. The Fraction Simplifier reduces 45/100 to 9/20." },
       { q: "Why is my percentage change over 100%?", a: "Because the value more than doubled. Going from 40 to 100 is +150%. A decrease can never go below −100%, which would mean falling below zero from a positive start." },
     ],
   },

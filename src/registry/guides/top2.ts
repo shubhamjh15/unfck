@@ -55,6 +55,8 @@ export const TOP_GUIDES_2: Record<string, Guide> = {
       { q: "Does it simplify the answer?", a: "Yes. Every result is reduced to lowest terms by dividing top and bottom by their greatest common divisor, and shown as a mixed number too." },
       { q: "Can I use whole numbers?", a: "Yes. 3 is read as 3/1, so 3 × 2/5 = 6/5 = 1 1/5." },
       { q: "How do I find a common denominator?", a: "Multiplying the two denominators always works. The lowest common denominator is the LCM of the two, which the LCM Calculator finds; it keeps the numbers smaller when working by hand." },
+      { q: "How do I convert a mixed number to an improper fraction?", a: "Multiply the whole number by the denominator, add the numerator, and keep the denominator: 2 3/4 = (2 × 4 + 3)/4 = 11/4. Type 2 3/4 here with + 0 and the result shows 11/4." },
+      { q: "How do I convert an improper fraction to a mixed number?", a: "Divide the numerator by the denominator: the whole-number answer is the whole part and the remainder goes over the same denominator. 17/5 = 3 remainder 2 = 3 2/5. Every result here is also shown as a mixed number." },
       { q: "How do I do fractions on a calculator or in Excel?", a: "On a scientific calculator use the a b/c key. In Excel, type =1/2+1/3 and format the cell as Fraction (Format Cells → Fraction) to see 5/6." },
     ],
   },
