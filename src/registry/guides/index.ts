@@ -68,6 +68,11 @@ import { TOP_GUIDES_47 } from "./top47";
 import { TOP_GUIDES_48 } from "./top48";
 import { TOP_GUIDES_49 } from "./top49";
 import { TOP_GUIDES_50 } from "./top50";
+import { TOP_GUIDES_51 } from "./top51";
+import { TOP_GUIDES_52 } from "./top52";
+import { TOP_GUIDES_53 } from "./top53";
+import { TOP_GUIDES_54 } from "./top54";
+import { TOP_GUIDES_55 } from "./top55";
 import type { Guide } from "./types";
 
 export type { Block, Guide } from "./types";
@@ -138,4 +143,9 @@ export const GUIDES: Record<string, Guide> = {
   ...dated(TOP_GUIDES_48, "2026-12-11"),
   ...dated(TOP_GUIDES_49, "2026-12-11"),
   ...dated(TOP_GUIDES_50, "2026-12-11"),
+  ...dated(TOP_GUIDES_51, "2026-12-11"),
+  ...dated(TOP_GUIDES_52, "2026-12-11"),
+  ...dated(TOP_GUIDES_53, "2026-12-11"),
+  ...dated(TOP_GUIDES_54, "2026-12-11"),
+  ...dated(TOP_GUIDES_55, "2026-12-11"),
 };
