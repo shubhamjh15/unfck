@@ -355,6 +355,7 @@ export default function InvoiceStudio({ tool }: { tool: ToolDef }) {
   return (
     <div className="st-wrap">
       <Studio
+        tips={["Fill in From (you) once; press Remember my details to keep them in this browser only.", "Add line items with quantity, price, tax and discount. Totals update as you type.", "Choose invoice, quote, receipt or purchase order under Document, and set currency and number format.", "Drafts can autosave in this browser; nothing is sent anywhere.", "Download PDF makes a real PDF on your device."]}
         tool={tool}
         wide
         inspector={inspector}

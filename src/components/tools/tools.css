@@ -1679,10 +1679,9 @@
   font: 600 12px var(--f-mono);
 }
 .cs-sw em {
-  font: 500 11px var(--f-text);
+  font: 600 11px var(--f-text);
   font-variant-numeric: tabular-nums;
   font-style: normal;
-  opacity: 0.8;
 }
 .cs-saved {
   position: relative;

@@ -679,3 +679,35 @@
     }
   }
 }
+
+/* ---------- the one tooltip layer (TipLayer) ---------- */
+.tiplayer {
+  position: fixed;
+  z-index: calc(var(--z-toast) + 10);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: min(320px, calc(100vw - 16px));
+  padding: 7px 10px;
+  border-radius: var(--radius-s);
+  background: var(--paper);
+  color: var(--ink-0);
+  font: 600 12.5px/1.25 var(--f-text);
+  box-shadow: 0 10px 28px -8px rgb(0 0 0 / 0.7);
+  pointer-events: none;
+  transform: translate(-50%, -100%);
+  animation: tip-in 0.12s var(--ease-out);
+}
+.tiplayer[data-below] {
+  transform: translate(-50%, 0);
+}
+.tiplayer kbd {
+  background: rgb(14 13 12 / 0.08);
+  border-color: rgb(14 13 12 / 0.2);
+  color: var(--ink-0);
+}
+@keyframes tip-in {
+  from {
+    opacity: 0;
+  }
+}

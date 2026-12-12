@@ -8,7 +8,11 @@ type HSVA = { h: number; s: number; v: number; a: number };
 const toHsva = (c: C.RGBA): HSVA => ({ ...C.toHsv(c), a: c.a });
 const fromHsva = (x: HSVA) => C.fromHsv(x.h, x.s, x.v, x.a);
 const hexOf = (c: C.RGBA) => C.toHex(c);
-const ink = (c: C.RGBA) => (C.contrast({ r: 0, g: 0, b: 0, a: 1 }, C.over(c, { r: 255, g: 255, b: 255, a: 1 })) > 6 ? "#111" : "#fff");
+/** label colour on a swatch: whichever of near-black or white reads better against it */
+const ink = (c: C.RGBA) => {
+  const bg = C.over(c, { r: 255, g: 255, b: 255, a: 1 });
+  return C.contrast({ r: 17, g: 17, b: 17, a: 1 }, bg) >= C.contrast({ r: 255, g: 255, b: 255, a: 1 }, bg) ? "#111" : "#fff";
+};
 
 function Swatch({ c, label, onPick, big }: { c: C.RGBA; label?: string; onPick: (c: C.RGBA) => void; big?: boolean }) {
   return (

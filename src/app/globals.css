@@ -29,7 +29,7 @@
   --ink-4: var(--ink-3);
   --bone: var(--text);
   --bone-2: var(--text-2);
-  --bone-3: var(--text-3);
+  --bone-3: #9b948c; /* V1 alias, kept AA (5.4:1) on ink-2 panels used by custom tools */
   --acid: var(--signal);
   --acid-ink: #fff;
   --blood: var(--signal);

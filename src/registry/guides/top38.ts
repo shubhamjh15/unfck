@@ -86,10 +86,10 @@ export const TOP_GUIDES_38: Record<string, Guide> = {
 
   "json-schema-validator": {
     title: "JSON Schema Validator: Validate JSON Online",
-    description: "Validate JSON data against a JSON Schema (draft-07) and see every error with its path. Powered by Ajv, all errors at once. Runs locally, nothing uploaded.",
+    description: "Validate JSON data against a JSON Schema (drafts 4, 7, 2019-09, 2020-12) and see every error with its path and rule. Runs locally, nothing uploaded.",
     intro: [
       "Paste your JSON data in one box and a JSON Schema in the other, and see whether the data is valid. If not, every problem is listed with its path (like /user/email) and the reason, such as a missing required property or a wrong type. All errors are reported at once, not just the first.",
-      "Validation uses Ajv, the most widely used JSON Schema validator, supporting draft-07. Both documents stay in your browser.",
+      "Validation uses @cfworker/json-schema, which reads the draft from your schema's $schema (drafts 4, 7, 2019-09 and 2020-12; 2020-12 when it is missing). Both documents stay in your browser.",
     ],
     steps: ["Paste the JSON data.", "Paste the JSON Schema.", "Read Valid ✓, or the table of errors by path."],
     sections: [
@@ -114,7 +114,7 @@ export const TOP_GUIDES_38: Record<string, Guide> = {
       },
     ],
     faq: [
-      { q: "Which JSON Schema version is supported?", a: "Draft-07, via Ajv." },
+      { q: "Which JSON Schema version is supported?", a: "Drafts 4, 7, 2019-09 and 2020-12. The draft comes from the schema's $schema keyword; without one, 2020-12 is used." },
       { q: "Does it show all errors?", a: "Yes, every validation error is listed with its path." },
       { q: "What if my schema itself is invalid?", a: "You get an error explaining what's wrong with the schema." },
       { q: "Can I validate API responses?", a: "Yes, paste the response and the API's schema. Nothing is sent anywhere." },

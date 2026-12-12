@@ -134,6 +134,7 @@ export default function CodeImage({ tool }: { tool: ToolDef }) {
   return (
     <div className="st-wrap">
       <Studio
+        tips={["Paste your code in the Code section; the language is detected and highlighted.", "Pick a theme, a window style and a background.", "Highlight lines by number (for example 2, 4-6) to draw attention to them.", "Export a PNG or SVG, or copy the image straight to the clipboard."]}
         tool={tool}
         inspector={inspector}
         status={

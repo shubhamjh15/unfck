@@ -6,12 +6,12 @@ import { SITE } from "@/config/site";
 import { SPONSORS } from "@/config/sponsors";
 import { TOOLS } from "@/registry";
 
-const DESC = `Sponsor UNFCK: a plain, labelled footer credit on all ${TOOLS.length} free tool pages. No tracking, no pop-ups, no visitor data.`;
+const DESC = `Sponsor UNFCK: clearly labelled slots on the dashboard, the home page and all ${TOOLS.length} free tool pages. No tracking, no pop-ups, no visitor data.`;
 export const metadata: Metadata = pageMeta({ title: "Sponsor UNFCK: a quiet credit on every page", description: DESC, path: "/sponsor" });
 
 export default function Sponsor() {
   return (
-    <InfoPage schema={{ type: "WebPage", name: "Sponsor UNFCK", path: "/sponsor", description: DESC }} crumb="Sponsor" title="Sponsor UNFCK." lede={`A plain credit on all ${TOOLS.length} tool pages, seen by people in the middle of real work.`}>
+    <InfoPage schema={{ type: "WebPage", name: "Sponsor UNFCK", path: "/sponsor", description: DESC }} crumb="Sponsor" title="Sponsor UNFCK." lede={`Clearly labelled slots on the dashboard, the home page and beside all ${TOOLS.length} tool guides, seen by people in the middle of real work.`}>
       {SPONSORS.length > 0 && (
         <>
           <h2>Current sponsors</h2>
@@ -30,8 +30,12 @@ export default function Sponsor() {
       )}
       <h2>What you get</h2>
       <ul>
-        <li>Your name and one line, as a link labelled &ldquo;Sponsor&rdquo;, in the footer of every page on the site.</li>
-        <li>A listing on this page with a short description.</li>
+        <li>
+          <strong>Premium (3 slots):</strong> your name, logo and one line on the dashboard, on the home page and beside the guide on every tool page, plus a footer credit on every page.
+        </li>
+        <li>
+          <strong>Standard (6 slots):</strong> your name and one line in the row under the premium slots on the dashboard, plus a listing on this page.
+        </li>
         <li>Nothing that gets between someone and their tool: no pop-ups, no banners inside a workspace, no autoplay.</li>
       </ul>
       <h2>What you don&rsquo;t get</h2>

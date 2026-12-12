@@ -435,6 +435,7 @@ export default function PhotoEditor({ tool }: { tool: ToolDef }) {
   return (
     <div className="st-wrap" {...dropProps}>
       <Studio
+        tips={["Adjust (V) holds light, colour, filters and effects in the right panel. Every slider can be reset per section.", "Crop & rotate (C) crops, straightens and flips at full resolution.", "The tools in the top bar draw on the photo: arrows, shapes, text, numbered steps, pen and pixelate for hiding details.", "Hold \\\\ (or the compare button) to see the original. Ctrl Z undoes anything.", "Export saves JPG, PNG or WebP at full size. Nothing is uploaded."]}
         tool={tool}
         ready={!!img}
         rail={rail}

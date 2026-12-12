@@ -1,0 +1,225 @@
+/* "Kept free by": sponsor wall, home band and guide note. Clearly labelled, never inside a tool. */
+.spw__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s-4) var(--s-6);
+  flex-wrap: wrap;
+  margin-bottom: var(--s-5);
+}
+.spw__h {
+  font-size: var(--t-h3);
+  font-weight: 750;
+  letter-spacing: -0.015em;
+}
+.spw__note {
+  font-size: var(--t-small);
+  color: var(--text-3);
+  max-width: 62ch;
+}
+.spw__note a {
+  color: var(--text-2);
+}
+.spw__board {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  background: var(--line);
+  gap: 1px;
+}
+.spx {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  min-height: 210px;
+  padding: var(--s-5);
+  background: var(--ink-1);
+  color: var(--text-2);
+  text-decoration: none;
+  transition: background-color 0.18s;
+}
+.spx__tag {
+  color: var(--text-3);
+}
+.spx__name {
+  font-family: var(--f-display);
+  font-weight: 800;
+  font-size: clamp(1.375rem, 2vw, 1.75rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--text);
+}
+.spx__line {
+  font-size: var(--t-small);
+  line-height: 1.5;
+  max-width: 34ch;
+}
+.spx__cta {
+  margin-top: auto;
+  align-self: end;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 650;
+  font-size: var(--t-small);
+  color: var(--signal);
+}
+.spx__cta svg,
+.spx__go {
+  transition: transform 0.22s var(--ease-out);
+}
+.spx--open:hover,
+.spx--on:hover {
+  background: var(--ink-2);
+}
+.spx--open:hover .spx__cta svg,
+.spx--on:hover .spx__go {
+  transform: translateX(4px);
+}
+.spx--open .spx__name {
+  color: var(--text-2);
+}
+.spx--open:hover .spx__name {
+  color: var(--text);
+}
+.spx__go {
+  position: absolute;
+  right: var(--s-5);
+  top: var(--s-5);
+  color: var(--text-3);
+}
+.spx__logo {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-s);
+  background: var(--paper);
+  color: var(--ink-0);
+  font: 800 1.5rem/1 var(--f-display);
+  overflow: hidden;
+}
+.spx--tip {
+  background: var(--paper);
+  color: var(--paper-ink-2);
+}
+.spx--tip .spx__tag {
+  color: var(--paper-ink-2);
+}
+.spx--tip .spx__name {
+  color: var(--ink-0);
+}
+.spx__btn {
+  justify-self: start;
+  margin-top: auto;
+  color: #fff;
+}
+.spw__row {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  border-bottom: 1px solid var(--line);
+}
+.sps {
+  display: grid;
+  gap: 4px;
+  height: 100%;
+  padding: var(--s-4) var(--s-4) var(--s-4) 0;
+  text-decoration: none;
+  color: var(--text-3);
+  font-size: var(--t-small);
+}
+.spw__row li + li .sps {
+  padding-left: var(--s-4);
+  border-left: 1px solid var(--line);
+}
+.sps b {
+  color: var(--text-2);
+  font-weight: 650;
+}
+.sps:hover b {
+  color: var(--text);
+}
+.sps--on b {
+  color: var(--text);
+}
+
+/* guide side column note */
+.spn {
+  position: sticky;
+  top: calc(var(--bar-h) + var(--s-6));
+  display: grid;
+  gap: var(--s-3);
+  padding: var(--s-5) 0 var(--s-5) var(--s-5);
+  border-left: 1px solid var(--line);
+}
+.spn__link {
+  display: grid;
+  gap: 6px;
+  text-decoration: none;
+  color: var(--text-3);
+  font-size: var(--t-small);
+  line-height: 1.45;
+}
+.spn__link b {
+  font-family: var(--f-display);
+  font-weight: 750;
+  font-size: 1.125rem;
+  letter-spacing: -0.015em;
+  color: var(--text-2);
+  transition: color 0.16s;
+}
+.spn__link:hover b {
+  color: var(--text);
+}
+.spn__tip {
+  font-size: var(--t-small);
+  color: var(--text-3);
+}
+.spn__tip:hover {
+  color: var(--text);
+}
+
+@media (max-width: 1100px) {
+  .spw__board {
+    grid-template-columns: 1fr 1fr;
+  }
+  .spw__row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .spw__row li:nth-child(4) .sps {
+    padding-left: 0;
+    border-left: 0;
+  }
+  .spw__row li:nth-child(n + 4) {
+    border-top: 1px solid var(--line);
+  }
+  .spn {
+    display: none;
+  }
+}
+@media (max-width: 640px) {
+  .spw__board {
+    grid-template-columns: 1fr;
+  }
+  .spx {
+    min-height: 0;
+  }
+  .spw__row {
+    grid-template-columns: 1fr 1fr;
+  }
+  .spw__row li .sps {
+    padding-left: 0 !important;
+    border-left: 0 !important;
+  }
+  .spw__row li:nth-child(even) .sps {
+    padding-left: var(--s-4) !important;
+    border-left: 1px solid var(--line) !important;
+  }
+  .spw__row li:nth-child(n + 3) {
+    border-top: 1px solid var(--line);
+  }
+}
+.guide > .spn { grid-column: 3; }

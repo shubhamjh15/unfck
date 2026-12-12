@@ -385,6 +385,7 @@ export default function PdfOrganizer({ tool }: { tool: ToolDef }) {
   return (
     <div className="st-wrap" {...dropProps}>
       <Studio
+        tips={["Drop PDFs or images to add them as pages. Every page appears as a thumbnail.", "Drag thumbnails to reorder. Click to select, Shift-click for a range, Ctrl-click to pick several.", "Hover a page to rotate, duplicate or delete it; the bar at the bottom does the same for the whole selection.", "Split the result into several files, or export pages as images, from the panel on the right.", "Save PDF writes a new file to your device. Nothing is uploaded."]}
         tool={tool}
         ready={pages.length > 0 || sources.length > 0}
         inspector={inspector}

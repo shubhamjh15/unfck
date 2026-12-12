@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { Fragment, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { ToolDef } from "@/registry/types";
 import { useHistory } from "../history";
 import { SI, type SIName } from "../icons";
@@ -23,9 +23,18 @@ const TOOLS: { id: Tool; icon: SIName; label: string; key: string }[] = [
   { id: "arrow", icon: "arrow", label: "Arrow", key: "a" },
   { id: "ink", icon: "pen", label: "Draw", key: "p" },
   { id: "highlight", icon: "highlight", label: "Highlight", key: "h" },
-  { id: "whiteout", icon: "rect", label: "Whiteout (cover)", key: "w" },
-  { id: "redact", icon: "blur", label: "Redact (permanent)", key: "b" },
-  { id: "eraser", icon: "eraser", label: "Eraser", key: "e" },
+  { id: "whiteout", icon: "whiteout", label: "Whiteout: cover text in the PDF", key: "w" },
+  { id: "redact", icon: "blur", label: "Redact: delete content for good", key: "b" },
+  { id: "eraser", icon: "eraser", label: "Eraser: removes what you added", key: "e" },
+];
+/** toolbar groups: fill in, shapes, mark up, remove */
+const GROUP_START = new Set(["rect", "ink", "whiteout"]);
+const TIPS = [
+  "Pick a tool in the top bar, then click on the page (text, signature, date, marks) or drag (shapes, highlight, whiteout, redact).",
+  "Choose Select (V) to move, resize or delete anything you added. Double-click text to edit it.",
+  "To change text that is already in the PDF, cover it with Whiteout (W) and add new text on top. Redact (B) removes the content for good.",
+  "The eraser removes only what you added in this session, not the PDF's own content.",
+  "Save PDF writes a new file to your device. Nothing is uploaded at any point.",
 ];
 /** eraser diameter in screen px */
 const ERASER_PX = 22;
@@ -525,6 +534,11 @@ export default function PdfEditor({ tool }: { tool: ToolDef }) {
   const onPageUp = () => {
     const d = drag.current;
     drag.current = null;
+    // the eraser only removes things added here; say what to use for the PDF's own content
+    if (d?.mode === "erase" && !d.pushed) {
+      toast.show("Nothing you added is under the eraser. To hide text or images that are part of the PDF, cover them with Whiteout (W), or remove them for good with Redact (B).", 6000);
+      return;
+    }
     if (!d || d.mode !== "new") return;
     const o = h.get().find((q) => q.id === d.id);
     if (!o) return;
@@ -653,7 +667,7 @@ export default function PdfEditor({ tool }: { tool: ToolDef }) {
       <Section title={`Pages · ${pages.length}`} open={pages.length <= 40}>
         <div className="pe-jump">
           {pages.map((_, i) => (
-            <button key={i} type="button" aria-current={curPage === i} onClick={() => scrollRef.current?.querySelector(`[data-page="${i}"]`)?.scrollIntoView({ behavior: "smooth", block: "start" })}>
+            <button key={i} type="button" aria-current={curPage === i} aria-label={`Go to page ${i + 1}`} onClick={() => scrollRef.current?.querySelector(`[data-page="${i}"]`)?.scrollIntoView({ behavior: "smooth", block: "start" })}>
               {i + 1}
               {objs.some((o) => o.page === i) && <i />}
             </button>
@@ -667,8 +681,11 @@ export default function PdfEditor({ tool }: { tool: ToolDef }) {
     <>
       <RailButton icon="select" label="Select" kbd="V" active={tool_ === "select"} onClick={() => pickTool("select")} />
       <RailSep />
-      {TOOLS.map((t) => (
-        <RailButton key={t.id} icon={t.icon} label={t.label} kbd={t.key.toUpperCase()} active={tool_ === t.id} onClick={() => pickTool(t.id)} />
+      {TOOLS.map((t, k) => (
+        <Fragment key={t.id}>
+          {k > 0 && GROUP_START.has(t.id) && <RailSep />}
+          <RailButton icon={t.icon} label={t.label} kbd={t.key.toUpperCase()} active={tool_ === t.id} onClick={() => pickTool(t.id)} />
+        </Fragment>
       ))}
     </>
   );
@@ -694,6 +711,7 @@ export default function PdfEditor({ tool }: { tool: ToolDef }) {
   return (
     <div className="st-wrap" {...dropProps}>
       <Studio
+        tips={TIPS}
         tool={tool}
         ready={!!src}
         rail={rail}
@@ -720,7 +738,7 @@ export default function PdfEditor({ tool }: { tool: ToolDef }) {
               <UndoRedo undo={h.undo} redo={h.redo} canUndo={h.canUndo} canRedo={h.canRedo} />
               <div className="sgroup">
                 <IconBtn icon="zoomOut" label="Zoom out" onClick={() => setZoom(Math.max(0.25, scale / 1.2))} />
-                <button type="button" className="sbtn st-zoomval" onClick={() => setZoom(zoom === null ? 1 : null)}>
+                <button type="button" className="sbtn st-zoomval" data-tip={zoom === null ? "Zoom to 100%" : "Fit to width"} onClick={() => setZoom(zoom === null ? 1 : null)}>
                   {Math.round(scale * 100)}%
                 </button>
                 <IconBtn icon="zoomIn" label="Zoom in" onClick={() => setZoom(Math.min(4, scale * 1.2))} />

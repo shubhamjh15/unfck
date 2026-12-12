@@ -30,6 +30,74 @@ export interface StudioProps {
   ready?: boolean;
   /** wider inspector for form-heavy studios */
   wide?: boolean;
+  /** how-to tips shown in the help sheet (? key) */
+  tips?: string[];
+}
+
+/**
+ * The help sheet (? key or the ? button): every tool in the toolbar with its icon, name and
+ * shortcut, read from the toolbar itself so it can never drift, plus the studio's how-to tips.
+ */
+function HelpSheet({ open, onClose, tips, name }: { open: boolean; onClose: () => void; tips: string[]; name: string }) {
+  const [items, setItems] = useState<{ svg: string; label: string; kbd?: string }[]>([]);
+  const box = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const btns = Array.from(document.querySelectorAll<HTMLElement>(".st-tools [data-tip], .st-dock [data-tip]"));
+    setItems(btns.map((b) => ({ svg: b.querySelector("svg")?.outerHTML ?? "", label: b.dataset.tip ?? "", kbd: b.dataset.kbd })).filter((x, k, a) => x.label && a.findIndex((y) => y.label === x.label) === k));
+    const prev = document.activeElement as HTMLElement | null;
+    box.current?.focus();
+    const key = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    addEventListener("keydown", key);
+    return () => {
+      removeEventListener("keydown", key);
+      prev?.focus?.();
+    };
+  }, [open, onClose]);
+  if (!open) return null;
+  return (
+    <div className="st-help" onPointerDown={(e) => e.target === e.currentTarget && onClose()}>
+      <div className="st-help__panel" role="dialog" aria-modal="true" aria-label={`${name}: tools and shortcuts`} tabIndex={-1} ref={box}>
+        <div className="st-help__head">
+          <h2>{name}: tools and shortcuts</h2>
+          <button type="button" className="sbtn sbtn--icon" onClick={onClose} aria-label="Close help">
+            <SI.x size={16} />
+          </button>
+        </div>
+        {tips.length > 0 && (
+          <ol className="st-help__tips">
+            {tips.map((t) => (
+              <li key={t}>{t}</li>
+            ))}
+          </ol>
+        )}
+        <ul className="st-help__list">
+          {items.map((it) => (
+            <li key={it.label}>
+              <span className="st-help__ico" dangerouslySetInnerHTML={{ __html: it.svg }} />
+              <span>{it.label}</span>
+              {it.kbd ? <kbd>{it.kbd}</kbd> : null}
+            </li>
+          ))}
+          <li>
+            <span className="st-help__ico" />
+            <span>Undo / redo</span>
+            <kbd>Ctrl Z</kbd>
+          </li>
+          <li>
+            <span className="st-help__ico" />
+            <span>Search every UNFCK tool</span>
+            <kbd>Ctrl K</kbd>
+          </li>
+          <li>
+            <span className="st-help__ico" />
+            <span>This help</span>
+            <kbd>?</kbd>
+          </li>
+        </ul>
+      </div>
+    </div>
+  );
 }
 
 const CAT_LABEL: Record<string, string> = { image: "Images", pdf: "PDF", audio: "Audio", video: "Video", developer: "Developer", productivity: "Productivity", document: "Documents", color: "Colour", device: "Device", generators: "Generators" };
@@ -105,8 +173,21 @@ function StudioSwitcher({ tool }: { tool: ToolDef }) {
 
 const openSearch = () => dispatchEvent(new KeyboardEvent("keydown", { key: "k", ctrlKey: true, bubbles: true }));
 
-export function Studio({ tool, rail, inspector, children, status, center, actions, ready = true, wide = false }: StudioProps) {
+export function Studio({ tool, rail, inspector, children, status, center, actions, ready = true, wide = false, tips = [] }: StudioProps) {
   const [panel, setPanel] = useState(false);
+  const [help, setHelp] = useState(false);
+  const closeHelp = useCallback(() => setHelp(false), []);
+  useEffect(() => {
+    const key = (e: KeyboardEvent) => {
+      const t = e.target as HTMLElement;
+      if (e.key === "?" && !t.isContentEditable && !["INPUT", "TEXTAREA", "SELECT"].includes(t.tagName)) {
+        e.preventDefault();
+        setHelp((h) => !h);
+      }
+    };
+    addEventListener("keydown", key);
+    return () => removeEventListener("keydown", key);
+  }, []);
   // studios run full-bleed: the app shell hides its sidebar and top bar while one is open
   useEffect(() => {
     dispatchEvent(new CustomEvent("unfck:studio", { detail: true }));
@@ -137,6 +218,9 @@ export function Studio({ tool, rail, inspector, children, status, center, action
           )}
         </div>
         <div className="st-top__actions">
+          <button type="button" className="sbtn sbtn--icon st-top__help" onClick={() => setHelp(true)} aria-label="Tools and shortcuts" data-tip="Tools and shortcuts" data-kbd="?">
+            <span aria-hidden="true" className="st-top__q">?</span>
+          </button>
           <button type="button" className="sbtn sbtn--icon st-top__search" onClick={openSearch} aria-label="Search all tools" data-tip="Search tools · Ctrl K">
             <SI.search size={17} />
           </button>
@@ -160,6 +244,7 @@ export function Studio({ tool, rail, inspector, children, status, center, action
           </aside>
         )}
       </div>
+      <HelpSheet open={help} onClose={closeHelp} tips={tips} name={tool.name} />
       {status && (
         <div className="st-status">
           {status}
@@ -784,10 +869,10 @@ export function ExportMenu({
 export function useToast() {
   const [t, setT] = useState("");
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
-  const show = useCallback((m: string) => {
+  const show = useCallback((m: string, ms = 2600) => {
     setT(m);
     clearTimeout(timer.current);
-    timer.current = setTimeout(() => setT(""), 2600);
+    timer.current = setTimeout(() => setT(""), ms);
   }, []);
   const node = useMemo(
     () =>

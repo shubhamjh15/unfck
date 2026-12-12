@@ -362,11 +362,11 @@ export default function MemeStudio({ tool }: { tool: ToolDef }) {
           <div className="mm-panels">
             {d.panels.map((p, i) => (
               <div key={i} className="mm-panel">
-                <button type="button" onClick={() => { setTarget(i); open(); }}>
+                <button type="button" onClick={() => { setTarget(i); open(); }} aria-label={p.img ? `Replace the image in panel ${i + 1}` : `Add an image to panel ${i + 1}`}>
                   {p.img ? <img src={imgs.current.get(p.img)?.src} alt="" /> : <SI.plus size={18} />}
                 </button>
                 {p.img && (
-                  <button type="button" className="mm-fit" onClick={() => h.set((s) => ({ ...s, panels: s.panels.map((q, j) => (j === i ? { ...q, fit: q.fit === "cover" ? "contain" : "cover" } : q)) }))}>
+                  <button type="button" className="mm-fit" aria-label={p.fit === "cover" ? "Image fills the panel; switch to fit" : "Image fits inside the panel; switch to fill"} data-tip={p.fit === "cover" ? "Switch to fit" : "Switch to fill"} onClick={() => h.set((s) => ({ ...s, panels: s.panels.map((q, j) => (j === i ? { ...q, fit: q.fit === "cover" ? "contain" : "cover" } : q)) }))}>
                     {p.fit === "cover" ? "Fill" : "Fit"}
                   </button>
                 )}
@@ -438,6 +438,7 @@ export default function MemeStudio({ tool }: { tool: ToolDef }) {
   return (
     <div className="st-wrap" {...dropProps}>
       <Studio
+        tips={["Open an image and pick a layout (classic, caption, stacked, side by side, grid or blank), then add text boxes.", "Click a text box to select it and drag it into place. Size, width and rotation are under Selected text.", "Outline, fill, shadow and ALL CAPS live under Selected text in the right panel.", "Ctrl D duplicates a box; Delete removes it.", "Export JPG, PNG or WebP. Nothing is uploaded."]}
         tool={tool}
         inspector={inspector}
         status={

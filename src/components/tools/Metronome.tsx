@@ -143,7 +143,7 @@ export default function Metronome() {
         </Row>
         <Row>
           <Chip label="Beats per bar" value={beats} onChange={setBeats} options={[2, 3, 4, 5, 6, 7, 9, 12].map((b) => ({ value: b, label: `${b}/${b === 6 || b === 9 || b === 12 ? 8 : 4}` }))} />
-          <Chip label="Subdivision" value={sub} onChange={setSub} options={[{ value: 1, label: "♩" }, { value: 2, label: "♪♪" }, { value: 3, label: "Triplet" }, { value: 4, label: "16ths" }]} />
+          <Chip label="Subdivision" value={sub} onChange={setSub} options={[{ value: 1, label: "Quarters" }, { value: 2, label: "Eighths" }, { value: 3, label: "Triplets" }, { value: 4, label: "16ths" }]} />
         </Row>
         <Row>
           <Chip label="Sound" value={sound} onChange={setSound} options={[{ value: "click", label: "Click" }, { value: "wood", label: "Woodblock" }, { value: "beep", label: "Beep" }]} />

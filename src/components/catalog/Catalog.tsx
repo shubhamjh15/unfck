@@ -14,6 +14,8 @@ interface Props {
   scopeName?: string;
   /** the full index, server-rendered (every tool is a real link in the HTML) */
   children: React.ReactNode;
+  /** dashboard sections shown above the index while not searching */
+  intro?: React.ReactNode;
 }
 
 /** Arrow keys move between the visible rows of a list; Enter follows the link (native). */
@@ -31,7 +33,7 @@ function rowNav(e: React.KeyboardEvent, root: HTMLElement | null) {
   links[Math.min(next, links.length - 1)].focus();
 }
 
-function Inner({ total, cats, scope, scopeName, children }: Props) {
+function Inner({ total, cats, scope, scopeName, children, intro }: Props) {
   const router = useRouter();
   const params = useSearchParams();
   const { engine, want } = useCatalog();
@@ -84,6 +86,8 @@ function Inner({ total, cats, scope, scopeName, children }: Props) {
         </label>
       </div>
 
+      {intro && !q && <div className="cat__intro">{intro}</div>}
+
       {!scope && (
         <div className="cat__filters" role="group" aria-label="Filter by category">
           <button type="button" className="cfil" aria-pressed={filter === "all"} onClick={() => setFilter("all")}>
@@ -135,7 +139,7 @@ function Inner({ total, cats, scope, scopeName, children }: Props) {
  */
 export function Catalog(p: Props) {
   return (
-    <Suspense fallback={<div className="cat__all">{p.children}</div>}>
+    <Suspense fallback={<>{p.intro}<div className="cat__all">{p.children}</div></>}>
       <Inner {...p} />
     </Suspense>
   );

@@ -564,6 +564,7 @@ export default function Whiteboard({ tool }: { tool: ToolDef }) {
   return (
     <div className="st-wrap">
       <Studio
+        tips={["Pick a tool in the top bar: pen, shapes, arrows, sticky notes, text or images.", "Select (V) to move and resize; drag on empty space to select several.", "Space and drag pans the board; Ctrl and scroll zooms. Fit all brings everything into view.", "Bring forward or send back with ] and [; Ctrl D duplicates; Delete removes.", "The board can autosave in this browser. Export PNG or SVG; nothing is uploaded."]}
         tool={tool}
         rail={
           <>
@@ -595,7 +596,7 @@ export default function Whiteboard({ tool }: { tool: ToolDef }) {
             <UndoRedo undo={h.undo} redo={h.redo} canUndo={h.canUndo} canRedo={h.canRedo} />
             <div className="sgroup">
               <IconBtn icon="zoomOut" label="Zoom out" onClick={() => setView((v) => ({ ...v, z: Math.max(0.1, v.z / 1.25) }))} />
-              <button type="button" className="sbtn st-zoomval" onClick={() => setView({ x: 0, y: 0, z: 1 })}>
+              <button type="button" className="sbtn st-zoomval" data-tip="Reset to 100%" onClick={() => setView({ x: 0, y: 0, z: 1 })}>
                 {Math.round(view.z * 100)}%
               </button>
               <IconBtn icon="zoomIn" label="Zoom in" onClick={() => setView((v) => ({ ...v, z: Math.min(8, v.z * 1.25) }))} />

@@ -12,6 +12,7 @@ import { ToolHeader } from "@/components/shell/ToolHeader";
 import ToolRunner from "@/components/tool/ToolRunner";
 import { ContinueWith } from "@/components/tool/ContinueWith";
 import { Toc } from "@/components/tool/Toc";
+import { SponsorNote } from "@/components/v2/SponsorWall";
 import { ORG_ID, WEBSITE_ID, founderPerson } from "@/config/schema";
 import { SITE } from "@/config/site";
 import { CATEGORY_MAP, TOOLS, TOOL_MAP, continueWith, relatedTools } from "@/registry";
@@ -319,6 +320,7 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
               </section>
             )}
           </article>
+          <SponsorNote seed={TOOLS.indexOf(t)} total={TOOLS.length} />
         </div>
       </Wrap>
     </AppShell>

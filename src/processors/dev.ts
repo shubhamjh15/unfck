@@ -620,16 +620,24 @@ export const processors: EngineModule = {
   "json-schema-validator": async (i) => {
     const data = parseJSON(T(i));
     const schema = parseJSON(i.text2 ?? "");
-    const Ajv = (await import("ajv")).default;
-    const ajv = new Ajv({ allErrors: true, strict: false });
-    let validate;
+    if (schema === null || (typeof schema !== "object" && typeof schema !== "boolean")) throw new ToolError("The schema itself is invalid: a JSON Schema must be an object (or true/false).");
+    // @cfworker/json-schema interprets the schema directly (no code generation), so it runs under the site's CSP
+    const { Validator } = await import("@cfworker/json-schema");
+    const s0 = schema as Record<string, unknown>;
+    const uri = typeof s0 === "object" ? String(s0.$schema ?? "") : "";
+    const draft = /draft-04/.test(uri) ? "4" : /draft-07|draft-06/.test(uri) ? "7" : /2019-09/.test(uri) ? "2019-09" : "2020-12";
+    let res;
     try {
-      validate = ajv.compile(schema as object);
+      res = new Validator(schema as object, draft, false).validate(data);
     } catch (e) {
       throw new ToolError(`The schema itself is invalid: ${(e as Error).message}`);
     }
-    const ok = validate(data);
-    return { stats: [{ label: "Valid", value: ok ? "Yes \u2713" : "No \u2717" }], table: ok ? undefined : { columns: ["Path", "Problem"], rows: (validate.errors ?? []).map((e) => [e.instancePath || "(root)", `${e.message}${e.params && Object.keys(e.params).length ? ` ${JSON.stringify(e.params)}` : ""}`]) }, notes: ["Supports JSON Schema draft-07 (Ajv)."] };
+    const errs = res.errors.filter((e) => !/^(properties|items|allOf|anyOf|oneOf|\$ref|prefixItems|additionalProperties)$/.test(e.keyword) || res.errors.length === 1);
+    return {
+      stats: [{ label: "Valid", value: res.valid ? "Yes \u2713" : "No \u2717" }, { label: "Draft", value: draft === "4" ? "Draft 4" : draft === "7" ? "Draft 7" : draft }],
+      table: res.valid ? undefined : { columns: ["Path", "Rule", "Problem"], rows: (errs.length ? errs : res.errors).map((e) => [e.instanceLocation.replace(/^#/, "") || "(root)", e.keyword, e.error]) },
+      notes: ["Checks drafts 4, 7, 2019-09 and 2020-12. The draft is read from the schema's $schema, and 2020-12 is used when it is missing."],
+    };
   },
   "json-diff": (i) => {
     const a = parseJSON(T(i));

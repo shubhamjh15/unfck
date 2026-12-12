@@ -46,6 +46,13 @@ export const SI = {
       <rect x="4" y="5.5" width="16" height="13" rx="2.5" />
     </svg>
   ),
+  /** whiteout: a solid patch covering lines of text */
+  whiteout: ({ size }: P) => (
+    <svg {...s(size)}>
+      <path d="M4 7h16M4 12h5M4 17h16" />
+      <rect x="10" y="9" width="10" height="6" rx="1" fill="currentColor" stroke="none" />
+    </svg>
+  ),
   ellipse: ({ size }: P) => (
     <svg {...s(size)}>
       <ellipse cx="12" cy="12" rx="8.5" ry="6.75" {...tone} />

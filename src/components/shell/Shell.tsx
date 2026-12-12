@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { Wordmark } from "@/components/app/Wordmark";
 import { CommandPalette } from "@/components/app/CommandPalette";
 import { LocalMeter } from "@/components/v2/LocalMeter";
+import { TipLayer } from "@/components/v2/TipLayer";
 import { SiteFooter } from "./SiteFooter";
 import type { NavCat } from "./nav-data";
 import Link from "next/link";
@@ -47,6 +48,7 @@ export function Shell({ cats, total, children, crumb, studio: initialStudio = fa
         {children}
       </div>
       <SiteFooter total={total} />
+      <TipLayer />
     </div>
   );
 }

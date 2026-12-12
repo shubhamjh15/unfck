@@ -400,6 +400,7 @@ export default function ScreenshotStudio({ tool }: { tool: ToolDef }) {
   return (
     <div className="st-wrap" {...dropProps}>
       <Studio
+        tips={["Paste a screenshot (Ctrl V), drop one, or open a file.", "Choose a background, then a frame: macOS, Windows or browser window, a border, glass, or none.", "Tilt, perspective and shadow give it depth; padding and size set the canvas.", "Crop the screenshot itself from the Crop section without leaving the studio.", "Export PNG, JPG, WebP, SVG or PDF, at 1×, 2× or 3× for raster formats. Nothing is uploaded."]}
         tool={tool}
         ready={!!img}
         rail={<AnnoRail tool={annoTool} setTool={setAnnoTool} RailButton={RailButton} />}

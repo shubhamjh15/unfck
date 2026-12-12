@@ -518,6 +518,7 @@ export default function AudioEditor({ tool }: { tool: ToolDef }) {
   return (
     <div className="st-wrap" {...dropProps}>
       <Studio
+        tips={["Drag across the waveform to select. Space plays, L loops the selection.", "Cut, copy, paste, delete or keep only the selection (Ctrl T) from the Edit section or with shortcuts.", "Effects apply to the selection, or to the whole file if nothing is selected: fade, amplify, normalise, speed and more.", "Zoom with Ctrl + and Ctrl -, and Ctrl 0 fits the whole file.", "Export WAV, MP3 or other formats from the Export section. Nothing is uploaded."]}
         tool={tool}
         ready={ready}
         inspector={inspector}
@@ -568,11 +569,13 @@ export default function AudioEditor({ tool }: { tool: ToolDef }) {
         ) : (
           <div className="ae">
             <div className="ae-transport">
-              <button type="button" className="ae-play" aria-pressed={playing} onClick={() => (playing ? stop() : start())}>
+              <button type="button" className="ae-play" aria-pressed={playing} data-tip={playing ? "Stop" : "Play"} data-kbd="Space" onClick={() => (playing ? stop() : start())}>
                 {playing ? "Stop" : "Play"}
               </button>
               <button type="button" className="sbtn" onClick={() => { stop(); setCursor(0); setHead(0); setView((v) => ({ ...v, start: 0 })); }} aria-label="Go to start">
-                |◀
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M6 5v14M18 6l-9 6 9 6z" />
+                </svg>
               </button>
               <Toggle label="Loop selection (L)" checked={loop} onChange={setLoop} />
               <span className="ae-time">{A.fmtTime((playing ? head : cursor) / clip.sr)} / {A.fmtTime(A.dur(clip))}</span>
