@@ -1,0 +1,4 @@
+# Permanent (301) versions of Cloudflare's default 307s for trailing slashes, so Google
+# consolidates those duplicates for good. (.html variants keep Cloudflare's own redirect.)
+/tools/:slug/       /tools/:slug       301
+/categories/:c/     /categories/:c     301

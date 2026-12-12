@@ -4,12 +4,27 @@ import { textTools } from "./tools/text";
 import { securityTools } from "./tools/security";
 import { developerTools } from "./tools/developer";
 import { extraTools } from "./tools/extra";
+import { SEARCHED_AS } from "./searched-as";
 
 /** Every registered tool (published or not). Order = display order inside a category. */
 export const ALL_TOOLS: ToolDef[] = [...textTools, ...securityTools, ...developerTools, ...extraTools];
 
 /** Live catalogue: only tools whose processor + tests exist and pass are published. */
-export const TOOLS: ToolDef[] = ALL_TOOLS.filter((t) => t.isPublished);
+/** Real search phrasings (searched-as.ts) lead each tool's aliases: they feed site search, the page's
+ * "Also searched as" line and the alternateName in its structured data. */
+const withSearched = (t: ToolDef): ToolDef => {
+  const real = SEARCHED_AS[t.id];
+  if (!real?.length) return t;
+  const seen = new Set<string>([t.name.toLowerCase()]);
+  const aliases = [...real, ...t.aliases].filter((a) => {
+    const k = a.toLowerCase().trim();
+    if (!k || seen.has(k)) return false;
+    seen.add(k);
+    return true;
+  });
+  return { ...t, aliases };
+};
+export const TOOLS: ToolDef[] = ALL_TOOLS.filter((t) => t.isPublished).map(withSearched);
 
 export const TOOL_MAP: Record<string, ToolDef> = Object.fromEntries(TOOLS.map((t) => [t.id, t]));
 

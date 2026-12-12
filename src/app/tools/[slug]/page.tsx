@@ -76,22 +76,36 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
   const lk = makeLinkify(t.id);
   const jsonLd = [
     {
+      // Service + additionalType instead of WebApplication: a SoftwareApplication without an
+      // aggregateRating fails rich-result validation, and an invented rating breaks Google's
+      // spam policy (Orlume B3). The tool is free, so the offer is a single price-0 Offer.
       "@context": "https://schema.org",
-      "@type": "WebApplication",
-      "@id": `${SITE.url}/tools/${t.id}#app`,
+      "@type": "Service",
+      "@id": `${SITE.url}/tools/${t.id}#tool`,
+      additionalType: "https://schema.org/SoftwareApplication",
       name: t.name,
       description: t.description,
       url: `${SITE.url}/tools/${t.id}`,
-      applicationCategory: t.category === "developer" ? "DeveloperApplication" : "UtilitiesApplication",
-      operatingSystem: "Any (runs in the browser)",
-      browserRequirements: "Requires a modern browser with JavaScript",
-      isAccessibleForFree: true,
-      offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+      serviceType: t.name,
+      category: cat.name,
+      ...(t.aliases.length ? { alternateName: t.aliases.slice(0, 5) } : {}),
+      areaServed: "Worldwide",
+      availableChannel: { "@type": "ServiceChannel", serviceUrl: `${SITE.url}/tools/${t.id}`, name: "Runs in the web browser" },
+      offers: { "@type": "Offer", price: "0", priceCurrency: "USD", availability: "https://schema.org/InStock", url: `${SITE.url}/tools/${t.id}` },
       image: `${SITE.url}/og/t/${t.id}.jpg`,
+      provider: { "@id": ORG_ID },
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "@id": `${SITE.url}/tools/${t.id}#page`,
+      url: `${SITE.url}/tools/${t.id}`,
+      name: t.name,
+      description: t.description,
       inLanguage: "en",
-      ...(c.uses.length ? { featureList: c.uses } : {}),
-      publisher: { "@id": ORG_ID },
       isPartOf: { "@id": WEBSITE_ID },
+      about: { "@id": `${SITE.url}/tools/${t.id}#tool` },
+      primaryImageOfPage: `${SITE.url}/og/t/${t.id}.jpg`,
       ...(guide ? { author: founderPerson(), ...(guide.updated ? { dateModified: guide.updated } : {}) } : {}),
     },
     {

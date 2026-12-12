@@ -272,7 +272,7 @@ export const TOP_GUIDES_79: Record<string, Guide> = {
   },
 
   "date-calculator": {
-    title: "Date Calculator: Add or Subtract Days & Months",
+    title: "Date Calculator: Add or Subtract Days, Weeks & Months",
     description: "Add or subtract years, months, weeks, days or business days from any date. Month ends handled (Jan 31 + 1 month = Feb 28). Shows weekday and ISO week.",
     intro: [
       "What date is 30 days from today? When does a 90-day trial or a 6-month notice period end? What was the date 6 weeks ago? Counting on a calendar is slow and error-prone, especially across month ends and leap years.",

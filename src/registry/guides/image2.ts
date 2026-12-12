@@ -338,7 +338,7 @@ export const IMAGE_GUIDES_2: Record<string, Guide> = {
   },
 
   "image-flipper": {
-    title: "Flip Image: Mirror Horizontally or Vertically",
+    title: "Flip Image Online: Mirror Horizontally or Vertically",
     description: "Mirror a photo horizontally (left-right) or vertically (upside down), or both. Fix mirrored selfies and webcam shots, in bulk and without upload.",
     intro: [
       "Choose horizontal, vertical or both, and download the flipped images. Horizontal flip is the classic mirror: it fixes reversed text in selfies and webcam screenshots, and makes a subject face the other way in a layout.",

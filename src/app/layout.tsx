@@ -36,7 +36,7 @@ const fragment = localFont({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
-  title: { default: `${SITE.name} — Free online tools. No accounts. No paywalls.`, template: `%s · ${SITE.name}` },
+  title: { default: `${SITE.name} — Free online tools. No accounts. No paywalls.`, template: "%s" },
   description: SITE.description,
   applicationName: SITE.name,
   openGraph: { type: "website", siteName: SITE.name, images: [{ url: "/og.png", width: 1200, height: 630, alt: "UNFCK: the internet, unfcked." }] },

@@ -1727,17 +1727,23 @@
    {
     "label": "Valid",
     "value": "No ✗"
+   },
+   {
+    "label": "Draft",
+    "value": "2020-12"
    }
   ],
   "table": {
    "columns": [
     "Path",
+    "Rule",
     "Problem"
    ],
    "rows": [
     [
      "/age",
-     "must be string {\"type\":\"string\"}"
+     "type",
+     "Instance type \"number\" is invalid. Expected \"string\"."
     ]
    ]
   }

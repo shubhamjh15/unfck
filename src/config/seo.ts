@@ -6,11 +6,15 @@ import { SITE } from "./site";
  * merge) `openGraph`/`twitter` per page, so every page gets the full set here:
  * canonical, og:type/url/title/description/image, twitter card.
  */
-export function pageMeta({ title, description, path, image = "/og.png", imageAlt, absoluteTitle = false, noindex = false }: { title: string; description: string; path: string; image?: string; imageAlt?: string; absoluteTitle?: boolean; noindex?: boolean }): Metadata {
-  const full = absoluteTitle ? title : `${title} · ${SITE.name}`;
+/**
+ * Titles are absolute: no " · UNFCK" suffix. The suffix spent characters Google truncates and a
+ * brand nobody searches yet; the page's own query goes first and stands alone (Orlume B2).
+ */
+export function pageMeta({ title, description, path, image = "/og.png", imageAlt, noindex = false }: { title: string; description: string; path: string; image?: string; imageAlt?: string; absoluteTitle?: boolean; noindex?: boolean }): Metadata {
+  const full = title;
   const images = [{ url: image, width: 1200, height: 630, alt: imageAlt ?? full }];
   return {
-    title: absoluteTitle ? { absolute: title } : title,
+    title: { absolute: title },
     description,
     alternates: { canonical: path },
     openGraph: { type: "website", siteName: SITE.name, locale: "en_US", url: path, title: full, description, images },
@@ -19,10 +23,9 @@ export function pageMeta({ title, description, path, image = "/og.png", imageAlt
   };
 }
 
-/** Longest title variant that fits in `max` chars once " · UNFCK" is appended. */
+/** Longest title variant that fits in `max` characters (titles carry no brand suffix). */
 export function fitTitle(variants: string[], max = 60) {
-  const suffix = ` · ${SITE.name}`.length;
-  return variants.find((v) => v.length + suffix <= max) ?? variants[variants.length - 1];
+  return variants.find((v) => v.length <= max) ?? variants[variants.length - 1];
 }
 
 /** Trim a description to <= max chars at a sentence (or word) boundary. */

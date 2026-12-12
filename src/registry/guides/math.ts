@@ -4,8 +4,8 @@ const PRIMES_100 = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 
 
 export const MATH_GUIDES: Record<string, Guide> = {
   "prime-checker": {
-    title: "Prime Number Checker: Is It Prime? Instant Answer",
-    description: "Type any whole number up to 10²⁴ and see instantly whether it's prime. Not prime? You get its prime factorization plus the nearest primes either side.",
+    title: "Prime Number Checker Online, with Python, JS & C++ Code",
+    description: "Check any number up to 10²⁴ instantly: prime or not, its factorization and the nearest primes. Plus tested prime-checking code in Python, JavaScript and C++.",
     intro: [
       "Type a whole number and the answer appears as you type: prime or not. If it isn't prime you also get its smallest factor and its full prime factorization, so you can see exactly why. For every number you get the nearest prime below and above it.",
       "It handles numbers up to 10²⁴ (a 1 followed by 24 zeros) exactly. JavaScript's normal numbers lose precision after about 9 × 10¹⁵, so the checker works with BigInt integers and a primality test that is proven correct across that whole range.",
@@ -30,6 +30,19 @@ export const MATH_GUIDES: Record<string, Guide> = {
           "For small numbers, trial division is the classic method. You only need to test divisors up to the square root of the number: if n had a factor larger than √n, it would also have a matching factor smaller than √n.",
           { list: ["If the number is 2 or 3, it is prime. If it is even (other than 2), it is not.", "Find √n. For 221, √221 ≈ 14.9.", "Try dividing by each prime up to that limit: 3, 5, 7, 11, 13.", "If none divides evenly, the number is prime. Here 221 ÷ 13 = 17, so 221 = 13 × 17 is composite."], ordered: true },
           "Quick divisibility tricks help: a number is divisible by 3 if its digits add up to a multiple of 3 (for 4,353, 4 + 3 + 5 + 3 = 15, so yes). It is divisible by 5 if it ends in 0 or 5, and by 11 if the alternating sum of its digits is a multiple of 11.",
+        ],
+      },
+      {
+        h: "Prime number checker code: Python, JavaScript and C++",
+        body: [
+          "Writing your own checker? The standard approach is trial division with the 6k ± 1 shortcut: after ruling out 2 and 3, every remaining prime has the form 6k − 1 or 6k + 1, so you only test those candidates, and only up to √n. Each version below was run against the same test set (0, 1, 2, 97, 561, 104,729, 2,147,483,647 and the 12-digit prime 999,999,999,989) and agrees with a Miller–Rabin reference.",
+          "Python:",
+          { code: "def is_prime(n: int) -> bool:\n    if n < 2:\n        return False\n    if n < 4:\n        return True          # 2 and 3\n    if n % 2 == 0 or n % 3 == 0:\n        return False\n    i = 5                    # every other prime is 6k - 1 or 6k + 1\n    while i * i <= n:\n        if n % i == 0 or n % (i + 2) == 0:\n            return False\n        i += 6\n    return True" },
+          "JavaScript (exact for whole numbers up to Number.MAX_SAFE_INTEGER, about 9 × 10¹⁵; use BigInt beyond that):",
+          { code: "function isPrime(n) {\n  if (!Number.isSafeInteger(n) || n < 2) return false;\n  if (n < 4) return true; // 2 and 3\n  if (n % 2 === 0 || n % 3 === 0) return false;\n  for (let i = 5; i * i <= n; i += 6) { // every other prime is 6k - 1 or 6k + 1\n    if (n % i === 0 || n % (i + 2) === 0) return false;\n  }\n  return true;\n}" },
+          "C++ (64-bit; i <= n / i keeps the loop condition from overflowing):",
+          { code: "#include <cstdint>\n\nbool isPrime(std::uint64_t n) {\n    if (n < 2) return false;\n    if (n < 4) return true;                    // 2 and 3\n    if (n % 2 == 0 || n % 3 == 0) return false;\n    for (std::uint64_t i = 5; i <= n / i; i += 6) {  // i <= n / i avoids overflow of i * i\n        if (n % i == 0 || n % (i + 2) == 0) return false;\n    }\n    return true;\n}" },
+          "Trial division takes up to about √n ÷ 3 steps, which is instant for numbers in the billions but too slow for 20-digit numbers. For those, use Miller–Rabin with fixed bases (what this checker does): with the first 13 primes as bases it is exact for every number below 3.3 × 10²⁴.",
         ],
       },
       {
@@ -70,6 +83,8 @@ export const MATH_GUIDES: Record<string, Guide> = {
       },
     ],
     faq: [
+      { q: "How do I write a prime number checker in Python?", a: "Return False below 2, True for 2 and 3, False if the number divides by 2 or 3, then test i and i + 2 for i = 5, 11, 17… while i × i ≤ n. The full tested function is in the code section above, with JavaScript and C++ versions." },
+      { q: "What is the fastest algorithm to check if a number is prime?", a: "For everyday sizes, trial division up to √n with the 6k ± 1 shortcut is simple and fast. For big numbers, Miller–Rabin with a fixed set of bases is far faster and, with the right bases, exact below 3.3 × 10²⁴. Proving primality of huge numbers uses ECPP or AKS-style proofs." },
       { q: "Is 1 a prime number?", a: "No. A prime must have exactly two different divisors, and 1 has only one (itself). Excluding 1 keeps every number's prime factorization unique." },
       { q: "Is 2 a prime number?", a: "Yes. 2 is divisible only by 1 and 2, which makes it the smallest prime and the only even one. Every other even number is divisible by 2, so it can't be prime." },
       { q: "Is 0 a prime number?", a: "No. 0 is divisible by every whole number, so it has infinitely many divisors. Primes are defined only for whole numbers greater than 1." },

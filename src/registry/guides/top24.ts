@@ -126,7 +126,7 @@ export const TOP_GUIDES_24: Record<string, Guide> = {
   },
 
   "sum-calculator": {
-    title: "Sum Calculator: Add Up a List of Numbers",
+    title: "Sum Calculator Online: Add Up a List of Numbers",
     description: "Paste a list of numbers from anywhere (a spreadsheet, a receipt, a PDF) and get the total and the count instantly. Spaces, commas or new lines all work.",
     intro: [
       "Paste or type numbers separated by spaces, commas or new lines and get their total and how many there are. Decimals and negative numbers are fine, so you can add up expenses, scores, invoices, measurements or a column copied from a spreadsheet or PDF.",

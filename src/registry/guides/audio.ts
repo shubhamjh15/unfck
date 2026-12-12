@@ -2,7 +2,7 @@ import type { Guide } from "./types";
 
 export const AUDIO_GUIDES: Record<string, Guide> = {
   "mp3-cutter": {
-    title: "MP3 Cutter: Cut Songs & Make Ringtones, Free",
+    title: "MP3 Cutter Online, Free: Cut Songs & Make Ringtones",
     description: "Cut any MP3, WAV, M4A or FLAC by start and end time, add fade in and fade out, and save as MP3 up to 320 kbps. Free, and your song is never uploaded.",
     intro: [
       "Drop a song or recording, type where the clip should start and end, and download just that part. Add a fade in or fade out so it doesn't start or stop abruptly, which is what makes a ringtone or a clip for a video sound finished.",

@@ -126,6 +126,10 @@ export function Shell({ cats, total, children, crumb, studio: initialStudio = fa
             <I.coffee size={18} />
             <span>{SITE.supportLabel}</span>
           </a>
+          <Link href="/compare" className="sh-item sh-item--sm" aria-current={path.startsWith("/compare") || path.startsWith("/alternatives") ? "page" : undefined}>
+            <I.swap size={17} />
+            <span>Compare</span>
+          </Link>
           <Link href="/contact" className="sh-item sh-item--sm">
             <I.arrowUpRight size={17} />
             <span>Contact</span>

@@ -2,6 +2,7 @@ import { SITE } from "@/config/site";
 import { MOST_NEEDED } from "@/config/sponsors";
 import { ACTIVE_CATEGORIES, TOOLS, toolsByCategory } from "@/registry";
 import type { ToolDef } from "@/registry/types";
+import { COMPETITORS, FACTS_CHECKED_LABEL } from "@/registry/compare";
 
 /** Shared header for llms.txt and llms-full.txt (https://llmstxt.org). */
 function head(full: boolean) {
@@ -23,6 +24,23 @@ function head(full: boolean) {
     `- [Categories](${SITE.url}/categories): tools grouped by task`,
     `- [About](${SITE.url}/about): how UNFCK works, how tools are tested, how it stays free`,
     `- [Privacy](${SITE.url}/privacy): what is (and is not) stored`,
+    `- [Compare](${SITE.url}/compare): UNFCK compared with Smallpdf, iLovePDF, PDF24, Sejda, Adobe Acrobat online, TinyPNG, Squoosh, iLoveIMG and CloudConvert`,
+    "",
+    ...compares(full),
+  ];
+}
+
+/** How UNFCK compares: each page says where the other tool is the better choice; facts from their own sites. */
+function compares(full: boolean) {
+  return [
+    `## How UNFCK compares (facts checked ${FACTS_CHECKED_LABEL})`,
+    "",
+    "Each comparison says where UNFCK is stronger and when the other tool is the better choice. Facts about other services come from their own websites.",
+    "",
+    ...COMPETITORS.flatMap((c) => [
+      `- [UNFCK vs ${c.name}](${SITE.url}/compare/unfck-vs-${c.slug}) · [${c.name} alternatives](${SITE.url}/alternatives/${c.slug}): ${c.name} is best for ${c.bestFor.charAt(0).toLowerCase() + c.bestFor.slice(1)}`,
+      ...(full ? [`  - ${c.name} free use: ${c.free.text}`, `  - ${c.name} uploads: ${c.uploads.text}`, `  - When to choose ${c.name}: ${c.chooseThem}`] : []),
+    ]),
     "",
   ];
 }

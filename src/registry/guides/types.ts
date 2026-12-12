@@ -7,7 +7,7 @@
 export type Block = string | { list: string[]; ordered?: boolean } | { table: { columns: string[]; rows: (string | number)[][]; caption?: string } } | { code: string };
 
 export interface Guide {
-  /** <title> without the " · UNFCK" suffix; at most 52 characters */
+  /** <title> (no brand suffix); at most 60 characters */
   title?: string;
   /** meta description; 120 to 158 characters, promises the answer */
   description?: string;
