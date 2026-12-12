@@ -21,8 +21,8 @@ Rule: no batch is "done" until a person-style pass has been completed in a real 
 ## Batches
 | # | Scope | Status |
 |---|---|---|
-| 1 | 9 studios (PDF Editor, PDF Organizer, Photo Editor, Screenshot, Meme, Code to Image, Invoice, Audio Editor, Whiteboard) | in progress |
-| 2 | 21 custom live tools (device tests, timers, typing, recorder, tuner, colour studio, signature, image compare) | queued |
+| 1 | 9 studios (PDF Editor, PDF Organizer, Photo Editor, Screenshot, Meme, Code to Image, Invoice, Audio Editor, Whiteboard) | done 2026-12-12: labels on every icon, help sheet, verified tips, eraser guidance; 203/203 e2e under CSP; deployed |
+| 2 | 21 custom live tools (device tests, timers, typing, recorder, tuner, colour studio, signature, image compare) | first pass done 2026-12-12: all load clean under CSP; Metronome names, Color Studio contrast fixed; deeper feature review next |
 | 3 | PDF file tools (44) | queued |
 | 4 | Image tools (76) | queued |
 | 5 | Video (27) + audio (33) | queued |
