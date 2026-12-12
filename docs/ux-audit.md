@@ -31,5 +31,10 @@ Rule: no batch is "done" until a person-style pass has been completed in a real 
 | 8 | Calculators, units, math, datetime (192) | queued |
 | 9 | Generators, security, web, colour, productivity (126) | queued |
 
-## Open decision for the owner
-- **HEIC under CSP.** The options are (a) add `'unsafe-eval'` to `script-src`, which is simple but loosens the policy for every page; (b) serve the HEIC decoder from a separate sandboxed page with its own narrower policy; or (c) find a decoder that doesn't need eval. Until one is chosen, HEIC tools fail on the live site.
+## Resolved
+- **HEIC under CSP (2026-12-12).** The decoder runs in the same-origin helper `/vendor/heic/` with its own narrow CSP; every page keeps the strict policy. Verified on the live site against a real HEIC photo.
+- **Layout.** The owner chose the V1 app layout (sidebar, dashboard, home hero), so it was restored with the V2 fixes kept.
+
+## Search demand (from Search Console)
+- About 75% of impressions come from "prime number checker" (average position about 11.6). That page's title, meta, schema and guide are sound; the next lever is tool depth and links to that page.
+- Real query phrasings are now on the pages ("Also searched as"). Full per-tool keyword work is waiting on Search Console being connected to OpenSEO (free first-party data); only 173 OpenSEO credits are left.

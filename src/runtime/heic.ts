@@ -10,7 +10,7 @@ function helper(): Promise<HTMLIFrameElement> {
   if (frame) return frame;
   frame = new Promise((resolve, reject) => {
     const f = document.createElement("iframe");
-    f.src = "/vendor/heic/frame.html";
+    f.src = "/vendor/heic/frame"; // Cloudflare serves frame.html here without the redirect
     f.title = "HEIC decoder";
     f.setAttribute("aria-hidden", "true");
     f.tabIndex = -1;
