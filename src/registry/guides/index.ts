@@ -98,6 +98,18 @@ import { TOP_GUIDES_77 } from "./top77";
 import { TOP_GUIDES_78 } from "./top78";
 import { TOP_GUIDES_79 } from "./top79";
 import { TOP_GUIDES_80 } from "./top80";
+import { TOP_GUIDES_81 } from "./top81";
+import { TOP_GUIDES_82 } from "./top82";
+import { TOP_GUIDES_83 } from "./top83";
+import { TOP_GUIDES_84 } from "./top84";
+import { TOP_GUIDES_85 } from "./top85";
+import { TOP_GUIDES_86 } from "./top86";
+import { TOP_GUIDES_87 } from "./top87";
+import { TOP_GUIDES_88 } from "./top88";
+import { TOP_GUIDES_89 } from "./top89";
+import { TOP_GUIDES_90 } from "./top90";
+import { TOP_GUIDES_91 } from "./top91";
+import { TOP_GUIDES_92 } from "./top92";
 import type { Guide } from "./types";
 
 export type { Block, Guide } from "./types";
@@ -198,4 +210,16 @@ export const GUIDES: Record<string, Guide> = {
   ...dated(TOP_GUIDES_78, "2026-12-11"),
   ...dated(TOP_GUIDES_79, "2026-12-11"),
   ...dated(TOP_GUIDES_80, "2026-12-11"),
+  ...dated(TOP_GUIDES_81, "2026-12-11"),
+  ...dated(TOP_GUIDES_82, "2026-12-11"),
+  ...dated(TOP_GUIDES_83, "2026-12-11"),
+  ...dated(TOP_GUIDES_84, "2026-12-11"),
+  ...dated(TOP_GUIDES_85, "2026-12-11"),
+  ...dated(TOP_GUIDES_86, "2026-12-11"),
+  ...dated(TOP_GUIDES_87, "2026-12-11"),
+  ...dated(TOP_GUIDES_88, "2026-12-11"),
+  ...dated(TOP_GUIDES_89, "2026-12-11"),
+  ...dated(TOP_GUIDES_90, "2026-12-11"),
+  ...dated(TOP_GUIDES_91, "2026-12-11"),
+  ...dated(TOP_GUIDES_92, "2026-12-11"),
 };

@@ -369,7 +369,11 @@ function fromWords(s: string): bigint {
       neg = true;
       continue;
     }
-    if (w in small) cur += BigInt(small[w]);
+    if (w in small) {
+      const n = BigInt(small[w]);
+      // "nineteen eighty-four", "one two three": a word that can't add to the current group is read digit-style
+      cur = cur % 100n > 0n && (n >= 10n || cur % 10n !== 0n) ? cur * (n >= 10n ? 100n : 10n) + n : cur + n;
+    }
     else if (w === "hundred") cur = (cur || 1n) * 100n;
     else if (w in scale) {
       total += (cur || 1n) * scale[w];
@@ -783,6 +787,8 @@ export const processors: EngineModule = {
     return { text: w, stats: [S("In words", w), ...(cheque ? [S("Cheque style", cheque.charAt(0).toUpperCase() + cheque.slice(1))] : []), S("Capitalised", w.replace(/\b\w/g, (c) => c.toUpperCase()))] };
   },
   "words-to-number": (i) => {
+    const lines = T(i).split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+    if (lines.length > 1) return { text: lines.map((l) => fromWords(l).toString()).join("\n"), stats: [S("Lines converted", String(lines.length))] };
     const r = fromWords(T(i));
     return { text: r.toString(), stats: [S("Number", groupDigits(r.toString()))] };
   },

@@ -109,7 +109,15 @@ function unflatten(rec: Record<string, unknown>, sep = "."): Record<string, unkn
       else cur = cur[p] = cur[p] && typeof cur[p] === "object" ? cur[p] : {};
     });
   }
-  return out;
+  // objects whose keys are exactly 0..n-1 came from arrays (orders.0.id): turn them back into arrays
+  const arrays = (x: unknown): unknown => {
+    if (!x || typeof x !== "object") return x;
+    const o = x as Record<string, unknown>;
+    for (const k of Object.keys(o)) o[k] = arrays(o[k]);
+    const keys = Object.keys(o);
+    return keys.length && keys.every((k, i) => k === String(i)) ? keys.map((k) => o[k]) : o;
+  };
+  return arrays(out) as Record<string, unknown>;
 }
 function jsonToRows(v: unknown, o: Record<string, any> = {}): Row[] {
   let arr: unknown[];
