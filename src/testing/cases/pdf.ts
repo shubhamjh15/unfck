@@ -1,5 +1,12 @@
 import type { ToolOutput } from "@/registry/types";
-import { garbageFile, imageSize, isJpg, isPdf, isPng, isWebp, jpgFile, pdfFile, pdfPageCount, pdfWithImage, pngFile, textFile } from "../fixtures";
+import { garbageFile, imageSize, isJpg, isPdf, isPng, isWebp, jpgFile, pdfFile, pdfPageCount, pdfWithImage, pngFile, richPdf, textFile } from "../fixtures";
+
+const docXml = async (o: ToolOutput) => {
+  const { unzipSync, strFromU8 } = await import("fflate");
+  const z = unzipSync(new Uint8Array(await o.files![0].blob.arrayBuffer()));
+  return z["word/document.xml"] ? strFromU8(z["word/document.xml"]) : "";
+};
+const wordText = (x: string) => [...x.matchAll(/<w:t[^>]*>([^<]*)<\/w:t>/g)].map((m) => m[1]).join("");
 import { err, fn, type Case, type Suite } from "../types";
 
 type Fx = () => Promise<File> | File;
@@ -56,6 +63,39 @@ export const suite: Suite = {
   "extract-images-from-pdf": [run("png image", [pdfWithImage], async (o) => (o.files?.length === 1 && (await isPng(o.files[0].blob)) ? undefined : `${o.files?.length} files`)), { name: "no images rejected", input: async () => ({ files: [await pdf3()] }), error: true }],
   "pdf-to-text": [run("text", [pdf3], (o) => (o.text?.includes("Page 2") ? undefined : o.text))],
   "pdf-to-markdown": [run("md", [pdf3], (o) => (o.text?.includes("Page 1") ? undefined : o.text))],
+  "pdf-to-word": [
+    run("rebuilds structure", [richPdf], async (o) => {
+      const x = await docXml(o);
+      if (!x) return "no document.xml";
+      const t = wordText(x);
+      const need: [boolean, string][] = [
+        [/w:val="Heading1"/.test(x) || /w:val="Title"/.test(x), "no heading 1"],
+        [/w:val="Heading2"/.test(x), "no heading 2"],
+        [/<w:tbl>/.test(x), "no table"],
+        [/<w:drawing>/.test(x), "no image"],
+        [/<w:numPr>/.test(x), "no list"],
+        [t.includes("financial performance"), "hyphen not rejoined: " + t.slice(0, 160)],
+        [!/Page 1|Page 2/.test(t), "footer kept"],
+        [t.indexOf("Left column line 10") < t.indexOf("Right column line 1 "), "column order wrong"],
+        [/w:jc w:val="center"/.test(x), "title not centred"],
+      ];
+      return need.find(([ok]) => !ok)?.[1];
+    }),
+    run("exact look", [richPdf], async (o) => ((await docXml(o)).match(/<w:drawing>/g)?.length === 2 ? undefined : "expected 2 page pictures"), { mode: "exact" }),
+    BAD,
+  ],
+  "pdf-to-excel": [
+    run("table cells typed", [richPdf], async (o) => {
+      const X = await import("xlsx");
+      const wb = X.read(new Uint8Array(await o.files![0].blob.arrayBuffer()));
+      const rows = X.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1, raw: true }) as unknown[][];
+      const flat = JSON.stringify(rows);
+      if (!flat.includes('["Region","Q1","Q2"]')) return "header row missing: " + flat.slice(0, 200);
+      if (!flat.includes('["North",1200,1450]')) return "numbers not typed: " + flat.slice(0, 200);
+      if (!flat.includes('"0042"') || !flat.includes("-120")) return "codes or negatives wrong: " + flat;
+    }),
+    BAD,
+  ],
   "pdf-to-html": [run("html", [pdf3], (o) => (o.text?.includes("<p>Page 3</p>") ? undefined : o.text?.slice(0, 200)))],
   "pdf-info": [run("info", [pdf3], (o) => (o.table?.rows[0][1] === 3 ? undefined : JSON.stringify(o.table?.rows[0])))],
   "pdf-page-counter": [run("count", [pdf3, () => pdfFile(2, "b.pdf")], (o) => (o.stats?.[0].value === "5" ? undefined : JSON.stringify(o.stats)))],

@@ -231,6 +231,57 @@ async function textToPdf(text: string, o: Record<string, any>) {
 
 /* ---------- processors ---------- */
 export const processors: EngineModule = {
+  "pdf-to-docx": async (i, o, ctx) => {
+    const [f] = files(i);
+    const office = await import("./pdf-office");
+    const name = `${baseName(f.name)}.docx`;
+    if (o.mode === "exact") {
+      const dpi = Number(o.dpi ?? 150);
+      const pages: { jpg: Uint8Array; w: number; h: number; pw: number; ph: number }[] = [];
+      await renderPages(f, dpi, ctx, undefined, async (c) => {
+        const jpg = new Uint8Array(await (await canvasBlob(c, "image/jpeg", 0.88)).arrayBuffer());
+        pages.push({ jpg, w: (c.width * 72) / dpi, h: (c.height * 72) / dpi, pw: c.width, ph: c.height });
+      });
+      return { files: [{ name, blob: await office.imagesToDocx(pages, baseName(f.name)) }], stats: [{ label: "Pages", value: String(pages.length) }], notes: ["Exact look: each page is placed as a picture, so it looks identical but the text can't be edited. Choose “Editable text” to edit."] };
+    }
+    const pages = await office.extractLayout(f, ctx, loadJs as never, pdfjs);
+    ctx.progress(0.85, "Building the Word document");
+    const { blocks, stats, body } = office.buildBlocks(pages, { pageBreaks: o.pageBreaks !== false, images: o.images !== false });
+    const textBlocks = stats.paragraphs + stats.headings + stats.tables;
+    if (!textBlocks && !stats.images) throw new ToolError("No text or images were found in this PDF.");
+    const blob = await office.blocksToDocx(blocks, pages[0] ?? { w: 595, h: 842 }, baseName(f.name), body);
+    const warnings: string[] = [];
+    if (stats.scanned) warnings.push(`${stats.scanned} page${stats.scanned === 1 ? " is a scan" : "s are scans"} (pictures of text), so ${stats.scanned === 1 ? "it was" : "they were"} added as an image. Scanned text can't be made editable without OCR.`);
+    return {
+      files: [{ name, blob }],
+      stats: [
+        { label: "Pages", value: String(pages.length) },
+        { label: "Paragraphs", value: String(stats.paragraphs) },
+        { label: "Headings", value: String(stats.headings) },
+        { label: "Tables", value: String(stats.tables) },
+        { label: "Images", value: String(stats.images) },
+      ],
+      warnings: warnings.length ? warnings : undefined,
+      notes: ["Headings, lists, tables, bold, italic and links are rebuilt as real Word formatting. Repeated headers, footers and page numbers are left out."],
+    };
+  },
+  "pdf-to-xlsx": async (i, o, ctx) => {
+    const [f] = files(i);
+    const office = await import("./pdf-office");
+    const pages = await office.extractLayout(f, ctx, loadJs as never, pdfjs);
+    const mode = o.mode === "all" ? "all" : "tables";
+    let { sheets, tables } = office.tablesForExcel(pages, mode);
+    if (!sheets.length && mode === "tables") ({ sheets } = office.tablesForExcel(pages, "all"));
+    if (!sheets.length) throw new ToolError(pages.some((p) => p.scanned) ? "This PDF is a scan (pictures of pages), so there's no text to put in a spreadsheet. It needs OCR first." : "No text was found in this PDF.");
+    if (o.oneSheet) sheets = [{ name: "All pages", rows: sheets.flatMap((s, k) => (k ? [[], [s.name], ...s.rows] : [[s.name], ...s.rows])) }];
+    const rows = sheets.reduce((n, s) => n + s.rows.length, 0);
+    return {
+      files: [{ name: `${baseName(f.name)}.xlsx`, blob: await office.sheetsToXlsx(sheets) }],
+      table: { columns: (sheets[0].rows[0] ?? []).map((_c, k) => `Column ${k + 1}`), rows: sheets[0].rows.slice(0, 30).map((r) => r.map(String)) },
+      stats: [{ label: "Pages", value: String(pages.length) }, { label: mode === "tables" && tables ? "Tables found" : "Mode", value: mode === "tables" && tables ? String(tables) : "All text" }, { label: "Rows", value: String(rows) }, { label: "Sheets", value: String(sheets.length) }],
+      notes: [mode === "tables" && !tables ? "No aligned tables were found, so every line of text was exported instead." : "Numbers (including 1,234.50, $99 and (120) as negative) are stored as real numbers; codes with leading zeros stay text."],
+    };
+  },
   "merge-pdf": async (i, _o, ctx) => {
     const fs = files(i, 2);
     const { PDFDocument } = await lib();

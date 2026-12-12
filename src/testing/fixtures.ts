@@ -96,6 +96,43 @@ export async function pdfFile(pages = 3, name = "fixture.pdf", text = "Page"): P
   return new File([bytes as BlobPart], name, { type: "application/pdf" });
 }
 
+/** A two-page “real document”: title, headings, wrapped paragraph with a hyphen break, bullets, a table, an image, footers and a two-column page. */
+export async function richPdf(): Promise<File> {
+  const { PDFDocument, StandardFonts, rgb } = await import("pdf-lib");
+  const doc = await PDFDocument.create();
+  const reg = await doc.embedFont(StandardFonts.Helvetica);
+  const bold = await doc.embedFont(StandardFonts.HelveticaBold);
+  const black = rgb(0, 0, 0);
+  const p1 = doc.addPage([595, 842]);
+  const t = (pg: typeof p1, s: string, x: number, y: number, size = 11, f = reg) => pg.drawText(s, { x, y, size, font: f, color: black });
+  const title = "Quarterly Report";
+  t(p1, title, (595 - bold.widthOfTextAtSize(title, 26)) / 2, 770, 26, bold);
+  t(p1, "1. Summary", 72, 720, 16, bold);
+  t(p1, "This quarter the company improved its overall finan-", 72, 695);
+  t(p1, "cial performance across every region, with stronger sales,", 72, 680);
+  t(p1, "lower costs and better customer retention than last year.", 72, 665);
+  t(p1, "• Revenue grew by twelve percent", 90, 635);
+  t(p1, "• Costs fell in every region", 90, 620);
+  t(p1, "Region", 72, 585, 11, bold);
+  t(p1, "Q1", 250, 585, 11, bold);
+  t(p1, "Q2", 400, 585, 11, bold);
+  const rows = [["North", "1,200", "1,450"], ["South", "980", "1,105"], ["East", "0042", "(120)"]];
+  rows.forEach((r, k) => r.forEach((c, j) => t(p1, c, [72, 250, 400][j], 568 - k * 17)));
+  const png = await pngFile(60, 40);
+  const img = await doc.embedPng(await png.arrayBuffer());
+  p1.drawImage(img, { x: 72, y: 380, width: 150, height: 100 });
+  t(p1, "Figure caption under the chart.", 72, 360);
+  t(p1, "Page 1", 280, 30, 9);
+  const p2 = doc.addPage([595, 842]);
+  t(p2, "2. Details", 72, 770, 16, bold);
+  for (let k = 0; k < 10; k++) {
+    t(p2, `Left column line ${k + 1} of the article text`, 72, 730 - k * 14);
+    t(p2, `Right column line ${k + 1} keeps going here`, 320, 730 - k * 14);
+  }
+  t(p2, "Page 2", 280, 30, 9);
+  return new File([(await doc.save()) as BlobPart], "report.pdf", { type: "application/pdf" });
+}
+
 export async function pdfWithImage(): Promise<File> {
   const { PDFDocument } = await import("pdf-lib");
   const doc = await PDFDocument.create();
