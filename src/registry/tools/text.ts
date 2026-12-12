@@ -113,7 +113,7 @@ export const textTools: ToolDef[] = [
   t("word-frequency-counter", "Word Frequency Counter", "Rank the most used words with counts and percentages.", {
     options: [opt.check("skipStop", "Ignore common words (the, and, of\u2026)", true), opt.check("caseSensitive", "Case sensitive"), opt.num("limit", "Show top", 100, { min: 1, max: 5000 })],
     keywords: ["most used words", "word density", "keyword frequency"],
-    aliases: ["most used words counter", "word frequency"],
+    aliases: ["most used words counter", "word frequency", "keyword frequency counter", "word count frequency"],
     related: ["keyword-density-calculator", "text-statistics"],
   }),
   t("find-and-replace", "Find and Replace", "Replace words or patterns, with match-case and regex support.", {

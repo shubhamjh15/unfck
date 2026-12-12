@@ -4,7 +4,6 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import type { ToolDef, ToolInput, ToolOutput } from "@/registry/types";
 import { isToolError, runTool } from "@/runtime/run";
 import { loadProcessor } from "@/processors";
-import { signalLocalRun } from "@/runtime/egress";
 
 export type RunState = "idle" | "processing" | "done" | "failed" | "cancelled";
 
@@ -38,7 +37,6 @@ export function useRun(tool: ToolDef) {
       ctrl.current = c;
       const id = ++seq.current;
       if (!quiet) setState("processing");
-      signalLocalRun();
       setProgress({ f: null });
       setError(null);
       const t0 = performance.now();

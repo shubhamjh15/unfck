@@ -1,5 +1,5 @@
 import type { ToolOutput } from "@/registry/types";
-import { alphaPng, bmpFile, tiffFile, garbageFile, gifFile, imageSize, isGif, isJpg, isPng, isWebp, jpgFile, pixelAt, pngFile, svgFile, webpFile } from "../fixtures";
+import { alphaPng, heicFile, bmpFile, tiffFile, garbageFile, gifFile, imageSize, isGif, isJpg, isPng, isWebp, jpgFile, pixelAt, pngFile, svgFile, webpFile } from "../fixtures";
 import { err, fn, type Case, type Suite } from "../types";
 
 /** white page with a black ring; the white inside the ring isn't connected to the edges */
@@ -86,8 +86,8 @@ export const suite: Suite = {
   ],
   "svg-to-jpg": [img("renders svg", () => svgFile(40, 30), both(fmt(isJpg, "JPG"), size(40, 30)))],
   "svg-to-webp": [img("renders svg", () => svgFile(40, 30), both(fmt(isWebp, "WebP"), size(40, 30)))],
-  "heic-to-jpg": [err({ files: [garbageFile("x.heic", "image/heic")] }, undefined, "garbage heic rejected")],
-  "heic-to-png": [err({ files: [garbageFile("x.heic", "image/heic")] }, undefined, "garbage heic rejected")],
+  "heic-to-jpg": [img("decodes a real HEIC photo", () => heicFile(), both(fmt(isJpg, "JPG"), async (b) => ((await createImageBitmap(b)).width > 100 ? undefined : "decoded image is empty"))), err({ files: [garbageFile("x.heic", "image/heic")] }, undefined, "garbage heic rejected")],
+  "heic-to-png": [img("decodes a real HEIC photo", () => heicFile(), both(fmt(isPng, "PNG"), async (b) => ((await createImageBitmap(b)).width > 100 ? undefined : "decoded image is empty"))), err({ files: [garbageFile("x.heic", "image/heic")] }, undefined, "garbage heic rejected")],
   "jfif-to-jpg": [img("converts", () => jpgFile(64, 48, "photo.jfif"), both(fmt(isJpg, "JPG"), async (_b, o) => (o.files![0].name === "photo.jpg" ? undefined : o.files![0].name)))],
   "gif-to-png": [img("first frame", () => gifFile(3, 16, 16), both(fmt(isPng, "PNG"), size(16, 16), pixel(8, 8, [255, 0, 0])))],
   "ico-to-png": [img("via generated ico", async () => { const { buildIco } = await import("@/processors/image"); const bmp = await createImageBitmap(await pngFile(32, 32)); return new File([await buildIco(bmp, [32])], "x.ico", { type: "image/x-icon" }); }, both(fmt(isPng, "PNG"), size(32, 32)))],

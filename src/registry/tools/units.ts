@@ -52,9 +52,9 @@ const P: [string, string, string, string, string, string[]][] = [
   ["area", "guntha", "ft2", "guntha-to-sqft", "Guntha to Square Feet", ["guntha"]],
   ["speed", "kmh", "mph", "kmh-to-mph", "km/h to mph", ["kph to mph"]],
   ["speed", "mph", "kmh", "mph-to-kmh", "mph to km/h", ["mph to kph"]],
-  ["speed", "kn", "kmh", "knots-to-kmh", "Knots to km/h", ["knots"]],
+  ["speed", "kn", "kmh", "knots-to-kmh", "Knots to km/h", ["knots", "knots to km", "knots to km per hour"]],
   ["speed", "ms", "kmh", "ms-to-kmh", "m/s to km/h", ["meters per second"]],
-  ["data", "MB", "GB", "mb-to-gb", "MB to GB", ["megabytes to gigabytes"]],
+  ["data", "MB", "GB", "mb-to-gb", "MB to GB", ["megabytes to gigabytes", "mbs to gbs", "convert mb to gb"]],
   ["data", "GB", "MB", "gb-to-mb", "GB to MB", ["gigabytes to megabytes"]],
   ["data", "GB", "GiB", "gb-to-gib", "GB to GiB", ["why is my drive smaller", "gigabyte gibibyte"]],
   ["data", "Mbit", "MB", "mbps-to-mbs", "Megabits to Megabytes", ["mbps to mb/s", "internet speed"]],
@@ -67,7 +67,7 @@ const P: [string, string, string, string, string, string[]][] = [
   ["angle", "deg", "rad", "degrees-to-radians", "Degrees to Radians", ["deg to rad"]],
   ["angle", "rad", "deg", "radians-to-degrees", "Radians to Degrees", ["rad to deg"]],
   ["cooking", "cup", "ml", "cups-to-ml", "Cups to mL", ["cup to milliliters"]],
-  ["cooking", "tbsp", "ml", "tablespoons-to-ml", "Tablespoons to mL", ["tbsp to ml"]],
+  ["cooking", "tbsp", "ml", "tablespoons-to-ml", "Tablespoons to mL", ["tbsp to ml", "tablespoon to ml", "1 tbsp to ml"]],
   ["fuel", "mpg", "l100", "mpg-to-l100km", "MPG to L/100 km", ["miles per gallon to liters"]],
 ];
 

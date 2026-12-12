@@ -29,3 +29,6 @@ The owner's standing rule is no sub-agents, so this is the builder's own strict 
 **Known gaps**
 - Compare pages are deferred (they need sourced facts).
 - Mobile performance is still bound by the Next.js and React runtime (about 440 KB of framework JavaScript before compression).
+
+## Correction (2026-12-12)
+Round 1 recorded "0 B egress in production". That was measured on a local server, which doesn't inject Cloudflare's scripts. The live site has Cloudflare Web Analytics switched on at the edge, and it sends a timing report of about 1 KB per page load. The upload meter has been removed, and the privacy and sponsor pages again state this accurately.

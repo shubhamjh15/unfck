@@ -54,11 +54,9 @@ export function CommandPalette({ cats, total, variant = "bar" }: { cats: Palette
     };
     addEventListener("keydown", onKey);
     addEventListener("unfck:palette", onOpen);
-    addEventListener("unfck:drawer", onOpen);
     return () => {
       removeEventListener("keydown", onKey);
       removeEventListener("unfck:palette", onOpen);
-      removeEventListener("unfck:drawer", onOpen);
     };
     // box.setQ is a stable state setter
     // eslint-disable-next-line react-hooks/exhaustive-deps

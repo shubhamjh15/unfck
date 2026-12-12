@@ -29,14 +29,13 @@ export async function decode(file: Blob, name = "image"): Promise<{ img: ImageBi
   const s = await sniff(file);
   const type = s?.mime ?? file.type;
   if (s?.ext === "heic" || /\.hei[cf]$/i.test(name)) {
-    const heic2any = (await import("heic2any")).default;
-    let out: Blob | Blob[];
+    const { decodeHeic } = await import("@/runtime/heic");
+    let b: Blob;
     try {
-      out = await heic2any({ blob: file, toType: "image/png" });
+      b = await decodeHeic(file);
     } catch (e) {
-      throw new ToolError(`Couldn't decode this HEIC photo: ${(e as { message?: string }).message ?? "unsupported variant"}.`);
+      throw new ToolError(`Couldn't decode this HEIC photo: ${(e as { message?: string }).message ?? "unsupported variant"}. If it came from an iPhone, try exporting it as "Most Compatible" (JPEG) instead.`);
     }
-    const b = Array.isArray(out) ? out[0] : out;
     const img = await createImageBitmap(b);
     return { img, w: img.width, h: img.height, type: "image/heic" };
   }

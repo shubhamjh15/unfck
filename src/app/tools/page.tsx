@@ -1,17 +1,16 @@
 import type { Metadata } from "next";
 import { pageMeta } from "@/config/seo";
-import { Catalog } from "@/components/catalog/Catalog";
-import { ToolIndex } from "@/components/catalog/ToolIndex";
-import { YourTools } from "@/components/catalog/YourTools";
+import Link from "next/link";
+import { DashboardSearch } from "@/components/app/DashboardSearch";
+import { CAT_ICON } from "@/components/icons";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumb, collectionPage, graph } from "@/config/schema";
 import { AppShell } from "@/components/shell/AppShell";
-import { ACTIVE_CATEGORIES, TOOLS, TOOL_MAP, toolsByCategory } from "@/registry";
-import Link from "next/link";
-import { I } from "@/components/icons";
-import { SponsorWall } from "@/components/v2/SponsorWall";
+import { MyTools } from "@/components/shell/MyTools";
+import { SponsorStage } from "@/components/shell/Sponsors";
+import { UniversalDrop } from "@/components/shell/UniversalDrop";
 import { MOST_NEEDED } from "@/config/sponsors";
-import "../v2/catalog.css";
+import { ACTIVE_CATEGORIES, TOOLS, TOOL_MAP, toolsByCategory } from "@/registry";
 
 export const metadata: Metadata = pageMeta({
   title: `All ${TOOLS.length} free online tools, no upload`,
@@ -35,9 +34,8 @@ const SHOT: Record<string, string> = {
 
 export default function ToolsPage() {
   const most = [...MOST_NEEDED, ...TOOLS.filter((t) => t.isFeatured).map((t) => t.id)].filter((id, k, a) => TOOL_MAP[id] && a.indexOf(id) === k).slice(0, 12);
-  const catShort = Object.fromEntries(ACTIVE_CATEGORIES.map((c) => [c.id, c.nav])) as Record<string, string>;
-  const studios = TOOLS.filter((t) => t.layout === "studio" || SHOT[t.id]).filter((t) => SHOT[t.id]);
-  const groups = ACTIVE_CATEGORIES.map((c) => ({ id: c.id, name: c.nav, tools: toolsByCategory(c.id) }));
+  const CAT_NAME = Object.fromEntries(ACTIVE_CATEGORIES.map((c) => [c.id, c.short])) as Record<string, string>;
+  const studios = TOOLS.filter((t) => t.layout === "studio");
   const jsonLd = graph(
     collectionPage({
       name: `All ${TOOLS.length} free online tools`,
@@ -48,72 +46,112 @@ export default function ToolsPage() {
     breadcrumb([["Home", "/"], ["Tools", "/tools"]]),
   );
   return (
-    <AppShell crumb={<ol className="crumbs"><li aria-current="page">Dashboard</li></ol>}>
-      <main id="main" className="cpage">
+    <AppShell crumb="Home">
+      <main id="main" className="dash2">
         <JsonLd data={jsonLd} />
-        <header className="cpage__head dash__head">
-          <h1 className="cpage__h1">
-            <span className="num">{TOOLS.length}</span> tools. <span className="dash__z">Zero uploads.</span>
-          </h1>
-          <p className="cpage__lede">Edit PDFs, shrink images, cut audio, convert video and clean up code, right here in your browser. No sign-up, no paywall, no daily limit.</p>
-        </header>
-        <Catalog
-          total={TOOLS.length}
-          cats={groups.map((g) => ({ id: g.id, name: g.name, count: g.tools.length }))}
-          intro={
+        <DashboardSearch
+          placeholder={`Search ${TOOLS.length} tools: “compress pdf”, “png to webp”…`}
+          categories={ACTIVE_CATEGORIES.map((c) => ({ id: c.id, short: c.short }))}
+          lead={
             <>
-              <YourTools />
-              <section className="dsec" aria-labelledby="start-h">
-                <div className="dsec__head">
-                  <h2 className="dsec__h" id="start-h">
-                    Start with these
-                  </h2>
-                  <p className="dsec__note">The everyday jobs, one click each.</p>
-                </div>
-                <ul className="launch">
-                  {most.map((id) => {
-                    const t = TOOL_MAP[id];
-                    return (
-                      <li key={id}>
-                        <Link href={`/tools/${id}`} prefetch={false} className="launch__a">
-                          <span className="launch__name">{t.name}</span>
-                          <span className="launch__cat label">{catShort[t.category]}</span>
-                          <I.arrow size={18} className="launch__go" />
-                        </Link>
-                      </li>
-                    );
-                  })}
-                </ul>
-              </section>
-              <SponsorWall total={TOOLS.length} />
-              <section className="dsec" aria-labelledby="studios-h">
-                <div className="dsec__head">
-                  <h2 className="dsec__h" id="studios-h">
-                    Studios
-                  </h2>
-                  <p className="dsec__note">Full editors, not one-click converters: layers, undo, shortcuts and real export settings. Still entirely on your device.</p>
-                </div>
-                <ul className="shelf">
-                  {studios.map((t) => (
-                    <li key={t.id}>
-                      <Link href={`/tools/${t.id}`} className="shelf__a" prefetch={false}>
-                        <span className="shelf__img">
-                          {/* eslint-disable-next-line @next/next/no-img-element */}
-                          <img src={`/showcase/${SHOT[t.id]}.webp`} alt="" width={1280} height={786} loading="lazy" decoding="async" />
-                        </span>
-                        <span className="shelf__name">{t.name}</span>
-                        <span className="shelf__desc">{t.description}</span>
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-              <h2 className="dsec__h dsec__h--all">Every tool</h2>
+              <header className="dh__head">
+                <p className="dh__eyebrow">
+                  <span className="dh__pulse" aria-hidden="true" /> Runs in this tab · nothing gets uploaded
+                </p>
+                <h1>
+                  {TOOLS.length} tools. <em>Zero uploads.</em>
+                </h1>
+                <p className="dh__sub">
+                  Edit PDFs, shrink images, cut audio, convert video and clean up code, right here in your browser. No sign-up, no paywall, no daily limit, and your files never leave this device.
+                </p>
+              </header>
+              <SponsorStage total={TOOLS.length} />
             </>
           }
+          below={<UniversalDrop />}
         >
-          <ToolIndex groups={groups} />
-        </Catalog>
+        <section className="dsec" aria-labelledby="mu">
+          <div className="dsec__head">
+            <h2 id="mu">Start with these</h2>
+            <span className="dsec__note">Merge, compress, convert, count. The everyday jobs, one click each.</span>
+          </div>
+          <ul className="launch">
+            {most.map((id) => {
+              const t = TOOL_MAP[id];
+              const Icon = CAT_ICON[t.category];
+              return (
+                <li key={id}>
+                  <Link href={`/tools/${id}`} data-cat={t.category} prefetch={false}>
+                    <span className="launch__icon" aria-hidden="true">
+                      <Icon size={18} />
+                    </span>
+                    <span className="launch__txt">
+                      <b>{t.name}</b>
+                      <span>{CAT_NAME[t.category]}</span>
+                    </span>
+                    <span className="launch__go" aria-hidden="true">
+                      →
+                    </span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+
+        <MyTools hideEmpty />
+
+        <section className="dsec" aria-labelledby="st">
+          <div className="dsec__head">
+            <h2 id="st">Studios</h2>
+            <span className="dsec__note">Full editors, not one-click converters: layers, undo, shortcuts and proper export settings. Still 100% on your device.</span>
+          </div>
+          <ul className="shelf">
+            {studios.map((t) => (
+              <li key={t.id}>
+                <Link href={`/tools/${t.id}`} className="shelf__card">
+                  <span className="shelf__img">
+                    {SHOT[t.id] ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src={`/showcase/${SHOT[t.id]}.webp`} alt="" width={1280} height={786} loading="lazy" decoding="async" />
+                    ) : (
+                      <span className="shelf__ph">{t.name}</span>
+                    )}
+                  </span>
+                  <b>{t.name}</b>
+                  <span>{t.description}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section className="dsec" aria-labelledby="ba">
+          <div className="dsec__head">
+            <h2 id="ba">Every category</h2>
+            <span className="dsec__note">{TOOLS.length} tools in {ACTIVE_CATEGORIES.length} shelves.</span>
+          </div>
+          <ul className="cgrid">
+            {ACTIVE_CATEGORIES.map((c) => {
+              const Icon = CAT_ICON[c.id];
+              const list = toolsByCategory(c.id);
+              return (
+                <li key={c.id}>
+                  <Link href={`/categories/${c.id}`} data-cat={c.id}>
+                    <span className="qa__icon" data-cat={c.id}>
+                      <Icon size={20} />
+                    </span>
+                    <b>{c.name}</b>
+                    <span className="cgrid__n">{list.length}</span>
+                    <span className="cgrid__eg">{list.slice(0, 3).map((t) => t.name).join(" · ")}</span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+
+        </DashboardSearch>
       </main>
     </AppShell>
   );

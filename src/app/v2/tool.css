@@ -1766,3 +1766,31 @@
     display: none;
   }
 }
+
+/* the V1 dashboard sheet styles a generic .thead; the V2 tool header wins here */
+.tp .thead {
+  flex-wrap: nowrap;
+}
+.tp .thead h1.thead__h1 {
+  margin: 0;
+  font-size: var(--t-title);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+}
+.tp .thead p.thead__desc {
+  margin-top: var(--s-3);
+  color: var(--text-2);
+}
+.tp .thead p.thead__meta {
+  margin-top: var(--s-4);
+}
+.guide__body .aka {
+  margin-top: var(--s-5);
+  font-size: var(--t-small);
+  color: var(--text-3);
+  line-height: 1.6;
+}
+.guide__body .aka .label {
+  margin-right: 6px;
+}

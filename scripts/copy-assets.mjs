@@ -10,6 +10,8 @@ const copies = [
   // FFmpeg's small ESM wrapper + worker, imported at runtime outside the bundler
   // (the 31 MB wasm core itself loads from a CDN on first use)
   ...fs.readdirSync("node_modules/@ffmpeg/ffmpeg/dist/esm").filter((f) => f.endsWith(".js")).map((f) => [`node_modules/@ffmpeg/ffmpeg/dist/esm/${f}`, `public/vendor/ffmpeg/${f}`]),
+  // HEIC decoder, run inside /vendor/heic/frame.html (its own CSP allows libheif's runtime code)
+  ["node_modules/heic2any/dist/heic2any.min.js", "public/vendor/heic/heic2any.min.js"],
   ["node_modules/@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff2", "public/fonts/instrument-serif-400.woff2"],
 ];
 for (const [from, to] of copies) {

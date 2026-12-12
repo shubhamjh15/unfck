@@ -22,7 +22,7 @@ export function GuideBlocks({ body, lk = (s) => s }: { body: Block[]; lk?: Linki
         }
         if ("code" in b)
           return (
-            <pre key={k} className="ex__pre">
+            <pre key={k} className="ex__pre" tabIndex={0}>
               {b.code}
             </pre>
           );

@@ -37,7 +37,7 @@ export default function Privacy() {
       <p>No advertising trackers, no fingerprinting, no cross-site cookies. Sponsors are plain links and never receive information about you or your files.</p>
       <h2>Visitor statistics</h2>
       <p>
-        The pages run no analytics script. You can check: the meter at the top of every page counts every byte this tab sends to any server, and it reads 0&nbsp;B. Cloudflare, which serves the site, keeps the usual request counts that every web host keeps (which pages were requested, and roughly from which country). Those never include your files or anything you type into a tool.
+        To know which tools people use, we count page views with Cloudflare Web Analytics. It sets no cookies, stores no personal data and doesn&apos;t follow you across sites: we see totals like &ldquo;Merge PDF was opened 1,200 times this week&rdquo;, the country and the site that sent the visit. Each page load sends a small timing report (about 1&nbsp;KB) to Cloudflare. It never contains your files or anything you type into a tool.
       </p>
     </InfoPage>
   );

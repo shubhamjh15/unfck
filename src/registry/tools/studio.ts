@@ -165,7 +165,9 @@ export const studioTools: ToolDef[] = [
       "make a meme",
       "imgflip alternative",
       "caption maker",
-      "add caption to photo"
+      "add caption to photo",
+      "meme maker",
+      "meme builder"
     ],
     "inputFormats": [
       "jpg",

@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { SITE } from "@/config/site";
 import "./globals.css";
+import "./brand.css";
 
 // V2 type system (DESIGN-PLAN §4): Bricolage Grotesque display, Schibsted Grotesk text, Fragment Mono for code/data only
 const bricolage = localFont({
@@ -17,6 +18,13 @@ const schibsted = localFont({
   weight: "400 900",
   display: "swap",
   adjustFontFallback: "Arial",
+});
+const marker = localFont({
+  src: "../fonts/permanent-marker.woff2",
+  variable: "--font-marker",
+  weight: "400",
+  display: "swap",
+  preload: false,
 });
 const fragment = localFont({
   src: "../fonts/fragment-mono.woff2",
@@ -47,7 +55,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${bricolage.variable} ${schibsted.variable} ${fragment.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${bricolage.variable} ${schibsted.variable} ${fragment.variable} ${marker.variable}`} suppressHydrationWarning>
       <body>
         <a className="skip" href="#main">
           Skip to content

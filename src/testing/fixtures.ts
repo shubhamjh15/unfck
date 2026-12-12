@@ -307,3 +307,10 @@ export async function videoFile(seconds = 1.2, w = 320, h = 240, withAudio = tru
   await ac?.close();
   return new File(chunks, name, { type: "video/webm" });
 }
+
+/** A real HEIC photo (heic2any's MIT-licensed demo image), served from /selftest for the browser suite. */
+export async function heicFile(name = "photo.heic"): Promise<File> {
+  const r = await fetch("/selftest/sample.heic");
+  if (!r.ok) throw new Error("sample.heic missing");
+  return new File([await r.blob()], name, { type: "image/heic" });
+}

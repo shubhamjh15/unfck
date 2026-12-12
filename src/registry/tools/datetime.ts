@@ -40,7 +40,7 @@ export const datetimeTools: ToolDef[] = [
     processor: "add",
     fields: [opt.date("date", "Start date", today, { required: true }), opt.select("op", "Operation", [["add", "Add"], ["subtract", "Subtract"]]), opt.num("years", "Years", 0), opt.num("months", "Months", 0), opt.num("weeks", "Weeks", 0), opt.num("days", "Days", 30), opt.check("business", "Count business days only (Mon\u2013Fri)", false)],
     keywords: ["add days to date", "date calculator", "subtract days", "date plus days", "90 days from today", "deadline calculator"],
-    aliases: ["add days calculator", "days from date", "date adder"],
+    aliases: ["add days calculator", "days from date", "date adder", "date add", "add days to date", "add weeks to date", "add months to date", "add years to date", "add months calculator", "date plus months"],
     about: "Month arithmetic clamps to the end of the month (31 January + 1 month = 28 or 29 February), matching how calendars and contracts work. Business-day mode skips Saturdays and Sundays.",
     related: ["date-difference-calculator", "business-days-calculator"],
   }),

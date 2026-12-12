@@ -1,6 +1,9 @@
 import { navData } from "./nav-data";
 import { Shell } from "./Shell";
-import "@/app/v2/shell.css";
+import "@/app/app.css";
+import "@/app/shell.css";
+import "@/app/dash.css";
+import "@/app/v2/parts.css";
 
 /** Server wrapper: computes the small nav model once and hands it to the client shell. */
 /** `studio`: the page hosts a full-bleed studio; render that layout from the first paint (no shift when it mounts). */

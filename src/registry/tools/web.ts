@@ -54,7 +54,7 @@ export const webTools: ToolDef[] = [
     placeholder: "User-agent: *\nDisallow: /admin/\nAllow: /admin/public\n\nUser-agent: GPTBot\nDisallow: /\n\nSitemap: https://example.com/sitemap.xml",
     placeholder2: "/admin/settings\n/admin/public/page\n/blog/post",
     keywords: ["robots.txt tester", "robots.txt validator", "robots checker", "is url blocked", "googlebot robots", "block gptbot"],
-    aliases: ["robots txt checker", "crawler access tester"],
+    aliases: ["robots txt checker", "crawler access tester", "on page seo checker", "seo on page checker", "one page seo check", "check on page seo online"],
     about: `Parses the file like Google does: the most specific User-agent group applies, the longest matching rule wins, Allow beats Disallow on a tie, and * and $ wildcards work. It flags syntax problems, unsupported directives and relative sitemap URLs. ${LOCAL}`,
     related: ["robots-txt-generator", "sitemap-xml-validator"],
   }),

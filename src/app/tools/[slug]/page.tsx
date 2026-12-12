@@ -106,6 +106,11 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
     { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: c.faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: plainText(f.a) } })) },
   ];
 
+  // the phrasings people really type, shown once so the page carries the words it answers to
+  const aka = [...t.aliases, ...t.keywords]
+    .map((x) => x.trim())
+    .filter((x, k, a) => x && x.toLowerCase() !== t.name.toLowerCase() && a.findIndex((y) => y.toLowerCase() === x.toLowerCase()) === k)
+    .slice(0, 8);
   const studio = t.layout === "studio";
   // a studio page's landmark is the studio itself; the guide below it is a plain region
   const Wrap = studio ? "div" : "main";
@@ -178,6 +183,11 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
                   {lk(p)}
                 </p>
               ))}
+              {aka.length > 0 && (
+                <p className="aka">
+                  <span className="label">Also searched as</span> {aka.join(" · ")}
+                </p>
+              )}
             </section>
             {c.uses.length > 0 && (
               <section aria-labelledby="uses">
@@ -196,8 +206,8 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
                 <div className="ex">
                   <div className="ex__side">
                     <span className="label">Input</span>
-                    {c.example.input.text !== undefined && <pre className="ex__pre">{c.example.input.text}</pre>}
-                    {c.example.input.text2 !== undefined && <pre className="ex__pre">{c.example.input.text2}</pre>}
+                    {c.example.input.text !== undefined && <pre className="ex__pre" tabIndex={0}>{c.example.input.text}</pre>}
+                    {c.example.input.text2 !== undefined && <pre className="ex__pre" tabIndex={0}>{c.example.input.text2}</pre>}
                     {c.exampleInputs.length > 0 && (
                       <dl className="facts">
                         {c.exampleInputs.map(([k, v]) => (
@@ -211,7 +221,7 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
                   </div>
                   <div className="ex__side">
                     <span className="label">Result</span>
-                    {c.example.text && <pre className="ex__pre">{c.example.text}</pre>}
+                    {c.example.text && <pre className="ex__pre" tabIndex={0}>{c.example.text}</pre>}
                     {c.example.stats && c.example.stats.length > 0 && (
                       <dl className="facts">
                         {c.example.stats.map((st) => (

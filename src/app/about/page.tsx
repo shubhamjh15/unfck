@@ -23,7 +23,6 @@ export default function About() {
       <p>Version 2 launched in December 2026. It was rebuilt from the ground up, with every tool kept and all of them retested:</p>
       <ul>
         <li>A new workspace for every kind of tool: file tools show the real before and after sizes, text tools show live counts, and calculators give the answer in large figures.</li>
-        <li>An upload meter at the top of every page, which counts every byte the tab sends. It reads 0&nbsp;B.</li>
         <li>&ldquo;Continue with&rdquo;: after a result, open the next tool and your file goes with it, still on your device.</li>
         <li>Search everything with <kbd>Ctrl</kbd> <kbd>K</kbd> from any page, and a single list of all {TOOLS.length} tools.</li>
         <li>No sponsor slots in your way. Sponsors get a plain credit in the footer.</li>

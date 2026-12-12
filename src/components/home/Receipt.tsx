@@ -1,11 +1,10 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
-import { I } from "@/components/icons";
+import { Ink } from "@/components/brand/Ink";
 
 /**
- * The paywall tax, printed as a thermal receipt. Tick what you pay
+ * Chapter 1: the paywall tax, printed as a thermal receipt. Tick what you pay
  * for, edit the prices, and the yearly total rolls up, then gets stamped VOID.
  * Prices are typical single-purpose "Pro" plan list prices, editable.
  */
@@ -64,14 +63,20 @@ export function Receipt() {
     <div className="rc">
       <div className="rc__copy">
         <h2 id="c1" className="rc__h">
-          You&apos;ve been paying rent on{" "}
-          <span className="hl">basic&nbsp;tools.</span>
+          You&apos;ve been paying rent on <em>basic&nbsp;tools.</em>
         </h2>
         <p className="rc__lede">Converting a file shouldn&apos;t need a subscription. Tick what you pay for on the receipt. Change the prices to match yours.</p>
+        <p className="rc__note marker" aria-hidden="true">
+          tick what you pay for
+          <svg viewBox="0 0 120 60" width="120" height="60">
+            <path d="M4 10c30 2 62 10 84 30" />
+            <path d="M74 40l15 2-3-15" />
+          </svg>
+        </p>
         <div className="rc__cta">
-          <Link href="/tools" className="btn btn--primary btn--lg">
-            Keep the {money(target).replace(/\.00$/, "")} <I.arrow size={18} className="arrow" />
-          </Link>
+          <Ink href="/tools" size="lg">
+            Keep the {money(target).replace(/\.00$/, "")}
+          </Ink>
         </div>
       </div>
 
@@ -130,7 +135,7 @@ export function Receipt() {
             </div>
           </dl>
           <div className="rc__void" aria-hidden="true">
-            <span className="rc__stamp">VOID</span>
+            <span className="stamp">VOID</span>
           </div>
           <div className="rc__ours">
             <span>UNFCK, same tools, per year</span>
