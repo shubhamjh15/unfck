@@ -56,6 +56,20 @@ const WORD_WEB_PDF = { title: "Export a Word document as PDF (Word for the web)"
 const AUDACITY_EXPORT = { title: "Saving and exporting projects (Audacity Support)", url: "https://support.audacityteam.org/basics/saving-and-exporting-projects" };
 const AUDACITY_FFMPEG = { title: "Installing FFmpeg (Audacity Support)", url: "https://support.audacityteam.org/basics/installing-ffmpeg" };
 
+const PREVIEW_ROTATE = { title: "Crop or rotate a PDF in Preview on Mac", url: "https://support.apple.com/guide/preview/crop-or-rotate-a-pdf-prvw11567/mac" };
+const PREVIEW_PASSWORD = { title: "Password-protect a PDF in Preview on Mac", url: "https://support.apple.com/guide/preview/password-protect-a-pdf-prvw587dd90f/mac" };
+const PREVIEW_BG = { title: "Remove a background or extract an image in Preview on Mac", url: "https://support.apple.com/guide/preview/remove-a-background-or-extract-an-image-prvw15636/mac" };
+const IPHONE_LIFT = { title: "Lift a subject from the photo or video background on iPhone", url: "https://support.apple.com/guide/iphone/lift-a-subject-from-the-photo-background-iphfe4809658/ios" };
+const IPHONE_CROP = { title: "Crop, rotate, flip or straighten photos and videos on iPhone", url: "https://support.apple.com/guide/iphone/crop-rotate-flip-straighten-photos-videos-iph0f3ebb1dd/ios" };
+const IPHONE_TRIM = { title: "Trim video length, adjust speed and edit audio on iPhone", url: "https://support.apple.com/guide/iphone/trim-video-length-adjust-speed-and-edit-audio-iph1d1344a2d/ios" };
+const QT_TRIM = { title: "Trim a movie or clip in QuickTime Player on Mac", url: "https://support.apple.com/guide/quicktime-player/trim-a-movie-or-clip-qtpf2115f6fd/mac" };
+const QT_EXPORT = { title: "Export movies in QuickTime Player on Mac", url: "https://support.apple.com/guide/quicktime-player/export-movies-qtp20e395859/mac" };
+const WIN_PHOTOS = { title: "Edit photos and videos in Windows (Photos app)", url: "https://support.microsoft.com/en-us/windows/apps/photos/edit-photos-and-videos-in-windows" };
+const CLIPCHAMP_TRIM = { title: "How to trim videos, images or audio in Clipchamp", url: "https://support.microsoft.com/en-us/clipchamp/how-to-trim-videos-images-or-audio-assets" };
+const CLIPCHAMP_EXPORT = { title: "Exporting and saving a video in Clipchamp", url: "https://support.microsoft.com/en-us/clipchamp/exporting-and-saving-a-video-in-clipchamp" };
+const CLIPCHAMP_FORMAT = { title: "What format is my video exported in? (Clipchamp)", url: "https://support.microsoft.com/en-us/clipchamp/what-format-is-my-video-exported-in" };
+const EXCEL_PDF = { title: "Import data from data sources (Power Query): File: PDF", url: "https://support.microsoft.com/en-us/excel/import-data-from-data-sources-power-query" };
+const EXCEL_VERSIONS = { title: "Power Query data sources in Excel versions", url: "https://support.microsoft.com/en-us/excel/power-query-data-sources-in-excel-versions" };
 const src = (s: { title: string; url: string }, publisher: string) => ({ ...s, publisher });
 
 export const HOWTOS: HowTo[] = [
@@ -636,6 +650,640 @@ export const HOWTOS: HowTo[] = [
     ],
     sources: [src(AUDACITY_FFMPEG, "Audacity"), src(AUDACITY_EXPORT, "Audacity")],
     searched: ["how to convert mp4 to mp3", "how do i convert mp4 to mp3", "how to convert mp4 to mp3 on windows", "how to convert mp4 to mp3 on iphone", "how to convert mp4 to mp3 free", "can i convert mp4 to mp3"],
+  },
+  {
+    slug: "how-to-compress-an-image-to-100kb",
+    query: "how to compress image to 100kb",
+    h1: "How to compress an image to 100 KB (or 50 KB, 20 KB)",
+    metaTitle: "How to Compress an Image to 100 KB, 50 KB or 20 KB",
+    description: "Get a photo or signature scan under 100 KB, 50 KB or 20 KB for an online form, free in your browser, with the best quality that fits. Mac and iPhone too.",
+    tool: "compress-image-to-size",
+    related: ["image-compressor", "image-resizer", "image-cropper"],
+    answer:
+      "Open a target-size compressor such as UNFCK's Compress Image to Exact Size, type the limit in KB (for example 100 or 50), choose JPG, drop the photo and download. It finds the highest quality that fits and only shrinks the dimensions if quality alone isn't enough. On a Mac or iPhone, Preview's export quality slider also works, but you have to check the size yourself.",
+    takeaways: [
+      "A target-size tool picks the quality for you; a quality slider makes you guess and re-check.",
+      "JPG is accepted by almost every form; WebP looks better at the same size but many forms reject it.",
+      "Crop away empty background first: fewer pixels leave more quality for what matters.",
+      "Always check the final size on the file before uploading.",
+    ],
+    methods: [
+      {
+        id: "any",
+        h: "How to compress an image to an exact size online",
+        steps: [
+          "Open Compress Image to Exact Size on UNFCK and type your target size in KB, for example 50.",
+          "Choose JPG (accepted everywhere) or WebP (better quality at the same size, but not all forms accept it).",
+          "Drop your photo or signature scan. Several files are fine; each gets the same target.",
+          "Download the result and check the size shown on the file before uploading.",
+        ],
+      },
+      {
+        id: "mac",
+        h: "How to reduce an image's KB on Mac (Preview)",
+        steps: ["Open the image in Preview and choose File > Export.", "Choose JPEG from the Format pop-up menu and drag the quality slider to the left.", "Click Save, then check the file's size in Finder; repeat with a lower setting if it's still too big."],
+        src: PREVIEW_CONVERT,
+      },
+      {
+        id: "iphone",
+        h: "How to reduce an image's KB on iPhone (Preview)",
+        steps: ["Open the image in the Preview app, tap the Actions Menu button next to the file name, then tap Export.", "Choose JPEG and drag the Size slider to the left.", "Tap Done, choose where to save, then tap Save."],
+        src: IPHONE_EXPORT,
+      },
+    ],
+    extra: [
+      {
+        h: "Getting the best quality at a small size",
+        body: [
+          {
+            list: [
+              "Crop first. A passport-style photo cropped to the face keeps far more detail at 50 KB than a full-length shot.",
+              "Use JPG for photos and scanned signatures; PNG is usually far larger for photos.",
+              "If the form also sets pixel dimensions, resize to those first with the Image Resizer, then compress to the size limit.",
+              "Scan signatures on plain white paper in good light: a clean background compresses much smaller.",
+            ],
+          },
+        ],
+      },
+    ],
+    faq: [
+      { q: "How do I compress a photo to 50 KB or 20 KB?", a: "Type 50 or 20 as the target in Compress Image to Exact Size. For very small targets it also reduces the dimensions, because quality alone can't get a large photo that small." },
+      { q: "Can I compress an image to 100 KB without losing quality?", a: "Some quality is always traded for size, but at 100 KB a typical form photo looks fine. Cropping to the subject first keeps the most detail." },
+      { q: "How do I compress an image to 100 KB on iPhone?", a: "Open UNFCK's Compress Image to Exact Size in Safari, type 100, pick the photo and save the result to Files or Photos." },
+      { q: "Why is my compressed image still over the limit?", a: "Some forms count 1 KB as 1,000 bytes and others as 1,024. Set the target a little below the limit, for example 95 for a 100 KB form." },
+    ],
+    sources: [src(PREVIEW_CONVERT, "Apple"), src(IPHONE_EXPORT, "Apple")],
+    searched: ["how to compress image to 100kb", "how to compress image to 50kb", "how to compress image to 20kb", "how to reduce image size to 100kb", "how to compress photo to 100kb on iphone", "reduce image to 100kb"],
+  },
+  {
+    slug: "how-to-make-an-image-background-transparent",
+    query: "how to make background transparent",
+    h1: "How to make an image background transparent",
+    metaTitle: "How to Make an Image Background Transparent, Free",
+    description: "Remove a white or solid background to get a transparent PNG for free, or cut a person or object out of a photo with tools built into Mac, iPhone and Windows.",
+    tool: "make-background-transparent",
+    related: ["signature-maker", "png-compressor", "image-cropper"],
+    answer:
+      "For a logo, signature or product shot on a white or plain background, drop it into UNFCK's Make Background Transparent and download a transparent PNG; it keeps white areas inside the subject and smooths the edges. For a photo of a person or a busy scene, use your device's built-in cut-out: Preview on Mac, touch and hold on iPhone, or Photos on Windows.",
+    takeaways: [
+      "Solid backgrounds (logos, signatures, product shots) suit a colour-based remover.",
+      "Busy photos need subject detection, which Mac, iPhone and Windows now include.",
+      "Save as PNG: JPG can't store transparency.",
+      "Smooth edges stop a white halo when the image goes on a dark page.",
+    ],
+    methods: [
+      {
+        id: "any",
+        h: "How to remove a white or solid background (any device)",
+        steps: [
+          "Open Make Background Transparent on UNFCK and drop the image.",
+          "Leave the background colour on auto, or type it in.",
+          "Raise the Tolerance if bits of background remain; keep Smooth edges on to avoid a white halo.",
+          "Download the transparent PNG.",
+        ],
+        note: "It removes the background connected to the image's edges, so white eyes, text or highlights inside the subject stay. It works by colour, so it isn't meant for people or busy scenes.",
+      },
+      {
+        id: "mac",
+        h: "How to remove a background on Mac (Preview)",
+        steps: ["Open the image in Preview.", "Click the Remove Background button in the toolbar.", "If asked to convert the file to PNG, click Convert (or Cancel, then File > Duplicate to keep the original first)."],
+        src: PREVIEW_BG,
+      },
+      {
+        id: "iphone",
+        h: "How to cut out a subject on iPhone",
+        steps: ["Open the photo full screen.", "Touch and hold the subject until an outline appears around it.", "Tap Copy (or Share) and paste the cut-out into a message, note or another app."],
+        src: IPHONE_LIFT,
+      },
+      {
+        id: "windows",
+        h: "How to remove a background on Windows (Photos app)",
+        steps: ["Open the photo in the Photos editor.", "Select Enhance, then Background; the background is detected automatically.", "Refine it with the Background brush tool if needed, then choose Remove.", "Save the photo as PNG to keep the transparency."],
+        src: WIN_PHOTOS,
+      },
+    ],
+    extra: [
+      {
+        h: "Which method to use",
+        body: [
+          {
+            table: {
+              columns: ["Your image", "Best method", "Why"],
+              rows: [
+                ["Logo or icon on white", "UNFCK Make Background Transparent", "Exact colour removal, crisp edges"],
+                ["Signature on paper", "Signature Maker or Make Background Transparent", "Removes the paper, keeps the ink"],
+                ["Person, pet or object in a photo", "Mac Preview, iPhone or Windows Photos", "Needs subject detection"],
+                ["Product on a plain studio background", "UNFCK Make Background Transparent", "Fast and consistent across many images"],
+              ],
+            },
+          },
+        ],
+      },
+    ],
+    faq: [
+      { q: "How do I make a logo background transparent?", a: "Drop the logo into Make Background Transparent; the background colour is detected from the edges and removed, and you download a PNG." },
+      { q: "Why does my transparent image have a white background again?", a: "It was saved as JPG, which can't store transparency. Keep it as PNG (or WebP)." },
+      { q: "Can I remove the background from a photo of a person?", a: "Use your device's built-in cut-out: Preview on Mac, touch and hold on iPhone, or Photos' Background tool on Windows. UNFCK's tool works by colour, so it suits plain backgrounds." },
+      { q: "How do I get rid of the white edge around a cut-out?", a: "Keep Smooth edges on: it softens edge pixels and lifts the old background colour out of them, so there is no halo on dark pages." },
+    ],
+    sources: [src(PREVIEW_BG, "Apple"), src(IPHONE_LIFT, "Apple"), src(WIN_PHOTOS, "Microsoft")],
+    searched: ["how to make background transparent", "how to make image background transparent", "how to remove white background from image", "how to make logo background transparent", "how to remove background from image on mac", "how to remove background from image on iphone"],
+  },
+  {
+    slug: "how-to-convert-mov-to-mp4",
+    query: "how to convert mov to mp4",
+    h1: "How to convert MOV to MP4 (free, any device)",
+    metaTitle: "How to Convert MOV to MP4 for Free, on Mac & Windows",
+    description: "Convert iPhone and Mac MOV videos to MP4 for free in your browser. Why QuickTime can't export MP4, and how to keep quality and file size under control.",
+    tool: "mov-to-mp4",
+    related: ["video-compressor", "video-trimmer", "mp4-to-mp3"],
+    answer:
+      "Drop the .mov file into a free converter such as UNFCK's MOV to MP4, keep the quality on Balanced, optionally cap the resolution (1080p is plenty for sharing) and download the MP4. It runs in your browser, so the video isn't uploaded. QuickTime Player on a Mac can't do this: Apple says it doesn't export MP4 and always saves .mov.",
+    takeaways: [
+      "MOV and MP4 are containers; the video inside is often the same kind (H.264 or HEVC).",
+      "QuickTime Player exports .mov only, so a Mac needs another app or a browser tool for MP4.",
+      "Balanced quality suits most videos; cap the resolution to shrink the file.",
+      "Long 4K videos take a while in a browser, especially on a phone.",
+    ],
+    methods: [
+      {
+        id: "any",
+        h: "How to convert MOV to MP4 online (Mac, Windows, phone)",
+        steps: ["Open MOV to MP4 on UNFCK and drop the .mov file.", "Choose the quality: Balanced suits most videos.", "Optionally set a maximum resolution, such as 1080p for sharing.", "Wait for the conversion, then download the MP4."],
+      },
+      {
+        id: "mac",
+        h: "What QuickTime Player can do on Mac",
+        steps: ["Open the movie and choose File > Export As, then pick 1080p, 720p or 480p.", "For 1080p, choose Greater Compatibility (H.264) in the Format menu for the widest playback.", "Name it and click Save."],
+        note: "Apple's guide is explicit: QuickTime Player doesn't export movies as MP4, and the result is a QuickTime movie (.mov). If a site or app insists on .mp4, use a converter.",
+        src: QT_EXPORT,
+      },
+    ],
+    extra: [
+      {
+        h: "MOV vs MP4: why convert",
+        body: ["iPhones and Macs record MOV files. Most players open them, but some websites, older TVs, editors and messaging apps only accept MP4. Converting changes the container and, where needed, re-encodes the video, so it plays everywhere. If the file is too large afterwards, run it through the Video Compressor or lower the maximum resolution."],
+      },
+      {
+        h: "The settings, explained",
+        body: [
+          {
+            table: {
+              columns: ["Setting", "Choices", "When to change it"],
+              rows: [
+                ["Quality", "High (bigger file), Balanced, Small, Smallest", "Balanced for most videos; High for footage you will edit again"],
+                ["Max resolution", "Keep original, 4K, 1080p, 720p, 480p, 360p", "1080p or 720p to share; keep the original to archive"],
+              ],
+            },
+          },
+          "The output is H.264 video with AAC audio, which plays on practically every phone, TV and editor. You can drop several MOV files at once. The first video tool you use downloads the conversion engine (about 31 MB) and your browser caches it, so later conversions start faster.",
+        ],
+      },
+    ],
+    faq: [
+      { q: "How do I convert MOV to MP4 on Mac?", a: "QuickTime can't export MP4, so open UNFCK's MOV to MP4 in Safari or Chrome, drop the file and download the MP4." },
+      { q: "How do I convert MOV to MP4 on Windows?", a: "Open MOV to MP4 in Edge or Chrome, drop the video and download. Nothing to install." },
+      { q: "Does converting MOV to MP4 lose quality?", a: "Re-encoding at the Balanced setting looks the same to most people. Keeping the original resolution preserves the most detail." },
+      { q: "Can I just rename .mov to .mp4?", a: "Sometimes it plays, because both containers can hold the same video, but it isn't a real conversion and many apps reject it. Convert properly to be safe." },
+    ],
+    sources: [src(QT_EXPORT, "Apple")],
+    searched: ["how to convert mov to mp4", "how to convert mov to mp4 on mac", "how to convert mov to mp4 on windows", "how to convert mov to mp4 free", "how to convert iphone video to mp4"],
+  },
+  {
+    slug: "how-to-trim-a-video",
+    query: "how to trim a video",
+    h1: "How to trim a video (iPhone, Mac, Windows, online)",
+    metaTitle: "How to Trim a Video on iPhone, Mac, Windows or Online",
+    description: "Cut the start or end off a video for free: in Photos on iPhone, QuickTime on Mac, Clipchamp on Windows, or in your browser with an exact start and end time.",
+    tool: "video-trimmer",
+    related: ["video-compressor", "mov-to-mp4", "mp4-to-mp3"],
+    answer:
+      "On iPhone, open the video, tap Edit and drag the ends of the frame viewer. On a Mac, use QuickTime's Edit > Trim; on Windows, drag a clip's handles in Clipchamp. To cut at exact times on any device, drop the video into UNFCK's Video Trimmer, type the start and end (m:ss), pick Fast or Precise and download the clip.",
+    takeaways: [
+      "Every major device has a built-in trim; a browser trimmer adds exact times.",
+      "Fast cuts without re-encoding but snaps to the nearest keyframe; Precise cuts on the exact frame.",
+      "On iPhone, Save Video as New Clip keeps the original.",
+      "Trimming before compressing saves the most space.",
+    ],
+    methods: [
+      {
+        id: "any",
+        h: "How to trim a video online at exact times",
+        steps: ["Open the Video Trimmer on UNFCK and drop the video.", "Enter the start time and, optionally, the end time (m:ss). Leave the end empty to keep everything after the start.", "Pick Fast or Precise.", "Download the clip."],
+      },
+      {
+        id: "iphone",
+        h: "How to trim a video on iPhone",
+        steps: ["Open the video in Photos and tap Edit.", "Drag either end of the frame viewer below the video to set the start and stop, then tap Done.", "Choose Save Video to keep only the trimmed version, or Save Video as New Clip to keep both."],
+        note: "Apple notes that a video saved as a new clip can't be reverted to the original.",
+        src: IPHONE_TRIM,
+      },
+      {
+        id: "mac",
+        h: "How to trim a video on Mac (QuickTime Player)",
+        steps: ["Open the movie in QuickTime Player and choose Edit > Trim.", "Drag the yellow handles in the trimming bar; anything outside them is removed.", "Click Trim."],
+        src: QT_TRIM,
+      },
+      {
+        id: "windows",
+        h: "How to trim a video on Windows (Clipchamp)",
+        steps: ["Add the video to the Clipchamp editor and click the clip on the timeline.", "Drag the handle at either end of the clip inward to shorten it.", "Export the video when you're done."],
+        src: CLIPCHAMP_TRIM,
+      },
+    ],
+    extra: [
+      {
+        h: "Fast or Precise: which cut to choose",
+        body: ["Fast copies the video without re-encoding, so it's quick and keeps the original quality, but the cut lands on the nearest keyframe and can be a second or two off. Precise re-encodes, so it cuts on the exact frame you typed and takes longer. Use Fast for quick shares and Precise when the timing must be exact."],
+      },
+    ],
+    faq: [
+      { q: "How do I cut the middle out of a video?", a: "Trim the part before and the part after into two clips, then join them in a video editor. Clipchamp on Windows can also split a clip and delete the middle." },
+      { q: "Does trimming reduce video quality?", a: "Fast doesn't re-encode, so quality is unchanged. Precise re-encodes, which looks the same at normal settings." },
+      { q: "How do I trim a video without an app?", a: "Use a browser trimmer such as UNFCK's Video Trimmer, which works in Safari, Chrome or Edge with nothing to install." },
+      { q: "How do I make a video file smaller after trimming?", a: "Run the clip through the Video Compressor and lower the resolution; going from 1080p to 720p is the biggest single saving." },
+    ],
+    sources: [src(IPHONE_TRIM, "Apple"), src(QT_TRIM, "Apple"), src(CLIPCHAMP_TRIM, "Microsoft")],
+    searched: ["how to trim a video", "how to trim a video on iphone", "how to trim a video on mac", "how to trim a video on windows", "how to cut a video", "how to trim video online free"],
+  },
+  {
+    slug: "how-to-password-protect-a-pdf",
+    query: "how to password protect a pdf",
+    h1: "How to password-protect a PDF (free)",
+    metaTitle: "How to Password Protect a PDF for Free, on Mac & Online",
+    description: "Lock a PDF with a password so only the right people can open it: free in your browser with AES encryption, or with Preview's permissions on a Mac.",
+    tool: "protect-pdf",
+    related: ["unlock-pdf", "compress-pdf", "merge-pdf"],
+    answer:
+      "Drop the PDF into a free tool such as UNFCK's Protect PDF, type a strong password, choose whether to allow printing and copying, and download the protected copy. It encrypts with AES in your browser, so neither the file nor the password is uploaded. On a Mac, Preview's File > Export > Permissions can require a password to open the document.",
+    takeaways: [
+      "An open password stops anyone without it from reading the PDF.",
+      "Permissions (printing, copying) are a separate, weaker layer.",
+      "Use a long, unique password and send it by a different channel than the file.",
+      "Keep an unprotected original somewhere safe; a forgotten password can't be recovered.",
+    ],
+    methods: [
+      {
+        id: "any",
+        h: "How to password-protect a PDF online for free",
+        steps: ["Open Protect PDF on UNFCK and drop the PDF.", "Type a strong password.", "Choose whether to allow printing and copying text.", "Download the protected PDF."],
+      },
+      {
+        id: "mac",
+        h: "How to password-protect a PDF on Mac (Preview)",
+        steps: ["Open the PDF in Preview and choose File > Export (give it a new name to keep the original unprotected).", "Click Permissions, select Require Password To Open Document, then enter and retype a password.", "Optionally set what's allowed and enter an Owner Password.", "Click Apply, then Save."],
+        src: PREVIEW_PASSWORD,
+      },
+    ],
+    extra: [
+      {
+        h: "Open password vs permissions",
+        body: [
+          "An open password encrypts the document: without it, the PDF can't be read. Permissions only ask PDF apps to block printing, copying or editing, and some apps ignore them, so treat permissions as a courtesy and the open password as the real protection.",
+          "Send the password separately from the PDF, for example by text message if you email the file, so one intercepted message isn't enough to open it.",
+        ],
+      },
+      {
+        h: "Choosing a password that holds up",
+        body: [
+          {
+            list: [
+              "Use a passphrase of several unrelated words rather than a short word with a number on the end.",
+              "Don't reuse a password from your email or bank: a PDF gets forwarded, and the password often travels with it.",
+              "Store it in a password manager. Nobody, including UNFCK, can recover a forgotten PDF password.",
+              "For a document you send to several people, agree the password once by phone or in person.",
+            ],
+          },
+        ],
+      },
+    ],
+    faq: [
+      { q: "How do I remove a password from a PDF?", a: "If you know the password, open Unlock PDF, type it and download an unlocked copy. Without the password, a properly encrypted PDF can't be opened." },
+      { q: "Is the password sent anywhere?", a: "Not with UNFCK: encryption runs in your browser tab and the password isn't stored." },
+      { q: "How do I password-protect a PDF without Adobe Acrobat?", a: "Use Preview on a Mac, or a free browser tool such as UNFCK's Protect PDF on any device." },
+      { q: "Can I protect a PDF so it can't be printed?", a: "Turn off Allow printing. The open password is what really protects the content; print restrictions depend on the reader app." },
+      { q: "Will a password-protected PDF open on iPhone and Windows?", a: "Yes. Standard PDF encryption is supported by the common readers, including Preview, Edge, Chrome and Acrobat; each asks for the password before showing the pages." },
+    ],
+    sources: [src(PREVIEW_PASSWORD, "Apple"), src(MAC_SAVE_PDF, "Apple")],
+    searched: ["how to password protect a pdf", "how to password protect a pdf for free", "how to password protect a pdf on mac", "how to lock a pdf", "how to encrypt a pdf"],
+  },
+  {
+    slug: "how-to-convert-pdf-to-excel",
+    query: "how to convert pdf to excel",
+    h1: "How to convert PDF to Excel (tables that add up)",
+    metaTitle: "How to Convert PDF to Excel for Free (Tables to XLSX)",
+    description: "Pull tables out of a PDF into Excel with numbers you can sum: free in your browser, or with Excel's Get Data from PDF in Microsoft 365 on Windows.",
+    tool: "pdf-to-excel",
+    related: ["pdf-to-word", "csv-to-excel", "compress-pdf"],
+    answer:
+      "Drop the PDF into a free converter such as UNFCK's PDF to Excel and download the .xlsx: it finds tables by how the text lines up, and numbers like 1,234.50 or (120) become real numbers you can sum. It runs in your browser. With Microsoft 365 on Windows, Excel can also import a PDF's tables via Data > Get Data > From File > From PDF.",
+    takeaways: [
+      "Tables drawn as real text convert well; scanned tables need OCR first.",
+      "Codes with leading zeros stay as text so 0042 doesn't become 42.",
+      "Excel's own From PDF import is in Microsoft 365 for Windows, not Excel for Mac.",
+      "Check totals after converting, especially for tables split across pages.",
+    ],
+    methods: [
+      {
+        id: "any",
+        h: "How to convert PDF to Excel online for free",
+        steps: [
+          "Open PDF to Excel on UNFCK and drop your PDF, or choose it.",
+          "Set Extract to tables, or to all text if the PDF has no clear tables. Turn on Put every page in one sheet if you want one combined sheet.",
+          "Press the button and wait while your device does the work.",
+          "Download the .xlsx and open it in Excel, Google Sheets or Numbers.",
+        ],
+      },
+      {
+        id: "excel",
+        h: "How to import a PDF into Excel (Microsoft 365, Windows)",
+        steps: ["In Excel, select Data > Get Data > From File > From PDF.", "Select your PDF and click Open; the Navigator shows the tables it found.", "Select the tables, then Load (or Transform Data to clean them up first)."],
+        note: "Microsoft lists the PDF connector for Microsoft 365 on Windows. It isn't listed for Office 2016 or 2019, or for Excel for Mac, Android or iOS.",
+        src: EXCEL_PDF,
+      },
+    ],
+    extra: [
+      {
+        h: "What converts well",
+        body: ["Bank statements, invoices and reports exported from software contain real text, so their tables come out cleanly. Scanned paper is a picture of a table: with no text to read, it needs OCR before any converter can extract cells. Tables that run over several pages land on separate sheets unless you turn on Put every page in one sheet."],
+      },
+    ],
+    faq: [
+      { q: "How do I convert a bank statement PDF to Excel?", a: "Drop it into PDF to Excel; transaction tables are found by their columns and amounts become numbers. Check that the opening and closing balances add up." },
+      { q: "Can I convert PDF to Excel on Mac?", a: "Excel for Mac doesn't list a PDF import, so use a browser converter such as UNFCK's PDF to Excel in Safari or Chrome." },
+      { q: "Why are some values stored as text?", a: "UNFCK converts amounts like 1,234.50, $99 and (120) to real numbers, but keeps codes with leading zeros as text on purpose so they aren't changed." },
+      { q: "Can I convert a scanned PDF to Excel?", a: "Not without OCR, which this converter doesn't do; it needs real text in the PDF to find the cells." },
+    ],
+    sources: [src(EXCEL_PDF, "Microsoft"), src(EXCEL_VERSIONS, "Microsoft")],
+    searched: ["how to convert pdf to excel", "how to convert pdf to excel for free", "how to convert pdf to excel without software", "how to convert bank statement pdf to excel", "how to convert pdf to excel on mac"],
+  },
+  {
+    slug: "how-to-rotate-a-pdf",
+    query: "how to rotate a pdf",
+    h1: "How to rotate a PDF and save it",
+    metaTitle: "How to Rotate a PDF and Save It, Free (All or Some Pages)",
+    description: "Turn sideways or upside-down PDF pages the right way up and save the change for good: in your browser on any device, or in Preview on a Mac.",
+    tool: "rotate-pdf",
+    related: ["pdf-organizer", "merge-pdf", "split-pdf"],
+    answer:
+      "Drop the PDF into a free tool such as UNFCK's Rotate PDF, choose 90° clockwise, 180° or 90° anticlockwise, pick the pages (or leave all), and download the fixed file; the rotation is saved in the PDF, so it opens the right way everywhere. On a Mac, Preview rotates pages with its Rotate Left tool.",
+    takeaways: [
+      "Rotating in a viewer often only changes your view; saving a rotated copy fixes it for everyone.",
+      "You can rotate just the pages that are wrong.",
+      "Rotation never changes quality.",
+      "For drag-and-drop page fixes, the PDF Organizer rotates pages visually.",
+    ],
+    methods: [
+      {
+        id: "any",
+        h: "How to rotate a PDF online and save it",
+        steps: ["Open Rotate PDF on UNFCK and drop the PDF (or several).", "Choose 90° clockwise, 180° or 90° anticlockwise.", "Pick the pages, or leave all.", "Download the rotated PDF."],
+      },
+      {
+        id: "mac",
+        h: "How to rotate PDF pages on Mac (Preview)",
+        steps: ["Open the PDF in Preview.", "To rotate one page, click the Rotate Left tool; hold Option and click Rotate Right to turn it the other way.", "For several pages, choose View > Thumbnails, select the pages, then click the Rotate tool.", "Save the file."],
+        src: PREVIEW_ROTATE,
+      },
+    ],
+    extra: [
+      {
+        h: "Fixing a scan with mixed pages",
+        body: ["Scanners often turn a few pages sideways. Rotate only those pages, or open the PDF Organizer to see every page as a thumbnail, rotate the wrong ones with a click, and save. If pages are also in the wrong order, reorder them in the same place."],
+      },
+      {
+        h: "Choosing which pages to rotate",
+        body: [
+          "The Pages box in Rotate PDF takes page numbers and ranges, separated by commas:",
+          {
+            table: {
+              columns: ["Type", "Rotates"],
+              rows: [
+                ["all", "Every page (the default)"],
+                ["3", "Page 3 only"],
+                ["1-3, 5", "Pages 1, 2, 3 and 5"],
+                ["8-end", "Page 8 to the last page"],
+                ["odd", "Pages 1, 3, 5 and so on"],
+                ["even", "Pages 2, 4, 6 and so on"],
+              ],
+            },
+          },
+          "Odd and even help with double-sided scans where every back page came out upside down: rotate the even pages by 180°.",
+        ],
+      },
+    ],
+    faq: [
+      { q: "How do I rotate one page in a PDF?", a: "Choose just that page in Rotate PDF, or rotate its thumbnail in the PDF Organizer, then download." },
+      { q: "Why does my PDF open sideways again?", a: "Your viewer only rotated the view. Save a rotated copy with a tool that writes the rotation into the file." },
+      { q: "Can I rotate a PDF on Windows without Acrobat?", a: "Yes, with a browser tool such as UNFCK's Rotate PDF in Edge or Chrome." },
+      { q: "Does rotating a PDF reduce its quality?", a: "No. The page content isn't re-rendered; only its orientation changes." },
+      { q: "How do I fix a PDF that is upside down?", a: "Choose 180° in Rotate PDF. For a scan where only some pages are upside down, type those page numbers, or even, in the Pages box." },
+      { q: "Can I rotate several PDFs at once?", a: "Yes. Drop them together into Rotate PDF; the same angle and pages apply to each file." },
+    ],
+    sources: [src(PREVIEW_ROTATE, "Apple")],
+    searched: ["how to rotate a pdf", "how to rotate a pdf and save it", "how to rotate pdf pages", "how to rotate a pdf on mac", "how to rotate one page in a pdf"],
+  },
+  {
+    slug: "how-to-crop-an-image",
+    query: "how to crop an image",
+    h1: "How to crop an image (iPhone, Windows, online)",
+    metaTitle: "How to Crop an Image on iPhone, Windows or Online, Free",
+    description: "Crop a photo to an exact size or ratio for free: in Photos on iPhone and Windows, or in your browser with a ratio like 1:1 or 16:9, exact pixels or auto-trim.",
+    tool: "image-cropper",
+    related: ["image-resizer", "compress-image-to-size", "profile-picture-cropper"],
+    answer:
+      "On iPhone, open the photo, tap Edit, tap Crop and drag the corners. On Windows, open it in Photos, choose Edit, then Crop. To crop to an exact ratio or pixel size on any device, drop it into UNFCK's Image Cropper, choose a ratio (such as 1:1 or 16:9), exact pixels or auto-trim, and download.",
+    takeaways: [
+      "Crop to a ratio when a site needs a shape (square, 16:9); crop to pixels when it needs exact dimensions.",
+      "Auto-trim removes empty borders around a screenshot or scan.",
+      "Cropping before compressing keeps the most quality at small sizes.",
+      "Phone edits can be reverted; downloaded crops are new files.",
+    ],
+    methods: [
+      {
+        id: "any",
+        h: "How to crop an image online to a ratio or exact size",
+        steps: ["Open the Image Cropper on UNFCK and drop the images.", "Choose Crop by: ratio, exact pixels or auto-trim.", "Set the ratio (and which part to keep) or the coordinates.", "Download the cropped images."],
+      },
+      {
+        id: "iphone",
+        h: "How to crop a photo on iPhone",
+        steps: ["Open the photo in Photos, tap Edit, then tap the Crop button.", "Drag the corners of the crop rectangle, or use the Aspect Ratio button for presets such as Square.", "Tap Done."],
+        note: "To undo later, open the photo, tap Edit, then Revert.",
+        src: IPHONE_CROP,
+      },
+      {
+        id: "windows",
+        h: "How to crop a photo on Windows (Photos app)",
+        steps: ["Open the photo and select Edit, then Crop.", "Drag the corners or edges of the frame to choose what to keep, or pick an aspect ratio first.", "Save the edited photo."],
+        src: WIN_PHOTOS,
+      },
+    ],
+    extra: [
+      {
+        h: "Common crop ratios",
+        body: [
+          {
+            table: {
+              columns: ["Ratio", "Shape", "Typical use"],
+              rows: [
+                ["1:1", "Square", "Profile pictures, product grids"],
+                ["4:3", "Classic photo", "Prints, presentations"],
+                ["3:2", "Camera frame", "Photos from many cameras"],
+                ["16:9", "Widescreen", "Video thumbnails, slides, banners"],
+              ],
+            },
+          },
+        ],
+      },
+      {
+        h: "Ratio, pixels or auto-trim",
+        body: [
+          {
+            list: [
+              "Aspect ratio cuts the largest area of that shape. Keep chooses which part stays: centre, top, bottom, left or right. Use top for portraits so heads aren't cut off.",
+              "Exact pixels crops a box you define with X and Y (the top-left corner) plus width and height, for when a form gives precise dimensions.",
+              "Auto-trim borders removes plain margins around a screenshot, scan or logo. Raise the trim tolerance if a faint border remains.",
+            ],
+          },
+        ],
+      },
+    ],
+    faq: [
+      { q: "How do I crop a picture into a circle?", a: "Crop it to 1:1 (square) first; most profile uploads then display it as a circle. The Profile Picture Cropper can save a round version directly." },
+      { q: "How do I crop an image to an exact size like 600 × 400?", a: "In the Image Cropper choose exact pixels, or crop to the 3:2 ratio and then set 600 × 400 in the Image Resizer." },
+      { q: "How do I crop many images the same way?", a: "Drop them into the Image Cropper together; the same ratio or coordinates apply to each." },
+      { q: "Does cropping lower quality?", a: "No. Cropping removes pixels outside the frame but leaves the rest untouched." },
+    ],
+    sources: [src(IPHONE_CROP, "Apple"), src(WIN_PHOTOS, "Microsoft")],
+    searched: ["how to crop an image", "how to crop a picture", "how to crop an image on iphone", "how to crop an image on windows", "how to crop a photo online", "how to crop image to square"],
+  },
+  {
+    slug: "how-to-convert-png-to-jpg",
+    query: "how to convert png to jpg",
+    h1: "How to convert PNG to JPG (free)",
+    metaTitle: "How to Convert PNG to JPG for Free, on Mac & Online",
+    description: "Turn PNG images into smaller JPGs for free in your browser, several at once, or with Preview on a Mac. What happens to transparency and which quality to pick.",
+    tool: "png-to-jpg",
+    related: ["jpg-to-png", "image-converter", "image-compressor"],
+    answer:
+      "Drop the PNG files into a free converter such as UNFCK's PNG to JPG, set the quality (85–90 for photos, 95 for images with text) and download the JPGs or one ZIP. It runs in your browser and handles many files at once. On a Mac, open the PNG in Preview, choose File > Export and pick JPEG. JPG has no transparency, so clear areas turn white.",
+    takeaways: [
+      "JPG files are much smaller than PNG for photos.",
+      "Transparent areas become white, because JPG can't store transparency.",
+      "Keep PNG for logos, screenshots with sharp text, and anything needing transparency.",
+      "Quality 85–90 suits photos; 95 keeps text crisp.",
+    ],
+    methods: [
+      {
+        id: "any",
+        h: "How to convert PNG to JPG online (several at once)",
+        steps: ["Open PNG to JPG on UNFCK and drop one or more PNG files.", "Set the quality: 85–90% for photos, 95% for images with text.", "Download the JPGs, or all of them as a ZIP."],
+      },
+      {
+        id: "mac",
+        h: "How to convert PNG to JPG on Mac (Preview)",
+        steps: ["Open the PNG in Preview and choose File > Export.", "Click the Format pop-up menu and choose JPEG; set the quality slider.", "Click Save."],
+        src: PREVIEW_CONVERT,
+      },
+    ],
+    extra: [
+      {
+        h: "PNG or JPG: which to keep",
+        body: ["PNG is lossless and keeps transparency, which makes it right for logos, icons and screenshots of text. JPG is lossy but far smaller for photos, which is why websites, email and forms prefer it. Converting a photo from PNG to JPG at quality 90 usually cuts the size dramatically with no visible change; converting a logo can blur its sharp edges, so keep those as PNG."],
+      },
+      {
+        h: "Which images to convert",
+        body: [
+          {
+            table: {
+              columns: ["Image", "Convert to JPG?", "Reason"],
+              rows: [
+                ["Photo saved as PNG", "Yes", "Much smaller with no visible change"],
+                ["Screenshot of a photo or video", "Yes", "Mostly photographic content"],
+                ["Screenshot of text or code", "Usually no", "JPG can soften sharp text"],
+                ["Logo, icon or graphic with transparency", "No", "Transparency turns white"],
+                ["Image an upload form insists is JPG", "Yes", "Use quality 90 or higher"],
+              ],
+            },
+          },
+        ],
+      },
+    ],
+    faq: [
+      { q: "Why did my transparent background turn white?", a: "JPG has no transparency, so transparent areas are filled with white. Keep the image as PNG or WebP if you need transparency." },
+      { q: "How do I convert many PNGs to JPG at once?", a: "Drop them all into PNG to JPG together and download the JPGs as one ZIP." },
+      { q: "Does converting PNG to JPG reduce quality?", a: "Slightly, because JPG is lossy; at quality 85 to 95 the difference is hard to see on photos." },
+      { q: "How do I convert PNG to JPG on Windows?", a: "Use a browser converter such as UNFCK's PNG to JPG in Edge or Chrome; nothing to install." },
+      { q: "Are my images uploaded?", a: "No. UNFCK converts the files on your device, in the browser tab, so the images never leave your computer or phone." },
+    ],
+    sources: [src(PREVIEW_CONVERT, "Apple")],
+    searched: ["how to convert png to jpg", "how to convert png to jpg on mac", "how to convert png to jpg on windows", "how to change png to jpg", "how to convert png to jpg without losing quality"],
+  },
+  {
+    slug: "how-to-compress-a-video",
+    query: "how to compress a video",
+    h1: "How to compress a video (smaller file, same look)",
+    metaTitle: "How to Compress a Video for Free: Online, Mac & Windows",
+    description: "Make a video smaller for email, upload or chat, free: by quality or to an exact size in your browser, or export at a lower resolution on Mac and Windows.",
+    tool: "video-compressor",
+    related: ["video-trimmer", "mov-to-mp4", "mp4-to-mp3"],
+    answer:
+      "Drop the video into a free compressor such as UNFCK's Video Compressor, choose Quality or a target size in MB, optionally lower the maximum resolution (1080p to 720p is the biggest single saving), press Compress and download the MP4. It runs in your browser. On a Mac, QuickTime can export at 720p or 480p; on Windows, Clipchamp exports at 480p, 720p or 1080p.",
+    takeaways: [
+      "Resolution is the biggest lever: 720p is a fraction of the size of 1080p or 4K.",
+      "A target size in MB is easiest when an app has a hard upload limit.",
+      "Trim first: fewer seconds is the cheapest saving of all.",
+      "Long videos take time in a browser; a laptop is faster than a phone.",
+    ],
+    methods: [
+      {
+        id: "any",
+        h: "How to compress a video online for free",
+        steps: [
+          "Open the Video Compressor on UNFCK and drop your video. MP4, MOV, MKV, WebM and AVI work.",
+          "Choose Quality, or choose Target file size and type the limit in MB.",
+          "Optionally lower Max resolution; going from 1080p to 720p is the single biggest saving.",
+          "Press Compress, wait for the progress bar, and download the MP4.",
+        ],
+      },
+      {
+        id: "mac",
+        h: "How to make a video smaller on Mac (QuickTime Player)",
+        steps: ["Open the movie and choose File > Export As.", "Choose 720p or 480p (480p is H.264 up to 640 × 480).", "Name it and click Save."],
+        note: "QuickTime saves a .mov file, not MP4.",
+        src: QT_EXPORT,
+      },
+      {
+        id: "windows",
+        h: "How to make a video smaller on Windows (Clipchamp)",
+        steps: ["Open the video in the Clipchamp editor and click Export at the top right.", "Choose 480p or 720p (both free); 1080p is also free, while 4K needs a subscription.", "The MP4 saves to your Downloads folder."],
+        src: CLIPCHAMP_EXPORT,
+      },
+    ],
+    extra: [
+      {
+        h: "Which setting to change first",
+        body: [
+          {
+            list: [
+              "Cut what you don't need with the Video Trimmer.",
+              "Lower the resolution to 720p for phones and chat, 1080p for presentations.",
+              "Then lower the quality, or set a target size in MB.",
+              "Keep the audio: at a normal bitrate it's a small part of the file.",
+            ],
+          },
+        ],
+      },
+    ],
+    faq: [
+      { q: "How do I compress a video for email?", a: "Trim it, set Max resolution to 720p and use a target size below your email provider's attachment limit. Very long videos are better shared as a link." },
+      { q: "How do I compress a video without losing quality?", a: "Some detail is always traded for size, but at 720p and a moderate quality setting most people see no difference on a phone." },
+      { q: "Can I compress a video on iPhone?", a: "Yes. Open the Video Compressor in Safari, pick the video, set 720p or a target size, and save the MP4." },
+      { q: "Why is my compressed video bigger than the original?", a: "The original was already efficiently compressed. Lower the resolution or set a target size smaller than the original." },
+    ],
+    sources: [src(QT_EXPORT, "Apple"), src(CLIPCHAMP_EXPORT, "Microsoft"), src(CLIPCHAMP_FORMAT, "Microsoft")],
+    searched: ["how to compress a video", "how to compress a video for email", "how to compress a video on mac", "how to compress a video on iphone", "how to reduce video file size", "how to compress video without losing quality"],
   },
 ];
 

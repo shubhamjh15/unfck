@@ -27,14 +27,14 @@ export function GuideBlocks({ body, lk = (s) => s }: { body: Block[]; lk?: Linki
             </pre>
           );
         return (
-          <div key={k} className="ex__table guide__table" tabIndex={0} role="region" aria-label={b.table.caption ?? `Table: ${b.table.columns.join(", ")}`}>
+          <div key={k} className="ex__table guide__table" tabIndex={0} role="region" aria-label={b.table.caption ?? `Table: ${b.table.columns.filter(Boolean).join(", ")}`}>
             <table>
               {b.table.caption && <caption>{b.table.caption}</caption>}
               <thead>
                 <tr>
                   {b.table.columns.map((c) => (
                     <th key={c} scope="col">
-                      {c}
+                      {c || <span className="sr-only">Compared on</span>}
                     </th>
                   ))}
                 </tr>
