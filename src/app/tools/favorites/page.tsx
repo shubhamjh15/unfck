@@ -1,19 +1,20 @@
 import type { Metadata } from "next";
 import { pageMeta } from "@/config/seo";
 import { AppShell } from "@/components/shell/AppShell";
-import { MyTools } from "@/components/shell/MyTools";
+import { YourTools } from "@/components/catalog/YourTools";
+import "../../v2/catalog.css";
 
 export const metadata: Metadata = pageMeta({ title: "Favorite tools", description: "The tools you starred, remembered only in this browser. Nothing is stored on a server.", path: "/tools/favorites", noindex: true });
 
-export default function FavoritesPage() {
+export default function Page() {
   return (
-    <AppShell crumb="Favorites">
-      <main id="main" className="dash2">
-        <header className="dhero dhero--sm">
-          <h1>Favorites</h1>
-          <p>Star any tool to keep it here. Stored only in this browser.</p>
+    <AppShell crumb={<ol className="crumbs"><li aria-current="page">Saved tools</li></ol>}>
+      <main id="main" className="cpage">
+        <header className="cpage__head">
+          <h1 className="cpage__h1">Saved tools</h1>
+          <p className="cpage__lede">Tools you saved. They are kept only in this browser.</p>
         </header>
-        <MyTools mode="favorites" />
+        <YourTools mode="saved" />
       </main>
     </AppShell>
   );

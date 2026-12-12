@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { pageMeta } from "@/config/seo";
 import { InfoPage } from "@/components/shell/InfoPage";
 import { SITE } from "@/config/site";
+import { I } from "@/components/icons";
 
 const DESC = "Report a bug, suggest a new tool or ask about sponsoring UNFCK. Every message is read by a person, and every tool comes with a template.";
 export const metadata: Metadata = pageMeta({ title: "Contact UNFCK: bugs, tool ideas and sponsorship", description: DESC, path: "/contact" });
@@ -12,26 +13,38 @@ const idea = `mailto:${SITE.email}?subject=${encodeURIComponent("Tool suggestion
 export default function Contact() {
   return (
     <InfoPage schema={{ type: "ContactPage", name: "Contact UNFCK", path: "/contact", description: DESC }} crumb="Contact" title="Contact" lede="Found a bug, want a tool that doesn't exist yet, or want to sponsor? We read everything.">
-      <div className="info__cards">
-        <a className="info__card" href={bug}>
-          <b>Report a bug</b>
-          <span>Tell us the tool, what you did and what happened. Opens your email app with a template.</span>
-        </a>
-        <a className="info__card" href={idea}>
-          <b>Suggest a tool</b>
-          <span>Paying for something basic? Tell us and we&apos;ll try to build it free.</span>
-        </a>
-        <a className="info__card" href={SITE.sponsorLinkedIn} target="_blank" rel="noopener">
-          <b>Sponsorship</b>
-          <span>Reach people getting real work done. Message me on LinkedIn (or email) and I reply personally.</span>
-        </a>
-        {SITE.repoUrl && (
-          <a className="info__card" href={`${SITE.repoUrl}/issues`}>
-            <b>GitHub issues</b>
-            <span>Public bug tracker, if you prefer.</span>
+      <ul className="info__rows">
+        <li>
+          <a href={bug}>
+            <b>Report a bug</b>
+            <span>Tell us the tool, what you did and what happened. Opens your email app with a template.</span>
+            <I.arrow size={18} />
           </a>
+        </li>
+        <li>
+          <a href={idea}>
+            <b>Suggest a tool</b>
+            <span>Paying for something basic? Tell us and we&apos;ll try to build it, free.</span>
+            <I.arrow size={18} />
+          </a>
+        </li>
+        <li>
+          <a href="/sponsor">
+            <b>Sponsorship</b>
+            <span>A plain footer credit on every page. How it works and how to start.</span>
+            <I.arrow size={18} />
+          </a>
+        </li>
+        {SITE.repoUrl && (
+          <li>
+            <a href={`${SITE.repoUrl}/issues`}>
+              <b>GitHub issues</b>
+              <span>The public bug tracker, if you prefer.</span>
+              <I.arrow size={18} />
+            </a>
+          </li>
         )}
-      </div>
+      </ul>
       <h2>What makes a bug report easy to fix</h2>
       <ul>
         <li>The tool&apos;s name or link, and the browser and device you used (for example Chrome on Windows, or Safari on iPhone).</li>

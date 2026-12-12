@@ -32,7 +32,7 @@ let seq = 0;
 export const annoId = () => `a${Date.now().toString(36)}${(seq++).toString(36)}`;
 
 export function textFont(size: number, weight = 700) {
-  const fam = typeof document !== "undefined" ? getComputedStyle(document.documentElement).getPropertyValue("--font-satoshi").trim() : "";
+  const fam = typeof document !== "undefined" ? getComputedStyle(document.documentElement).getPropertyValue("--font-schibsted").trim() : "";
   return `${weight} ${size}px ${fam || "system-ui"}, "Segoe UI", sans-serif`;
 }
 

@@ -1,14 +1,12 @@
 import type { Metadata } from "next";
-import { pageMeta } from "@/config/seo";
 import Link from "next/link";
-import { CategoryRail } from "@/components/app/CategoryRail";
-import { Footer } from "@/components/app/Footer";
-import { Topbar } from "@/components/app/Topbar";
-import { CAT_ICON } from "@/components/icons";
+import { pageMeta } from "@/config/seo";
+import { AppShell } from "@/components/shell/AppShell";
+import { CAT_ICON, I } from "@/components/icons";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumb, collectionPage, graph } from "@/config/schema";
 import { ACTIVE_CATEGORIES, TOOLS, toolsByCategory } from "@/registry";
-import "../app.css";
+import "../v2/catalog.css";
 
 export const metadata: Metadata = pageMeta({ title: `All tool categories: ${TOOLS.length} free browser tools`, description: `Browse ${TOOLS.length} free tools in ${ACTIVE_CATEGORIES.length} categories: PDF, images, video, audio, text, developer, data and more. No account, nothing uploaded.`, path: "/categories" });
 
@@ -18,36 +16,35 @@ export default function CategoriesPage() {
     breadcrumb([["Home", "/"], ["Categories", "/categories"]]),
   );
   return (
-    <>
-      <JsonLd data={jsonLd} />
-      <Topbar current="tools" />
-      <div className="dash" style={{ gridTemplateColumns: "232px minmax(0,1fr)" }}>
-        <CategoryRail />
-        <main id="main" className="dash__main">
-          <header className="dash__head">
-            <h1>Categories</h1>
-            <p>{ACTIVE_CATEGORIES.length} categories · {TOOLS.length} tools</p>
-          </header>
-          <div className="grid section" style={{ gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))" }}>
-            {ACTIVE_CATEGORIES.map((c) => {
-              const Icon = CAT_ICON[c.id];
-              const list = toolsByCategory(c.id);
-              return (
-                <Link key={c.id} className="card" href={`/categories/${c.id}`} style={{ minHeight: 120 }}>
-                  <span style={{ color: "var(--bone-3)" }}>
-                    <Icon size={22} />
+    <AppShell crumb={<ol className="crumbs"><li aria-current="page">Categories</li></ol>}>
+      <main id="main" className="cpage">
+        <JsonLd data={jsonLd} />
+        <header className="cpage__head">
+          <h1 className="cpage__h1">Categories</h1>
+          <p className="cpage__lede">
+            {ACTIVE_CATEGORIES.length} shelves, {TOOLS.length} tools. Pick a shelf, or <Link href="/tools">see every tool in one list</Link>.
+          </p>
+        </header>
+        <ul className="cidx cidx--cats">
+          {ACTIVE_CATEGORIES.map((c) => {
+            const Icon = CAT_ICON[c.id];
+            const list = toolsByCategory(c.id);
+            return (
+              <li key={c.id} className="crow">
+                <Link href={`/categories/${c.id}`} className="crow__link">
+                  <span className="crow__name crow__name--cat">
+                    {Icon ? <Icon size={20} /> : null}
+                    {c.name}
                   </span>
-                  <span className="card__name" style={{ fontSize: "1.05rem", marginTop: 6 }}>
-                    {c.name} <span style={{ color: "var(--bone-3)", fontWeight: 500 }}>· {list.length}</span>
-                  </span>
-                  <span className="card__desc">{c.description}</span>
+                  <span className="crow__desc">{c.description}</span>
+                  <span className="crow__fmt num">{list.length}</span>
+                  <I.arrow size={18} className="crow__arrow" />
                 </Link>
-              );
-            })}
-          </div>
-        </main>
-      </div>
-      <Footer />
-    </>
+              </li>
+            );
+          })}
+        </ul>
+      </main>
+    </AppShell>
   );
 }

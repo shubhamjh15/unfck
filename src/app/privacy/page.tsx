@@ -7,8 +7,7 @@ const DESC = "UNFCK processes files inside your browser, so nothing is uploaded 
 export const metadata: Metadata = pageMeta({ title: "Privacy policy: your files never leave your device", description: DESC, path: "/privacy" });
 
 const STORED: [string, string][] = [
-  ["Favorites and recently used tools", "Tool names only, so the sidebar and dashboard can show them."],
-  ["Sidebar collapsed or open", "A single on/off setting."],
+  ["Saved and recently used tools", "Tool names only, so the search palette and the tools list can show them."],
   ["Ruler calibration and Pomodoro settings", "Only after you save or change them."],
   ["Invoice drafts and your business details", "Only if you turn on autosave or press \u201cRemember my details\u201d."],
   ["Saved signatures, colour palettes, whiteboard", "Only when you choose to keep them (each has its own switch)."],
@@ -16,7 +15,7 @@ const STORED: [string, string][] = [
 
 export default function Privacy() {
   return (
-    <InfoPage schema={{ type: "WebPage", name: "Privacy policy", path: "/privacy", description: DESC }} crumb="Privacy" title="Privacy" lede="Short version: your files and everything you type stay on your device. We don't have a server that could receive them.">
+    <InfoPage schema={{ type: "WebPage", name: "Privacy policy", path: "/privacy", description: DESC }} crumb="Privacy" title="Privacy" lede="Short version: your files and everything you type stay on your device. There is no server that could receive them.">
       <h2>Your files</h2>
       <p>Files are opened by your browser and processed inside the page. Nothing you drop, paste or type is uploaded, stored or logged by UNFCK. Results are created in memory and handed to you as downloads; closing the tab discards everything.</p>
       <h2>Network requests</h2>
@@ -38,7 +37,7 @@ export default function Privacy() {
       <p>No advertising trackers, no fingerprinting, no cross-site cookies. Sponsors are plain links and never receive information about you or your files.</p>
       <h2>Visitor statistics</h2>
       <p>
-        To know which tools people use, we count page views with Cloudflare Web Analytics. It sets no cookies, stores no personal data and doesn&apos;t follow you across sites: we see totals like &ldquo;Merge PDF was opened 1,200 times this week&rdquo;, the country and the site that sent the visit. It never sees your files or anything you type into a tool.
+        The pages run no analytics script. You can check: the meter at the top of every page counts every byte this tab sends to any server, and it reads 0&nbsp;B. Cloudflare, which serves the site, keeps the usual request counts that every web host keeps (which pages were requested, and roughly from which country). Those never include your files or anything you type into a tool.
       </p>
     </InfoPage>
   );

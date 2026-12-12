@@ -27,6 +27,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page("/categories"),
     ...ACTIVE_CATEGORIES.map((c) => page(`/categories/${c.id}`)),
     ...TOOLS.map((t) => page(`/tools/${t.id}`)),
-    ...["/about", "/privacy", "/terms", "/contact", "/support"].map((p) => page(p)),
+    ...["/about", "/privacy", "/terms", "/contact", "/support", "/sponsor"].map((p) => page(p)),
   ];
 }

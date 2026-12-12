@@ -1,20 +1,16 @@
 /**
- * Sponsor slots shown on the tools dashboard and tool pages.
- * Sponsors are clearly labelled, never interrupt a tool, and never receive user data.
- * Add a real sponsor by filling a slot; leave `name` empty for an open slot.
+ * Sponsors (V2). There are no ad slots: a sponsor is credited as a plain, labelled link in the
+ * footer of every page and on /sponsor. Sponsors never receive visitor data. Empty until a real
+ * sponsor signs up; never fill this with placeholders.
  */
 export interface Sponsor {
   name: string;
+  /** one line, shown on /sponsor */
   tagline: string;
   url: string;
-  /** optional square logo, served from /public/sponsors/... */
-  logo?: string;
 }
 
-/** Premium: the big poster slots in the first fold of the dashboard. */
-export const SPONSOR_SLOTS: (Sponsor | null)[] = [null, null, null];
-/** Standard: the row of ticket slots under the premium wall. */
-export const STANDARD_SLOTS: (Sponsor | null)[] = [null, null, null, null, null, null];
+export const SPONSORS: Sponsor[] = [];
 
 /** Featured tools on the dashboard (PRD 2.3: curated, never fake usage numbers). */
 export const MOST_NEEDED = [

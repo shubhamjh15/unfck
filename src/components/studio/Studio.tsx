@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
-import { LogoMark } from "@/components/brand/LogoMark";
+import { Marks } from "@/components/v2/Marks";
 import { StarButton } from "@/components/shell/ToolHeader";
 import type { ToolDef } from "@/registry/types";
 import { takeHandoff } from "@/runtime/handoff";
@@ -118,7 +118,6 @@ export function Studio({ tool, rail, inspector, children, status, center, action
       <header className="st-top">
         <div className="st-top__title">
           <button type="button" className="st-home st-home--tools" onClick={openDrawer} aria-label="Open the tools menu" data-tip="All tools">
-            <LogoMark size={22} className="st-home__mark" />
             <span className="st-home__label">Tools</span>
           </button>
           <nav className="st-crumb" aria-label="Breadcrumb">
@@ -331,10 +330,7 @@ export function EmptyDrop({ title, sub, formats, onOpen, onDrop, extra }: { titl
         onDrop(e.dataTransfer.files);
       }}
     >
-      <div className="st-empty__card">
-        <span className="st-empty__icon">
-          <SI.upload size={30} />
-        </span>
+      <Marks className="st-empty__card" live over={over}>
         <h2>{over ? "Drop it." : title}</h2>
         <p>{sub}</p>
         <div className="st-empty__acts">
@@ -356,9 +352,9 @@ export function EmptyDrop({ title, sub, formats, onOpen, onDrop, extra }: { titl
         </p>
         <p className="st-empty__formats">{formats}</p>
         <p className="st-empty__privacy">
-          <SI.shield size={15} /> Opened by your browser. Never uploaded.
+          <span className="st-empty__dot" aria-hidden="true" /> Opened by your browser. Never uploaded.
         </p>
-      </div>
+      </Marks>
     </div>
   );
 }

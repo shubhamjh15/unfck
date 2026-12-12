@@ -32,4 +32,20 @@ export const relatedTools = (t: ToolDef, n = 6, mentioned: string[] = []): ToolD
   return picked.slice(0, n);
 };
 
+/**
+ * "Continue with" (DESIGN-PLAN §3b): tools that take this tool's output as their input, so the
+ * result can carry straight on. Curated related tools first, then same-category matches.
+ */
+export const continueWith = (t: ToolDef, n = 4): ToolDef[] => {
+  const outs = t.outputFormats.filter((f) => f !== "info");
+  const takes = (x: ToolDef) => x.id !== t.id && x.kind === t.kind && (t.kind !== "file" || x.inputFormats.some((f) => outs.includes(f)));
+  const picked: ToolDef[] = [];
+  const push = (x?: ToolDef) => x && takes(x) && !picked.includes(x) && picked.length < n && picked.push(x);
+  t.related.forEach((id) => push(TOOL_MAP[id]));
+  TOOLS.filter((x) => x.category === t.category && x.isFeatured).forEach(push);
+  TOOLS.filter((x) => x.category === t.category).forEach(push);
+  if (t.kind === "file") TOOLS.filter((x) => x.isFeatured).forEach(push);
+  return picked;
+};
+
 export { CATEGORIES, CATEGORY_MAP };

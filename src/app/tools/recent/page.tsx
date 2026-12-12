@@ -1,19 +1,20 @@
 import type { Metadata } from "next";
 import { pageMeta } from "@/config/seo";
 import { AppShell } from "@/components/shell/AppShell";
-import { MyTools } from "@/components/shell/MyTools";
+import { YourTools } from "@/components/catalog/YourTools";
+import "../../v2/catalog.css";
 
 export const metadata: Metadata = pageMeta({ title: "Recently used tools", description: "The tools you used lately, remembered only in this browser. Nothing is stored on a server.", path: "/tools/recent", noindex: true });
 
-export default function RecentPage() {
+export default function Page() {
   return (
-    <AppShell crumb="Recent">
-      <main id="main" className="dash2">
-        <header className="dhero dhero--sm">
-          <h1>Recent</h1>
-          <p>Tools you opened lately. Stored only in this browser; clear them any time in Privacy.</p>
+    <AppShell crumb={<ol className="crumbs"><li aria-current="page">Recent</li></ol>}>
+      <main id="main" className="cpage">
+        <header className="cpage__head">
+          <h1 className="cpage__h1">Recent</h1>
+          <p className="cpage__lede">Tools you opened lately. They are remembered only in this browser; clear them any time on the privacy page.</p>
         </header>
-        <MyTools mode="recent" />
+        <YourTools mode="recent" />
       </main>
     </AppShell>
   );

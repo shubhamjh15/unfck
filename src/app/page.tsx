@@ -1,22 +1,16 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { pageMeta } from "@/config/seo";
-import { Footer } from "@/components/app/Footer";
-import { ListedOn } from "@/components/home/ListedOn";
-import { Misprint } from "@/components/brand/Misprint";
-import { Ink } from "@/components/brand/Ink";
-import { Evidence } from "@/components/home/Evidence";
-import { FinePrint } from "@/components/home/FinePrint";
-import { Hero } from "@/components/home/Hero";
-import { HomeNav } from "@/components/home/HomeNav";
-import { Index, type IndexRow } from "@/components/home/Index";
-import { Receipt } from "@/components/home/Receipt";
-import { Studios } from "@/components/home/Studios";
+import { Command } from "@/components/home/Command";
+import { CatIndex, type CatRow } from "@/components/home/CatIndex";
+import { Proof } from "@/components/home/Proof";
+import { AppShell } from "@/components/shell/AppShell";
+import { LocalMeter } from "@/components/v2/LocalMeter";
 import { JsonLd } from "@/components/JsonLd";
-import { ORG_ID, WEBSITE_ID , FOUNDER_ID, founderPerson } from "@/config/schema";
+import { ORG_ID, WEBSITE_ID, FOUNDER_ID, founderPerson } from "@/config/schema";
 import { SITE, supportExternal, supportHref } from "@/config/site";
-import { ACTIVE_CATEGORIES, TOOLS, toolsByCategory } from "@/registry";
-import "./app.css";
-import "./home.css";
+import { ACTIVE_CATEGORIES, TOOLS, TOOL_MAP, toolsByCategory } from "@/registry";
+import "./v2/home.css";
 
 export const metadata: Metadata = pageMeta({
   title: `${SITE.name}: ${TOOLS.length} free online tools. No uploads, no paywalls.`,
@@ -25,14 +19,16 @@ export const metadata: Metadata = pageMeta({
   path: "/",
 });
 
+const SHORTCUTS = ["compress-pdf", "merge-pdf", "heic-to-jpg", "pdf-to-word", "image-compressor", "json-formatter"];
+
 export default function Home() {
   const total = TOOLS.length;
-  const IMG: Record<string, string> = { pdf: "pdf-organizer", image: "photo", audio: "audio", developer: "code", productivity: "invoice", color: "color" };
-  const rows: IndexRow[] = ACTIVE_CATEGORIES.map((c) => {
+  const rows: CatRow[] = ACTIVE_CATEGORIES.map((c) => {
     const list = toolsByCategory(c.id);
-    const top = [...list].sort((a, b) => Number(!!b.isFeatured) - Number(!!a.isFeatured)).slice(0, 5).map((t) => t.name);
-    return { id: c.id, nav: c.nav, description: c.description, count: list.length, top, img: IMG[c.id] };
+    const top = [...list.filter((t) => t.isFeatured), ...list].filter((t, k, a) => a.indexOf(t) === k).slice(0, 8);
+    return { id: c.id, name: c.nav, count: list.length, blurb: c.description, top: top.map((t) => ({ id: t.id, name: t.name })) };
   }).sort((a, b) => b.count - a.count);
+  const shortcuts = SHORTCUTS.map((id) => TOOL_MAP[id]).filter(Boolean).map((t) => ({ id: t.id, name: t.name }));
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
@@ -58,51 +54,96 @@ export default function Home() {
       },
     ],
   };
+  const cats = ACTIVE_CATEGORIES.length;
   return (
-    <div className="hm">
+    <AppShell>
       <JsonLd data={jsonLd} />
-      <div className="hm-grain" aria-hidden="true" />
-      <HomeNav />
-      <main id="main">
-        <Hero total={total} />
-
-        <section className="ch ch--rc" aria-labelledby="c1">
-          <Receipt />
-        </section>
-
-        <section className="ch ch--ev" aria-labelledby="c2">
-          <Evidence />
-        </section>
-
-        <section className="ch ch--sd" aria-labelledby="c3">
-          <Studios />
-        </section>
-
-        <section className="ch ch--ix" aria-labelledby="c4">
-          <Index rows={rows} total={total} />
-        </section>
-
-        <section className="ch ch--fp" aria-labelledby="c5">
-          <FinePrint />
-        </section>
-
-        <section className="fin" aria-labelledby="c6">
-          <h2 id="c6" className="fin__h">
-            <Misprint text="Stop paying." />
-          </h2>
-          <p className="fin__sub">Start unfcking. Free forever, for everyone. No account to make, nothing to install.</p>
-          <div className="fin__ctas">
-            <Ink href="/tools" size="lg">
-              Open the toolbox
-            </Ink>
-            <Ink href={supportHref()} external={supportExternal()} variant="ghost" size="lg">
-              {SITE.supportLabel}
-            </Ink>
+      <main id="main" className="hm2">
+        {/* 1 · Hero: the immediate start */}
+        <section className="h1c" aria-labelledby="h-hero">
+          <div className="h1c__grid hairgrid" aria-hidden="true" />
+          <div className="hm2__wrap h1c__in">
+            <div className="h1c__meter">
+              <LocalMeter variant="line" />
+            </div>
+            <h1 className="h1c__title" id="h-hero">
+              <span className="h1c__line">Every tool.</span>
+              <span className="h1c__line">Zero uploads.</span>
+            </h1>
+            <p className="h1c__sub">
+              {total} tools for PDFs, images, video, audio, text and code. They run in this tab, so your files never leave your device.
+            </p>
+            <Command total={total} shortcuts={shortcuts} />
           </div>
         </section>
-        <ListedOn />
+
+        {/* 2 · Proof: show, don't claim */}
+        <section className="h2c" aria-labelledby="h-proof">
+          <div className="hm2__wrap">
+            <header className="hm2__head">
+              <h2 className="hm2__h" id="h-proof">
+                Watch the meter.
+              </h2>
+              <p className="hm2__lede">This section compresses a real image the moment you reach it. The work happens in your browser, and the upload counter stays at zero.</p>
+            </header>
+            <Proof tool={TOOL_MAP["image-compressor"]} />
+          </div>
+        </section>
+
+        {/* 3 · Index: breadth without clutter */}
+        <section className="h3c" aria-labelledby="h-index">
+          <div className="hm2__wrap">
+            <header className="hm2__head hm2__head--row">
+              <h2 className="hm2__h" id="h-index">
+                Everything, one keystroke away.
+              </h2>
+              <p className="hm2__lede">
+                {cats} shelves, {total} tools. Press <kbd>Ctrl</kbd> <kbd>K</kbd> anywhere to search them all.
+              </p>
+            </header>
+            <CatIndex rows={rows} />
+            <p className="h3c__all">
+              <Link href="/tools" className="btn btn--ghost btn--lg">
+                Browse all {total} tools
+              </Link>
+            </p>
+          </div>
+        </section>
+
+        {/* 4 · Why it's free: the paper chapter */}
+        <section className="h4c" aria-labelledby="h-free">
+          <div className="hm2__wrap h4c__in">
+            <h2 className="h4c__h" id="h-free">
+              No catch, written down.
+            </h2>
+            <div className="h4c__cols">
+              <div className="h4c__item">
+                <h3>No accounts.</h3>
+                <p>There is nothing to sign up for and no email to give. Open a tool and use it. Your recent tools are remembered in this browser only, and you can clear them on the privacy page.</p>
+              </div>
+              <div className="h4c__item">
+                <h3>No uploads.</h3>
+                <p>Files are read and processed by code running in this tab. A few tools fetch a decoder the first time you use them; your files themselves never travel. The meter at the top of every page counts what this tab sends.</p>
+              </div>
+              <div className="h4c__item">
+                <h3>Paid for by sponsors and tips.</h3>
+                <p>
+                  Running static pages costs little, so UNFCK stays free with a few sponsors and people who chip in. <Link href="/sponsor">Sponsor UNFCK</Link> or{" "}
+                  <a href={supportHref()} {...(supportExternal() ? { target: "_blank", rel: "noopener" } : {})}>
+                    {SITE.supportLabel.toLowerCase()}
+                  </a>
+                  .
+                </p>
+              </div>
+            </div>
+            <p className="h4c__link">
+              <Link href="/privacy" className="ulink">
+                Read the privacy page
+              </Link>
+            </p>
+          </div>
+        </section>
       </main>
-      <Footer />
-    </div>
+    </AppShell>
   );
 }

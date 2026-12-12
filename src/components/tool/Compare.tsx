@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import "@/app/v2/compare.css";
 
 /**
  * Before/after slider for one image in, one image out: judge the quality of
@@ -48,7 +49,11 @@ export function Compare({ before, after }: { before: Blob; after: Blob }) {
           <img className="cmp__img" src={urls[0]} alt="Before" draggable={false} />
         </div>
         <span className="cmp__line" style={{ left: `${pos}%` }} aria-hidden="true">
-          <span className="cmp__knob">⟷</span>
+          <span className="cmp__knob">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M9 7 4 12l5 5M15 7l5 5-5 5" />
+            </svg>
+          </span>
         </span>
         <span className="cmp__tag cmp__tag--l">Before</span>
         <span className="cmp__tag cmp__tag--r">After</span>

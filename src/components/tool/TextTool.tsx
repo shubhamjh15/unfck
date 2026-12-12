@@ -12,9 +12,30 @@ import { useRun } from "./useRun";
 
 const LIVE_LIMIT = 2 * 1024 * 1024;
 
-function count(s: string) {
+const enc = typeof TextEncoder !== "undefined" ? new TextEncoder() : null;
+/** Pane status bar (DESIGN-PLAN §7a, text kind): characters, words, lines, bytes. */
+function Status({ s, extra }: { s: string; extra?: React.ReactNode }) {
+  const big = s.length > 2_000_000;
   const lines = s ? s.split(/\r\n|\r|\n/).length : 0;
-  return `${s.length.toLocaleString("en-US")} chars · ${lines.toLocaleString("en-US")} lines`;
+  const words = big ? null : (s.match(/\S+/g) ?? []).length;
+  const n = (x: number) => x.toLocaleString("en-US");
+  return (
+    <div className="pane__foot">
+      <span>
+        <b>{n(s.length)}</b> chars
+      </span>
+      {words !== null && (
+        <span>
+          <b>{n(words)}</b> words
+        </span>
+      )}
+      <span>
+        <b>{n(lines)}</b> lines
+      </span>
+      {!big && enc && <span>{bytes(enc.encode(s).length)}</span>}
+      {extra ? <span className="pane__foot-end">{extra}</span> : null}
+    </div>
+  );
 }
 
 function InputPane({ id, label, value, onChange, placeholder, accept, onRun, example }: { id: string; label: string; value: string; onChange: (v: string) => void; placeholder?: string; accept?: string; onRun?: () => void; example?: string }) {
@@ -29,7 +50,7 @@ function InputPane({ id, label, value, onChange, placeholder, accept, onRun, exa
         <div className="pane__actions">
           {example && !value && (
             <button type="button" className="btn btn--quiet btn--sm" onClick={() => onChange(example)}>
-              <I.spark size={15} /> Example
+              Try an example
             </button>
           )}
           <button
@@ -87,9 +108,13 @@ function InputPane({ id, label, value, onChange, placeholder, accept, onRun, exa
         autoCapitalize="off"
         autoCorrect="off"
       />
-      <div className="pane__foot">
-        <span>{fileErr ?? count(value)}</span>
-      </div>
+      {fileErr ? (
+        <div className="pane__foot pane__foot--err" role="alert">
+          {fileErr}
+        </div>
+      ) : (
+        <Status s={value} />
+      )}
     </div>
   );
 }
@@ -102,6 +127,7 @@ export function TextTool({ tool }: { tool: ToolDef }) {
   const two = tool.kind === "text2";
   const live = !!tool.live && text.length + text2.length < LIVE_LIMIT;
   const go = () => r.run({ text, text2 }, opts);
+  const hasOpts = !!tool.options?.length;
 
   useEffect(() => {
     if (!live) return;
@@ -139,7 +165,7 @@ export function TextTool({ tool }: { tool: ToolDef }) {
       </div>
       <div className="pane__body" aria-live="polite" aria-busy={r.state === "processing"}>
         {r.error ? (
-          <div className="msg msg--error" role="alert" style={{ borderTop: 0 }}>
+          <div className="msg msg--error msg--inpane" role="alert">
             <I.warn size={16} />
             <span>{r.error}</span>
           </div>
@@ -153,18 +179,28 @@ export function TextTool({ tool }: { tool: ToolDef }) {
           <p className="out-placeholder">{r.state === "processing" ? "Working…" : live ? "Results appear here as you type." : "Press Run (or Ctrl + Enter) to see the result."}</p>
         )}
       </div>
-      <div className="pane__foot">
-        <span>{out?.text ? count(out.text) : ""}</span>
-        <span>{r.state === "done" && r.ms > 50 ? `${Math.round(r.ms)} ms` : ""}</span>
-      </div>
+      {out?.text ? <Status s={out.text} extra={r.state === "done" && r.ms > 50 ? `${Math.round(r.ms)} ms` : undefined} /> : null}
     </div>
   );
 
   return (
-    <div className="ws">
-      {tool.options && tool.options.length > 0 && (
-        <div className="ws__opts">
-          <Fields idPrefix={tool.id} specs={tool.options} values={opts} onChange={(k, v) => setOpts((o) => ({ ...o, [k]: v }))} />
+    <div className="ws ws--text" data-live={live || undefined}>
+      {(hasOpts || !live) && (
+        <div className="instr" role="group" aria-label="Options">
+          {hasOpts && <Fields idPrefix={tool.id} specs={tool.options!} values={opts} onChange={(k, v) => setOpts((o) => ({ ...o, [k]: v }))} layout="row" />}
+          {!live && (
+            <div className="instr__run">
+              {r.state === "processing" && (
+                <button type="button" className="btn btn--ghost" onClick={r.cancel}>
+                  Cancel
+                </button>
+              )}
+              <button type="button" className="btn btn--primary" onClick={go} disabled={r.state === "processing" || (!text && !text2)} data-busy={r.state === "processing" || undefined}>
+                {r.state === "processing" ? "Working…" : "Run"}
+                <kbd className="btn__kbd">Ctrl ↵</kbd>
+              </button>
+            </div>
+          )}
         </div>
       )}
       {two ? (
@@ -173,32 +209,12 @@ export function TextTool({ tool }: { tool: ToolDef }) {
             <InputPane id={`${tool.id}-in`} label={tool.inputLabel ?? "Text A"} value={text} onChange={setText} placeholder={tool.placeholder} accept={tool.textAccept} onRun={go} />
             <InputPane id={`${tool.id}-in2`} label={tool.input2Label ?? "Text B"} value={text2} onChange={setText2} placeholder={tool.placeholder2} accept={tool.textAccept} onRun={go} />
           </div>
-          <div style={{ borderTop: "1px solid var(--line)" }}>
-            <div className="panes panes--stack" style={{ minHeight: 200 }}>
-              {outputPane}
-            </div>
-          </div>
+          <div className="panes panes--stack">{outputPane}</div>
         </>
       ) : (
         <div className="panes">
           <InputPane id={`${tool.id}-in`} label={tool.inputLabel ?? "Input"} value={text} onChange={setText} placeholder={tool.placeholder ?? "Paste or type here…"} accept={tool.textAccept} onRun={go} example={tool.placeholder && tool.placeholder.length > 3 ? tool.placeholder : undefined} />
           {outputPane}
-        </div>
-      )}
-      {!live && (
-        <div className="runbar">
-          <button type="button" className="btn btn--primary" onClick={go} disabled={r.state === "processing" || (!text && !text2)}>
-            {r.state === "processing" ? "Working…" : "Run"}
-          </button>
-          {r.state === "processing" && (
-            <button type="button" className="btn btn--ghost" onClick={r.cancel}>
-              Cancel
-            </button>
-          )}
-          <span className="runbar__spacer" />
-          <span className="runbar__meta">
-            <kbd>Ctrl</kbd> + <kbd>Enter</kbd>
-          </span>
         </div>
       )}
     </div>

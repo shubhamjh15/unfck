@@ -1,49 +1,42 @@
 "use client";
 
 import { useEffect } from "react";
-import { CAT_ICON, I } from "@/components/icons";
-import type { CategoryId } from "@/registry/types";
+import { I } from "@/components/icons";
 import { markUsed, useFavorites } from "@/runtime/local";
 
-/** Tool title row: name, description, favorite star (the breadcrumb carries the category). Marks the tool as recently used. */
-export function ToolHeader({ id, name, description, cat, local }: { id: string; name: string; description: string; cat?: string; catName?: string; local?: string }) {
+/**
+ * Tool title block (DESIGN-PLAN §7, tool page): H1 at UI scale, one line of description and a
+ * meta line in label style ("PDF → DOCX · Runs in this tab"). Marks the tool as recently used.
+ */
+export function ToolHeader({ id, name, description, meta }: { id: string; name: string; description: string; meta: string }) {
   const { isFav, toggle } = useFavorites();
   useEffect(() => markUsed(id), [id]);
   const on = isFav(id);
-  const Icon = cat ? CAT_ICON[cat as CategoryId] : undefined;
   return (
     <header className="thead">
-      {Icon && (
-        <span className="thead__icon" aria-hidden="true">
-          <Icon size={22} />
-        </span>
-      )}
       <div className="thead__text">
-        <h1>{name}</h1>
-        <p>{description}</p>
-        {local && (
-          <span className="thead__local">
-            <span className="thead__dot" aria-hidden="true" />
-            {local}
-          </span>
-        )}
+        <h1 className="thead__h1">{name}</h1>
+        <p className="thead__desc">{description}</p>
+        <p className="thead__meta label">
+          <span className="thead__dot" aria-hidden="true" />
+          {meta}
+        </p>
       </div>
-      <div className="thead__acts">
-        <button type="button" className="star" aria-pressed={on} onClick={() => toggle(id)} aria-label={on ? "Remove from favorites" : "Add to favorites"}>
-          <I.star on={on} size={16} aria-hidden="true" /> <span className="star__label">{on ? "Saved" : "Favorite"}</span>
-        </button>
-      </div>
+      <button type="button" className="save" aria-pressed={on} onClick={() => toggle(id)} aria-label={on ? "Saved to your tools" : "Save to your tools"}>
+        <I.star on={on} size={16} aria-hidden="true" />
+        <span>{on ? "Saved" : "Save"}</span>
+      </button>
     </header>
   );
 }
 
-/** Same star, compact, for studio top bars. */
+/** Same toggle, compact, for studio toolbars. */
 export function StarButton({ id }: { id: string }) {
   const { isFav, toggle } = useFavorites();
   useEffect(() => markUsed(id), [id]);
   const on = isFav(id);
   return (
-    <button type="button" className="sbtn sbtn--icon st-star" aria-pressed={on} onClick={() => toggle(id)} data-tip={on ? "Saved" : "Favorite"} aria-label={on ? "Remove from favorites" : "Add to favorites"}>
+    <button type="button" className="sbtn sbtn--icon st-star" aria-pressed={on} onClick={() => toggle(id)} data-tip={on ? "Saved" : "Save"} aria-label={on ? "Remove from your tools" : "Save to your tools"}>
       <I.star on={on} size={17} />
     </button>
   );

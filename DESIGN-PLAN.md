@@ -1,310 +1,325 @@
-# UNFCK — DESIGN PLAN
+# UNFCK V2 — Design Plan
 
-_Plan gate (H1). Written before any component code on 2026-12-03. Deviations get logged at the bottom with a reason._
+Status: plan gate for the V2 rebuild (2026-12-12). No V2 UI code is written before this file. Deviations during the build are logged in §15 with a reason.
 
 ---
 
-## 1. Business, audience, register, surface modes, the ONE action
+## 1. Business, audience, register, surface modes, the one action
 
-**Business.** UNFCK (unfck.site) is a free, browser-only utility platform: hundreds of PDF, image, text, developer, data, audio, video, calculator and generator tools. No accounts, no paywalls, no uploads. Revenue = voluntary support (Buy Me a Coffee) + clearly labelled sponsor slots on the dashboard.
+**Business.** unfck.site: 762 free tools (PDF, image, video, audio, text, developer, data, calculators, converters, generators, studios). Every tool runs in the visitor's browser tab; files are never uploaded. There are no accounts, paywalls or daily limits. It is funded by sponsors (none signed yet) and tips.
 
-**Market gap.** The category leader that went viral (a free tools site) proves demand, but its UI is cluttered: sponsor tiles compete with the tool, a yellow drop zone dominates, nine competing calls to action sit above the fold. The rest of the category (iLovePDF-style sites, converters) is ad-soaked and dark-patterned: signup walls, "2 free files a day", countdown downloads, watermarks. UNFCK wins on **clarity**: one search, one tool, one download.
+**Audience.**
+- (a) **The task visitor (≈90% of traffic).** They arrive from Google or an AI answer on one tool URL, usually on a phone or a work laptop, with a file or some text in hand and 30 seconds of patience. They want the job done and to leave.
+- (b) **The returning power user.** Developers, designers, students and office workers who bookmark the site and want speed: keyboard, recent tools, batch work.
+- (c) **The evaluator.** Someone checking whether it's safe: privacy-minded people, IT, journalists, and AI crawlers deciding whether to recommend it.
 
-**Audience.** Students (assignments, PDFs, images), developers (JSON, regex, hashes), office workers (DOCX, spreadsheets), creators (audio/video, images). Mostly arriving from X/LinkedIn shares or Google ("compress pdf free no signup"). Desktop 55 / mobile 45. Mood on arrival: mildly annoyed, in a hurry, suspicious of yet another tools site.
-
-**Emotional register (3 adjectives).** Relieved. Defiant. Fast.
-
-**Register: BOLD.** Scale and contrast carry everything. Black ground, warm white type at huge sizes, one acid accent used as the "strike" that cancels bullshit.
+**Emotional register (3 words):** *capable, fast, trustworthy.* Secondary: a little defiant (the brand name is UNFCK), never cute.
 
 **Surface modes.**
 | Page | Mode | Ambition |
 |---|---|---|
-| `/` landing | Persuade | Full: type-led story, custom visuals, a live proof demo |
-| `/tools` dashboard | Operate | Calm, dense, zero choreography, instant search |
-| `/tools/[category]` | Operate | Same shell as dashboard, filtered |
-| `/tools/[slug]` tool page | Operate → Read | Tool first, then how-to/limits/FAQ in Read mode |
-| `/about`, `/privacy`, `/terms`, `/support`, `/contact` | Read | Measure and rhythm |
+| Home `/` | Persuade | Full: type, one signature interaction, live proof |
+| Tool pages `/tools/[slug]` (762) | **Operate** (workspace) then **Read** (guide) | Chrome recedes; the workspace is the hero; zero choreography to wait through |
+| Catalogue `/tools`, categories | Operate (index) | Instant filter, keyboard |
+| Compare pages `/compare/*` (new) | Read | Editorial, sourced, dated |
+| About / Privacy / Support / Sponsor | Read | Calm |
 
-**The ONE visitor action (landing):** open the toolbox (`/tools`), or jump straight into a tool through the hero search. Both are the same action: get to a working tool.
+**The ONE action.** On a tool page: *drop a file or type input → get the result.* On home: *start a tool* (search or drop). Everything else is secondary.
+
+**Success criteria.** A first-time visitor finishes the task without scrolling on desktop (workspace above the fold at 1440×900 and 390×844). The red is never decoration. Lighthouse mobile performance ≥ 90 on tool pages. All 762 tool tests pass in Chromium. Zero empty placeholder content (sponsor slots, blank thumbnails). Someone who saw one page can recognise the brand from any other.
 
 ---
 
 ## 2. Reference research (techniques only)
 
-Studied `reference-lib/reports/flow-archetypes.md` (893 award sites) plus category products.
-
 | Reference | What it does and why it works | Take | Refuse |
 |---|---|---|---|
-| Typographic-only archetype (corpus: 12 sites, e.g. statement sites) | Huge type is the image; contrast and rhythm replace imagery; loads instantly | Type as the hero visual; a single statement per viewport | Wall-of-type with no action |
-| Index-first list with hover previews (corpus: 12 sites) | A list of rows *is* the navigation; hovering a row previews content | Category index rows with live tool counts and a hover reveal of example tools | Pointer-following images (nothing to preview but names) |
-| Linear / Raycast style product pages (adjacent, SaaS) | Product UI shown as the hero proof; keyboard-first | A real search field as hero CTA; ⌘K-style shortcut on dashboard | Glass cards, gradient glows |
-| Scroll-scrubbed word reveal (corpus technique) | Manifesto lines read at scroll pace, emotional build | Scrubbed **strike-through** across dark-pattern lines (new twist: the reveal is a cancellation) | Opacity-only word fades |
-| The viral free-tools site | Proves "free, local, no signup" sells | Promise wording, sponsor slots, support link | 9 CTAs above fold, sponsor grid beside hero, noisy icons |
+| **PreFilm** (owner's reference) | Ultra-heavy, ultra-tight grotesk headlines; one red; a hairline grid; a "REC · timecode" status motif that makes the product feel live; input-first hero with a single red CTA | Heavy display at tight tracking, single red, hairline grid, a *live status* motif, input-first hero | Their red-pink gradient band; centring everything; YouTube-specific iconography |
+| **Squoosh** (Google) | The tool is the page: a full-bleed before/after slider with live settings, and the size delta in large numerals | Before/after compare as the image-tool default; big delta readout | Its toy-like control styling |
+| **Linear / Raycast** | Density without clutter; ⌘K everything; 1px lines instead of boxes; motion that is felt, not watched | Command palette as primary navigation; hairlines over cards; ≤200 ms UI motion | Purple gradients and glass |
+| **regex101 / devtools** | Live split panes, a status bar with counts, the output updates as you type | Split-pane text workspace, status bar, live mode | Cramped 12px everywhere |
+| **Teenage Engineering** (OP-1 / field site) | Instrument-panel discipline: every control labelled in small caps, numeric readouts, one orange accent, exact grid | Controls as an *instrument panel*: segmented switches, sliders with live numeric readouts, small-caps labels | Toy/retro skeuomorphism |
+| **Stripe docs** | Long-form guides that stay readable: measured column, sticky contents, code that looks like code | Read-mode guide column with sticky contents | Gradient hero art |
+| **Index-first archetype** (reference-lib: strict column grid, tabular figures, instant filter; "works for many items of equal weight") | Our catalogue *is* an index of 762 equal-weight items | Typographic index catalogue with instant filter and keyboard | Hover-only previews with no touch equivalent |
 
-**Flow archetype chosen: "Typographic statement + index-first" sectioned landing.** Short (≈5 viewports), native scroll, no smooth-scroll engine, no 3D. Why for THIS story: the product's whole promise is *less bullshit*; a heavy WebGL preloader would contradict it. Speed is the brand. The custom visuals are built from the enemy itself: the dark-pattern UI pieces (signup walls, upgrade modals, countdowns) that UNFCK cancels. Structurally distinct from site 1–6 (all WebGL/pinned chapter stories with Lenis).
-
----
-
-## 3. Story spine and chapter script
-
-**Spine.** Setup: the internet charges you for trivial things → Tension: the familiar wall of dark patterns → Reveal: here, your device does the work, nothing is sent (proved live) → Resolution: hundreds of tools, one search, free; support it if you like.
-
-### Ch 1 — Hero "The internet, unfcked."
-- Purpose: state the promise in 1 s and give the action.
-- Emotion: defiance, relief.
-- Headline: **THE INTERNET,** / **UNFCKED.** (second word with an acid strike bar that wipes across "F" position — the bar is the logo mark: a censor bar turned into a cross-out)
-- Body: "Free tools for PDFs, images, text, code, data, audio and video. No account. No paywall. Your files never leave your device."
-- Action: Search field "What do you need to unfck today?" with live results dropdown (real registry) + primary button **Open the toolbox →** + quiet line "or press / to search".
-- Signature moment: the **Bullshit Stack** — to the right on desktop, a pile of 4 generic dark-pattern dialogs (built in HTML/CSS, generic, no real brand): "Create an account to download", "Upgrade to Pro · $12/mo", "Your file will be ready in 0:59", "Free plan: 2 files per day". On load they drop in staggered; then the acid bar strikes each one and they fall away, leaving a single clean result card: "merged.pdf · 1.2 MB · Download". Replays on click ("Do it again").
-- Transition out: the result card's download arrow points down; next chapter starts on the same black.
-
-### Ch 2 — Tension "You just wanted to merge two PDFs."
-- Purpose: name the pain the visitor carries.
-- Emotion: recognition → anger → release.
-- Layout: one large headline, then 6 lines of dark-pattern copy in display size, left-aligned on the grid:
-  "Create an account." / "Verify your email." / "Free plan: 2 files a day." / "Watermark added." / "Wait 60 seconds." / "Upgrade to Pro."
-- Signature moment: scroll-scrubbed **strike-through**: each line gets an acid bar drawn across it (scaleX 0→1) as it crosses the reading line; the line text drops to 35% opacity once struck.
-- End line (not struck, accent word): "**None of that here.**"
-- Transition: hard cut to Ch 3.
-
-### Ch 3 — Reveal "Your device does the work."
-- Purpose: prove the privacy claim instead of asserting it.
-- Emotion: trust, surprise.
-- Layout: left: headline + 2 sentences. Right: **the Proof Box** — a live drop zone. Drop any image → converted to WebP in the browser → shows original size, new size, time, and **"Bytes sent to a server: 0"**, measured with `PerformanceObserver` (resource entries started during processing; transferSize summed). Download button gives the real file.
-- Below, a 1-line flow: Pick a tool → Add a file → Get it back. (PRD 2.6 How it works, compressed to one honest line.)
-- Signature moment: the live counter is real, not decorative.
-
-### Ch 4 — The toolbox index "N tools. One search away."
-- Purpose: show breadth; route to categories.
-- Layout: full-width index list. Each row: category name in large type, real count at right (tabular). Hover/focus: row inverts to warm-white ground, and a line of 4 example tool names slides in under the name. Click → `/tools/c/[category]`.
-- Counts come from the registry, never hand-typed.
-- Followed by "Popular right now" — no, refused: popularity is curated, so the list is labelled **"Most needed"** and links 10 tools (curated list per PRD 2.3).
-
-### Ch 5 — Resolution "Free. Kept alive by people like you."
-- Purpose: final CTA + support.
-- Layout: giant line **OPEN THE TOOLBOX** as a link (the whole line is the button), arrow that slides on hover. Below: small paragraph on why it's free + "Buy me a coffee" secondary.
-- Footer: one row: wordmark small, links (All tools, Categories, About, Privacy, Terms, Contact, Support), © 2026 UNFCK. No giant wordmark.
+**What the category over-uses (refuse):** coloured icon tiles per tool (smallpdf, ilovepdf, tinywow), tinted-square icons, cartoon illustrations, ad-stuffed pages, "PRO" upsells, countdown queues, and the generic SaaS dashboard of sidebar, cards and pills. That generic dashboard is exactly what V1 drifted into.
 
 ---
 
-## 4. Typography
+## 3. Story spine and scripts
+
+**Spine.** *Setup:* every tool you need, here. *Tension:* other tool sites make you upload your files, wait in queues and pay. *Reveal:* the work happens on your device; the live meter shows 0 B uploaded while you watch. *Resolution:* pick a tool and do it now.
+
+### 3a. Home `/` (Persuade): 5 chapters
+
+1. **Hero: "Do it here."**
+   - Purpose: the immediate start.
+   - Headline (2 lines, heavy): **Every tool.** / **Zero uploads.**
+   - Subline: "762 tools for PDFs, images, video, audio, text and code. They run in this tab, so your files never leave your device."
+   - Focal element: one giant command field, "What do you need to do?", which takes typing (instant results, ⌘K style) or a dropped file, whose type is detected to suggest tools.
+   - The **LOCAL meter** sits above the headline: `● LOCAL · 0 B UPLOADED`. It's live and real (§8).
+   - Transition: the hairline grid continues into chapter 2.
+2. **Proof: "Watch the meter."**
+   - Purpose: show, don't claim. A real in-page demo: a sample photo (or the visitor's own) is compressed live, inside framed registration marks.
+   - Readout: `4.2 MB → 612 KB · −85% · 0 B uploaded`. The meter keeps reading 0 B.
+   - Copy: one line. "Open your browser's network tab. Nothing goes out."
+   - Signature moment: the registration marks snap to the file and the numerals count to the result.
+   - Transition: ground stays dark; the section edge is a full-width hairline.
+3. **The index: "Everything, one keystroke away."**
+   - Purpose: breadth without clutter. A typographic index of the 19 categories with live counts (tabular numerals), in two columns.
+   - Hovering a category, or tapping on mobile, opens an inline list of its top 8 tools with a small live preview of that category's workspace (an SVG thumbnail rendered from real UI, not stock).
+   - Ends with "Browse all 762 →".
+4. **Why it's free: "No catch, written down."**
+   - Purpose: answer the evaluator honestly.
+   - Three plain statements, not cards: no accounts, no uploads, funded by sponsors and tips. A link to /privacy.
+   - Copy: short paragraphs set in a narrow measure, editorial.
+   - Ground inverts to **paper** (`#F3EFEA`), the one light chapter. It reads as a printed statement.
+5. **Footer: final beat.** The wordmark at modest size, the main links in one row, "Sponsor UNFCK" and "Buy me a coffee" as plain links, the LOCAL meter again, and the © line. No giant wordmark, no 3-column link farm.
+
+### 3b. Tool page (Operate → Read)
+- **Workspace (first viewport).** Breadcrumb, H1 tool name (display, sized for UI at 40–56px, not hero size), a one-line description, then the workspace in a registration-mark frame. There is no sidebar.
+- **Result.** It appears in place: metrics in big tabular numerals, preview, and Download as the single red action.
+- **Next actions.** A "Continue with" row of 3–4 related tools that accept the output (e.g. after Compress PDF: Merge, Split, PDF to JPG). The file carries over where the input type matches.
+- **Guide (Read).** The existing hand-written guide in an editorial column (68ch) with sticky contents. The FAQ is shown as visible Q&A, not an accordion, because the answers are content.
+- **Footer.**
+
+### 3c. Catalogue `/tools` and category pages (Operate/index)
+A big search field, then a filter row of categories as text toggles with counts, then the index: one row per tool with name, one-line description, input → output formats in a tabular column, and an arrow. Keyboard: ↑↓ to move, ↵ to open. Category pages are the same index pre-filtered, with a 2-sentence intro.
+
+### 3d. Compare pages (Read, new)
+`/compare/unfck-vs-smallpdf` and similar. Sourced, dated, neutral tables (uploads, limits, account, price, offline), with "checked on <date>" and links to sources. No disparagement. Built only from facts checked at the time of writing.
+
+---
+
+## 4. Typography system
 
 | Role | Face | Why |
 |---|---|---|
-| Display + headings | **Bricolage Grotesque** variable (Google Fonts, OFL; axes opsz 12–96, wght 200–800, wdth 75–100) | A grotesk with ink traps and slightly wonky, hand-cut details at display opsz. Reads loud and human, not corporate; condensed width (wdth 75) lets huge headlines fit. Not used in any previous site. |
-| Text, UI, dashboard | **Hanken Grotesk** variable (Google Fonts, OFL; wght 100–900) | Neutral, compact, excellent at 13–16px in dense lists; tabular figures for sizes and counts. |
-| Code / data output only | `ui-monospace, SFMono-Regular, Consolas, monospace` | Only inside code editors and hashes (real code/data), never as costume. |
+| Display + UI headings | **Bricolage Grotesque** (variable, OFL, opsz 12–96, wght 200–800) | A heavy grotesk with ink traps and slightly quirky terminals: carries the PreFilm-grade weight at 800 and tight tracking while having a voice of its own. The optical-size axis lets the same family do 120px heroes and 20px tool titles crisply. New to this workspace (not used in any previous site plan). |
+| Text + controls | **Schibsted Grotesk** (variable, OFL, wght 400–900) | Built for a news organisation's dense interfaces: excellent at 13–16px, tabular figures, a sturdy and neutral counterweight to Bricolage. |
+| Data / code only | **Fragment Mono** (OFL) | Only inside code editors, JSON/hex/hash outputs and numeric readouts where columns must align. Never as a "techy" costume on labels. |
 
-Self-hosted via `@fontsource-variable/*` (latin subset only). Budget: 2 families, 2 files, ≈ 110 KiB.
+Banned list respected: no Inter, Space Grotesk, DM Sans, Geist or JetBrains Mono. V1 faces removed: Clash Display, Satoshi, Plex Mono, Permanent Marker (the handwritten marker voice is cut entirely).
 
-**Scale**
-| Token | Size | LH | Tracking | Weight / axes |
-|---|---|---|---|---|
-| `--t-mega` (hero, final CTA) | `clamp(3.5rem, 11vw, 12.5rem)` | 0.86 | -0.045em | 800, wdth 75, opsz 96 |
-| `--t-xl` (chapter headlines) | `clamp(2.5rem, 6.4vw, 6.5rem)` | 0.92 | -0.035em | 750, wdth 80 |
-| `--t-strike` (Ch2 lines, index rows) | `clamp(2rem, 5vw, 4.75rem)` | 1.0 | -0.03em | 700, wdth 85 |
-| `--t-h2` (app/page titles) | `clamp(1.75rem, 3vw, 2.75rem)` | 1.05 | -0.02em | 700 |
-| `--t-h3` (tool card name) | 1rem/16px | 1.3 | -0.005em | 600 |
-| `--t-body` | 1.0625rem/17px (landing 18px) | 1.55 | +0.005em (light on dark) | 400 |
-| `--t-small` | 0.875rem | 1.45 | 0 | 450 |
-| `--t-label` | 0.75rem | 1.3 | +0.08em uppercase | 600 |
+**Scale (rem at 16px):**
+| Token | Size | Line-height | Tracking | Weight | Use |
+|---|---|---|---|---|---|
+| `--t-hero` | `clamp(3.25rem, 9.5vw, 9.5rem)` | 0.88 | −0.045em | 800, opsz 96 | Home hero only (≤4 words per line) |
+| `--t-display` | `clamp(2.5rem, 5.5vw, 5rem)` | 0.92 | −0.035em | 800 | Home chapter heads, catalogue H1 |
+| `--t-title` | `clamp(2rem, 3.4vw, 3.25rem)` | 0.98 | −0.03em | 750 | Tool H1 |
+| `--t-h2` | 1.75rem | 1.1 | −0.02em | 700 | Guide H2 |
+| `--t-h3` | 1.25rem | 1.25 | −0.01em | 650 | Guide H3, panel titles |
+| `--t-body` | 1.0625rem (17px) | 1.6 | 0 | 400 | Guide body, Schibsted |
+| `--t-ui` | 0.9375rem (15px) | 1.4 | 0 | 500 | Controls, Schibsted |
+| `--t-small` | 0.8125rem (13px) | 1.4 | +0.005em | 500 | Help text |
+| `--t-label` | 0.71875rem (11.5px) | 1.2 | +0.09em, uppercase | 650 | Control labels, panel captions |
+| `--t-readout` | `clamp(2.25rem, 5vw, 4rem)` | 1 | −0.03em | 800, `tabular-nums` | Result numerals (Bricolage) |
 
-Features: `font-variant-numeric: tabular-nums` on counts/sizes; `text-wrap: balance` on headings, `pretty` on body; curly quotes; `…`.
+Details: `text-wrap: balance` on headings and `pretty` on body; `font-variant-numeric: tabular-nums` on every figure; curly quotes; `…`. Light-on-dark body gets +0.005em. Font budget: 3 families, 4 files (Bricolage variable, Schibsted variable, Fragment Mono 400), latin subset, ≤ 200 KiB, self-hosted via `next/font/local` with `adjustFontFallback`.
 
 ---
 
 ## 5. Colour system
 
-| Token | Hex | OKLCH | Role | Contrast |
-|---|---|---|---|---|
-| `--ink` | `#0C0C0B` | oklch(0.155 0.002 106) | canvas (not pure black) | — |
-| `--ink-2` | `#151513` | oklch(0.19 0.003 106) | raised surface (inputs, cards, dropdown) | — |
-| `--ink-3` | `#1F1F1C` | oklch(0.235 0.004 106) | hover surface / pressed | — |
-| `--line` | `#2C2C28` | oklch(0.29 0.006 106) | hairlines, borders | decorative |
-| `--bone` | `#F1EEE6` | oklch(0.951 0.011 90) | primary text | 17.0:1 on ink |
-| `--bone-2` | `#A7A398` | oklch(0.71 0.015 90) | secondary text | 7.7:1 on ink |
-| `--bone-3` | `#7A776E` | oklch(0.56 0.013 90) | tertiary (placeholders, meta) | 4.5:1 on ink |
-| `--acid` | `#D4FF3A` | oklch(0.94 0.2 122) | THE accent: strike bars, primary button fill, focus ring, selection, one word | ink on acid 16.4:1 |
-| `--danger` | `#FF6B5A` | oklch(0.71 0.17 29) | error text only | 7.0:1 on ink |
+One accent, **Signal red**. It is used only for the primary action, the LOCAL dot, the active state and focus. It stays under 5% of pixels per viewport.
 
-Acid stays < 5% of pixels on any landing viewport (the strike bars and one CTA). Dashboard: acid only on primary buttons, focus, the active category marker.
-Browser surfaces: `::selection` acid on ink; `caret-color: var(--acid)`; `scrollbar-color: var(--line) var(--ink)`; `color-scheme: dark`; `<meta name="theme-color" content="#0C0C0B">`; `accent-color: var(--acid)`.
+| Token | Hex | OKLCH | Role |
+|---|---|---|---|
+| `--ink-0` | `#0E0D0C` | oklch(16.0% 0.003 68) | Canvas |
+| `--ink-1` | `#161513` | oklch(19.6% 0.004 85) | Raised surface (workspace bed) |
+| `--ink-2` | `#1E1C1A` | oklch(22.8% 0.005 68) | Fields, wells |
+| `--line` | `#2A2724` | oklch(27.5% 0.007 68) | Hairlines, dividers |
+| `--line-2` | `#3B3733` | oklch(34.0% 0.009 68) | Strong hairline, control borders |
+| `--text` | `#F3EFEA` | oklch(95.4% 0.008 74) | Primary text |
+| `--text-2` | `#ABA49C` | oklch(72.2% 0.014 71) | Secondary text |
+| `--text-3` | `#857E76` | oklch(59.7% 0.015 71) | Labels, meta (on ink-0/ink-1 only) |
+| `--signal` | `#FF4632` | oklch(66.3% 0.224 30) | Accent on dark: dot, active, focus ring, one word |
+| `--action` | `#D92A1C` | oklch(57.3% 0.211 30) | Primary button fill (white label) |
+| `--paper` | `#F3EFEA` | oklch(95.4% 0.008 74) | Paper chapter, document previews |
+| `--paper-ink-2` | `#5B554F` | oklch(45.3% 0.012 68) | Secondary text on paper |
+| `--ok` | `#3FB87A` | oklch(70.0% 0.141 157) | Success state only (never decorative) |
+| `--warn` | `#E8B33A` | oklch(79.5% 0.145 84) | Warning state only |
+
+**Measured contrast (WCAG):**
+- `--text`: 16.96 on ink-0, 15.94 on ink-1, 14.84 on ink-2.
+- `--text-2`: 7.88, 7.41 and 6.89 on the same three.
+- `--text-3`: 4.85 on ink-0 and 4.56 on ink-1, so it is never used on ink-2 for text (4.24 there).
+- `--signal` as text: 5.71 on ink-0, 4.99 on ink-2.
+- White on `--action`: 4.89. White on `--signal` is 3.40, so the signal colour is **never** a button fill with white text.
+- On paper: ink 16.96 and paper-ink-2 6.42.
+
+Browser surfaces: `::selection` signal at 35% on ink; `caret-color: var(--signal)`; `scrollbar-color: var(--line-2) transparent`; `accent-color: var(--action)`; `color-scheme: dark`; `theme-color #0E0D0C`. Light mode is not in V2 scope (logged as a later option), except the paper chapter and document previews.
+
+Banned: gradients on text, glows, glass, tinted icon tiles, and per-category colours (V1's coloured category icons are removed; categories are distinguished by name and glyph, not hue).
 
 ---
 
 ## 6. Grid and spacing
 
-- 12 columns; gutter `clamp(16px, 2vw, 28px)`; outer margin `clamp(20px, 4vw, 64px)`; max content width 1440px.
-- Breakpoints: 390 (base), 768, 1024, 1440.
-- Spacing scale (4px base): `--s-1 4, --s-2 8, --s-3 12, --s-4 16, --s-5 24, --s-6 32, --s-7 48, --s-8 64, --s-9 96, --s-10 128`.
-- Roles: `--space-tight 8`, `--space-group 24`, `--space-section clamp(96px, 16vh, 200px)`, `--space-chapter clamp(128px, 20vh, 240px)`.
-- Landing section padding ≥ `clamp(96px,16vh,200px)`. App pages use 24–48px (Operate mode).
-- Radius: 10px on inputs/buttons/cards in app; 0 on landing type blocks. No `rounded-2xl shadow-lg` anywhere; elevation in dark = lighter surface, not shadow.
+- 12 columns. Max content width 1320px; the workspace may go full width to 1600px.
+- Outer margins: `clamp(16px, 4vw, 48px)`. Gutter: `clamp(12px, 1.6vw, 24px)`.
+- Base unit 4px. Named roles: `--s-1` 4 · `--s-2` 8 · `--s-3` 12 · `--s-4` 16 · `--s-5` 24 · `--s-6` 32 · `--s-7` 48 · `--s-8` 64 · `--s-9` 96 · `--s-10` 128.
+- Section padding: home `clamp(96px, 16vh, 200px)`. Tool page guide sections 64–96px. The workspace gets no section padding: it sits under the header with `--s-6`.
+- **Hairline grid motif:** a 1px `--line` grid at 96px squares, at 40% opacity, masked to fade at the edges. It appears only on the home hero and proof chapters and behind the workspace frame, never behind reading text.
+- **Registration marks:** 14px L-corners in `--line-2` frame the active workspace (the drop target and the result). This is the brand's signature device, borrowed from print production, where crop marks frame the real output. It replaces boxes and borders.
+- z-scale: `--z-content 10`, `--z-sticky 30`, `--z-nav 50`, `--z-palette 80`, `--z-toast 90`.
 
 ---
 
-## 7. Section layouts (one idea per screen)
+## 7. Section layouts, in words
 
-**Landing nav (fixed, 64px):** left wordmark "UNFCK" (Bricolage 800 wdth 75 with the acid bar through the F); right: "Tools" link + "Support" link + primary small button "Open toolbox". No hamburger on mobile: the two links collapse to only the button.
+**Top bar (all pages), 56px, sticky.**
+- Left: the UNFCK wordmark (custom-set in Bricolage 800 with the red bar mark) and the breadcrumb on tool pages.
+- Centre (≥1024px): a search trigger, "Search 762 tools  ⌘K".
+- Right: the LOCAL meter `● 0 B UPLOADED` and "All tools".
+- No sidebar anywhere. V1's sidebar with 19 coloured categories is deleted; navigation is the palette, the catalogue and "Continue with".
+- Absent: avatars, favourites stars in the bar, coffee button.
 
-**Ch1 hero (100svh):** desktop cols 1–7 headline (mega, 2 lines), body (max 46ch), search field (cols 1–6) with results dropdown, buttons row. Cols 8–12: Bullshit Stack, vertically centred. Focal point: headline. Absent: badges, user counts, logos, eyebrow.
-Mobile: stack below search, scaled 0.8; headline 2 lines at 3.5rem min.
+**Home 1 (Hero).**
+- Left-aligned on a 12-column grid, starting at col 1.
+- The LOCAL meter as the label line, then the two-line heavy headline (cols 1–10), then the subline (cols 1–6, 18px).
+- Then the command field (cols 1–8, 72px tall, ink-2 well with a 1px line-2 border, red caret, placeholder "Compress a PDF, convert HEIC, format JSON…", a ⌘K hint, a file-drop affordance).
+- Below it, a row of six text shortcuts (the most-searched tools).
+- Focal point: the field. Absent: illustrations, product screenshots, badges.
 
-**Ch2 tension:** cols 1–10. Headline (xl) "You just wanted to merge two PDFs." then six strike lines (strike size) with 8px rhythm, end line. Focal point: the current line being struck. Absent: icons, imagery.
+**Home 2 (Proof).**
+- Left: a framed live demo, 60%, inside registration marks.
+- Right: a numeric readout stack (before, after, saved %, bytes uploaded) and one line of copy.
+- One button: "Try it with your photo".
 
-**Ch3 reveal:** cols 1–5 headline + 2 sentences + flow line; cols 7–12 Proof Box (aspect 4/3, dashed hairline border → becomes result panel). Focal: Proof Box. Absent: illustrations of servers/clouds.
+**Home 3 (Index).**
+- A two-column list. Each row: category name (h3, 28px Bricolage), count (tabular, right), a hairline under it.
+- Clicking or hovering expands the row to show its 8 top tools as text links and a 320px-wide live mini preview on the right column (desktop only).
 
-**Ch4 index:** heading row (xl) "N tools. One search away." cols 1–12; then list rows full-width with hairline separators; each row: name (strike size) left, count right, examples line (small) appears on hover. After the list: "Most needed" — a single wrapping line of 10 text links separated by hairline dots (no cards).
+**Home 4 (Paper).** A full-bleed paper ground. A 6-column measure with three short statements in Bricolage 32px and body text under each. One link: "Read the privacy page".
 
-**Ch5 resolution:** centered? No — left aligned on grid. Mega line "OPEN THE TOOLBOX ↗" as one link spanning cols 1–12; under it cols 1–6 a short paragraph + "Buy me a coffee" text button. Footer row.
+**Tool page.**
+- Breadcrumb (category ▸ tool). H1, one line of description, and a meta line in label style: `PDF → PDF · Runs in this tab`.
+- Then the workspace frame, full content width, whose layout depends on the kind (§7a).
+- Then "Continue with" (one row of 4 text links with arrows).
+- Then the guide: 2 columns on desktop, a sticky contents rail (cols 1–3) and an article (cols 4–10).
+- Then related tools as an index list (not cards).
+- Then the footer.
 
-**Dashboard `/tools` (Operate):**
-- Top bar (56px): wordmark → `/`, search field center (always visible, `/` and Ctrl/⌘K focus), right: "Support" button (coffee).
-- Left rail (desktop 240px, sticky): "All tools" + categories with counts; mobile: horizontal scroll chips.
-- Main column: when no query → "Most needed" grid (compact list cards: name + one-line description, no icons in tinted squares; category shown as small text), then "Recently added", then "All tools" grouped by category (alphabetical, progressive render 60 per category with "Show all N").
-- Right rail (≥1280px, 300px): **Sponsor slots** (3 slots, config-driven; empty slots render "This spot is open — sponsor UNFCK" → `/support#sponsor`), then **Buy me a coffee** card. On < 1280px they move below "Most needed" as a single row.
-- Query active → result count, sort (Relevance / A–Z), category filter chips; empty state suggests related tools.
+### 7a. Workspace kinds (covering 726 of 762 tools)
 
-**Tool page `/tools/[slug]`:** breadcrumb, H1 (h2 token), one-line description, then the **workspace** (input left / output right on desktop ≥1024 for text tools; stacked for file tools), then Read-mode content: How to use (steps), Formats, Limitations, Privacy note, FAQ (as plain dl, not accordion), Related tools (links). Right rail: one sponsor slot + support link (small; never above the tool on mobile).
+| Kind | Count | Layout |
+|---|---|---|
+| **file** (Bench) | 208 | Before input: a full-width drop bed inside registration marks. Centre text "Drop PDFs here" (Bricolage 28px) with "or choose files" (button) and "paste ⌘V". Formats in label style below. After input: a **queue** on the left (file rows: name, size, pages/dimensions, remove) and an **instrument panel** on the right (settings as segmented controls and sliders with numeric readouts, grouped under small-caps labels). A primary red "Compress 3 files" button at the bottom of the panel. After run: the **result row** replaces the queue: per file before → after sizes in tabular numerals with a −% delta (big readout for a single file), and preview: image compare slider (images), page thumbnails (PDF), waveform (audio), poster (video). Actions: Download (red), Download all as ZIP, Start over (text). |
+| **text** (Split) | 292 | Two panes side by side (stacked on mobile): Input (left, with paste and clear) and Output (right, read-only, copy and download). A status bar under each pane (chars, words, lines, bytes; Fragment Mono 12px). Options sit as a slim instrument row above the panes. Live tools update as you type; others have a red Run button in the row. Code and data in Fragment Mono, prose in Schibsted. |
+| **form** (Readout) | 183 | Left (5 cols): input fields as large numeric fields with unit suffixes and steppers, labelled in small caps. Right (7 cols): the **readout**, the main result in `--t-readout` with its unit, then secondary results as a definition list, then the formula in Fragment Mono and a "how it was worked out" line. Converters add a swap control and a live reference table. |
+| **generate** (Press) | 43 | Controls left (instrument panel), live preview right on a checkerboard or paper bed inside registration marks, and an export bar (format segmented control, size, red Download). |
+| **custom / studio** | 34 | Each keeps its bespoke interaction and adopts V2 tokens, type, controls and chrome. Studios get a full-viewport app frame with the V2 toolbar. |
+
+**States everywhere:** empty, dragging-over (marks contract and the bed lightens one step), processing (a determinate progress bar in signal red with the step label "Rendering page 3 of 12…" and a Cancel control), success, error (inline, says the problem and the fix, with Try again), and disabled.
 
 ---
 
-## 8. 3D concept
+## 8. Signature concept (replaces "3D concept")
 
-**None.** Deliberate: speed is the brand promise; WebGL would add weight and a loading moment on a page whose argument is "no waiting". Custom visuals are DOM/SVG: the Bullshit Stack, the strike bars, the live Proof Box, the inverting index rows. Recorded as a choice, not an omission.
+**There is no 3D in V2.** A WebGL object would have no narrative job on a utility site and would cost performance on 762 pages. The signatures are:
 
----
-
-## 9. Scroll effects per chapter
-
-| Ch | Pin | Scrub | Length |
-|---|---|---|---|
-| 1 | no | no | 1 viewport |
-| 2 | no | yes: each strike bar scaleX tied to its line crossing 65%→45% of viewport height (GSAP ScrollTrigger, scrub 0.6) | ≈1.6 viewports natural |
-| 3 | no | no (reveal once) | 1 viewport |
-| 4 | no | no | ≈1.5 viewports |
-| 5 | no | no | 0.8 viewport |
-
-Native scroll everywhere; no Lenis (keeps keyboard/anchor behaviour perfect and the bundle small).
+1. **The LOCAL meter.** A live readout in the top bar: `● LOCAL · 0 B UPLOADED`. It is real, not decorative. A tiny client module instruments `fetch`, `XMLHttpRequest` and `navigator.sendBeacon` and sums the body bytes of any request that sends data from the page. Analytics, if present, is the only expected sender; the meter's tooltip says exactly what it counts and links to the privacy page. The dot pulses once (scale 1 → 1.35 → 1, 600 ms) when a tool starts processing, showing that the work is happening locally. This is the brand's version of PreFilm's "REC · timecode": it states the core promise as an instrument reading, not a claim.
+2. **Registration marks.** The L-corner crop marks frame anything that is "your output". They animate in when a file lands: from 24px outside the bed to their resting spot, 360 ms, `--ease-out`.
+3. **Numeral readouts.** Results speak in big tabular Bricolage numerals that count up from the before value to the after value (600 ms, ease-out). This is the moment of value, so it gets the motion budget.
+4. **Generated imagery:** only OG cards. Every page gets a designed 1200×630 OG image rendered at build time from the design system (tool name in Bricolage, category, formats, registration marks, the LOCAL dot). No stock, no AI faces, no illustrations.
 
 ---
 
-## 10. Animations
+## 9. Scroll effects
 
-| Element | Trigger | Property | From → to | Duration | Ease | Stagger |
+None pinned, none scrubbed, no smooth-scroll library: this is an Operate site, and native scroll keeps anchors, keyboard and find-in-page working.
+- Home 2 (Proof): the readout counts when 50% in view (once).
+- Home 3 (Index): rows reveal by opacity 0 → 1 with 40 ms stagger, once, CSS `animation-timeline: view()` with a fallback of visible.
+- Tool pages: none. The guide contents rail highlights the current section (IntersectionObserver).
+
+---
+
+## 10. Animation inventory
+
+| Element | Trigger | Property | From → to | Duration | Easing | Stagger |
 |---|---|---|---|---|---|---|
-| Hero headline lines | load (after fonts.ready) | translateY (masked) | 105% → 0 | 0.9s | expo.out | 0.08 lines |
-| Wordmark strike bar | load, after headline | scaleX | 0 → 1 (origin left) | 0.5s | power3.out | — |
-| Hero body/search/buttons | load | opacity, y | 0, 12px → 1, 0 | 0.6s | power3.out | 0.06 |
-| Bullshit dialogs drop in | load +0.4s | y, rotate, opacity | -24px, ±3°, 0 → 0, ±2°, 1 | 0.5s | back? no → power3.out | 0.12 |
-| Strike bar per dialog | +1.4s sequence | scaleX | 0 → 1 | 0.28s | power2.out | 0.35 per dialog |
-| Struck dialog falls away | after its strike | y, rotate, opacity | 0 → 120px, ±8°, 0 | 0.45s | power2.in | — |
-| Result card appears | after last falls | opacity, scale | 0, .96 → 1, 1 | 0.4s | expo.out | — |
-| Ch2 strike bars | scroll | scaleX | 0 → 1 | scrub | none | per line |
-| Ch2 struck text | scroll (same) | opacity | 1 → 0.35 | scrub | none | — |
-| Ch3/Ch4 headings | enter 80% | translateY masked | 100% → 0 | 0.8s | expo.out | once |
-| Index row hover | hover/focus | background clip-path inset(0 0 100% 0)→inset(0) ; examples opacity/y | — | 0.35s | expo.out | — |
-| Final CTA arrow | hover | translate | 0 → 8px,-8px | 0.35s | expo.out | — |
-| Dashboard | none beyond state transitions (150ms) | — | — | — | — | — |
+| Hero headline lines | page load | opacity, translateY | 0, 24px → 1, 0 | 700 ms | `cubic-bezier(.16,1,.3,1)` | 90 ms per line |
+| Command field | page load (after the headline) | opacity | 0 → 1 | 400 ms | ease-out | — |
+| LOCAL dot | tool run start | scale | 1 → 1.35 → 1 | 600 ms | ease-in-out | — |
+| Registration marks | file lands / result | translate (per corner) | ±24px → 0 | 360 ms | `--ease-out` | 30 ms |
+| Readout numerals | result shown / in view | text value count | before → after | 600 ms | ease-out | — |
+| Delta badge | after the count | opacity | 0 → 1 | 200 ms | ease-out | — |
+| Result panel | run complete | opacity, translateY | 0, 8px → 1, 0 | 240 ms | ease-out | — |
+| Progress bar | processing | scaleX | 0 → p | continuous | linear | — |
+| Command palette | ⌘K | opacity, scale | 0, 0.98 → 1, 1 | 160 ms in / 100 ms out | ease-out | — |
+| Index rows | in view | opacity | 0 → 1 | 300 ms | ease-out | 40 ms |
+| Category row expand (home) | hover/click | grid-template-rows | 0fr → 1fr | 280 ms | `--ease-out` | — |
+| Toast | copy/download | opacity, translateY | 0, 8px → 1 | 180 ms in / 120 ms out | ease-out | — |
 
-Never: fade-up on every element, bounce, parallax.
+Rules: only transform, opacity and clip-path (plus the grid-rows trick); content is visible by default; motion never delays the workspace.
 
 ---
 
 ## 11. Micro-interactions
 
-- **Text link:** underline from `scaleX(0)→1` origin left on hover, 0.35s; focus-visible mirrors it + 2px acid outline offset 3px.
-- **Primary button (acid fill, ink text):** hover: label rolls up (stacked duplicate, yPercent -100) 0.4s expo.out; active: scale 0.98; focus-visible: 2px bone outline offset 3px; disabled: 40% opacity, no hover; loading: label "Working…" + indeterminate bar.
-- **Secondary button (hairline):** hover: background `--ink-3`; same focus/active.
-- **Search field:** focus: border acid; results list keyboard (↑ ↓ Enter Esc); active row has ink-3 bg + acid 2px left marker? (banned: coloured bar on rounded box) → active row uses ink-3 bg + "↵" hint at right.
-- **Tool card (dashboard):** hover: surface ink-2 → ink-3, name underline; card box never moves.
-- **Drop zone:** dragover: dashed border becomes solid acid, label "Drop it."
-- **Cursor:** native. No custom cursor (Operate product).
-- **Nav:** current page link has acid underline.
-
----
+- **Text link:** underline at `text-underline-offset .2em`, 1px, `--line-2`; on hover it becomes `--text` and draws from the left (`background-size` 0 → 100%, 240 ms). Focus-visible matches hover plus a 2px signal outline offset 2px.
+- **Primary button** (red, one per view): rest `--action`. Hover: one step brighter (`#E5301F`) and the label arrow moves 3px right (the box itself never moves). Active: translateY 1px and darker. Focus-visible: a 2px `--text` outline offset 2px. Disabled: ink-2 fill with text-3 label. Loading: the label becomes "Working…" with a determinate bar along the bottom edge.
+- **Secondary button:** transparent with a 1px line-2 border; hover → border `--text-2`, fill ink-1.
+- **Segmented control:** a sliding indicator (transform) under the active option, 200 ms; arrow keys move between options.
+- **Slider:** a 2px track, a 14px thumb in `--text`, the filled part in `--signal`; the numeric readout sits right of the label and updates live; the value can be typed by clicking the readout.
+- **Drop bed:** on dragenter the marks contract 6px and the bed lightens to ink-2; on drop the marks snap and the file row slides in.
+- **Index row:** on hover the arrow translates 4px and the name turns `--text` (from text-2); the row background stays put.
+- **Copy:** the button label turns to "Copied" with a check for 1.2 s.
+- **Cursor:** native. No custom cursor.
+- **Touch:** 44px minimum targets, `touch-action: manipulation`.
 
 ## 12. Page transitions
-
-None custom. Next.js client navigation is instant; heavy curtains would contradict "fast". `view-transition` is not used.
-
----
+Native navigation, plus the View Transitions API (`@view-transition { navigation: auto }`) with a 160 ms cross-fade of the main region. The top bar is persistent (named transition). No curtains.
 
 ## 13. Mobile adaptations
-
-- Hero: headline min 3.5rem (≈ 2 lines "THE INTERNET," / "UNFCKED."), Bullshit Stack below search at 85% scale, plays once.
-- Ch2: lines wrap allowed; strike bars span the actual text width (inline-block bars).
-- Ch3: Proof Box below copy; "Choose image" button (tap) since drag isn't available.
-- Ch4: rows smaller (2rem), examples shown always (no hover on touch).
-- Dashboard: left rail → horizontal category chips; sponsor rail → below "Most needed"; search full width.
-- Tool page: input/output stacked; sticky action bar with the primary action at bottom.
-
----
+- **Top bar:** the wordmark, a search icon (opens the palette) and the LOCAL dot (the meter text collapses to the dot plus "0 B").
+- **Home hero:** the headline at clamp minimum (52px), with each line set to fit 390px without breaking a word. The command field goes full width and the six shortcuts become two rows of a horizontal scroll strip.
+- **Home proof:** the demo stacks above the readout.
+- **Home index:** one column; rows expand on tap; no previews.
+- **Tool workspaces:**
+  - file: the panel moves under the queue as a collapsible "Settings" block that stays open by default, and the red action becomes a sticky bottom bar with safe-area padding.
+  - text: the panes stack, with a sticky Input/Output switch.
+  - form: the readout comes first (sticky, compact) and the inputs follow.
+- **Guide:** the contents rail becomes a "Contents" disclosure at the top of the guide.
 
 ## 14. Reduced motion
+`prefers-reduced-motion: reduce` means:
+- headline and row reveals are instant
+- readouts show the final value without counting
+- the marks appear in place
+- the LOCAL pulse becomes a 150 ms colour flash
+- the palette and toasts cross-fade at 120 ms
+- view transitions are off
 
-`prefers-reduced-motion: reduce`: hero lines appear without travel (opacity 200ms); Bullshit Stack shows its final state (all four struck, result card visible) with no fall animation; Ch2 lines render already struck (static bars); index hover = instant colour swap; arrow does not slide. GSAP is not initialised at all under reduced motion.
-
----
-
-## 15. Originality check
-
-- [x] Differs from previous workspace sites: fonts (Bricolage + Hanken never used; prior: Gloock/Schibsted, Zodiak/Switzer, Bodoni/Instrument Sans), accent acid lime #D4FF3A vs ember/chlorophyll/signal red/none; no 3D; native scroll; no pinned chapters.
-- [x] Not AI default: no Inter, no purple gradient, no centered hero + 3 cards, no glass.
-- [x] Not a copy of the competitor (no yellow, no sponsor grid in the hero, no sidebar of tinted icon tiles).
-- [x] Concept can't be pasted elsewhere: the visuals *are* the dark patterns this product cancels.
-- [x] Why it fits: annoyed, hurried visitors need the promise and the search in one second; the strike-through visualises "no bullshit" literally.
+All state changes stay visible.
 
 ---
 
-## 16. Engineering choices (summary; full detail in ARCHITECTURE.md)
+## 15. Build phases and gates
 
-- Next.js 16 App Router with `output: "export"` → pure static HTML/JS on Cloudflare Pages. Every tool and category page is prerendered from the registry (SEO), no server.
-- Central registry (`src/registry`) → processors lazy-loaded per engine (`src/processors/*`), heavy libs (pdf-lib, pdf.js, ffmpeg.wasm, mammoth, xlsx, prettier, jsquash) loaded only when a tool runs.
-- Universal tool UIs by kind: `text`, `text2`, `file`, `form` (calculators), `generate`, `custom`.
-- Tests: Vitest (registry validation + pure processors) and a Playwright-driven in-browser harness (`/__health`) that runs every tool's test cases in real Chromium and writes `TOOL_STATUS.json`. Tools publish only when their tests pass.
+0. **Foundations:** fonts, tokens (`src/app/v2/tokens.css`), Radix primitives (dialog, popover, slider, select, tabs, toggle-group, tooltip) wrapped as UNFCK components, a monoline icon set (1.5px stroke on a 20px grid, drawn for the 19 categories and the controls), the registration-mark component and the LOCAL meter module.
+1. **Shell:** top bar, command palette (rebuilt), footer and the 404. Remove the sidebar and the sponsor rail.
+2. **Tool page template and the five workspace kinds**, with every state. Verify with the existing browser suite (all 762 tools must still pass).
+3. **Home, catalogue, category pages, about, privacy, support, sponsor page, compare pages.**
+4. **34 custom tools and 9 studios:** restyle onto V2.
+5. **OG image generator** for all pages.
+6. **Hardening:**
+   - full tool suite in Chromium
+   - screenshots at 390/768/1024/1440 of home, catalogue, and 2 tools per kind plus every studio
+   - Lighthouse
+   - axe a11y
+   - console clean
+   - a strict self-review against the H2/H3/§3 anti-slop list, logged in `docs/critique-log.md`
+   - the owner's standing instruction is no sub-agents, so the review is a strict self-critique and the score is recorded as unverified (capped per the skill)
+7. **Launch:** one commit series, one deploy, push, IndexNow, and the V2 changelog on /about.
 
-## Deviations log
-| Date | Deviation | Reason |
-|---|---|---|
-| 2026-12-03 | Next.js static export instead of the PRD's Vite | Same static, serverless output on Cloudflare Pages, but each of the 500+ tool pages ships real prerendered HTML for SEO (PRD §12) without a hand-built prerender step. |
-| 2026-12-03 | Hand-written CSS with tokens instead of Tailwind | Custom design system; small CSS; PRD lists Tailwind as a recommendation, not a requirement. |
-
----
-
-# v2 — Landing redesign: "Dot-Matrix Blueprint" (2026-12-03)
-
-The v1 landing was rejected by the client as "a bunch of text, no custom visuals". Four concepts were built (`/concepts/1-4`); the client chose to merge **Concept 4 (Drop Anything, dot-matrix field)** with **Concept 2 (Blueprint)** and asked for a deeper research pass first. This section supersedes §3, §4, §5, §7, §9, §10 for the landing page. The dashboard keeps v1 structure with the v2 type and colour.
-
-## Research (what we take / refuse)
-| Source | Finding | Take | Refuse |
-|---|---|---|---|
-| Smallpdf / iLovePDF (category) | Users arrive to do one task now; reviewers praise "immediate action" and tool visibility; free tiers cap at ~2 tasks/day | Act-in-the-hero (search + drop); tools visible above the fold; attack the daily-limit pain directly | Ads, upgrade prompts, trial CTAs |
-| CRO guidance 2026 (Zoho, Landerlab, OptiMonk) | Median LP CVR 4.02%, top quartile 11.45%+; one goal/one action; social proof lowers perceived risk | One action (open a tool); proof that is *verifiable* instead of testimonials we don't have | Fake numbers, logos, star ratings |
-| stripe.dev (7.43) | One headline word in a pixel/dot face; demos framed as "[FIG. n]" panels with window chrome; "+" registration marks | UNFCKED rendered by the live dot field; FIG panels; crosshair marks | Its navy palette, nav of bracketed links |
-| osmo (7.52–7.65, dev toolkit product) | Chip words inside the subhead; arc of live product cards; framed product UI; promo ticker under nav | Chips; draggable rail of live tool cards; framed dashboard replica; zero-ticker | Light theme, login/join |
-| contra-project-calculator (7.45) | A calculator *is* the experience | The Paywall Tax calculator | Its minimal star preloader |
-| Corpus: generative 2D canvas (66 sites, 26% SOTD+) | Feels expensive when crisp, DPR-aware, palette-matched, interaction leaves a trace | Spring-physics dots, trace on pointer, morph bursts | CPU drain: pause offscreen, cap DPR 2, 1/4 field on coarse pointers |
-
-## Story spine
-Setup: the internet charges you for trivial things → Tension: you've been paying the paywall tax → Reveal: the tools run on your own device (proved live) → Resolution: 600 tools, free, one search away.
-
-1. **Hero** — "The internet, UNFCKED." UNFCKED is drawn by the dot field (mint dots on matte). Sub with chips: Compress [PDF], convert [HEIC], format [JSON], merge, sign… Command bar auto-types tasks and the dots spell what each acts on; typing your own query makes the dots follow; dropping any file anywhere makes the dots become its type and the fitting tools rise. Ticker: $0.00 spent · 0 accounts · 0 bytes uploaded · ∞ files/day.
-2. **[FIG. 01] The Paywall Tax** — "Stop paying for basic tools." Toggle the kinds of Pro plans you pay for (PDF editor, image compressor, file converter, video converter, QR generator, background remover) with editable typical prices; yearly total rolls up in dot-matrix digits; beside it UNFCK: $0.00. CTA under the result.
-3. **[FIG. 02] On your device** — Blueprint (scroll-drawn) of device ⊃ browser tab ⊃ file ⊃ tool, server path cut. Live proof panel: convert a photo here, see the network-request count (PerformanceObserver). Claim: "Turn off your Wi-Fi. It still works."
-4. **[FIG. 03] Tool arc** — Draggable horizontal rail (native scroll + drag) of live cards; each card loops a tiny animation of its tool working (pages merging, image shrinking, JSON indenting, QR assembling, waveform trimming, hash rolling) when visible.
-5. **[FIG. 04] The toolbox** — Framed replica of the real dashboard: ⌘K palette types a query and results filter; link to /tools.
-6. **What's the catch?** — Four honest answers: Why free? Do you see my files? Is there a limit? What happens if it breaks?
-7. **Final CTA** — Dot field echo: "Stop paying. Start unfcking." + toolbox button + coffee line.
-
-## Visual system
-- Ground `#0B0B0C` matte + animated film grain (opacity .12, overlay) + soft vignette. Hairline `#232527`. Panel `#0F1011`. Dim dot `#272A29`.
-- Text `#ECEBE7` / muted `#8E918F`. Accent **mint `#7CFFC4`** (CTA, dots, one word, focus). Mint on ink contrast 15.8:1.
-- Type: **Clash Display** 600 (headlines, −0.035em), **Satoshi** 400–700 (body), **IBM Plex Mono** 500 (labels/readouts only, real data). Dot-matrix (canvas + 5×7 SVG font) is the brand device.
-- Frames: FIG panels with 1px hairline, title bar "[ FIG. 01 ] PAYWALL TAX", "+" corner marks.
-
-## Motion
-Dots: spring physics (k .07, damping .8), pointer repel r150, morph "burst" on label change. Blueprint: stroke-dashoffset draw on enter (0.9s, stagger 0.16s). Numbers: roll-up 900ms expo-out. Cards: CSS loops paused offscreen. Native scroll; no smooth-scroll engine. Reduced motion: static frames, no loops, instant numbers.
-
-## Mobile
-Dot field gap 12 → 14 and 1/2 density; headline 2 lines; chips wrap; calculator stacks; rail is native horizontal scroll with snap; dashboard replica scales.
+**Deviation log:**
+- 3D omitted (see §8).
+- Three font families instead of two: the mono is required for genuine code and data panes.
+- The independent critic is replaced by self-review per the owner's no-sub-agent rule.
+- Home index rows open on click or keyboard only, not hover, so the two-column list never shifts under a moving pointer. The per-category live mini previews were cut: they added weight without helping anyone choose.
+- Home index rows have no scroll-linked reveal. A view-timeline fade hid rows in full-page captures and in find-in-page, and opacity reveals add nothing on an index.
+- File tools with 2 to 5 long choices show them as a radio list in the panel instead of a select, so no option label gets truncated.
+- Compare pages (§3d) are deferred. They need competitor facts checked on the day of publishing, with sources. They are not shipped in the V2 launch.
+- Page wrappers use the 1600px width (`--maxw-wide`) so content aligns with the top bar. Reading measures are capped by their own column widths.

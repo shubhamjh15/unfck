@@ -1,7 +1,8 @@
 /**
- * Renders the brand assets into /public with Playwright:
- * favicon.svg, favicon.ico (16+32), apple-touch-icon.png (180), icon-192/512.png,
- * og.png (1200x630), manifest.webmanifest. Run: node scripts/brand-assets.mjs
+ * V2 brand assets into /public with Playwright: the monogram is the wordmark's F, struck through
+ * by the red censor bar, in Bricolage 800 on ink. favicon.svg, favicon.ico (16+32),
+ * apple-touch-icon.png, icon-192/512.png, logo.png, manifest. (og.png comes from og-images.mjs.)
+ * Run: node scripts/brand-assets.mjs
  */
 import { chromium } from "@playwright/test";
 import fs from "node:fs";
@@ -9,17 +10,14 @@ import path from "node:path";
 
 const pub = path.resolve("public");
 const font = (f) => `data:font/woff2;base64,${fs.readFileSync(path.resolve("src/fonts", f)).toString("base64")}`;
-import { logoSvg } from "./logo-svg.mjs";
+const INK = "#0e0d0c",
+  TEXT = "#f3efea",
+  RED = "#ff4632";
 
-const INK = "#0c0a0a",
-  BONE = "#f2ebe1",
-  RED = "#ff3b47";
-
-// the dot-matrix U on a warm-black tile; coarser grids at small sizes stay legible
-const mark = (size, level = "medium", radius = 0.22) => logoSvg({ level, size, bg: INK, pad: level === "small" ? 1.1 : 1.6, radius });
-fs.writeFileSync(path.join(pub, "favicon.svg"), mark(64, "small"));
-fs.writeFileSync(path.join(pub, "logo.svg"), logoSvg({ level: "full", size: 512, pad: 0.6 }));
-
+/** the monogram at any size; `radius` rounds the tile (0 for apple-touch, which iOS masks itself) */
+const mono = (size, radius = 0.2, bg = INK) => `<style>@font-face{font-family:B;src:url(${font("bricolage.woff2")});font-weight:200 800}</style>
+<div style="width:${size}px;height:${size}px;background:${bg};border-radius:${radius * size}px;display:grid;place-items:center;position:relative;overflow:hidden">
+<span style="position:relative;font:800 ${size * 0.78}px/1 B;color:${TEXT};letter-spacing:0;transform:translateY(-${size * 0.02}px)">F<i style="position:absolute;left:-${size * 0.1}px;right:-${size * 0.08}px;top:${size * 0.36}px;height:${Math.max(2, size * 0.12)}px;background:${RED}"></i></span></div>`;
 const b = await chromium.launch();
 const p = await b.newPage();
 async function png(html, w, h, file) {
@@ -32,14 +30,16 @@ async function png(html, w, h, file) {
 }
 const svgImg = (s) => `<img src="data:image/svg+xml;base64,${Buffer.from(s).toString("base64")}" width="100%" height="100%" style="display:block">`;
 
-await png(svgImg(mark(180, "full", 0)), 180, 180, "apple-touch-icon.png");
-await png(svgImg(mark(192, "full")), 192, 192, "icon-192.png");
-await png(svgImg(mark(512, "full")), 512, 512, "icon-512.png");
-await png(svgImg(logoSvg({ level: "full", size: 1024, pad: 0.6 })), 1024, 1024, "logo.png");
+await png(mono(180, 0), 180, 180, "apple-touch-icon.png");
+await png(mono(192), 192, 192, "icon-192.png");
+await png(mono(512), 512, 512, "icon-512.png");
+await png(mono(1024, 0.2), 1024, 1024, "logo.png");
+const fav = await png(mono(64), 64, 64);
+fs.writeFileSync(path.join(pub, "favicon.svg"), `<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"><image href="data:image/png;base64,${fav.toString("base64")}" width="64" height="64"/></svg>`);
 
 // ICO with 16 and 32 px PNG frames
-const p16 = await png(svgImg(mark(16, "small", 0.15)), 16, 16);
-const p32 = await png(svgImg(mark(32, "small", 0.18)), 32, 32);
+const p16 = await png(mono(16, 0.15), 16, 16);
+const p32 = await png(mono(32, 0.18), 32, 32);
 const frames = [
   [16, p16],
   [32, p32],
@@ -62,30 +62,6 @@ frames.forEach(([s, d], i) => {
   off += d.length;
 });
 fs.writeFileSync(path.join(pub, "favicon.ico"), Buffer.concat([head, ...frames.map((f) => f[1])]));
-
-// Open Graph image: warm black, the big dot-matrix U on the right, headline on the left
-const og = `
-<style>
-@font-face{font-family:Clash;src:url(${font("clash-display.woff2")}) format("woff2");font-weight:200 700}
-@font-face{font-family:Satoshi;src:url(${font("satoshi.woff2")}) format("woff2");font-weight:300 900}
-@font-face{font-family:Plex;src:url(${font("plex-mono-500.woff2")}) format("woff2");font-weight:500}
-.og{position:relative;width:1200px;height:630px;background:radial-gradient(90% 90% at 80% 40%,#26171a 0%,${INK} 62%);overflow:hidden;color:${BONE};font-family:Satoshi}
-.grain{position:absolute;inset:0;opacity:.07;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
-.u{position:absolute;right:48px;top:55px;width:500px;height:520px}
-.t{position:absolute;left:72px;top:92px}
-.logo{display:flex;align-items:center;gap:14px;font:700 34px Clash;letter-spacing:-.02em}
-.logo s{text-decoration:none;position:relative}.logo s::after{content:"";position:absolute;left:-1px;right:-1px;top:52%;height:4px;background:${RED}}
-h1{margin:64px 0 0;font:600 88px/0.92 Clash;letter-spacing:-.035em}
-h1 em{font-style:normal;color:${RED}}
-p{margin:28px 0 0;font:500 28px Satoshi;color:#a89d92;max-width:560px}
-.k{position:absolute;left:72px;bottom:56px;display:flex;gap:12px}
-.k span{padding:10px 16px;border:1.5px solid #3a3031;border-radius:999px;font:500 18px Plex;letter-spacing:.06em;text-transform:uppercase;color:#d8cfc4}
-</style>
-<div class="og"><div class="grain"></div><div class="u">${logoSvg({ level: "full", size: 500, pad: 0.4 })}</div>
-<div class="t"><div class="logo">${logoSvg({ level: "small", size: 38, pad: 0.4 })}<span>UN<s>F</s>CK</span></div>
-<h1>Free tools.<br><em>Zero uploads.</em></h1><p>PDF, image, audio, video and code tools that run in your browser.</p></div>
-<div class="k"><span>No accounts</span><span>No paywalls</span><span>No uploads</span></div></div>`;
-await png(og, 1200, 630, "og.png");
 
 fs.writeFileSync(
   path.join(pub, "manifest.webmanifest"),

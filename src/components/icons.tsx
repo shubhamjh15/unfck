@@ -1,9 +1,9 @@
 import type { SVGProps } from "react";
 
 /**
- * UNFCK glyphs. Drawn by hand for this site on a 24px grid: 1.75 stroke,
- * round joins, 2px corner radii, and a soft duotone fill on the shape that
- * carries the meaning. No third-party icon set.
+ * UNFCK glyphs. Drawn by hand for this site on a 24px grid: 1.5 monoline stroke,
+ * round joins, 2px corner radii. No fills, no tinted tiles
+ * and no third-party icon set.
  */
 type P = SVGProps<SVGSVGElement> & { size?: number };
 const base = ({ size = 20, ...p }: P) => ({
@@ -12,7 +12,7 @@ const base = ({ size = 20, ...p }: P) => ({
   viewBox: "0 0 24 24",
   fill: "none",
   stroke: "currentColor",
-  strokeWidth: 1.75,
+  strokeWidth: 1.5,
   strokeLinecap: "round" as const,
   strokeLinejoin: "round" as const,
   "aria-hidden": true,
@@ -20,7 +20,7 @@ const base = ({ size = 20, ...p }: P) => ({
   ...p,
 });
 /** duotone body: same shape as the outline, filled softly */
-const tone = { fill: "currentColor", fillOpacity: 0.16, stroke: "none" } as const;
+const tone = { fill: "none", stroke: "none" } as const; // V2: monoline only, the duotone body is retired
 
 export const I = {
   search: (p: P) => (
@@ -166,7 +166,7 @@ export const I = {
     const { on, ...rest } = p;
     return (
       <svg {...base(rest)}>
-        <path d="m12 3.75 2.5 5.1 5.6.8-4.05 3.95.95 5.6L12 16.55 7 19.2l.95-5.6L3.9 9.65l5.6-.8z" fill={on ? "currentColor" : "currentColor"} fillOpacity={on ? 1 : 0.12} />
+        <path d="m12 3.75 2.5 5.1 5.6.8-4.05 3.95.95 5.6L12 16.55 7 19.2l.95-5.6L3.9 9.65l5.6-.8z" fill={on ? "currentColor" : "none"} />
       </svg>
     );
   },

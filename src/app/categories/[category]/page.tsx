@@ -2,14 +2,14 @@ import type { Metadata } from "next";
 import { fitDescription, fitTitle, pageMeta } from "@/config/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { DashboardSearch } from "@/components/app/DashboardSearch";
-import { ToolCard } from "@/components/app/ToolCard";
-import { CAT_ICON } from "@/components/icons";
+import { Catalog } from "@/components/catalog/Catalog";
+import { ToolRows } from "@/components/catalog/ToolIndex";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumb, collectionPage, graph } from "@/config/schema";
 import { AppShell } from "@/components/shell/AppShell";
 import { ACTIVE_CATEGORIES, CATEGORY_MAP, toolsByCategory } from "@/registry";
 import type { CategoryId } from "@/registry/types";
+import "../../v2/catalog.css";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -34,67 +34,64 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
   const c = CATEGORY_MAP[category as CategoryId];
   if (!c || !ACTIVE_CATEGORIES.includes(c)) notFound();
   const list = toolsByCategory(c.id);
-  const Icon = CAT_ICON[c.id];
   const jsonLd = graph(
     collectionPage({ name: c.name, description: c.description, path: `/categories/${c.id}`, items: list.map((t) => ({ name: t.name, path: `/tools/${t.id}` })) }),
     breadcrumb([["Tools", "/tools"], [c.name, `/categories/${c.id}`]]),
     ...(c.faq.length ? [{ "@type": "FAQPage", mainEntity: c.faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }] : []),
   );
+  const related = c.related.filter((r) => ACTIVE_CATEGORIES.some((a) => a.id === r));
   return (
-    <AppShell crumb={c.name}>
-        <main id="main" className="dash2 dash2--cat">
-          <JsonLd data={jsonLd} />
-          <header className="dhero dhero--sm dhero--cat">
-            <span className="qa__icon" data-cat={c.id}>
-              <Icon size={22} />
-            </span>
-            <div>
-              <h1>{c.name}</h1>
-              <p>{c.intro}</p>
-            </div>
-          </header>
-          <DashboardSearch category={c.id} placeholder={`Search ${list.length} ${c.short.toLowerCase()} tools…`} categories={[]}>
-            <section className="section" aria-label={`${c.name} list`}>
-              <div className="section__head">
-                <h2>
-                  {list.length} {list.length === 1 ? "tool" : "tools"}
-                </h2>
-              </div>
-              <div className="grid">
-                {list.map((t) => (
-                  <ToolCard key={t.id} t={t} />
-                ))}
-              </div>
-            </section>
-          </DashboardSearch>
-          {c.faq.length > 0 && (
-            <section className="section prose" aria-labelledby="faq">
-              <div className="section__head">
-                <h2 id="faq">Questions</h2>
-              </div>
-              <dl className="faq">
-                {c.faq.map((f) => (
-                  <div key={f.q}>
-                    <dt>{f.q}</dt>
-                    <dd>{f.a}</dd>
-                  </div>
-                ))}
-              </dl>
-            </section>
-          )}
-          <section className="section" aria-labelledby="rel">
-            <div className="section__head">
-              <h2 id="rel">Related categories</h2>
-            </div>
-            <div className="chips">
-              {c.related.filter((r) => ACTIVE_CATEGORIES.some((a) => a.id === r)).map((r) => (
-                <Link key={r} className="chip" href={`/categories/${r}`}>
-                  {CATEGORY_MAP[r].name}
-                </Link>
+    <AppShell
+      crumb={
+        <ol className="crumbs">
+          <li>
+            <Link href="/categories">Categories</Link>
+          </li>
+          <li aria-current="page">{c.nav}</li>
+        </ol>
+      }
+    >
+      <main id="main" className="cpage">
+        <JsonLd data={jsonLd} />
+        <header className="cpage__head">
+          <h1 className="cpage__h1">{c.name}</h1>
+          <p className="cpage__lede">{c.intro}</p>
+        </header>
+        <Catalog total={list.length} cats={[{ id: c.id, name: c.nav, count: list.length }]} scope={c.id} scopeName={c.short.toLowerCase()}>
+          <ToolRows tools={list} />
+        </Catalog>
+        {c.faq.length > 0 && (
+          <section className="cpage__sec" aria-labelledby="faq">
+            <h2 className="cpage__h2" id="faq">
+              Questions
+            </h2>
+            <dl className="qa">
+              {c.faq.map((f) => (
+                <div key={f.q} className="qa__item">
+                  <dt>{f.q}</dt>
+                  <dd>{f.a}</dd>
+                </div>
               ))}
-            </div>
+            </dl>
           </section>
-        </main>
+        )}
+        {related.length > 0 && (
+          <section className="cpage__sec" aria-labelledby="rel">
+            <h2 className="cpage__h2" id="rel">
+              Related shelves
+            </h2>
+            <ul className="cpage__rel">
+              {related.map((r) => (
+                <li key={r}>
+                  <Link href={`/categories/${r}`} className="ulink">
+                    {CATEGORY_MAP[r].name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+      </main>
     </AppShell>
   );
 }

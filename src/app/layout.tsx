@@ -2,32 +2,25 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { SITE } from "@/config/site";
 import "./globals.css";
-import "./brand.css";
 
-const clash = localFont({
-  src: "../fonts/clash-display.woff2",
-  variable: "--font-clash",
-  weight: "200 700",
+// V2 type system (DESIGN-PLAN §4): Bricolage Grotesque display, Schibsted Grotesk text, Fragment Mono for code/data only
+const bricolage = localFont({
+  src: "../fonts/bricolage.woff2",
+  variable: "--font-bricolage",
+  weight: "200 800",
   display: "swap",
   adjustFontFallback: "Arial",
 });
-const satoshi = localFont({
-  src: "../fonts/satoshi.woff2",
-  variable: "--font-satoshi",
-  weight: "300 900",
+const schibsted = localFont({
+  src: "../fonts/schibsted.woff2",
+  variable: "--font-schibsted",
+  weight: "400 900",
   display: "swap",
   adjustFontFallback: "Arial",
 });
-const plex = localFont({
-  src: "../fonts/plex-mono-500.woff2",
-  variable: "--font-plex",
-  weight: "500",
-  display: "swap",
-});
-
-const marker = localFont({
-  src: "../fonts/permanent-marker.woff2",
-  variable: "--font-marker",
+const fragment = localFont({
+  src: "../fonts/fragment-mono.woff2",
+  variable: "--font-fragment",
   weight: "400",
   display: "swap",
   preload: false,
@@ -46,7 +39,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0c0a0a",
+  themeColor: "#0e0d0c",
   colorScheme: "dark",
   width: "device-width",
   initialScale: 1,
@@ -54,7 +47,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${clash.variable} ${satoshi.variable} ${plex.variable} ${marker.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${bricolage.variable} ${schibsted.variable} ${fragment.variable}`} suppressHydrationWarning>
       <body>
         <a className="skip" href="#main">
           Skip to content

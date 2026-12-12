@@ -34,5 +34,5 @@ export function canvasFont(id: CanvasFontId): Promise<string> {
 
 /** The text font used by the UI (Satoshi), for canvas text that should match the site. */
 export function uiFont() {
-  return typeof document !== "undefined" ? getComputedStyle(document.documentElement).getPropertyValue("--font-satoshi").trim() || "system-ui" : "system-ui";
+  return typeof document !== "undefined" ? getComputedStyle(document.documentElement).getPropertyValue("--font-schibsted").trim() || "system-ui" : "system-ui";
 }

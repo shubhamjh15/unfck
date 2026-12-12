@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { fitDescription, fitTitle, pageMeta } from "@/config/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ToolCard } from "@/components/app/ToolCard";
 import { I } from "@/components/icons";
 import { JsonLd } from "@/components/JsonLd";
 import { GuideBlocks } from "@/components/tool/GuideBlocks";
@@ -11,15 +10,31 @@ import { mentionedTools, plainText } from "@/registry/linker";
 import { AppShell } from "@/components/shell/AppShell";
 import { ToolHeader } from "@/components/shell/ToolHeader";
 import ToolRunner from "@/components/tool/ToolRunner";
+import { ContinueWith } from "@/components/tool/ContinueWith";
+import { Toc } from "@/components/tool/Toc";
 import { ORG_ID, WEBSITE_ID, founderPerson } from "@/config/schema";
 import { SITE } from "@/config/site";
-import { CATEGORY_MAP, TOOLS, TOOL_MAP, relatedTools } from "@/registry";
+import { CATEGORY_MAP, TOOLS, TOOL_MAP, continueWith, relatedTools } from "@/registry";
+import type { ToolDef } from "@/registry/types";
 import { toolContent } from "@/registry/content";
 import { GUIDES } from "@/registry/guides";
-import "../../tool.css";
-import "../../tool-refine.css";
+import "../../v2/tool.css";
 
 export const dynamicParams = false;
+
+/** The label-style meta line under the tool name: what goes in, what comes out, where it runs. */
+function metaLine(t: ToolDef) {
+  const f = (a: string[]) => (a.length > 3 ? `${a.slice(0, 3).join(", ")} +${a.length - 3}` : a.join(", ")).toUpperCase();
+  const outs = t.outputFormats.filter((x) => x !== "info");
+  if (t.kind === "file") {
+    const io = !t.outputFormats.length ? `${f(t.inputFormats)} in, same format out` : !outs.length ? `${f(t.inputFormats)} → Report` : `${f(t.inputFormats)} → ${f(outs)}`;
+    return `${io} · Runs in this tab, nothing uploaded`;
+  }
+  if (t.kind === "form") return "Answers as you type · Nothing leaves this tab";
+  if (t.kind === "generate") return "Made in this tab · Nothing leaves it";
+  if (t.kind === "text" || t.kind === "text2") return `${t.live ? "Live as you type" : "Run with Ctrl + Enter"} · Nothing leaves this tab`;
+  return "Runs in this tab · Nothing uploaded";
+}
 export function generateStaticParams() {
   return TOOLS.map((t) => ({ slug: t.id }));
 }
@@ -38,7 +53,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const description =
     g?.description ??
     fitDescription(t.kind === "file" ? `${t.description} Free, no sign-up, and it runs in your browser so your files never leave your device.` : `${t.description} Free and instant, no sign-up. Works in any browser, and what you type never leaves your device.`);
-  const meta = pageMeta({ title, description, path: `/tools/${t.id}`, image: `/og/${t.category}.png`, imageAlt: `${t.name} on UNFCK` });
+  const meta = pageMeta({ title, description, path: `/tools/${t.id}`, image: `/og/t/${t.id}.jpg`, imageAlt: `${t.name} on UNFCK` });
   return {
     ...meta,
     // plain-Markdown twin for AI assistants and agents (built by src/app/md)
@@ -52,9 +67,11 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
   const t = TOOL_MAP[slug];
   if (!t) notFound();
   const cat = CATEGORY_MAP[t.category];
-  const c = toolContent(t);
+  const raw = toolContent(t);
+  const c = { ...raw, faq: raw.faq.filter((f, k, a) => a.findIndex((x) => x.q === f.q) === k) };
   const guide = GUIDES[t.id];
-  const rel = relatedTools(t, 6, guide ? mentionedTools(guide, t.id) : []);
+  const next = continueWith(t, 4);
+  const rel = relatedTools(t, 8, guide ? mentionedTools(guide, t.id) : []).filter((r) => !next.includes(r)).slice(0, 6);
   const lk = makeLinkify(t.id);
   const jsonLd = [
     {
@@ -69,7 +86,7 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
       browserRequirements: "Requires a modern browser with JavaScript",
       isAccessibleForFree: true,
       offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-      image: `${SITE.url}/og/${t.category}.png`,
+      image: `${SITE.url}/og/t/${t.id}.jpg`,
       inLanguage: "en",
       ...(c.uses.length ? { featureList: c.uses } : {}),
       publisher: { "@id": ORG_ID },
@@ -89,6 +106,8 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
   ];
 
   const studio = t.layout === "studio";
+  // a studio page's landmark is the studio itself; the guide below it is a plain region
+  const Wrap = studio ? "div" : "main";
   const toc: [string, string][] = [
     ["about", "About this tool"],
     ...(c.uses.length ? [["uses", "When you’d use it"] as [string, string]] : []),
@@ -105,41 +124,37 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
     <AppShell
       studio={studio}
       crumb={
-        <>
-          <Link href={`/categories/${cat.id}`}>{cat.nav}</Link>
-          <I.chevRight size={14} aria-hidden="true" />
-          <span>{t.name}</span>
-        </>
+        <ol className="crumbs">
+          <li>
+            <Link href={`/categories/${cat.id}`}>{cat.nav}</Link>
+          </li>
+          <li aria-current="page">{t.name}</li>
+        </ol>
       }
     >
       <JsonLd data={jsonLd} />
       {studio && (
-        <div className="studio-host" id="main">
+        <main className="studio-host" id="main">
           {/* studios render client-side; the page heading must exist in the static HTML */}
           <h1 className="sr-only">{t.name}</h1>
           <ToolRunner tool={t} />
-        </div>
+        </main>
       )}
-      <div className={`tool tool--shell${studio ? " tool--after" : ""}`} data-cat={cat.id}>
-        <main id={studio ? undefined : "main"} className="tool__main">
-          {!studio && (
-            <>
-              <ToolHeader id={t.id} name={t.name} description={t.description} cat={cat.id} catName={cat.name} local={t.kind === "file" ? "Files never leave this device" : "Nothing is sent anywhere"} />
-              <ToolRunner tool={t} />
-            </>
-          )}
-          <div className="tread">
-          <nav className="toc" aria-label="On this page">
-            <p className="toc__title">On this page</p>
-            <ol>
-              {toc.map(([id, label]) => (
-                <li key={id}>
-                  <a href={`#${id}`}>{label}</a>
-                </li>
-              ))}
-            </ol>
-          </nav>
-          <div className="tool__content">
+      <Wrap id={studio ? undefined : "main"} className={`tp${studio ? " tp--after" : ""}`} data-kind={t.kind}>
+        {!studio && (
+          <div className="tp__work">
+            <ToolHeader id={t.id} name={t.name} description={t.description} meta={metaLine(t)} />
+            <ToolRunner tool={t} />
+          </div>
+        )}
+        {!studio && next.length > 0 && (
+          <div className="tp__next">
+            <ContinueWith tools={next.map((x) => ({ id: x.id, name: x.name, description: x.description, accept: x.kind === "file" ? x.accept : undefined }))} />
+          </div>
+        )}
+        <div className="guide">
+          <Toc items={toc} />
+          <article className="guide__body">
             <section aria-labelledby="about">
               <h2 id="about">About this tool</h2>
               {guide && (
@@ -158,7 +173,9 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
                 </p>
               )}
               {c.about.map((p, k) => (
-                <p key={k}>{lk(p)}</p>
+                <p key={k} className={k === 0 ? "lede" : undefined}>
+                  {lk(p)}
+                </p>
               ))}
             </section>
             {c.uses.length > 0 && (
@@ -177,13 +194,13 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
                 <p className="ex__note">A real run of this tool, recorded when the page was built.</p>
                 <div className="ex">
                   <div className="ex__side">
-                    <span className="ex__label">Input</span>
+                    <span className="label">Input</span>
                     {c.example.input.text !== undefined && <pre className="ex__pre">{c.example.input.text}</pre>}
                     {c.example.input.text2 !== undefined && <pre className="ex__pre">{c.example.input.text2}</pre>}
                     {c.exampleInputs.length > 0 && (
                       <dl className="facts">
                         {c.exampleInputs.map(([k, v]) => (
-                          <div key={k} style={{ display: "contents" }}>
+                          <div key={k}>
                             <dt>{k}</dt>
                             <dd>{v}</dd>
                           </div>
@@ -192,12 +209,12 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
                     )}
                   </div>
                   <div className="ex__side">
-                    <span className="ex__label">Result</span>
+                    <span className="label">Result</span>
                     {c.example.text && <pre className="ex__pre">{c.example.text}</pre>}
                     {c.example.stats && c.example.stats.length > 0 && (
                       <dl className="facts">
                         {c.example.stats.map((st) => (
-                          <div key={st.label} style={{ display: "contents" }}>
+                          <div key={st.label}>
                             <dt>{st.label}</dt>
                             <dd>{st.value}</dd>
                           </div>
@@ -205,7 +222,7 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
                       </dl>
                     )}
                     {c.example.table && (
-                      <div className="ex__table">
+                      <div className="ex__table" tabIndex={0} role="region" aria-label="Example result table">
                         <table>
                           <thead>
                             <tr>
@@ -276,29 +293,34 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
             </section>
             <section aria-labelledby="faq">
               <h2 id="faq">Questions</h2>
-              <div className="faqx">
-                {c.faq.map((f, k) => (
-                  <details key={f.q} open={k < 2}>
-                    <summary>{f.q}</summary>
-                    <p>{lk(f.a)}</p>
-                  </details>
+              <dl className="qa">
+                {c.faq.map((f) => (
+                  <div key={f.q} className="qa__item">
+                    <dt>{f.q}</dt>
+                    <dd>{lk(f.a)}</dd>
+                  </div>
                 ))}
-              </div>
+              </dl>
             </section>
             {rel.length > 0 && (
               <section aria-labelledby="related">
                 <h2 id="related">Related tools</h2>
-                <div className="grid">
+                <ul className="idx">
                   {rel.map((r) => (
-                    <ToolCard key={r.id} t={r} />
+                    <li key={r.id}>
+                      <Link href={`/tools/${r.id}`} prefetch={false} className="idx__row">
+                        <span className="idx__name">{r.name}</span>
+                        <span className="idx__desc">{r.description}</span>
+                        <I.arrow size={18} className="idx__arrow" />
+                      </Link>
+                    </li>
                   ))}
-                </div>
+                </ul>
               </section>
             )}
-          </div>
-          </div>
-        </main>
-      </div>
+          </article>
+        </div>
+      </Wrap>
     </AppShell>
   );
 }

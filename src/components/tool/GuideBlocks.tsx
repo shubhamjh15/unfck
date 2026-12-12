@@ -27,7 +27,7 @@ export function GuideBlocks({ body, lk = (s) => s }: { body: Block[]; lk?: Linki
             </pre>
           );
         return (
-          <div key={k} className="ex__table guide__table">
+          <div key={k} className="ex__table guide__table" tabIndex={0} role="region" aria-label={b.table.caption ?? `Table: ${b.table.columns.join(", ")}`}>
             <table>
               {b.table.caption && <caption>{b.table.caption}</caption>}
               <thead>

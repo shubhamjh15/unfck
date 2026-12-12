@@ -1,16 +1,29 @@
 "use client";
 
+import * as Dialog from "@radix-ui/react-dialog";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
-import { I } from "@/components/icons";
+import { useEffect, useMemo, useState } from "react";
+import { CAT_ICON, I } from "@/components/icons";
+import { useRecent } from "@/runtime/local";
 import { SearchResults } from "./SearchResults";
 import { useCatalog, useSearchBox } from "./useSearch";
 
+export interface PaletteCat {
+  id: string;
+  name: string;
+  count: number;
+}
+
+/** Open the palette from anywhere (studios, the home hero, the mobile bar). */
+export const openPalette = (q = "") => dispatchEvent(new CustomEvent("unfck:palette", { detail: q }));
+
 /**
- * Global tool search. Opens with "/" or Ctrl/⌘+K from anywhere, and from the
- * top-bar trigger. Focus is trapped inside while open and restored on close.
+ * The palette is the site's navigation (DESIGN-PLAN §7: no sidebar). Ctrl/⌘K or "/" opens it.
+ * Empty, it is a map: recent tools plus every category with its count. Typed into, it is a
+ * ranked tool search. Built on Radix Dialog for focus trapping, Escape and focus return.
  */
-export function CommandPalette({ placeholder = "What do you need to unfck today?" }: { placeholder?: string }) {
+export function CommandPalette({ cats, total, variant = "bar" }: { cats: PaletteCat[]; total: number; variant?: "bar" | "icon" }) {
   const [open, setOpen] = useState(false);
   const router = useRouter();
   const { engine, want, items } = useCatalog();
@@ -21,128 +34,142 @@ export function CommandPalette({ placeholder = "What do you need to unfck today?
       router.push(`/tools/${it.id}`);
     },
   });
-  const input = useRef<HTMLInputElement>(null);
-  const panel = useRef<HTMLDivElement>(null);
-  const returnFocus = useRef<HTMLElement | null>(null);
+  const recent = useRecent();
   const [isMac, setIsMac] = useState(false);
-
   useEffect(() => setIsMac(/Mac|iPhone|iPad/.test(navigator.platform)), []);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const t = e.target as HTMLElement;
       const typing = t.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(t.tagName);
-      if ((e.key === "k" && (e.metaKey || e.ctrlKey)) || (e.key === "/" && !typing)) {
+      if ((e.key.toLowerCase() === "k" && (e.metaKey || e.ctrlKey)) || (e.key === "/" && !typing)) {
         e.preventDefault();
-        returnFocus.current = document.activeElement as HTMLElement;
-        setOpen(true);
+        setOpen((o) => !o);
       }
     };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    const onOpen = (e: Event) => {
+      const q = (e as CustomEvent<string>).detail;
+      if (typeof q === "string") box.setQ(q);
+      setOpen(true);
+    };
+    addEventListener("keydown", onKey);
+    addEventListener("unfck:palette", onOpen);
+    addEventListener("unfck:drawer", onOpen);
+    return () => {
+      removeEventListener("keydown", onKey);
+      removeEventListener("unfck:palette", onOpen);
+      removeEventListener("unfck:drawer", onOpen);
+    };
+    // box.setQ is a stable state setter
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
-    if (!open) return;
-    want();
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    setTimeout(() => input.current?.focus(), 0);
-    return () => {
-      document.body.style.overflow = prev;
-      returnFocus.current?.focus?.();
-    };
+    if (open) want();
   }, [open, want]);
 
-  const close = () => {
-    setOpen(false);
-    box.setQ("");
-  };
+  const byId = useMemo(() => new Map((items ?? []).map((t) => [t.id, t])), [items]);
+  const recentTools = recent.map((r) => byId.get(r.id)).filter((t): t is NonNullable<typeof t> => !!t).slice(0, 5);
 
   return (
-    <>
-      <button
-        type="button"
-        className="cmdk-trigger"
-        onClick={(e) => {
-          returnFocus.current = e.currentTarget;
-          setOpen(true);
-        }}
-        onMouseEnter={want}
-        onFocus={want}
-        aria-haspopup="dialog"
-      >
-        <I.search size={17} />
-        <span>Search {items ? items.length : "all"} tools…</span>
-        <kbd>{isMac ? "⌘" : "Ctrl"}</kbd>
-        <kbd>K</kbd>
-      </button>
-      {open && (
-        <div
-          className="cmdk"
-          onMouseDown={(e) => {
-            if (e.target === e.currentTarget) close();
-          }}
-          onKeyDown={(e) => {
-            if (e.key === "Escape") close();
-            if (e.key === "Tab") {
-              // keep focus inside the dialog
-              const f = panel.current?.querySelectorAll<HTMLElement>("input,button,a[href]");
-              if (!f?.length) return;
-              const first = f[0], last = f[f.length - 1];
-              if (e.shiftKey && document.activeElement === first) {
-                e.preventDefault();
-                last.focus();
-              } else if (!e.shiftKey && document.activeElement === last) {
-                e.preventDefault();
-                first.focus();
-              }
-            }
-          }}
-        >
-          <div className="cmdk__panel" role="dialog" aria-modal="true" aria-label="Search tools" ref={panel}>
-            <div className="sfield">
-              <I.search size={20} />
-              <input
-                ref={input}
-                value={box.q}
-                onChange={(e) => box.setQ(e.target.value)}
-                onKeyDown={box.onKeyDown}
-                placeholder={placeholder}
-                aria-label="Search tools"
-                role="combobox"
-                aria-expanded={box.list.length > 0}
-                aria-controls="cmdk-list"
-                aria-activedescendant={box.list.length ? `cmdk-list-${box.active}` : undefined}
-                autoComplete="off"
-                spellCheck={false}
-              />
-              <button type="button" className="btn btn--quiet btn--sm" onClick={close} aria-label="Close search">
-                Esc
-              </button>
-            </div>
-            <div style={{ overflowY: "auto", minHeight: 0 }}>
-              {!box.q.trim() ? (
-                <p className="sempty">Type what you want to do: “compress pdf”, “png to webp”, “format json”, “remove duplicate lines”…</p>
-              ) : (
-                <SearchResults id="cmdk-list" q={box.q} results={box.results} suggestions={box.suggestions} active={box.active} setActive={box.setActive} onPick={close} loading={!engine} />
-              )}
-            </div>
-            <div className="sfoot" aria-hidden="true">
-              <span>
-                <kbd>↑</kbd>
-                <kbd>↓</kbd> move
-              </span>
-              <span>
-                <kbd>↵</kbd> open
-              </span>
-              <span>
-                <kbd>Esc</kbd> close
-              </span>
-            </div>
+    <Dialog.Root
+      open={open}
+      onOpenChange={(o) => {
+        setOpen(o);
+        if (!o) box.setQ("");
+      }}
+    >
+      <Dialog.Trigger className={`pal-trigger pal-trigger--${variant}`} onPointerEnter={want} onFocus={want} aria-label={`Search ${total} tools`}>
+        <I.search size={16} />
+        <span className="pal-trigger__text">
+          Search <span className="num">{total}</span> tools
+        </span>
+        <kbd className="pal-trigger__kbd">{isMac ? "⌘K" : "Ctrl K"}</kbd>
+      </Dialog.Trigger>
+      <Dialog.Portal>
+        <Dialog.Overlay className="pal-scrim" />
+        <Dialog.Content className="pal" aria-describedby={undefined}>
+          <Dialog.Title className="sr-only">Search tools</Dialog.Title>
+          <div className="pal__field">
+            <I.search size={20} />
+            <input
+              value={box.q}
+              onChange={(e) => box.setQ(e.target.value)}
+              onKeyDown={box.onKeyDown}
+              placeholder="What do you need to do?"
+              aria-label="Search tools"
+              role="combobox"
+              aria-expanded={box.list.length > 0}
+              aria-controls="cmdk-list"
+              aria-activedescendant={box.list.length ? `cmdk-list-${box.active}` : undefined}
+              autoComplete="off"
+              spellCheck={false}
+            />
+            <Dialog.Close className="pal__esc" aria-label="Close search">
+              Esc
+            </Dialog.Close>
           </div>
-        </div>
-      )}
-    </>
+          <div className="pal__body">
+            {box.q.trim() ? (
+              <SearchResults id="cmdk-list" q={box.q} results={box.results} suggestions={box.suggestions} active={box.active} setActive={box.setActive} onPick={() => setOpen(false)} loading={!engine} />
+            ) : (
+              <div className="pal__map">
+                {recentTools.length > 0 && (
+                  <section className="pal__group" aria-labelledby="cmdk-recent">
+                    <h2 className="label" id="cmdk-recent">
+                      Recent
+                    </h2>
+                    <ul className="pal__recent">
+                      {recentTools.map((t) => (
+                        <li key={t.id}>
+                          <Link href={`/tools/${t.id}`} onClick={() => setOpen(false)}>
+                            <span>{t.name}</span>
+                            <span className="pal__meta">{t.categoryName.replace(" Tools", "")}</span>
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </section>
+                )}
+                <section className="pal__group" aria-labelledby="cmdk-cats">
+                  <h2 className="label" id="cmdk-cats">
+                    Browse <span className="num">{cats.length}</span> categories
+                  </h2>
+                  <ul className="pal__cats">
+                    {cats.map((c) => {
+                      const Icon = CAT_ICON[c.id];
+                      return (
+                        <li key={c.id}>
+                          <Link href={`/categories/${c.id}`} onClick={() => setOpen(false)}>
+                            {Icon ? <Icon size={16} /> : null}
+                            <span>{c.name}</span>
+                            <span className="num pal__meta">{c.count}</span>
+                          </Link>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                  <Link href="/tools" className="ulink pal__all" onClick={() => setOpen(false)}>
+                    See all {total} tools in one list
+                  </Link>
+                </section>
+              </div>
+            )}
+          </div>
+          <div className="pal__foot" aria-hidden="true">
+            <span>
+              <kbd>↑</kbd>
+              <kbd>↓</kbd> move
+            </span>
+            <span>
+              <kbd>↵</kbd> open
+            </span>
+            <span>
+              <kbd>Esc</kbd> close
+            </span>
+          </div>
+        </Dialog.Content>
+      </Dialog.Portal>
+    </Dialog.Root>
   );
 }

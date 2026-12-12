@@ -1,0 +1,77 @@
+/* compare slider */
+.cmp {
+  margin: 0;
+  padding: var(--s-5);
+  border-top: 1px solid var(--line);
+}
+.cmp__box {
+  position: relative;
+  max-height: 70vh;
+  overflow: hidden;
+  border-radius: var(--radius-s);
+  cursor: ew-resize;
+  touch-action: pan-y;
+  user-select: none;
+  background: repeating-conic-gradient(var(--ink-2) 0 25%, var(--ink-1) 0 50%) 0 0 / 16px 16px;
+  display: grid;
+  place-items: center;
+}
+.cmp__img {
+  display: block;
+  max-width: 100%;
+  max-height: 70vh;
+  margin-inline: auto;
+}
+.cmp__before {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+.cmp__line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--text);
+  pointer-events: none;
+}
+.cmp__knob {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 36px;
+  height: 36px;
+  margin: -18px 0 0 -18px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--text);
+  color: var(--ink-0);
+}
+.cmp__tag {
+  position: absolute;
+  top: 10px;
+  padding: 4px 8px;
+  border-radius: var(--radius-s);
+  background: rgb(14 13 12 / 0.78);
+  font: 650 var(--t-label) / 1.2 var(--f-text);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+.cmp__tag--l {
+  left: 10px;
+}
+.cmp__tag--r {
+  right: 10px;
+}
+.cmp__range {
+  display: block;
+  margin-top: var(--s-3);
+}
+.cmp__range input {
+  width: 100%;
+}
+

@@ -1,8 +1,9 @@
 "use client";
 
-import { takeHandoff } from "@/runtime/handoff";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { setLastOutput, takeHandoff } from "@/runtime/handoff";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { I } from "@/components/icons";
+import { Marks } from "@/components/v2/Marks";
 import type { ToolDef } from "@/registry/types";
 import { track } from "@/runtime/analytics";
 import { bytes, plural } from "@/runtime/format";
@@ -17,9 +18,20 @@ function acceptLabel(accept?: string) {
   return accept
     .split(",")
     .map((a) => a.trim())
-    .map((a) => (a === "image/*" ? "images" : a === "audio/*" ? "audio" : a === "video/*" ? "video" : a.startsWith(".") ? a.slice(1).toUpperCase() : a.split("/")[1]?.toUpperCase()))
+    .map((a) => (a === "image/*" ? "Images" : a === "audio/*" ? "Audio" : a === "video/*" ? "Video" : a.startsWith(".") ? a.slice(1).toUpperCase() : a.split("/")[1]?.toUpperCase()))
     .filter((v, k, arr) => v && arr.indexOf(v) === k)
-    .join(", ");
+    .join(" · ");
+}
+
+/** What the drop bed asks for: "Drop PDFs here", "Drop images here", "Drop a file here". */
+function dropNoun(tool: ToolDef) {
+  const a = tool.accept ?? "";
+  const many = !!tool.multiple;
+  if (/pdf/.test(a) && !/image|\.(docx?|xlsx?|pptx?)/.test(a)) return many ? "PDFs" : "a PDF";
+  if (/^image\/\*$|^image\//.test(a) && !/pdf|video|audio/.test(a)) return many ? "images" : "an image";
+  if (/^video\//.test(a) && !/audio/.test(a)) return many ? "videos" : "a video";
+  if (/^audio\//.test(a) && !/video/.test(a)) return many ? "audio files" : "an audio file";
+  return many ? "files" : "a file";
 }
 
 /** One selected file: real preview, size and the fact that matters (pages, pixels, duration). */
@@ -33,9 +45,9 @@ function FileRow({ f, k, ordered, count, processing, onMove, onRemove, drag }: {
         </span>
       )}
       <FileThumb file={f} info={info} />
-      <span style={{ minWidth: 0 }}>
+      <span className="fileitem__text">
         <span className="fileitem__name" title={f.name}>
-          {ordered ? `${k + 1}. ` : ""}
+          {ordered ? <span className="fileitem__n num">{k + 1}</span> : null}
           {f.name}
         </span>
         <span className="fileitem__meta">
@@ -70,6 +82,11 @@ interface DragProps {
   bind: (k: number) => React.LiHTMLAttributes<HTMLLIElement>;
 }
 
+/**
+ * The Bench (DESIGN-PLAN §7a, file kind). Empty: one drop bed inside registration marks.
+ * With files: the queue on the left and the instrument panel on the right, ending in the one red
+ * action. After a run: the result readout takes the queue's place; settings stay put for a rerun.
+ */
 export function FileTool({ tool }: { tool: ToolDef }) {
   const [files, setFiles] = useState<File[]>([]);
   const [over, setOver] = useState(false);
@@ -78,6 +95,7 @@ export function FileTool({ tool }: { tool: ToolDef }) {
   const r = useRun(tool);
   const multiple = !!tool.multiple;
   const ordered = multiple && /merge|join|combine|sequence|collage|to-pdf|to-gif|to-video|stack|concat/.test(tool.id);
+  const hasOpts = !!tool.options?.length;
 
   const add = useCallback(
     (list: FileList | File[]) => {
@@ -90,7 +108,7 @@ export function FileTool({ tool }: { tool: ToolDef }) {
     [multiple, r, tool.id],
   );
 
-  // a file dropped on the dashboard arrives here pre-loaded
+  // a file dropped on the catalogue or home arrives here pre-loaded
   useEffect(() => {
     const h = takeHandoff();
     if (h?.length) add(h);
@@ -112,18 +130,32 @@ export function FileTool({ tool }: { tool: ToolDef }) {
     return () => window.removeEventListener("paste", onPaste);
   }, [add]);
 
+  // publish the result so "Continue with" can carry it to the next tool
+  useEffect(() => {
+    const outs = r.state === "done" ? r.output?.files : undefined;
+    setLastOutput(outs?.length ? outs.map((o) => new File([o.blob], o.name, { type: o.blob.type })) : null);
+  }, [r.state, r.output]);
+  useEffect(() => () => setLastOutput(null), []);
+
   const total = files.reduce((s, f) => s + f.size, 0);
-  const move = (k: number, d: -1 | 1) => setFiles((fs) => {
-    const n = fs.slice();
-    [n[k], n[k + d]] = [n[k + d], n[k]];
-    return n;
-  });
+  const move = (k: number, d: -1 | 1) =>
+    setFiles((fs) => {
+      const n = fs.slice();
+      [n[k], n[k + d]] = [n[k + d], n[k]];
+      return n;
+    });
   const remove = (k: number) => {
     setFiles((fs) => fs.filter((_x, j) => j !== k));
     r.reset();
   };
+  const clear = () => {
+    setFiles([]);
+    r.reset();
+  };
   const processing = r.state === "processing";
-  // drag a row onto another to reorder (ordered tools); arrows stay for keyboards
+  const done = r.state === "done" && !!r.output;
+
+  // drag a row onto another to reorder (ordered tools); arrow buttons stay for keyboards
   const dragFrom = useRef<number | null>(null);
   const [dragging, setDragging] = useState<number | null>(null);
   const [target, setTarget] = useState<number | null>(null);
@@ -166,160 +198,212 @@ export function FileTool({ tool }: { tool: ToolDef }) {
         : {},
   };
   const minFiles = tool.minFiles ?? 1;
+  const short = multiple && files.length < minFiles;
+  const label = processing ? "Working…" : done ? "Run again" : runLabel(tool, files.length);
+
+  const fileInput = (
+    <input
+      ref={inputRef}
+      type="file"
+      className="sr-only"
+      tabIndex={-1}
+      accept={tool.accept && tool.accept !== "*/*" ? tool.accept : undefined}
+      multiple={multiple}
+      onChange={(e) => {
+        if (e.target.files) add(e.target.files);
+        e.target.value = "";
+      }}
+      aria-hidden="true"
+    />
+  );
+
+  const dropZone = {
+    onDragOver: (e: React.DragEvent) => {
+      if (dragFrom.current !== null || !e.dataTransfer.types.includes("Files")) return;
+      e.preventDefault();
+      setOver(true);
+    },
+    onDragLeave: (e: React.DragEvent) => {
+      if (!(e.currentTarget as HTMLElement).contains(e.relatedTarget as Node)) setOver(false);
+    },
+    onDrop: (e: React.DragEvent) => {
+      if (dragFrom.current !== null || !e.dataTransfer.files.length) return;
+      e.preventDefault();
+      setOver(false);
+      add(e.dataTransfer.files);
+    },
+  };
+
+  if (!files.length)
+    return (
+      <div className="ws ws--file" data-stage="empty">
+        <Marks className="bed" over={over} live {...dropZone}>
+          <div className="bed__in">
+            <p className="bed__title">{over ? "Let go to add it." : `Drop ${dropNoun(tool)} here`}</p>
+            <div className="bed__acts">
+              <button type="button" className="btn btn--primary btn--lg" onClick={() => inputRef.current?.click()}>
+                <I.upload size={18} /> Choose {multiple ? "files" : "a file"}
+              </button>
+              <span className="bed__or">
+                or paste with <kbd>Ctrl</kbd>
+                <kbd>V</kbd>
+              </span>
+            </div>
+            <p className="bed__formats label">
+              {acceptLabel(tool.accept)}
+              {multiple ? " · several at once" : ""}
+            </p>
+          </div>
+          {fileInput}
+        </Marks>
+      </div>
+    );
+
+  const runBtn = (
+    <button type="button" className="btn btn--primary btn--lg btn--run" disabled={processing || short} data-busy={processing || undefined} onClick={() => r.run({ files }, opts)}>
+      <span>{label}</span>
+      {!processing && <I.arrow size={18} className="arrow" />}
+    </button>
+  );
 
   return (
-    <div className="ws">
-      {!files.length ? (
-        <div
-          className="drop"
-          data-over={over}
-          onDragOver={(e) => {
-            e.preventDefault();
-            setOver(true);
-          }}
-          onDragLeave={() => setOver(false)}
-          onDrop={(e) => {
-            e.preventDefault();
-            setOver(false);
-            add(e.dataTransfer.files);
-          }}
-        >
-          <span className="drop__glyph">
-            <I.upload size={26} />
-          </span>
-          <p className="drop__title">{over ? "Drop it." : multiple ? "Drop your files here" : "Drop your file here"}</p>
-          <button type="button" className="btn btn--primary" onClick={() => inputRef.current?.click()}>
-            Choose {multiple ? "files" : "a file"}
-          </button>
-          <p className="drop__hint">
-            {acceptLabel(tool.accept)}
-            {multiple ? " · several at once" : ""} · or paste with <kbd>Ctrl</kbd> + <kbd>V</kbd>. Stays on this device.
-          </p>
-          <input
-            ref={inputRef}
-            type="file"
-            accept={tool.accept && tool.accept !== "*/*" ? tool.accept : undefined}
-            multiple={multiple}
-            onChange={(e) => {
-              if (e.target.files) add(e.target.files);
-              e.target.value = "";
-            }}
-            aria-label={multiple ? "Choose files" : "Choose a file"}
-          />
-        </div>
-      ) : (
-        <>
-          <ul
-            className="files"
-            aria-label="Selected files"
-            data-over={over}
-            onDragOver={(e) => {
-              if (dragFrom.current !== null || !e.dataTransfer.types.includes("Files")) return;
-              e.preventDefault();
-              setOver(true);
-            }}
-            onDragLeave={() => setOver(false)}
-            onDrop={(e) => {
-              if (dragFrom.current !== null || !e.dataTransfer.files.length) return;
-              e.preventDefault();
-              setOver(false);
-              add(e.dataTransfer.files);
-            }}
-          >
-            {files.map((f, k) => (
-              <FileRow key={`${f.name}-${f.size}-${f.lastModified}-${k}`} f={f} k={k} ordered={ordered} count={files.length} processing={processing} onMove={move} onRemove={remove} drag={drag} />
-            ))}
-          </ul>
-          <div className="files__bar">
-            <span>
-              {plural(files.length, "file")} · {bytes(total)}
-              {multiple && files.length < minFiles ? ` · add at least ${minFiles}` : ""}
-            </span>
-            <span style={{ display: "flex", gap: 4 }}>
-              <button type="button" className="btn btn--quiet btn--sm" onClick={() => inputRef.current?.click()} disabled={processing}>
-                <I.plus size={16} /> {multiple ? "Add files" : "Replace"}
+    <div className="ws ws--file" data-stage={done ? "result" : processing ? "working" : "queue"} data-opts={hasOpts || undefined}>
+      <div className="bench">
+        <div className="bench__main">
+          {done ? (
+            <Marks as="section" className="result" live aria-live="polite" aria-labelledby={`${tool.id}-res`}>
+              <h2 className="sr-only" id={`${tool.id}-res`}>
+                Result
+              </h2>
+              <OutputExtras out={r.output!} inputSize={files.length === 1 ? files[0].size : undefined} input={files.length === 1 ? files[0] : undefined} />
+              {r.output!.text && !r.output!.table && (
+                <pre className="out-code out-code--block" tabIndex={0}>
+                  {r.output!.text}
+                </pre>
+              )}
+              <div className="result__foot">
+                <span className="result__meta">
+                  Done in {(r.ms / 1000).toFixed(r.ms < 10000 ? 1 : 0)} s on this device · {plural(files.length, "file")} in, {bytes(total)}
+                </span>
+                <button type="button" className="btn btn--quiet btn--sm" onClick={clear}>
+                  <I.reset size={15} /> Start over
+                </button>
+              </div>
+            </Marks>
+          ) : (
+            <Marks as="section" className="queue" live over={over} aria-label="Selected files" {...dropZone}>
+              <ul className="files">
+                {files.map((f, k) => (
+                  <FileRow key={`${f.name}-${f.size}-${f.lastModified}-${k}`} f={f} k={k} ordered={ordered} count={files.length} processing={processing} onMove={move} onRemove={remove} drag={drag} />
+                ))}
+              </ul>
+              <div className="files__bar">
+                <span>
+                  {plural(files.length, "file")} · {bytes(total)}
+                  {short ? <span className="files__need"> · add at least {minFiles}</span> : ""}
+                </span>
+                <span className="files__acts">
+                  <button type="button" className="btn btn--quiet btn--sm" onClick={() => inputRef.current?.click()} disabled={processing}>
+                    <I.plus size={16} /> {multiple ? "Add files" : "Replace"}
+                  </button>
+                  <button type="button" className="btn btn--quiet btn--sm" disabled={processing} onClick={clear}>
+                    Clear
+                  </button>
+                </span>
+              </div>
+              {processing && (
+                <div className="work" aria-live="polite">
+                  <div className="progress" data-indeterminate={r.progress.f === null || undefined} role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={r.progress.f === null ? undefined : Math.round(r.progress.f * 100)} aria-label="Progress">
+                    <span style={{ transform: `scaleX(${r.progress.f ?? 0})` }} />
+                  </div>
+                  <p className="work__label">
+                    <span>
+                      {r.progress.label ?? "Working"}
+                      {r.progress.f === null ? "…" : ""}
+                    </span>
+                    {r.progress.f !== null && <span className="num">{Math.round(r.progress.f * 100)}%</span>}
+                  </p>
+                </div>
+              )}
+            </Marks>
+          )}
+          {fileInput}
+          {r.state === "cancelled" && <div className="msg msg--note">Cancelled. Nothing was saved.</div>}
+          {r.error && (
+            <div className="msg msg--error" role="alert">
+              <I.warn size={16} />
+              <span>{r.error}</span>
+              <button type="button" className="btn btn--ghost btn--sm" onClick={() => r.run({ files }, opts)}>
+                Try again
               </button>
-              <button
-                type="button"
-                className="btn btn--quiet btn--sm"
-                disabled={processing}
-                onClick={() => {
-                  setFiles([]);
-                  r.reset();
-                }}
-              >
-                Clear
-              </button>
-            </span>
-            <input
-              ref={inputRef}
-              type="file"
-              hidden
-              accept={tool.accept && tool.accept !== "*/*" ? tool.accept : undefined}
-              multiple={multiple}
-              onChange={(e) => {
-                if (e.target.files) add(e.target.files);
-                e.target.value = "";
-              }}
-            />
-          </div>
-        </>
-      )}
-
-      {tool.options && tool.options.length > 0 && (
-        <div className="ws__opts" style={{ borderTop: "1px solid var(--line)" }}>
-          <Fields idPrefix={tool.id} specs={tool.options} values={opts} onChange={(k, v) => setOpts((o) => ({ ...o, [k]: v }))} />
-        </div>
-      )}
-
-      <div className="runbar">
-        <button type="button" className="btn btn--primary" disabled={processing || files.length < minFiles} onClick={() => r.run({ files }, opts)}>
-          {processing ? "Working…" : r.state === "done" ? "Run again" : runLabel(tool)}
-        </button>
-        {processing && (
-          <button type="button" className="btn btn--ghost" onClick={r.cancel}>
-            <I.stop size={14} /> Cancel
-          </button>
-        )}
-        <span className="runbar__spacer" />
-        <span className="runbar__meta">{r.state === "done" ? `Done in ${(r.ms / 1000).toFixed(r.ms < 10000 ? 1 : 0)} s, on your device` : "Processed on your device"}</span>
-      </div>
-
-      {processing && (
-        <div aria-live="polite">
-          <div className="progress" data-indeterminate={r.progress.f === null} role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={r.progress.f === null ? undefined : Math.round(r.progress.f * 100)} aria-label="Progress">
-            <span style={{ width: `${Math.round((r.progress.f ?? 0) * 100)}%` }} />
-          </div>
-          <p className="status">
-            {r.progress.label ?? "Working"}
-            {r.progress.f !== null ? ` · ${Math.round(r.progress.f * 100)}%` : "…"}
-          </p>
-        </div>
-      )}
-      {r.state === "cancelled" && <div className="msg msg--note">Cancelled. Nothing was saved.</div>}
-      {r.error && (
-        <div className="msg msg--error" role="alert">
-          <I.warn size={16} />
-          <span>{r.error}</span>
-        </div>
-      )}
-      {r.output && r.state === "done" && (
-        <div className="results" aria-live="polite">
-          <OutputExtras out={r.output} inputSize={files.length === 1 ? files[0].size : undefined} input={files.length === 1 ? files[0] : undefined} />
-          {r.output.text && !r.output.table && (
-            <pre className="out-code" style={{ borderTop: "1px solid var(--line)", maxHeight: "60vh", overflow: "auto" }} tabIndex={0}>
-              {r.output.text}
-            </pre>
+            </div>
           )}
         </div>
-      )}
+
+        <aside className="panel" aria-label={hasOpts ? "Settings" : "Run"}>
+          {hasOpts && (
+            <>
+              <h2 className="panel__title label">Settings</h2>
+              <Fields idPrefix={tool.id} specs={tool.options!} values={opts} onChange={(k, v) => setOpts((o) => ({ ...o, [k]: v }))} />
+            </>
+          )}
+          <div className="panel__run">
+            {runBtn}
+            {processing ? (
+              <button type="button" className="btn btn--ghost" onClick={r.cancel}>
+                <I.stop size={14} /> Cancel
+              </button>
+            ) : (
+              <p className="panel__note">
+                <span className="panel__dot" aria-hidden="true" />
+                Runs in this tab. Nothing is uploaded.
+              </p>
+            )}
+          </div>
+        </aside>
+      </div>
     </div>
   );
 }
 
-/** Primary action label: a real conversion says what it converts to; same-format jobs (compress, merge, rotate…) use the tool's own name. */
-function runLabel(tool: { name: string; inputFormats: string[]; outputFormats: string[] }) {
+const AGENT: [RegExp, string][] = [
+  [/compressor$/i, "Compress"],
+  [/converter$/i, "Convert"],
+  [/resizer$/i, "Resize"],
+  [/cropper$/i, "Crop"],
+  [/rotator$/i, "Rotate"],
+  [/merger$/i, "Merge"],
+  [/splitter$/i, "Split"],
+  [/remover$/i, "Remove"],
+  [/extractor$/i, "Extract"],
+  [/optimi[sz]er$/i, "Optimise"],
+  [/trimmer$/i, "Trim"],
+  [/cutter$/i, "Cut"],
+  [/joiner$/i, "Join"],
+  [/maker$/i, "Make"],
+  [/checker$/i, "Check"],
+  [/viewer$/i, "Open"],
+  [/reader$/i, "Read"],
+  [/inspector$/i, "Inspect"],
+  [/analy[sz]er$/i, "Analyse"],
+  [/counter$/i, "Count"],
+  [/editor$/i, "Apply"],
+];
+
+/**
+ * Primary action label: a verb, never a product name. A conversion names its target
+ * ("Convert to DOCX"); "Image Compressor" becomes "Compress image" (or "Compress 3 images").
+ */
+function runLabel(tool: { name: string; inputFormats: string[]; outputFormats: string[]; multiple?: boolean }, n: number) {
   const out = tool.outputFormats.length === 1 ? tool.outputFormats[0] : "";
   if (out && out !== "info" && !tool.inputFormats.includes(out)) return `Convert to ${out.toUpperCase()}`;
-  return tool.name.length <= 28 ? tool.name : "Run";
+  const words = tool.name.split(" ");
+  const last = words[words.length - 1];
+  const hit = AGENT.find(([re]) => re.test(last));
+  if (hit && words.length >= 2) {
+    const obj = words.slice(0, -1).join(" ");
+    const noun = obj.toLowerCase() === obj ? obj : /^[A-Z0-9]{2,}$/.test(obj) ? obj : obj.toLowerCase();
+    return n > 1 ? `${hit[1]} ${n} ${/s$/.test(noun) ? noun : `${noun}s`}` : `${hit[1]} ${noun}`;
+  }
+  return tool.name.length <= 26 ? tool.name : "Run";
 }

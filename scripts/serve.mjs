@@ -3,6 +3,7 @@
 import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
+import zlib from "node:zlib";
 
 const root = path.resolve(process.argv[2] ?? "out");
 const port = Number(process.env.PORT ?? 4310);
@@ -22,7 +23,11 @@ http
   .createServer((req, res) => {
     const f = resolve(req.url ?? "/");
     const file = f ?? path.join(root, "404.html");
-    res.writeHead(f ? 200 : 404, { "content-type": TYPES[path.extname(file)] ?? "application/octet-stream", "cache-control": "no-store" });
-    fs.createReadStream(file).pipe(res);
+    const type = TYPES[path.extname(file)] ?? "application/octet-stream";
+    // compress text like Cloudflare does, so local Lighthouse runs are comparable
+    const br = /text|javascript|json|xml|svg|manifest/.test(type) && /\bbr\b/.test(req.headers["accept-encoding"] ?? "");
+    res.writeHead(f ? 200 : 404, { "content-type": type, "cache-control": "no-store", ...(br ? { "content-encoding": "br" } : {}) });
+    const s = fs.createReadStream(file);
+    (br ? s.pipe(zlib.createBrotliCompress({ params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 5 } })) : s).pipe(res);
   })
   .listen(port, () => console.log(`serving ${root} on http://localhost:${port}`));

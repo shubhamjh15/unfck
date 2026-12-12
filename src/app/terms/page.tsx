@@ -17,7 +17,7 @@ export default function Terms() {
       <h2>Liability</h2>
       <p>To the extent the law allows, UNFCK isn&apos;t liable for any loss arising from use of the site. Calculators give estimates for planning, not professional (financial, medical or legal) advice.</p>
       <h2>Sponsors and links</h2>
-      <p>Sponsored links are clearly labelled. We don&apos;t control other sites and aren&apos;t responsible for them.</p>
+      <p>Sponsor credits are clearly labelled. We don&apos;t control other sites and aren&apos;t responsible for them.</p>
       <h2>Changes</h2>
       <p>We may update these terms; the current version is always on this page.</p>
     </InfoPage>
