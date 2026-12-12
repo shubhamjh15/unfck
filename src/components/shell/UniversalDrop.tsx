@@ -121,7 +121,7 @@ export function UniversalDrop() {
           </ul>
         </div>
       )}
-      <input ref={input} type="file" hidden onChange={(e) => handle(e.target.files?.[0])} />
+      <input ref={input} type="file" hidden aria-label="Choose a file" onChange={(e) => handle(e.target.files?.[0])} />
     </div>
   );
 }

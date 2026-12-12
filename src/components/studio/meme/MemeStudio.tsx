@@ -399,9 +399,11 @@ export default function MemeStudio({ tool }: { tool: ToolDef }) {
       >
         <ul className="slist">
           {d.texts.map((t) => (
-            <li key={t.id} aria-selected={sel === t.id} onClick={() => setSel(t.id)}>
-              <SI.text size={14} />
-              <span>{t.text || "(empty)"}</span>
+            <li key={t.id} data-selected={sel === t.id}>
+              <button type="button" className="slist__pick" aria-pressed={sel === t.id} onClick={() => setSel(t.id)}>
+                <SI.text size={14} />
+                <span>{t.text || "(empty)"}</span>
+              </button>
               <button type="button" className="sbtn sbtn--icon" aria-label="Delete text" onClick={(e) => { e.stopPropagation(); removeText(t.id); }}>
                 <SI.trash size={14} />
               </button>
@@ -460,7 +462,7 @@ export default function MemeStudio({ tool }: { tool: ToolDef }) {
         }
         actions={
           <>
-            <button type="button" className="sbtn" onClick={() => { setTarget(0); open(); }}>
+            <button type="button" className="sbtn" onClick={() => { setTarget(0); open(); }} aria-label={hasImage ? "Replace image" : "Add image"}>
               <SI.image size={16} /> <span className="hide-sm">{hasImage ? "Replace image" : "Add image"}</span>
             </button>
             <ExportMenu

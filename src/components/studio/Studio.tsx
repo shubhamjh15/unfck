@@ -156,7 +156,12 @@ function StudioSwitcher({ tool }: { tool: ToolDef }) {
           })}
           <div className="st-switch__foot">
             <button type="button" role="menuitem" onClick={() => { setOpen(false); openDrawer(); }}>
-              <SI.grid size={16} />
+              <span className="st-home__mark" aria-hidden="true">
+              <i />
+              <i />
+              <i />
+              <i />
+            </span>
               <span>Browse all tools</span>
             </button>
             <button type="button" role="menuitem" onClick={() => { setOpen(false); openSearch(); }}>
@@ -199,6 +204,12 @@ export function Studio({ tool, rail, inspector, children, status, center, action
       <header className="st-top">
         <div className="st-top__title">
           <button type="button" className="st-home st-home--tools" onClick={openDrawer} aria-label="Open the tools menu" data-tip="All tools">
+            <span className="st-home__mark" aria-hidden="true">
+              <i />
+              <i />
+              <i />
+              <i />
+            </span>
             <span className="st-home__label">Tools</span>
           </button>
           <nav className="st-crumb" aria-label="Breadcrumb">

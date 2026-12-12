@@ -72,7 +72,7 @@ export default function Pomodoro() {
             <span>{NAME[phase]}{task && phase === "focus" ? ` · ${task}` : ""}</span>
           </div>
         </div>
-        <div className="pm-dots" aria-label={`${done % cfg.every} of ${cfg.every} sessions before a long break`}>
+        <div className="pm-dots" role="img" aria-label={`${done % cfg.every} of ${cfg.every} sessions before a long break`}>
           {Array.from({ length: cfg.every }, (_, i) => (
             <i key={i} data-on={i < done % cfg.every || (done > 0 && done % cfg.every === 0 && phase === "long")} />
           ))}

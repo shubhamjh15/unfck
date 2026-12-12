@@ -159,9 +159,9 @@ export default function Metronome() {
             <input type="checkbox" checked={trainer.on} onChange={(e) => setTrainer({ ...trainer, on: e.target.checked })} /> Speed up automatically
           </label>
           <label className="rl-diag">
-            +<input type="number" className="tk-input" min={1} max={30} value={trainer.step} onChange={(e) => setTrainer({ ...trainer, step: +e.target.value })} /> BPM every
-            <input type="number" className="tk-input" min={1} max={32} value={trainer.every} onChange={(e) => setTrainer({ ...trainer, every: +e.target.value })} /> bars, up to
-            <input type="number" className="tk-input" min={30} max={300} value={trainer.max} onChange={(e) => setTrainer({ ...trainer, max: +e.target.value })} />
+            +<input type="number" className="tk-input" aria-label="Tempo increase (BPM)" min={1} max={30} value={trainer.step} onChange={(e) => setTrainer({ ...trainer, step: +e.target.value })} /> BPM every
+            <input type="number" className="tk-input" aria-label="Bars between increases" min={1} max={32} value={trainer.every} onChange={(e) => setTrainer({ ...trainer, every: +e.target.value })} /> bars, up to
+            <input type="number" className="tk-input" aria-label="Maximum tempo (BPM)" min={30} max={300} value={trainer.max} onChange={(e) => setTrainer({ ...trainer, max: +e.target.value })} />
           </label>
         </Row>
         <Stats>

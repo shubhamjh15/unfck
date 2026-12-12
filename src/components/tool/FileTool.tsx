@@ -207,6 +207,7 @@ export function FileTool({ tool }: { tool: ToolDef }) {
       type="file"
       className="sr-only"
       tabIndex={-1}
+      aria-label={multiple ? "Choose files" : "Choose a file"}
       accept={tool.accept && tool.accept !== "*/*" ? tool.accept : undefined}
       multiple={multiple}
       onChange={(e) => {

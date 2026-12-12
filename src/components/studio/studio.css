@@ -50,7 +50,9 @@
 }
 .st-home__mark {
   flex: none;
-  display: block;
+  display: grid;
+  grid-template-columns: 7px 7px;
+  gap: 2px;
 }
 .st-home__mark i {
   width: 7px;
@@ -364,7 +366,7 @@
   background: var(--st-panel);
   font: 500 11.5px var(--f-text);
   font-variant-numeric: tabular-nums;
-  color: #7c716a;
+  color: var(--bone-3);
   white-space: nowrap;
   overflow: hidden;
 }
@@ -819,10 +821,11 @@
 .scolor__sw {
   grid-column: 1 / -1;
   display: grid;
-  grid-template-columns: repeat(10, 1fr);
-  gap: 6px;
+  grid-template-columns: repeat(auto-fill, minmax(24px, 1fr));
+  gap: 5px;
 }
 .scolor__sw button {
+  min-width: 24px;
   aspect-ratio: 1;
   height: auto;
   border-radius: 50%;
@@ -989,9 +992,26 @@
   font-size: 13px;
   cursor: pointer;
 }
-.slist li[aria-selected="true"] {
+.slist li[aria-selected="true"],
+.slist li[data-selected="true"] {
   border-color: var(--acid);
 }
+.slist__pick {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.slist__pick > span,
 .slist li > span {
   flex: 1;
   min-width: 0;
@@ -1066,6 +1086,9 @@
   }
   .st-insp {
     position: absolute;
+    /* an absolutely positioned grid item would otherwise be boxed into its (zero-width) grid column */
+    grid-column: auto;
+    grid-row: auto;
     left: 0;
     right: 0;
     bottom: 30px;
@@ -1077,10 +1100,14 @@
     border-radius: var(--radius) 18px 0 0;
     box-shadow: 0 -24px 60px rgba(0, 0, 0, 0.7);
     transform: translateY(105%);
-    transition: transform 0.32s var(--ease-out);
+    /* closed sheet leaves the tab order and the accessibility tree once it has slid away */
+    visibility: hidden;
+    transition: transform 0.32s var(--ease-out), visibility 0s linear 0.32s;
   }
   .st[data-panel="true"] .st-insp {
     transform: none;
+    visibility: visible;
+    transition: transform 0.32s var(--ease-out), visibility 0s;
   }
   .st-dock {
     bottom: 12px;
@@ -1879,7 +1906,7 @@
   background: #fff;
   display: grid;
   place-items: center;
-  color: #888;
+  color: #5c5c5c;
   font-size: 11px;
 }
 .iv-logo label {
@@ -2335,9 +2362,6 @@
   height: 6px;
   border-radius: 50%;
   background: var(--signal);
-}
-.st-home__mark {
-  display: none;
 }
 
 .st-empty__formats {

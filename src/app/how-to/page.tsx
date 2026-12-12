@@ -5,13 +5,25 @@ import { JsonLd } from "@/components/JsonLd";
 import { breadcrumb, collectionPage, graph } from "@/config/schema";
 import { pageMeta } from "@/config/seo";
 import { HOWTOS } from "@/registry/howto";
+import { TOOL_MAP } from "@/registry";
 import "@/app/v2/howto.css";
 
 export const metadata: Metadata = pageMeta({
   title: "How-to guides: PDF, image and audio tasks, step by step",
-  description: "Step-by-step answers for everyday file jobs: compress a PDF, convert HEIC to JPG, merge, split and sign PDFs, reduce image size and more, on any device.",
+  description: "Step-by-step answers for everyday jobs: compress or edit a PDF, convert HEIC to JPG, resize an image, trim a video, make a QR code, format JSON and more.",
   path: "/how-to",
 });
+
+const GROUPS: { id: string; h: string; cats: string[] }[] = [
+  { id: "pdf", h: "PDF", cats: ["pdf"] },
+  { id: "images", h: "Images", cats: ["image"] },
+  { id: "video-audio", h: "Video and audio", cats: ["video", "audio"] },
+  { id: "text-data", h: "Text, data and code", cats: [] },
+];
+const groupOf = (tool: string) => {
+  const c = TOOL_MAP[tool]?.category ?? "";
+  return GROUPS.find((g) => g.cats.includes(c))?.id ?? "text-data";
+};
 
 export default function HowToHub() {
   return (
@@ -21,18 +33,32 @@ export default function HowToHub() {
         <p className="label">How-to</p>
         <h1 className="ht__h1">Everyday file jobs, answered</h1>
         <p className="ht__lede" style={{ marginTop: 16, color: "var(--text-2)", fontSize: "1.125rem", lineHeight: 1.55 }}>
-          Each guide gives the short answer first, then the steps for Windows, Mac, iPhone and Android, with the built-in methods taken from Apple, Microsoft and Google&rsquo;s own help pages.
+          Each guide gives the short answer first, then the steps for your device. Built-in methods come from the maker&rsquo;s own help pages (Apple, Microsoft, Google and others), linked on every guide.
         </p>
-        <ul className="hthub__list">
-          {HOWTOS.map((h) => (
-            <li key={h.slug}>
-              <Link href={`/how-to/${h.slug}`}>
-                <b>{h.h1}</b>
-                <span>{h.description}</span>
-              </Link>
-            </li>
+        <nav className="hthub__jump" aria-label="Guide topics">
+          {GROUPS.map((g) => (
+            <a key={g.id} href={`#${g.id}`}>
+              {g.h} <span>{HOWTOS.filter((h) => groupOf(h.tool) === g.id).length}</span>
+            </a>
           ))}
-        </ul>
+        </nav>
+        {GROUPS.map((g) => (
+          <section key={g.id} id={g.id} className="hthub__group" aria-labelledby={`${g.id}-h`}>
+            <h2 id={`${g.id}-h`} className="hthub__h2">
+              {g.h}
+            </h2>
+            <ul className="hthub__list">
+              {HOWTOS.filter((h) => groupOf(h.tool) === g.id).map((h) => (
+                <li key={h.slug}>
+                  <Link href={`/how-to/${h.slug}`}>
+                    <b>{h.h1}</b>
+                    <span>{h.description}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
       </main>
     </AppShell>
   );

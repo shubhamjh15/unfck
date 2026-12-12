@@ -449,6 +449,7 @@
 .kb-cap {
   display: inline-flex;
   align-items: center;
+  min-height: 24px;
   gap: 7px;
   color: var(--bone-2);
   font-size: 14px;
@@ -1334,7 +1335,7 @@
   transition: width 0.05s linear;
 }
 .rc-rec {
-  background: #ff4d4d;
+  background: var(--action);
   color: #fff;
 }
 .rc-takes {

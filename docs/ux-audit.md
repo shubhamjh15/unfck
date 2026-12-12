@@ -23,17 +23,26 @@ Rule: no batch is "done" until a person-style pass has been completed in a real 
 |---|---|---|
 | 1 | 9 studios (PDF Editor, PDF Organizer, Photo Editor, Screenshot, Meme, Code to Image, Invoice, Audio Editor, Whiteboard) | done 2026-12-12: labels on every icon, help sheet, verified tips, eraser guidance; 203/203 e2e under CSP; deployed |
 | 2 | 21 custom live tools (device tests, timers, typing, recorder, tuner, colour studio, signature, image compare) | first pass done 2026-12-12: all load clean under CSP; Metronome names, Color Studio contrast fixed; deeper feature review next |
-| 3 | PDF file tools (44) | queued |
-| 4 | Image tools (76) | queued |
-| 5 | Video (27) + audio (33) | queued |
-| 6 | Documents, data, files (82) | queued |
-| 7 | Text + developer (171) | queued |
-| 8 | Calculators, units, math, datetime (192) | queued |
-| 9 | Generators, security, web, colour, productivity (126) | queued |
+| 3 | PDF file tools (44) | scripted pass done 2026-12-13 (toolaudit: axe, labels, names, targets, overflow, console under CSP at 1440 + 390): clean |
+| 4 | Image tools (76) | scripted pass done 2026-12-13: clean |
+| 5 | Video (27) + audio (33) | scripted pass done 2026-12-13: clean (recorder button contrast fixed) |
+| 6 | Documents, data, files (82) | scripted pass done 2026-12-13: clean |
+| 7 | Text + developer (171) | scripted pass done 2026-12-13: clean (reading/speaking-time unit contrast fixed) |
+| 8 | Calculators, units, math, datetime (192) | scripted pass done 2026-12-13: clean |
+| 9 | Generators, security, web, colour, productivity (126) | scripted pass done 2026-12-13: clean (Pomodoro, Metronome labels fixed) |
 
 ## Resolved
 - **HEIC under CSP (2026-12-12).** The decoder runs in the same-origin helper `/vendor/heic/` with its own narrow CSP; every page keeps the strict policy. Verified on the live site against a real HEIC photo.
 - **Layout.** The owner chose the V1 app layout (sidebar, dashboard, home hero), so it was restored with the V2 fixes kept.
+
+- **Third-party badge requests (2026-12-13).** The "Listed on" strip loaded badge images from five outside domains on every page; one host hung, stalling page loads and sending each visitor's IP to it. The badges are now self-hosted in `public/listed/` and lazy-loaded; links still point to each listing.
+- **Unnamed file inputs (2026-12-13).** The hidden file inputs behind drop zones had no accessible name; they now say "Choose a file" / "Choose files" / "Open a text file".
+- **Empty table headers (2026-12-13).** About 28 guide tables had a blank first header cell; the renderer now gives it a screen-reader label.
+
+- **Studio settings sheet invisible on phones (2026-12-13).** Below 860px the inspector becomes a bottom sheet, but as an absolutely positioned grid item it stayed boxed in its zero-width grid column, so the settings panel never appeared on phones in any studio. Fixed (`grid-column: auto`), and the closed sheet is now `visibility: hidden` so it leaves the tab order. Verified in all 9 studios at 390px.
+- **Blank "Tools" button on phones (2026-12-13).** Its only content was a label hidden below 720px; it now shows the four-square mark at every size.
+- **Keyboard-unreachable lists (2026-12-13).** Meme text layers and PDF Organizer file rows were clickable `<li>`s; they are now buttons.
+- **Custom-tool findings (2026-12-13).** Studio status-bar contrast, invoice logo placeholder, Code to Image "Unfck Night" red (4.02 to 4.82:1), colour swatches and range sliders now 24px targets, Keyboard Tester board focusable, unnamed Meme "Add image" on phones.
 
 ## Search demand (from Search Console)
 - About 75% of impressions come from "prime number checker" (average position about 11.6). That page's title, meta, schema and guide are sound; the next lever is tool depth and links to that page.

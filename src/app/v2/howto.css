@@ -206,9 +206,44 @@
   letter-spacing: -0.03em;
   color: var(--text);
 }
+.hthub__jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  margin-top: var(--s-6);
+}
+.hthub__jump a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 var(--s-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 600;
+}
+.hthub__jump a:hover,
+.hthub__jump a:focus-visible {
+  border-color: var(--signal);
+}
+.hthub__jump span {
+  color: var(--text-3);
+  font-variant-numeric: tabular-nums;
+}
+.hthub__group {
+  margin-top: var(--s-8);
+  scroll-margin-top: 80px;
+}
+.hthub__h2 {
+  font: 800 clamp(1.5rem, 2.4vw, 2rem)/1.1 var(--f-display);
+  letter-spacing: -0.03em;
+  color: var(--text);
+}
 .hthub__list {
   list-style: none;
-  margin: var(--s-7) 0 0;
+  margin: var(--s-4) 0 0;
   padding: 0;
   border-top: 1px solid var(--line);
 }

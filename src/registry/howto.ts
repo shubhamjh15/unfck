@@ -70,6 +70,17 @@ const CLIPCHAMP_EXPORT = { title: "Exporting and saving a video in Clipchamp", u
 const CLIPCHAMP_FORMAT = { title: "What format is my video exported in? (Clipchamp)", url: "https://support.microsoft.com/en-us/clipchamp/what-format-is-my-video-exported-in" };
 const EXCEL_PDF = { title: "Import data from data sources (Power Query): File: PDF", url: "https://support.microsoft.com/en-us/excel/import-data-from-data-sources-power-query" };
 const EXCEL_VERSIONS = { title: "Power Query data sources in Excel versions", url: "https://support.microsoft.com/en-us/excel/power-query-data-sources-in-excel-versions" };
+const PREVIEW_EXPORT = { title: "Export PDFs and images in Preview on Mac", url: "https://support.apple.com/guide/preview/export-pdfs-and-images-prvw0e8da223/mac" };
+const PREVIEW_ANNOTATE = { title: "Annotate a PDF in Preview on Mac", url: "https://support.apple.com/guide/preview/annotate-a-pdf-prvw11580/mac" };
+const WORD_EDIT_PDF = { title: "Edit a PDF (Word)", url: "https://support.microsoft.com/en-us/word/training/edit-a-pdf" };
+const WORD_COUNT = { title: "Show word count (Word)", url: "https://support.microsoft.com/en-us/word/training/show-word-count" };
+const DOCS_COUNT = { title: "Count the words in a document (Google Docs)", url: "https://support.google.com/docs/answer/39003?hl=en" };
+const CHROME_QR = { title: "Share tabs in Chrome: share tabs with a QR code", url: "https://support.google.com/chrome/answer/9979877?co=GENIE.Platform%3DDesktop&hl=en" };
+const AUDACITY_EDIT = { title: "Editing audio (Audacity)", url: "https://support.audacityteam.org/basics/audacity-editing" };
+const VSCODE_JSON = { title: "Editing JSON with Visual Studio Code", url: "https://code.visualstudio.com/docs/languages/json" };
+const FIREFOX_JSON = { title: "JSON viewer (Firefox)", url: "https://firefox-source-docs.mozilla.org/devtools-user/json_viewer/" };
+const EXCEL_CSV = { title: "Import or export text (.txt or .csv) files (Excel)", url: "https://support.microsoft.com/en-us/excel/get-started/import-or-export-text-txt-or-csv-files" };
+const SHEETS_IMPORT = { title: "Import data sets & spreadsheets (Google Sheets)", url: "https://support.google.com/docs/answer/40608?hl=en" };
 const src = (s: { title: string; url: string }, publisher: string) => ({ ...s, publisher });
 
 export const HOWTOS: HowTo[] = [
@@ -1284,6 +1295,646 @@ export const HOWTOS: HowTo[] = [
     ],
     sources: [src(QT_EXPORT, "Apple"), src(CLIPCHAMP_EXPORT, "Microsoft"), src(CLIPCHAMP_FORMAT, "Microsoft")],
     searched: ["how to compress a video", "how to compress a video for email", "how to compress a video on mac", "how to compress a video on iphone", "how to reduce video file size", "how to compress video without losing quality"],
+  },
+  {
+    slug: "how-to-convert-pdf-to-jpg",
+    query: "how to convert pdf to jpg",
+    h1: "How to convert a PDF to JPG (every page, sharp)",
+    metaTitle: "How to Convert PDF to JPG: Every Page, High Quality, Free",
+    description: "Turn PDF pages into JPG images for free in your browser: every page or just the ones you pick, at screen or print resolution. Mac Preview steps too.",
+    tool: "pdf-to-jpg",
+    related: ["pdf-to-png", "extract-images-from-pdf", "images-to-pdf"],
+    answer:
+      "Drop the PDF into a free converter such as UNFCK's PDF to JPG, pick a resolution (150 DPI is sharp on screens, 300 DPI suits print), choose the pages or leave all, and download the JPGs, or one ZIP for several pages. It runs in your browser, so the PDF isn't uploaded. On a Mac, Preview's File > Export can also save a PDF as JPEG.",
+    takeaways: [
+      "DPI sets the sharpness: 72 for small previews, 150 for screens, 300 for print.",
+      "Pick pages with ranges like 1-3, 5 or odd, so you only convert what you need.",
+      "Use PNG instead of JPG for pages that are mostly text or line art.",
+      "To pull out the original photos inside a PDF, extract them instead of rendering pages.",
+    ],
+    methods: [
+      {
+        id: "any",
+        h: "How to convert PDF to JPG online (any device)",
+        steps: [
+          "Open PDF to JPG on UNFCK and drop the PDF.",
+          "Choose the resolution: 72 DPI (screen, small), 150 DPI (sharp) or 300 DPI (print).",
+          "Type the pages to convert, such as 1-3, 5 or 8-end, or leave all.",
+          "Set the quality (90% is a good default) and download the JPGs, or all pages as a ZIP.",
+        ],
+      },
+      {
+        id: "mac",
+        h: "How to save a PDF as JPG on Mac (Preview)",
+        steps: ["Open the PDF in Preview and choose File > Export.", "Choose JPEG from the Format pop-up menu and set the quality.", "Name the file and click Save."],
+        note: "Apple's guide doesn't say how Preview handles a PDF with many pages, so check the result. UNFCK converts every page, or the pages you pick, in one go.",
+        src: PREVIEW_EXPORT,
+      },
+    ],
+    extra: [
+      {
+        h: "Which resolution to choose",
+        body: [
+          {
+            table: {
+              columns: ["Resolution", "Best for", "File size"],
+              rows: [
+                ["72 DPI", "Thumbnails, quick previews, chat", "Smallest"],
+                ["150 DPI", "Slides, websites, reading on screen", "Medium"],
+                ["300 DPI", "Printing, zooming into small text", "Largest"],
+              ],
+            },
+          },
+          "Rendering a page turns its text into pixels, so the JPG can't be searched or edited. If the page is mostly text or a diagram, PNG keeps the edges crisper; if you want the photos that were placed inside the PDF at their original quality, use Extract Images from PDF instead.",
+        ],
+      },
+    ],
+    faq: [
+      { q: "How do I convert a PDF to JPG on iPhone?", a: "Open UNFCK's PDF to JPG in Safari, choose the PDF from Files, and save the JPGs to Files or Photos." },
+      { q: "How do I convert only one page of a PDF to JPG?", a: "Type that page number in the Pages box, for example 3, before converting." },
+      { q: "How do I get high-quality JPGs from a PDF?", a: "Choose 300 DPI and a quality of 90% or more. The files are larger, but small text stays sharp when you zoom in." },
+      { q: "Can I convert a password-protected PDF to JPG?", a: "Unlock it first with Unlock PDF (you need the password), then convert the unlocked copy." },
+    ],
+    sources: [src(PREVIEW_EXPORT, "Apple")],
+    searched: ["how to convert pdf to jpg", "how to pdf to jpg high quality", "how to pdf to jpg on iphone", "how to pdf to jpg mac", "how do i save pdf to jpg", "how to pdf to jpg windows"],
+  },
+  {
+    slug: "how-to-resize-an-image",
+    query: "how to resize an image",
+    h1: "How to resize an image (exact pixels, percent or longest side)",
+    metaTitle: "How to Resize an Image to Exact Pixels, Free (Bulk Too)",
+    description: "Resize a photo to exact pixel dimensions, a percentage or a maximum side for free in your browser, one image or many. Plus the Adjust Size steps in Mac Preview.",
+    tool: "image-resizer",
+    related: ["image-cropper", "compress-image-to-size", "social-media-image-resizer"],
+    answer:
+      "Drop the images into a free resizer such as UNFCK's Image Resizer, choose to resize by width and height, percentage or longest side, keep the aspect ratio on, and download. Several images at once is fine. On a Mac, open the image in Preview, click Adjust Size in the Markup toolbar and type the new width and height.",
+    takeaways: [
+      "Set one side and keep the aspect ratio to avoid a squashed picture.",
+      "When both width and height are fixed, choose fit inside, fill and crop, or pad.",
+      "Longest side is the quickest way to make a mixed batch fit a limit, such as 1600 px.",
+      "Enlarging adds no detail; it only makes the pixels bigger.",
+    ],
+    methods: [
+      {
+        id: "any",
+        h: "How to resize an image online (one or many)",
+        steps: [
+          "Open the Image Resizer on UNFCK and drop one or more images.",
+          "Choose Resize by: width / height, percentage or longest side.",
+          "Enter the size. With both width and height set, pick fit inside, fill and crop, or fit and pad.",
+          "Choose the format (or keep the original) and download.",
+        ],
+      },
+      {
+        id: "mac",
+        h: "How to resize an image on Mac (Preview)",
+        steps: [
+          "Open the image in Preview and click the Show Markup Toolbar button if it isn't showing.",
+          "Click the Adjust Size button.",
+          "Enter a new width and height, or choose a size from the Fit into pop-up menu. Keep Scale proportionally selected.",
+          "Click OK, then save.",
+        ],
+        src: PREVIEW_RESIZE,
+      },
+    ],
+    extra: [
+      {
+        h: "When both sizes are fixed",
+        body: [
+          {
+            table: {
+              columns: ["Option", "What happens", "Use it for"],
+              rows: [
+                ["Fit inside", "The whole image fits within the box; one side may be smaller", "Uploads with a maximum size"],
+                ["Fill and crop", "The box is filled completely; edges are trimmed", "Thumbnails and avatars of exact size"],
+                ["Fit and pad", "The whole image fits, and the gap is filled with a colour", "Product images that must all match"],
+              ],
+            },
+          },
+          "Resizing changes the dimensions; compressing changes the file size. If a form gives both a pixel size and a KB limit, resize first, then use Compress Image to Exact Size.",
+        ],
+      },
+    ],
+    faq: [
+      { q: "How do I resize an image without losing quality?", a: "Make it smaller rather than larger, keep the aspect ratio, and save as PNG or as JPG at a high quality. Shrinking discards pixels you don't need; enlarging can't add detail." },
+      { q: "How do I resize many images at once?", a: "Drop them all into the Image Resizer; the same size applies to each, and you can download them together as a ZIP." },
+      { q: "How do I resize an image on iPhone?", a: "Open the Image Resizer in Safari, choose the photo, set the size and save the result to Photos or Files." },
+      { q: "What size should a photo be for a website?", a: "Around 1600 to 2000 pixels on the longest side covers most full-width layouts; 800 to 1200 is enough for images inside text." },
+    ],
+    sources: [src(PREVIEW_RESIZE, "Apple")],
+    searched: ["how to resize image", "how to resize image on mac", "how to resize image on iphone", "how to resize a picture dimensions", "how to resize a jpeg", "how do i resize images"],
+  },
+  {
+    slug: "how-to-convert-jpg-to-png",
+    query: "how to convert jpg to png",
+    h1: "How to convert JPG to PNG (free)",
+    metaTitle: "How to Convert JPG to PNG for Free, on Mac & Online",
+    description: "Convert JPG images to PNG for free in your browser, several at once, or with Preview on a Mac. What PNG can and can't do, including transparent backgrounds.",
+    tool: "jpg-to-png",
+    related: ["png-to-jpg", "make-background-transparent", "image-converter"],
+    answer:
+      "Drop the JPG files into a free converter such as UNFCK's JPG to PNG and download the PNGs, or all of them as a ZIP. It runs in your browser. On a Mac, open the JPG in Preview, choose File > Export and pick PNG. Converting doesn't add transparency: to remove the background too, use Make Background Transparent.",
+    takeaways: [
+      "PNG is lossless, so nothing more is lost once the image is PNG.",
+      "Converting can't restore detail the JPG already lost.",
+      "A JPG has no transparency; the PNG keeps its background until you remove it.",
+      "PNG files of photos are much larger than the JPG.",
+    ],
+    methods: [
+      {
+        id: "any",
+        h: "How to convert JPG to PNG online (several at once)",
+        steps: ["Open JPG to PNG on UNFCK and drop one or more JPG files.", "Wait a moment while your device converts them.", "Download each PNG, or all of them as a ZIP."],
+      },
+      {
+        id: "mac",
+        h: "How to convert JPG to PNG on Mac (Preview)",
+        steps: ["Open the JPG in Preview and choose File > Export.", "Click the Format pop-up menu and choose PNG.", "Type a new name or choose a location, then click Save."],
+        note: "Apple's tip: to convert several files, open them in one Preview window, select them in the sidebar, then export.",
+        src: PREVIEW_CONVERT,
+      },
+    ],
+    extra: [
+      {
+        h: "When PNG is the right choice",
+        body: [
+          {
+            list: [
+              "You will edit the image again: PNG doesn't lose quality each time it's saved.",
+              "A site or app asks for PNG, often for logos and icons.",
+              "You need a transparent background: convert, then remove the background with Make Background Transparent.",
+              "Not for sharing photos: the PNG is usually several times larger than the JPG with no visible gain.",
+            ],
+          },
+        ],
+      },
+      {
+        h: "JPG and PNG side by side",
+        body: [
+          {
+            table: {
+              columns: ["", "JPG", "PNG"],
+              rows: [
+                ["Compression", "Lossy: smaller, loses a little each save", "Lossless: every pixel kept"],
+                ["Transparency", "No", "Yes"],
+                ["Best for", "Photos", "Logos, icons, screenshots, graphics with text"],
+                ["Size of a typical photo", "Smaller", "Larger"],
+                ["Accepted by forms and sites", "Almost everywhere", "Almost everywhere"],
+              ],
+            },
+          },
+        ],
+      },
+    ],
+    faq: [
+      { q: "Does converting JPG to PNG improve quality?", a: "No. It stops further loss, but compression artefacts already in the JPG stay." },
+      { q: "How do I convert JPG to PNG with a transparent background?", a: "Convert with JPG to PNG, or go straight to Make Background Transparent, which removes a plain background and saves a PNG." },
+      { q: "Why is my PNG bigger than the JPG?", a: "PNG stores every pixel without lossy compression, so photos get larger. That's expected." },
+      { q: "How do I convert JPG to PNG on iPhone or Windows?", a: "Open JPG to PNG in Safari, Edge or Chrome, choose the photos and download the PNGs." },
+      { q: "Can I convert PNG back to JPG?", a: "Yes, with PNG to JPG. Transparent areas turn white, because JPG can't store transparency." },
+      { q: "Are my photos uploaded?", a: "No. UNFCK converts them on your device, inside the browser tab, so the files never leave your phone or computer." },
+    ],
+    sources: [src(PREVIEW_CONVERT, "Apple")],
+    searched: ["how to convert jpg to png", "how to convert jpg to png on mac", "how to convert jpg to png on iphone", "how to convert jpg to png on windows", "how to convert jpg to png with transparent background", "can i convert jpg to png without losing quality"],
+  },
+  {
+    slug: "how-to-cut-an-mp3",
+    query: "how to cut mp3",
+    h1: "How to cut an MP3 (song, recording or ringtone)",
+    metaTitle: "How to Cut an MP3 File for Free: Songs, Clips & Ringtones",
+    description: "Cut part of an MP3 by start and end time for free in your browser, with fades so it doesn't start or stop abruptly. Or select and delete in Audacity.",
+    tool: "mp3-cutter",
+    related: ["audio-editor", "audio-fade", "audio-joiner"],
+    answer:
+      "Drop the MP3 into a free cutter such as UNFCK's MP3 Cutter, type the start and end times you want to keep (for example 0:45 and 1:15), add a short fade in and fade out, and download. It runs in your browser. To cut by eye on a waveform, use the Audio Editor, or select the part in Audacity and delete it.",
+    takeaways: [
+      "Type times as m:ss; leave the end empty to keep everything after the start.",
+      "A fade of 0.5 to 2 seconds avoids a sudden start or stop.",
+      "For ringtones, keep the clip short and start on the hook.",
+      "Cut by eye on a waveform when you don't know the exact times.",
+    ],
+    methods: [
+      {
+        id: "any",
+        h: "How to cut an MP3 online by time",
+        steps: ["Open the MP3 Cutter on UNFCK and drop the audio file.", "Enter the start time and the end time (m:ss). Leave the end empty to keep everything after the start.", "Add a fade in and fade out in seconds, if you like.", "Download the cut file."],
+      },
+      {
+        id: "audacity",
+        h: "How to cut an MP3 in Audacity (Windows, Mac, Linux)",
+        steps: ["Open the MP3 in Audacity.", "Click and drag across the waveform to select the part you don't want.", "Press Delete or Backspace to remove it.", "Choose File > Export Audio to save the result."],
+        src: AUDACITY_EDIT,
+      },
+    ],
+    extra: [
+      {
+        h: "Making a ringtone",
+        body: [
+          {
+            list: [
+              "Find the moment you want with the Audio Editor's waveform, then note the start time.",
+              "Cut a short clip, under 30 seconds, starting on the hook.",
+              "Add a 1-second fade out so the loop doesn't click.",
+              "On Android, copy the MP3 to your phone and choose it in Sound settings. iPhone ringtones use the .m4r format and are added through Apple's own apps, so an MP3 alone won't appear as a ringtone.",
+            ],
+          },
+        ],
+      },
+      {
+        h: "Output settings",
+        body: [
+          "Save as MP3 for a small file that plays everywhere, or WAV (lossless) if you will edit the clip again. MP3 quality runs from 96 kbps (voice) to 320 kbps (best); 192 kbps is the recommended default for music. Mono halves the data for speech and voice notes. The MP3 Cutter also opens WAV, M4A, AAC, OGG, FLAC and Opus files, and the audio track of MP4 and MOV videos.",
+        ],
+      },
+    ],
+    faq: [
+      { q: "How do I cut an MP3 on iPhone or Android?", a: "Open the MP3 Cutter in Safari or Chrome, pick the file, type the times and save the result to Files." },
+      { q: "Does cutting an MP3 lower its quality?", a: "UNFCK re-encodes the clip, which sounds the same at normal bitrates. Choose a higher bitrate if you plan to edit it again." },
+      { q: "How do I remove the middle of a song?", a: "Use the Audio Editor or Audacity: select the middle part on the waveform and delete it." },
+      { q: "How do I join two MP3 clips?", a: "Use the Audio Joiner: drop the clips, put them in order and download one file." },
+    ],
+    sources: [src(AUDACITY_EDIT, "Audacity"), src(AUDACITY_EXPORT, "Audacity")],
+    searched: ["how to cut mp3", "how to cut mp3 files", "how to cut mp3 on iphone", "how to cut mp3 on mac", "how to cut mp3 file on windows", "how do i trim an mp3 file"],
+  },
+  {
+    slug: "how-to-make-a-qr-code",
+    query: "how to make a qr code",
+    h1: "How to make a QR code for a link (free, never expires)",
+    metaTitle: "How to Make a QR Code for Free That Never Expires",
+    description: "Make a QR code for a website, Google Form, PDF link or Wi-Fi for free, with no sign-up, no tracking and no expiry. PNG or SVG. Chrome's built-in way too.",
+    tool: "qr-code-generator",
+    related: ["url-qr-code-generator", "wifi-qr-code-generator", "qr-code-reader"],
+    answer:
+      "Open a free generator such as UNFCK's QR Code Generator, paste the link or text, and download the code as PNG or SVG. It's a static QR code: the link is stored in the image itself, so it never expires and nobody can track scans or put it behind a subscription. In Chrome on a computer, More > Cast, save, and share > Create QR code makes one for the page you're on.",
+    takeaways: [
+      "Static codes hold the data in the image and work forever.",
+      "\"Dynamic\" codes from some services redirect through their server, and stop working if the service or subscription ends.",
+      "Use SVG for print: it stays sharp at any size.",
+      "Always test the printed code with a phone before printing a batch.",
+    ],
+    methods: [
+      {
+        id: "any",
+        h: "How to make a QR code online for free",
+        steps: [
+          "Open the QR Code Generator on UNFCK and paste the link or text into Content.",
+          "Optionally change the colour and background; keep strong contrast, dark on light.",
+          "Raise error correction to High if you'll put a logo over it or print on rough material.",
+          "Download PNG for screens or SVG for print, then scan it with your phone to test.",
+        ],
+      },
+      {
+        id: "chrome",
+        h: "How to make a QR code for a web page in Chrome",
+        steps: ["Open Chrome on your computer and go to the page you want to share.", "Select More, then Cast, save, and share, then Create QR code.", "Download the QR code, or scan it with another device's camera."],
+        note: "Chrome makes a code for the page you're viewing only. For text, Wi-Fi, email or a link you don't want to open first, use a generator.",
+        src: CHROME_QR,
+      },
+    ],
+    extra: [
+      {
+        h: "QR codes for common uses",
+        body: [
+          {
+            table: {
+              columns: ["You want people to", "Make a code for", "Tool"],
+              rows: [
+                ["Open a website or Google Form", "The link", "QR Code Generator or URL QR Code"],
+                ["Open a PDF menu or flyer", "The share link to the PDF (from Drive or your site)", "URL QR Code"],
+                ["Join your Wi-Fi", "Network name, password and security type", "Wi-Fi QR Code"],
+                ["Save your contact details", "A vCard", "vCard QR Code"],
+              ],
+            },
+          },
+          "Print the code at least 2 cm across and leave a white border, the quiet zone, around it. A shorter link makes a simpler, easier-to-scan code.",
+        ],
+      },
+    ],
+    faq: [
+      { q: "Do free QR codes expire?", a: "Static codes like UNFCK's never expire, because the link is inside the image. Codes that expire are dynamic codes that route through a company's server." },
+      { q: "How do I make a QR code for a Google Form?", a: "Copy the form's share link, paste it into the QR Code Generator and download the code." },
+      { q: "How do I make a QR code for a PDF?", a: "Upload the PDF somewhere with a shareable link, such as Google Drive or your website, then make a QR code for that link. A QR code can't hold a whole PDF." },
+      { q: "Can I change where a QR code points after printing?", a: "Not with a static code. Point it at a page you control, then change that page's content whenever you need to." },
+    ],
+    sources: [src(CHROME_QR, "Google")],
+    searched: ["how to make a qr code", "how to make a qr code for a link", "how to make a qr code for free", "how to make a qr code for a google form", "how to make a qr code for a website", "how to make a qr code for a pdf"],
+  },
+  {
+    slug: "how-to-count-words",
+    query: "how to count words",
+    h1: "How to count words (Word, Google Docs or any text)",
+    metaTitle: "How to Count Words in Word, Google Docs or Any Text",
+    description: "See the word count in Microsoft Word and Google Docs, including for a selection, or paste any text into a free counter for words, characters and reading time.",
+    tool: "word-counter",
+    related: ["character-counter", "reading-time-calculator", "sentence-counter"],
+    answer:
+      "In Microsoft Word, the word count is in the status bar at the bottom; click it for characters, lines and paragraphs. In Google Docs, choose Tools > Word count. For text anywhere else (an email, a form, a PDF you copied from), paste it into a free counter such as UNFCK's Word Counter, which also shows characters, sentences, paragraphs and reading time.",
+    takeaways: [
+      "Select text first in Word or Google Docs to count just that part.",
+      "Google Docs' count leaves out headers, footers and footnotes.",
+      "Word for the web gives an approximate count that skips text boxes, headers and footers.",
+      "Counters can differ slightly on hyphens, numbers and URLs.",
+    ],
+    methods: [
+      {
+        id: "any",
+        h: "How to count words in any text",
+        steps: ["Open the Word Counter on UNFCK.", "Paste or type your text.", "Read the words, characters, sentences, paragraphs and reading time as you type."],
+      },
+      {
+        id: "word",
+        h: "How to see the word count in Microsoft Word",
+        steps: ["Look at the status bar at the bottom of the window for the word count.", "Select text to see the count for the selection and the whole document.", "Click the word count for characters, lines and paragraphs."],
+        src: WORD_COUNT,
+      },
+      {
+        id: "docs",
+        h: "How to see the word count in Google Docs",
+        steps: ["Open the document and choose Tools > Word count.", "To keep a live count on screen, tick Display word count while typing, then click OK.", "On a phone or tablet, tap More, then Word count."],
+        src: DOCS_COUNT,
+      },
+    ],
+    extra: [
+      {
+        h: "Why word counts differ",
+        body: [
+          "Each app decides what a word is. Hyphenated words, numbers, URLs and abbreviations are counted differently, and some apps skip headers, footers, footnotes or text boxes. If a teacher or editor sets a limit, use the count from the tool they use, and leave a small margin.",
+          "UNFCK finds words with the browser's Unicode word segmenter, so contractions, hyphenated words and scripts such as Hindi or Japanese are split the way a reader would split them. Reading time assumes 238 words per minute, the average silent reading speed for adult English readers.",
+        ],
+      },
+    ],
+    faq: [
+      { q: "How do I count words in a PDF?", a: "Copy the text from the PDF and paste it into the Word Counter. A scanned PDF has no text to copy, so it needs OCR first." },
+      { q: "How do I count words in Excel?", a: "Excel has no word count button. Copy the cells into the Word Counter for a quick total." },
+      { q: "How many pages is 1,000 words?", a: "About 2 pages single-spaced or 4 double-spaced in a 12-point font, depending on margins and font." },
+      { q: "How do I count characters instead of words?", a: "The Word Counter shows characters too, with and without spaces. The Character Counter adds per-platform limits." },
+      { q: "Does the word count include the title and references?", a: "In Word and Google Docs, yes, unless you select only the body first. Check what your teacher or editor wants included." },
+    ],
+    sources: [src(WORD_COUNT, "Microsoft"), src(DOCS_COUNT, "Google")],
+    searched: ["how to count words in google docs", "how to count words in word", "how to count words in a word document", "how to count words in a pdf", "how do i count words in an essay", "how to count words in excel"],
+  },
+  {
+    slug: "how-to-edit-a-pdf",
+    query: "how to edit a pdf",
+    h1: "How to edit a PDF for free (add text, sign, white out)",
+    metaTitle: "How to Edit a PDF for Free: Add Text, Sign, White Out",
+    description: "Add text, sign, fill forms, highlight, white out or redact a PDF for free in your browser. Plus Preview on Mac and Word for changing the text itself.",
+    tool: "pdf-editor",
+    related: ["pdf-organizer", "protect-pdf", "merge-pdf"],
+    answer:
+      "Open the PDF in a free editor such as UNFCK's PDF Editor, then add text, sign, fill form fields, highlight, white out or permanently redact, and save. It runs in your browser. To change the existing words themselves, open the PDF in Word, which converts it to an editable document; on a Mac, Preview adds text and markup on top.",
+    takeaways: [
+      "Most free PDF editors add things on top; they don't retype existing text.",
+      "To change a word, white it out and type the new text over it.",
+      "Redaction removes content for good; whiteout only covers it.",
+      "Word can make the text editable but may change the layout.",
+    ],
+    methods: [
+      {
+        id: "any",
+        h: "How to edit a PDF online for free",
+        steps: [
+          "Open the PDF Editor on UNFCK and drop the PDF.",
+          "Pick a tool in the top bar: T for text, S for signature, H for highlight, W for whiteout, B for redact. Press ? to see every tool.",
+          "Click or drag on the page. Select anything to move or resize it; double-click text to edit it.",
+          "Fill any form fields in the panel, then Save PDF.",
+        ],
+        note: "Existing text can't be retyped in place: cover it with Whiteout and add new text on top.",
+      },
+      {
+        id: "mac",
+        h: "How to add text to a PDF on Mac (Preview)",
+        steps: ["Open the PDF in Preview and show the Markup toolbar if it's hidden.", "Click the Text tool, type, and drag the text box into place.", "Use Text Style to change the font, size and colour, then save."],
+        note: "Apple notes that Preview can't edit the PDF's own text; its markup tools add on top. To make annotations permanent, choose File > Print, then Save as PDF.",
+        src: PREVIEW_ANNOTATE,
+      },
+      {
+        id: "word",
+        h: "How to edit the text of a PDF in Word",
+        steps: ["In Word, choose File > Open and open the PDF.", "Word makes a copy and converts it to an editable document; the original PDF isn't changed.", "Edit the text, then save as a Word document or a PDF."],
+        note: "Microsoft says lines and pages may break in different places, and pages that are mostly charts or graphics can come through as images.",
+        src: WORD_EDIT_PDF,
+      },
+    ],
+    extra: [
+      {
+        h: "Whiteout or redact",
+        body: [
+          "Whiteout draws a white box over content. The text underneath is still in the file and can be copied out, so use it for fixing typos, not hiding information. Redact removes it: pages with redactions are flattened when you save, so the hidden text is gone from the file. Use redaction for account numbers, addresses and anything confidential.",
+        ],
+      },
+    ],
+    faq: [
+      { q: "How do I edit a PDF on iPhone?", a: "Open the PDF Editor in Safari, choose the PDF from Files, make your changes and save it back to Files." },
+      { q: "Can I edit a PDF in Google Docs?", a: "Google Drive can open a PDF as a Google Doc, but layout is often lost. To keep the layout, edit on top with a PDF editor." },
+      { q: "How do I delete text from a PDF?", a: "Cover it with Whiteout, or use Redact to remove it from the file for good." },
+      { q: "How do I edit a scanned PDF?", a: "A scan is a picture of the page, so you can add text, signatures and whiteout on top, but there are no words to retype." },
+    ],
+    sources: [src(PREVIEW_ANNOTATE, "Apple"), src(WORD_EDIT_PDF, "Microsoft")],
+    searched: ["how to edit pdf", "how to edit pdf for free", "how to edit pdf on mac", "how to edit pdf on iphone", "how to edit pdf in word", "how do i edit pdf files"],
+  },
+  {
+    slug: "how-to-format-json",
+    query: "how to format json",
+    h1: "How to format JSON (and find the error when it won't)",
+    metaTitle: "How to Format JSON: Online, in VS Code or in Firefox",
+    description: "Pretty-print JSON with 2 spaces, 4 spaces or tabs and see the exact line of any error, free in your browser. Plus VS Code's Format Document and Firefox.",
+    tool: "json-formatter",
+    related: ["json-validator", "json-minifier", "json-to-csv"],
+    answer:
+      "Paste the JSON into a formatter such as UNFCK's JSON Formatter, pick 2 spaces, 4 spaces or tabs, and copy or download the result; if it isn't valid, you get the exact line and column of the problem. In VS Code, use Format Document (Shift+Alt+F on Windows). Firefox formats JSON files and API responses on its own.",
+    takeaways: [
+      "Formatting only changes whitespace; the data stays the same.",
+      "If formatting fails, the JSON is invalid; the error position tells you where.",
+      "Common culprits: a trailing comma, single quotes, comments or a missing comma.",
+      "Minify again before sending if size matters.",
+    ],
+    methods: [
+      {
+        id: "any",
+        h: "How to format JSON online",
+        steps: ["Open the JSON Formatter on UNFCK and paste or drop the JSON.", "Choose the indent: 2 spaces, 4 spaces or tabs. Tick Sort keys A–Z if you want keys in order.", "Copy or download the formatted JSON, or fix the error at the line and column shown."],
+      },
+      {
+        id: "vscode",
+        h: "How to format JSON in VS Code",
+        steps: ["Open the .json file in VS Code.", "Press Shift+Alt+F on Windows, Shift+Option+F on Mac or Ctrl+Shift+I on Linux.", "Or right-click in the file and choose Format Document."],
+        src: VSCODE_JSON,
+      },
+      {
+        id: "firefox",
+        h: "How to view formatted JSON in Firefox",
+        steps: ["Open the .json file or an API URL that returns JSON in Firefox.", "The JSON viewer shows it parsed, highlighted and collapsible, with a filter box.", "Switch to Raw Data and choose Pretty Print to see formatted text."],
+        src: FIREFOX_JSON,
+      },
+    ],
+    extra: [
+      {
+        h: "Why JSON won't format: the usual errors",
+        body: [
+          {
+            table: {
+              columns: ["Error", "Invalid", "Valid"],
+              rows: [
+                ["Trailing comma", "{\"a\": 1,}", "{\"a\": 1}"],
+                ["Single quotes", "{'a': 1}", "{\"a\": 1}"],
+                ["Unquoted key", "{a: 1}", "{\"a\": 1}"],
+                ["Comment", "{\"a\": 1 // note}", "Remove the comment"],
+              ],
+            },
+          },
+        ],
+      },
+      {
+        h: "2 spaces, 4 spaces or tabs?",
+        body: ["All three are valid and parse to the same data. Two spaces is the most common choice for JSON in web projects and keeps deep nesting readable; four spaces matches many Python and Java codebases; tabs let each reader set their own width. Pick whatever your project already uses, so diffs show only real changes. Sort keys A–Z helps when you compare two versions of a file, because the same keys line up."],
+      },
+    ],
+    faq: [
+      { q: "How do I format JSON in Notepad++?", a: "Notepad++ needs a plugin for this. Without installing anything, paste the JSON into the JSON Formatter and copy the result back." },
+      { q: "Is it safe to paste API responses with keys or tokens?", a: "UNFCK formats the JSON in your browser tab; nothing is sent to a server. Still, treat secrets carefully and rotate any you've shared by mistake." },
+      { q: "What's the difference between formatting and validating?", a: "Validating checks that the JSON parses; formatting also re-indents it. The formatter validates as it formats." },
+      { q: "How do I make JSON one line again?", a: "Use the JSON Minifier, which removes all the whitespace." },
+      { q: "Does sorting keys change my data?", a: "No. Key order has no meaning in a JSON object, so sorted output holds the same data. Array order is never changed." },
+    ],
+    sources: [src(VSCODE_JSON, "Microsoft"), src(FIREFOX_JSON, "Mozilla")],
+    searched: ["how to format json", "how to format json in vscode", "how to format json file", "how to format json in notepad++", "how can i format json", "how to format json in visual studio"],
+  },
+  {
+    slug: "how-to-convert-csv-to-excel",
+    query: "how to convert csv to excel",
+    h1: "How to convert CSV to Excel (with columns, keeping leading zeros)",
+    metaTitle: "How to Convert CSV to Excel with Columns, Free",
+    description: "Turn a CSV into a real .xlsx with proper columns and numbers, free in your browser, without losing leading zeros. Plus Excel's From Text/CSV and Google Sheets.",
+    tool: "csv-to-excel",
+    related: ["excel-to-csv", "csv-viewer", "json-to-csv"],
+    answer:
+      "Drop the CSV into a free converter such as UNFCK's CSV to Excel, leave the delimiter on Detect, and download a real .xlsx with numbers stored as numbers. In Excel, use Data > From Text/CSV so you can check each column before loading. In Google Sheets, use File > Import. If codes like 00123 lose their zeros, import that column as text.",
+    takeaways: [
+      "Double-clicking a CSV opens it, but Excel guesses each column's type.",
+      "Data > From Text/CSV lets you see and fix the columns before loading.",
+      "Semicolon-separated files (common in Europe) need the right delimiter.",
+      "Keep codes, phone numbers and IDs as text so their zeros survive.",
+    ],
+    methods: [
+      {
+        id: "any",
+        h: "How to convert CSV to Excel online",
+        steps: ["Open CSV to Excel on UNFCK and drop the .csv file.", "Leave Input delimiter on Detect, or pick comma, semicolon, tab or pipe.", "Keep Store numbers as numbers on so you can sum columns.", "Download the .xlsx."],
+      },
+      {
+        id: "excel",
+        h: "How to import a CSV in Excel (Data > From Text/CSV)",
+        steps: ["Click the cell where the data should go.", "On the Data tab, in the Get & Transform Data group, click From Text/CSV.", "Double-click the file and click Import, then choose Load, or Transform Data to set column types first.", "Save the workbook as .xlsx."],
+        note: "Microsoft notes that Excel applies its default data formats to each column, so a column of numbers with leading zeros may need converting to text.",
+        src: EXCEL_CSV,
+      },
+      {
+        id: "sheets",
+        h: "How to import a CSV in Google Sheets",
+        steps: ["Open a spreadsheet and click File > Import.", "Upload the .csv and choose an import option, such as Create new spreadsheet.", "Under Separator character choose Detect automatically, Tab, Comma or Custom, then click Import.", "To get Excel, choose File > Download > Microsoft Excel (.xlsx)."],
+        src: SHEETS_IMPORT,
+      },
+    ],
+    extra: [
+      {
+        h: "Problems and fixes",
+        body: [
+          {
+            table: {
+              columns: ["Problem", "Cause", "Fix"],
+              rows: [
+                ["Everything in column A", "Wrong delimiter (often semicolons)", "Pick the delimiter, or use Detect"],
+                ["00123 became 123", "Column read as a number", "Import that column as text"],
+                ["Long IDs show as 1.23E+15", "Number too long for Excel's display", "Import as text"],
+                ["Strange characters like Ã©", "File encoding misread", "Choose UTF-8 when importing"],
+              ],
+            },
+          },
+        ],
+      },
+    ],
+    faq: [
+      { q: "How do I convert CSV to Excel without opening Excel?", a: "Use CSV to Excel in your browser: drop the file and download the .xlsx." },
+      { q: "How do I convert CSV to Excel on Mac?", a: "Use the browser converter, or open the CSV in Numbers or Excel for Mac and export as .xlsx." },
+      { q: "Is there a row limit?", a: "Excel sheets hold up to 1,048,576 rows and 16,384 columns. Bigger files need splitting first." },
+      { q: "Is my CSV uploaded?", a: "No. UNFCK builds the .xlsx in your browser tab, so customer lists and financial data stay on your device." },
+      { q: "How do I turn Excel back into CSV?", a: "Use Excel to CSV, or File > Save As in Excel and choose CSV." },
+    ],
+    sources: [src(EXCEL_CSV, "Microsoft"), src(SHEETS_IMPORT, "Google")],
+    searched: ["how to convert csv to excel", "how to convert csv to excel with columns", "how to convert csv to excel on mac", "how do i convert csv to excel without losing leading zeros", "how to convert csv to excel without opening file", "how do i convert csv to xlsx in excel"],
+  },
+  {
+    slug: "how-to-flip-an-image",
+    query: "how to flip an image",
+    h1: "How to flip an image (mirror it horizontally or vertically)",
+    metaTitle: "How to Flip an Image on iPhone, Mac, Windows or Online",
+    description: "Mirror a photo or selfie horizontally or vertically for free: in Photos on iPhone and Windows, in Preview on Mac, or online for many images at once.",
+    tool: "image-flipper",
+    related: ["image-rotator", "image-cropper", "image-resizer"],
+    answer:
+      "On iPhone, open the photo, tap Edit, tap Crop, then tap the Flip button. On a Mac, open it in Preview and choose Tools > Flip Horizontal or Flip Vertical. On Windows, use the flip control under Crop in Photos. To flip many images at once on any device, drop them into UNFCK's Flip Image, choose the direction and download.",
+    takeaways: [
+      "Horizontal flip mirrors left and right, the usual fix for a selfie.",
+      "Vertical flip turns the image upside down as a mirror, not a rotation.",
+      "Flipped text reads backwards; that's expected.",
+      "Use Rotate instead if the picture is just sideways.",
+    ],
+    methods: [
+      {
+        id: "any",
+        h: "How to flip an image online (one or many)",
+        steps: ["Open Flip Image on UNFCK and drop the images.", "Choose Horizontally (mirror), Vertically or Both.", "Pick the format or keep the original, and download."],
+      },
+      {
+        id: "iphone",
+        h: "How to flip a photo on iPhone",
+        steps: ["Open the photo in Photos and tap Edit.", "Tap Crop, then tap the Flip button to mirror it horizontally.", "Tap Done."],
+        src: IPHONE_CROP,
+      },
+      {
+        id: "mac",
+        h: "How to flip an image on Mac (Preview)",
+        steps: ["Open the image in Preview.", "Choose Tools > Flip Horizontal or Tools > Flip Vertical.", "Save the image."],
+        src: PREVIEW_RESIZE,
+      },
+      {
+        id: "windows",
+        h: "How to flip a photo on Windows (Photos app)",
+        steps: ["Open the photo in Photos and select Edit, then Crop.", "Use the flip control to change the orientation.", "Save the photo."],
+        src: WIN_PHOTOS,
+      },
+    ],
+    extra: [
+      {
+        h: "Flip or rotate?",
+        body: [
+          "Flipping makes a mirror image: a face looking left now looks right, and text reads backwards. Rotating turns the whole picture without mirroring it, which is what you want for a photo taken sideways. A vertical flip and a 180° rotation look similar on symmetrical pictures but differ on anything with text or faces.",
+        ],
+      },
+      {
+        h: "Common reasons to flip an image",
+        body: [
+          {
+            list: [
+              "Un-mirror a selfie so text on clothing or signs reads correctly.",
+              "Make a subject face into the page in a layout or thumbnail.",
+              "Create a symmetrical or reflected design from one half.",
+              "Fix a scan or photo of a transparency that was placed backwards.",
+            ],
+          },
+        ],
+      },
+    ],
+    faq: [
+      { q: "Why are my selfies mirrored?", a: "Front cameras often show a mirrored preview. Flip the photo horizontally to see it as others do." },
+      { q: "How do I flip an image vertically on iPhone?", a: "The Photos Flip button mirrors horizontally. Rotate twice for upside down, or use Flip Image in Safari and choose Vertically." },
+      { q: "Does flipping reduce image quality?", a: "Saving as PNG keeps every pixel. Saving as JPG re-compresses, which is invisible at normal quality." },
+      { q: "Can I flip many images at once?", a: "Yes. Drop them all into Flip Image together; the same direction applies to each, and you can download them as one ZIP." },
+      { q: "How do I flip an image in Google Docs or Word?", a: "Flip the image first with Flip Image, then insert the flipped file into your document." },
+    ],
+    sources: [src(IPHONE_CROP, "Apple"), src(PREVIEW_RESIZE, "Apple"), src(WIN_PHOTOS, "Microsoft")],
+    searched: ["how to flip image", "how to flip image on iphone", "how do i flip images", "how do i flip image on iphone", "how to flip image in word", "how to flip image in google docs"],
   },
 ];
 

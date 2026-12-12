@@ -544,7 +544,7 @@
   top: 50%;
   transform: translateY(-50%);
   font-size: var(--t-small);
-  color: var(--text-3);
+  color: var(--text-2);
   pointer-events: none;
   max-width: 40%;
   overflow: hidden;

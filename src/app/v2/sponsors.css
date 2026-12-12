@@ -175,6 +175,9 @@
   color: var(--text);
 }
 .spn__tip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
   font-size: var(--t-small);
   color: var(--text-3);
 }

@@ -78,6 +78,7 @@ function InputPane({ id, label, value, onChange, placeholder, accept, onRun, exa
             ref={file}
             type="file"
             hidden
+            aria-label="Open a text file"
             accept={accept ?? ".txt,text/*,.json,.csv,.md,.xml,.html,.yaml,.yml,.toml,.sql,.js,.ts,.css,.log"}
             onChange={async (e) => {
               const f = e.target.files?.[0];

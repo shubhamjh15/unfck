@@ -742,3 +742,8 @@ time {
     navigation: none;
   }
 }
+
+/* range sliders: a 24px-tall hit area (WCAG 2.5.8) whatever the track looks like */
+input[type="range"] {
+  min-height: 24px;
+}

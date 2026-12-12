@@ -289,10 +289,12 @@ export default function PdfOrganizer({ tool }: { tool: ToolDef }) {
       <Section title={`Files · ${sources.length}`}>
         <ul className="slist">
           {sources.map((s) => (
-            <li key={s.id} aria-selected={false} onClick={() => setSel(new Set(pages.filter((p) => p.src === s.id).map((p) => p.key)))} title="Select this file's pages">
-              <i className="pg-dot" style={{ background: s.color }} />
-              <span>{s.name}</span>
-              <em className="pg-count">{pages.filter((p) => p.src === s.id).length}p</em>
+            <li key={s.id}>
+              <button type="button" className="slist__pick" onClick={() => setSel(new Set(pages.filter((p) => p.src === s.id).map((p) => p.key)))} title="Select this file's pages">
+                <i className="pg-dot" style={{ background: s.color }} aria-hidden="true" />
+                <span>{s.name}</span>
+                <em className="pg-count">{pages.filter((p) => p.src === s.id).length}p</em>
+              </button>
             </li>
           ))}
         </ul>

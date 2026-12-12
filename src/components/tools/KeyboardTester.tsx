@@ -125,7 +125,7 @@ export default function KeyboardTester() {
             <input type="checkbox" checked={capture} onChange={(e) => setCapture(e.target.checked)} /> Capture keys
           </label>
         </Row>
-        <div className="kb-board" data-layout={layout}>
+        <div className="kb-board" data-layout={layout} tabIndex={0} role="region" aria-label="Keyboard layout">
           {block(MAIN, "kb-main")}
           {layout !== "compact" && block(NAV, "kb-nav")}
           {layout === "full" && block(PAD, "kb-pad")}
