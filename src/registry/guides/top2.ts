@@ -476,7 +476,7 @@ export const TOP_GUIDES_2: Record<string, Guide> = {
     ],
     steps: [
       "Open or drop a PDF onto the page.",
-      "Pick a tool on the left (T text, S signature, R rectangle, H highlight, E redact and more), then click or drag on the page.",
+      "Pick a tool in the top bar (T text, S signature, R rectangle, H highlight, W whiteout, B redact and more), then click or drag on the page. Press ? to see every tool and shortcut.",
       "Select anything to move or resize it; double-click text to edit it. Arrow keys nudge, Delete removes.",
       "Fill any form fields in the panel, then press Save PDF.",
     ],

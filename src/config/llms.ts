@@ -3,6 +3,7 @@ import { MOST_NEEDED } from "@/config/sponsors";
 import { ACTIVE_CATEGORIES, TOOLS, toolsByCategory } from "@/registry";
 import type { ToolDef } from "@/registry/types";
 import { COMPETITORS, FACTS_CHECKED_LABEL } from "@/registry/compare";
+import { HOWTOS } from "@/registry/howto";
 
 /** Shared header for llms.txt and llms-full.txt (https://llmstxt.org). */
 function head(full: boolean) {
@@ -27,6 +28,10 @@ function head(full: boolean) {
     `- [Compare](${SITE.url}/compare): UNFCK compared with Smallpdf, iLovePDF, PDF24, Sejda, Adobe Acrobat online, TinyPNG, Squoosh, iLoveIMG and CloudConvert`,
     "",
     ...compares(full),
+    "## How-to guides",
+    "",
+    ...HOWTOS.flatMap((h) => [`- [${h.h1}](${SITE.url}/how-to/${h.slug}): ${h.answer}`]),
+    "",
   ];
 }
 

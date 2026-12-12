@@ -12,6 +12,7 @@ import { ToolHeader } from "@/components/shell/ToolHeader";
 import ToolRunner from "@/components/tool/ToolRunner";
 import { ContinueWith } from "@/components/tool/ContinueWith";
 import { Toc } from "@/components/tool/Toc";
+import { howToForTool } from "@/registry/howto";
 import { SponsorNote } from "@/components/v2/SponsorWall";
 import { ORG_ID, WEBSITE_ID, founderPerson } from "@/config/schema";
 import { SITE } from "@/config/site";
@@ -195,6 +196,14 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
               {c.about.map((p, k) => (
                 <p key={k} className={k === 0 ? "lede" : undefined}>
                   {lk(p)}
+                </p>
+              ))}
+              {howToForTool(t.id).slice(0, 2).map((h) => (
+                <p key={h.slug} className="aka">
+                  <span className="label">Step-by-step guide</span>{" "}
+                  <Link href={`/how-to/${h.slug}`} className="ulink">
+                    {h.h1}
+                  </Link>
                 </p>
               ))}
               {aka.length > 0 && (

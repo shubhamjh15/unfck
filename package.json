@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev -p 3210",
-    "build": "next build --webpack && node scripts/postbuild.mjs",
+    "build": "next build --webpack && node scripts/postbuild.mjs && node --no-warnings --experimental-strip-types scripts/check-howto.mjs",
     "serve": "node scripts/serve.mjs",
     "validate": "vitest run tests/registry.test.ts",
     "test": "vitest run",

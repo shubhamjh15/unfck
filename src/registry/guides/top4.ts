@@ -207,7 +207,7 @@ export const TOP_GUIDES_4: Record<string, Guide> = {
       "Select several things with a drag, move, resize, duplicate and reorder them, and undo anything. The board autosaves in this browser only, with no account, and exports as a crisp PNG or JPG or a fully scalable SVG.",
     ],
     steps: [
-      "Pick a tool on the left: P pen, R rectangle, A arrow, T text, N sticky note.",
+      "Pick a tool in the top bar: P pen, R rectangle, A arrow, T text, N sticky note.",
       "Draw on the board; double-click text or a note to edit it.",
       "Press V to select; drag a box around things to select several, then move them.",
       "Export PNG, JPG or SVG when you're done.",

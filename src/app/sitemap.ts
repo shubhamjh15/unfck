@@ -3,6 +3,7 @@ import { SITE } from "@/config/site";
 import { ACTIVE_CATEGORIES, TOOLS, toolsByCategory } from "@/registry";
 import { GUIDES } from "@/registry/guides";
 import { COMPETITORS, FACTS_CHECKED } from "@/registry/compare";
+import { HOWTOS, HOWTO_UPDATED } from "@/registry/howto";
 
 export const dynamic = "force-static";
 
@@ -38,6 +39,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...TOOLS.map((t) => entry(`/tools/${t.id}`, toolDate(t.id))),
     ...Object.entries(PAGES_UPDATED).map(([p, d]) => entry(p, d)),
     // comparisons move with the date their competitor facts were checked
+    entry("/how-to", HOWTO_UPDATED),
+    ...HOWTOS.map((h) => entry(`/how-to/${h.slug}`, HOWTO_UPDATED)),
     entry("/compare", FACTS_CHECKED),
     ...COMPETITORS.map((c) => entry(`/compare/unfck-vs-${c.slug}`, FACTS_CHECKED)),
     ...COMPETITORS.map((c) => entry(`/alternatives/${c.slug}`, FACTS_CHECKED)),

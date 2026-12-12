@@ -24,7 +24,7 @@ export const studioTools: ToolDef[] = [
     related: ["photo-editor", "image-compressor", "image-resizer"],
     about:
       "A full screenshot editor that runs in your tab. Wrap a screenshot in a macOS, Windows, browser, phone or glass frame, put it on a mesh, gradient, solid, blurred or custom background, add a real soft shadow, tilt it in 3D with true perspective, then mark it up with arrows, boxes, highlights, numbered steps, text and pixelation that permanently redacts. Export pixel-exact sizes for X, LinkedIn, Open Graph, Instagram, Product Hunt or Dribbble at up to 4x.",
-    how: ["Paste a screenshot (Ctrl+V), drop it, or open a file.", "Pick a Look, or set background, frame, layout and perspective in the panel on the right.", "Use the tools on the left to add arrows, boxes, text, steps or redaction. Shift snaps angles.", "Export as PNG, JPG or WebP, or copy straight to your clipboard."],
+    how: ["Paste a screenshot (Ctrl+V), drop it, or open a file.", "Pick a Look, or set background, frame, layout and perspective in the panel on the right.", "Use the tools in the top bar to add arrows, boxes, text, steps or redaction. Shift snaps angles.", "Export as PNG, JPG or WebP, or copy straight to your clipboard."],
     limitations: ["Very large exports (over ~16,000 px per side) can exceed what your browser can allocate; pick a smaller scale."],
   }),
   studio({
@@ -85,7 +85,7 @@ export const studioTools: ToolDef[] = [
       "Edit PDFs directly in your browser. Click to add text in Helvetica, Times or Courier, sign with a drawn, typed or uploaded signature (white backgrounds are removed automatically), insert images, tick boxes with check and cross marks, stamp today's date, draw rectangles, ellipses, lines, arrows and freehand ink, highlight passages, and white out content. Redact permanently: pages with redactions are flattened on save, so the text underneath is really gone from the file, not just covered. Fillable forms are detected and can be filled and optionally flattened. Everything is written into the real PDF with pdf-lib, including on rotated pages.",
     how: [
       "Open or drop a PDF.",
-      "Pick a tool on the left (T text, S signature, R rectangle, H highlight, E redact\u2026) and click or drag on a page.",
+      "Pick a tool in the top bar (T text, S signature, R rectangle, H highlight, W whiteout, B redact\u2026) and click or drag on a page. Press ? for every tool and shortcut.",
       "Select anything to move or resize it; double-click text to type. Arrow keys nudge, Delete removes.",
       "Fill form fields in the panel if the PDF has them, then Save PDF.",
     ],
@@ -351,7 +351,7 @@ export const studioTools: ToolDef[] = [
     ],
     "about": "A fast, infinite canvas for thinking. Sketch with a smoothed pen and a highlighter, erase strokes, draw rectangles, ellipses, lines and arrows (Shift snaps), type text, add colourful sticky notes, and paste or drop images. Select several things with a drag, move and resize them, duplicate, reorder and nudge with the arrow keys; everything can be undone. Pan with Space or the hand tool and zoom with Ctrl+scroll. The board autosaves in this browser only, and exports as a crisp PNG, JPG or a fully scalable SVG.",
     "how": [
-      "Pick a tool on the left (P pen, R rectangle, A arrow, T text, N sticky note\u2026).",
+      "Pick a tool in the top bar (P pen, R rectangle, A arrow, T text, N sticky note\u2026). Press ? for every shortcut.",
       "Draw on the board; double-click text or notes to edit them.",
       "Select with V and drag to move; drag a box around things to select several.",
       "Export PNG or SVG when you're done."
