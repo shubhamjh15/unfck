@@ -8,6 +8,22 @@ const has = (vals: Record<string, unknown>, label: string, needle: string): Retu
 const E = (vals: Record<string, unknown>) => err({ values: vals });
 
 export const suite: Suite = {
+  "etsy-fee-calculator": [V({ price: 25, shipping: 5, quantity: 1, cost: 8, shipCost: 4, offsiteAds: 0 }, "Profit", "$14.70"), V({ price: 25, shipping: 5, quantity: 1, cost: 8, shipCost: 4, offsiteAds: 0 }, "Total Etsy fees", "$3.30"), E({ price: "", quantity: 1 })],
+  "amazon-fba-calculator": [V({ price: 29.99, referral: 15, fbaFee: 5.5, cost: 7, inbound: 0.8, storage: 0.3 }, "Profit per unit", "$11.89"), V({ price: 1, referral: 15, fbaFee: 0, cost: 0, inbound: 0, storage: 0 }, "Referral fee", "$0.30", "minimum $0.30 referral fee"), E({ price: 0, referral: 15 })],
+  "twitch-bits-calculator": [V({ bits: 1000, where: "chat" }, "Streamer earns", "$10.00"), V({ bits: 1000, where: "extensions" }, "Streamer earns", "$8.00", "extensions pay 80%")],
+  "roof-pitch-calculator": [V({ mode: "rise", rise: 6, run: 12, span: 0 }, "Pitch", "6/12"), V({ mode: "rise", rise: 6, run: 12, span: 0 }, "Angle", "26.57\u00b0"), V({ mode: "angle", angle: 45, span: 0 }, "Pitch", "12/12", "45 degrees is 12/12"), E({ mode: "rise", rise: 6, run: 0 })],
+  "budget-template": [
+    has({ income: 4000, split: "50-30-20" }, "Needs", "2,000"),
+    fn("xlsx with formulas", { values: { income: 4000, split: "50-30-20" } }, async (o) => {
+      const x = o.files?.find((f) => f.name.endsWith(".xlsx"));
+      if (!x) return "no xlsx";
+      const XLSX = await import("xlsx");
+      const wb = XLSX.read(await x.blob.arrayBuffer());
+      const ws = wb.Sheets[wb.SheetNames[0]];
+      return ws["C18"]?.f?.startsWith("SUM(") ? undefined : `total cell: ${JSON.stringify(ws["C18"])}`;
+    }),
+    E({ income: 0, split: "50-30-20" }),
+  ],
   "percentage-calculator": [V({ mode: "of", a: 20, b: 150 }, "20% of 150", "30"), V({ mode: "is-what", a: 30, b: 150 }, "30 is what % of 150", "20%"), V({ mode: "change", a: 50, b: 75 }, "Change from 50 to 75", "+50%"), E({ mode: "is-what", a: 1, b: 0 }), E({ mode: "of", a: "", b: 1 })],
   "percentage-increase-calculator": [V({ from: 200, percent: 15 }, "New value", "230")],
   "percentage-decrease-calculator": [V({ from: 200, percent: 15 }, "New value", "170")],

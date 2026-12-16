@@ -1,6 +1,7 @@
 import * as A from "@/components/studio/audio/engine";
 import { ToolError, type EngineModule, type OutFile, type ProcessingContext, type ToolInput } from "@/registry/types";
 import { baseName } from "@/runtime/download";
+import { MEDIA_2026 } from "./media2026";
 
 /* ============================================================
    Media engine (audio): Web Audio decode + local MP3/WAV encoders.
@@ -166,3 +167,6 @@ export const processors: EngineModule = {
     };
   },
 };
+
+// added from the Dec 2026 growth plan
+Object.assign(processors, MEDIA_2026);

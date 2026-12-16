@@ -1,4 +1,5 @@
 import { ToolError, type EngineModule, type ToolOutput } from "@/registry/types";
+import { CALC_2026 } from "./calc2026";
 
 /* ---------- helpers ---------- */
 type V = Record<string, unknown>;
@@ -531,3 +532,6 @@ export const processors: EngineModule = {
     return out([S("Age", `${years} years, ${months} months, ${days} days`), S("Total days", totalDays.toLocaleString("en-US")), S("Total weeks", f(totalDays / 7, 1)), S("Next birthday in", toBday === 0 ? "Today! \ud83c\udf89" : `${toBday} days`), S("Born on a", new Date(Date.UTC(y1, m1 - 1, d1)).toLocaleDateString("en-US", { weekday: "long", timeZone: "UTC" }))]);
   },
 };
+
+// calculators added from the Dec 2026 growth plan
+Object.assign(processors, CALC_2026);

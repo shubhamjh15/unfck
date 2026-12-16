@@ -125,7 +125,7 @@ export function Stats({ stats, noHero = false }: { stats: NonNullable<ToolOutput
       {stats.length > (hero === 0 ? 1 : 0) && (
         <dl className="stats">
           {stats.slice(hero === 0 ? 1 : 0).map((s, k) => {
-            const long = s.value.length > 42 || /^[0-9a-f]{32,}$/i.test(s.value) || s.value.includes("$2") || s.value.startsWith("$argon");
+            const long = s.value.length > 42 || /^[0-9a-f]{32,}$/i.test(s.value) || /^\$2[abxy]?\$/.test(s.value) || s.value.startsWith("$argon");
             return (
               <div key={k} className="stat" data-tone={tone(s.value)} data-long={long || undefined}>
                 <dt>{s.label}</dt>
@@ -315,6 +315,49 @@ export function Messages({ out }: { out: ToolOutput }) {
       ))}
     </>
   );
+}
+
+/** Copies tool-built HTML as rich text (so it pastes formatted into Gmail, Outlook, Docs), with plain text alongside. */
+export function CopyRichButton({ html, label = "Copy", className = "btn btn--quiet btn--sm" }: { html: string; label?: string; className?: string }) {
+  const [done, setDone] = useState(false);
+  return (
+    <button
+      type="button"
+      className={className}
+      data-done={done || undefined}
+      onClick={async () => {
+        const plain = new DOMParser().parseFromString(html.replace(/<\/tr>/g, "</tr>\n"), "text/html").body.textContent?.replace(/\u00a0/g, " ").replace(/\n{2,}/g, "\n").trim() ?? "";
+        try {
+          await navigator.clipboard.write([new ClipboardItem({ "text/html": new Blob([html], { type: "text/html" }), "text/plain": new Blob([plain], { type: "text/plain" }) })]);
+        } catch {
+          // older browsers: copy the rendered element through a selection, which keeps the formatting
+          const div = document.createElement("div");
+          div.innerHTML = html;
+          div.style.cssText = "position:fixed;left:-9999px;top:0";
+          document.body.appendChild(div);
+          const range = document.createRange();
+          range.selectNodeContents(div);
+          const sel = getSelection();
+          sel?.removeAllRanges();
+          sel?.addRange(range);
+          document.execCommand("copy");
+          sel?.removeAllRanges();
+          div.remove();
+        }
+        setDone(true);
+        setTimeout(() => setDone(false), 1200);
+      }}
+    >
+      {done ? <I.check size={16} /> : <I.copy size={16} />}
+      <span aria-live="polite">{done ? "Copied" : label}</span>
+    </button>
+  );
+}
+
+/** Tool-built HTML with its own inline styles, isolated in a script-less sandboxed frame on a white page, like an email. */
+export function RichPreview({ html, title }: { html: string; title: string }) {
+  const doc = `<!doctype html><html><head><meta charset="utf-8"><style>body{margin:20px;background:#fff;color:#111}</style></head><body>${html}</body></html>`;
+  return <iframe className="richprev" title={title} sandbox="" srcDoc={doc} />;
 }
 
 export function HtmlPreview({ html }: { html: string }) {

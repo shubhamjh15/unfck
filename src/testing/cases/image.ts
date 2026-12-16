@@ -61,6 +61,24 @@ const nFiles = (n: number) => async (_b: Blob, o: ToolOutput) => (o.files?.lengt
 const conv = (fx: Fx, test: (b: Blob) => Promise<boolean>, label: string, w = 64, h = 48) => [img("converts", fx, both(fmt(test, label), size(w, h))), err({ files: [] })];
 
 export const suite: Suite = {
+  "psd-to-png": [
+    fn("composite saved as png", async () => {
+      const { writePsd } = await import("ag-psd");
+      const c = document.createElement("canvas");
+      c.width = 40; c.height = 30;
+      const g = c.getContext("2d")!;
+      g.fillStyle = "#ff0000"; g.fillRect(0, 0, 40, 30);
+      const buf = writePsd({ width: 40, height: 30, canvas: c, children: [{ name: "Layer 1", canvas: c }] });
+      return { files: [new File([buf], "art.psd", { type: "image/vnd.adobe.photoshop" })] };
+    }, async (o) => {
+      const f = o.files?.[0];
+      if (!f || f.name !== "art.png" || !(await isPng(f.blob))) return `got ${f?.name}`;
+      const [w, h] = await imageSize(f.blob);
+      return w === 40 && h === 30 ? undefined : `size ${w}x${h}`;
+    }),
+    err({ files: [garbageFile("broken.psd")] }),
+  ],
+  "remove-background": [err({ files: [garbageFile("broken.png")] })],
   "jpg-to-png": [...conv(jpgFile, isPng, "PNG"), img("batch of 2", [() => jpgFile(), () => jpgFile(10, 10, "b.jpg")], nFiles(2))],
   "png-to-jpg": [...conv(pngFile, isJpg, "JPG"), img("transparent becomes white", alphaPng, pixel(60, 40, [255, 255, 255]))],
   "jpg-to-webp": conv(jpgFile, isWebp, "WebP"),

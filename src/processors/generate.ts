@@ -1,4 +1,5 @@
 import { ToolError, type EngineModule, type OutFile, type ToolInput, type ToolOutput } from "@/registry/types";
+import { GENERATE_2026 } from "./generate2026";
 import { WORDS, FIRST_NAMES, LAST_NAMES, CITIES, STREETS, COMPANIES, LOREM } from "./wordlists";
 
 /* ============================================================
@@ -575,3 +576,6 @@ export const processors: EngineModule = {
 };
 
 export type { OutFile };
+
+// generators added from the Dec 2026 growth plan
+Object.assign(processors, GENERATE_2026);

@@ -57,6 +57,16 @@ const p = await b.newPage({ viewport: { width: 1200, height: 630 } });
 const shot = async (data, file, type) => {
   await p.setContent(page(data), { waitUntil: "load" });
   await p.evaluate(() => document.fonts.ready);
+  // long names wrap to two lines: shrink the title until it clears the description (and stays on two lines at most)
+  await p.evaluate(() => {
+    const h = document.querySelector(".h"), sub = document.querySelector(".sub");
+    let size = parseFloat(getComputedStyle(h).fontSize);
+    const lh = () => parseFloat(getComputedStyle(h).lineHeight) || size * 0.9;
+    while (size > 48 && (h.getBoundingClientRect().bottom > sub.getBoundingClientRect().top - 22 || h.getBoundingClientRect().height > lh() * 2.05)) {
+      size -= 4;
+      h.style.fontSize = size + "px";
+    }
+  });
   await p.screenshot({ path: file, type, ...(type === "jpeg" ? { quality: 84 } : {}) });
 };
 

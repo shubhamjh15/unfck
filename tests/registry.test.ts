@@ -42,7 +42,15 @@ describe("tool registry", () => {
   it("declares a processor key for every processor-backed tool", () => {
     const src: Record<string, string> = {};
     for (const t of TOOLS.filter((x) => x.kind !== "custom")) {
-      src[t.engine] ??= fs.readFileSync(path.join(processorsDir, `${t.engine}.ts`), "utf8");
+      src[t.engine] ??= (() => {
+        let code = fs.readFileSync(path.join(processorsDir, `${t.engine}.ts`), "utf8");
+        // processors merged in from sibling files: Object.assign(processors, NAME) with NAME imported from "./file"
+        for (const [, name] of code.matchAll(/Object\.assign\(processors,\s*(\w+)\)/g)) {
+          const m = code.match(new RegExp(`import \\{[^}]*\\b${name}\\b[^}]*\\} from "\\./([\\w-]+)"`));
+          if (m) code += fs.readFileSync(path.join(processorsDir, `${m[1]}.ts`), "utf8");
+        }
+        return code;
+      })();
       const key = t.processor ?? t.id;
       const found = src[t.engine].includes(`${key}(`) || src[t.engine].includes(`"${key}"`) || src[t.engine].includes(`${key}:`) || new RegExp(`["']?${key.replace(/-/g, "\\-")}["']?\\s*[:(]`).test(src[t.engine]);
       expect(found, `${t.id}: processor "${key}" not found in ${t.engine}.ts`).toBe(true);

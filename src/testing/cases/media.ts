@@ -39,6 +39,14 @@ const convertCases = (to: "mp3" | "wav"): Case[] => [
 ];
 
 export const suite: Suite = {
+  "mp3-to-midi": [
+    fn("440 Hz tone is one A4 note", async () => ({ files: [wavFile(1, 8000, 1, 440, "a4.wav")] }), async (o) => {
+      const r = o.stats?.find((s) => s.label === "Range")?.value;
+      const m = o.files?.[0] ? new Uint8Array(await o.files[0].blob.slice(0, 4).arrayBuffer()) : null;
+      return r === "A4 to A4" && m && String.fromCharCode(...m) === "MThd" ? undefined : `range ${r}`;
+    }),
+    { name: "silence has no melody", input: async () => ({ files: [wavFile(1, 8000, 1, 0, "silence.wav")] }), error: true },
+  ],
   "audio-converter": [
     audioOut("wav to mp3 192k", w(1, 8000, 1), { fmt: "mp3", secs: [0.95, 1.2] }, { format: "mp3" }),
     audioOut("wav to wav 24-bit stereo 44.1k", w(1, 8000, 1), { fmt: "wav", secs: [0.99, 1.01], ch: 2, sr: 44100 }, { format: "wav", bits: "24", channels: "stereo", sampleRate: "44100" }),

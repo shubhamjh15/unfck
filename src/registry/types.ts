@@ -186,6 +186,12 @@ export interface ToolOutput {
   lang?: string;
   /** sanitized HTML for previews (always run through DOMPurify by the UI) */
   html?: string;
+  /** HTML the tool itself built (never user markup): shown with its inline styles in a sandboxed frame and copied as rich text */
+  richHtml?: string;
+  /** label for the rich copy button, e.g. "Copy signature" */
+  richLabel?: string;
+  /** results are words (names, titles), not codes: list them in the text face instead of monospace */
+  words?: boolean;
   files?: OutFile[];
   /** image previews (object URLs are created + revoked by the UI) */
   previews?: Blob[];

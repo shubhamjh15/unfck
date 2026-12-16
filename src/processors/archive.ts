@@ -1,4 +1,5 @@
 import { ToolError, type EngineModule, type OutFile, type ToolInput } from "@/registry/types";
+import { ARCHIVE_2026 } from "./files2026";
 import { baseName } from "@/runtime/download";
 import { sniff } from "@/runtime/sniff";
 
@@ -360,3 +361,6 @@ export const processors: EngineModule = {
     };
   },
 };
+
+// added from the Dec 2026 growth plan
+Object.assign(processors, ARCHIVE_2026);

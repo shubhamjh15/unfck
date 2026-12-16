@@ -27,6 +27,23 @@ const svgHas = (needle: string) => async (o: ToolOutput) => {
 };
 
 export const suite: Suite = {
+  "band-name-generator": [gen("5 distinct names", { count: 5 }, (o) => { const l = (o.text ?? "").split("\n"); return l.length === 5 && new Set(l).size === 5 && l.every((x) => x.trim()) ? undefined : o.text; })],
+  "podcast-name-generator": [gen("5 names", { count: 5 }, (o) => ((o.text ?? "").split("\n").length === 5 ? undefined : o.text))],
+  "clan-name-generator": [gen("5 names", { count: 5 }, (o) => ((o.text ?? "").split("\n").length === 5 ? undefined : o.text))],
+  "fantasy-name-generator": [gen("5 names", { count: 5 }, (o) => ((o.text ?? "").split("\n").length === 5 && /^[A-Z]/.test(o.text ?? "") ? undefined : o.text))],
+  "email-signature-generator": [
+    gen("html with links", { name: "Alex Morgan", title: "Designer", company: "Northwind", phone: "+1 555 010", email: "alex@example.com", website: "example.com", color: "#d92a1c" }, (o) => (o.richHtml?.includes("mailto:alex@example.com") && o.richHtml.includes("https://example.com") && o.richHtml.includes("Alex Morgan") ? undefined : "missing parts")),
+    gen("escapes html", { name: "<b>x</b>", color: "#d92a1c" }, (o) => (o.richHtml?.includes("&lt;b&gt;") ? undefined : "not escaped")),
+    E({ name: "", color: "#d92a1c" }, "name required"),
+  ],
+  "business-plan-template": [
+    gen("traditional docx", { business: "Riverside Bakery", format: "traditional" }, async (o) => {
+      const d = o.files?.[0];
+      const head = d ? new Uint8Array(await d.blob.slice(0, 2).arrayBuffer()) : null;
+      return d?.name === "riverside-bakery-business-plan.docx" && head?.[0] === 0x50 && head[1] === 0x4b && o.text?.includes("## Executive summary") ? undefined : `${d?.name}`;
+    }),
+    gen("lean sections", { business: "", format: "lean" }, (o) => (o.text?.includes("## Value proposition") ? undefined : "no lean sections")),
+  ],
   "qr-code-generator": [gen("scans back", { text: "hello unfck" }, scans("hello unfck")), E({ text: "" }), E({ text: "x".repeat(5000) }, "too much data rejected")],
   "url-qr-code-generator": [gen("adds https", { text: "unfck.site/tools" }, scans("https://unfck.site/tools"))],
   "wifi-qr-code-generator": [gen("wifi format", { ssid: "Home;Net", password: "pa:ss", encryption: "WPA" }, scans("WIFI:T:WPA;S:Home\\;Net;P:pa\\:ss;;")), E({ ssid: "" })],

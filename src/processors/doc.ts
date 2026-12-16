@@ -304,7 +304,7 @@ async function pptxText(f: File) {
 }
 
 /* ---------------- Markdown -> DOCX ---------------- */
-async function markdownDocx(text: string, title: string) {
+export async function markdownDocx(text: string, title: string) {
   const { marked } = await import("marked");
   const D = await import("docx");
   type Tok = { type: string; text?: string; raw?: string; depth?: number; tokens?: Tok[]; items?: Tok[]; ordered?: boolean; lang?: string; header?: { text: string; tokens: Tok[] }[]; rows?: { text: string; tokens: Tok[] }[][]; href?: string };

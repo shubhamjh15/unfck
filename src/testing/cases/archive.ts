@@ -12,6 +12,13 @@ const zipBomb = () => {
 const traversal = () => new File([zipSync({ "../evil.txt": strToU8("x"), "ok.txt": strToU8("fine") }) as BlobPart], "trav.zip", { type: "application/zip" });
 
 export const suite: Suite = {
+  "file-compressor": [
+    fn("text file gets zipped smaller", async () => ({ files: [new File(["hello world ".repeat(5000)], "notes.txt", { type: "text/plain" })] }), async (o) => {
+      const f = o.files?.[0];
+      return f && f.name === "notes.txt.zip" && f.blob.size < 60000 / 10 ? undefined : `${f?.name} ${f?.blob.size}`;
+    }),
+    fn("several files bundle into one zip", async () => ({ files: [new File(["a ".repeat(3000)], "a.txt"), new File(["b ".repeat(3000)], "b.txt")] }), (o) => (o.files?.length === 1 && o.files[0].name === "compressed-files.zip" ? undefined : `${o.files?.length}`), { bundle: true }),
+  ],
   "zip-files": [
     fn("zips two files", { files: [textFile("hello", "a.txt"), textFile("world", "b.txt")] }, async (o) => {
       const z = unzipSync(new Uint8Array(await files(o)[0].blob.arrayBuffer()));

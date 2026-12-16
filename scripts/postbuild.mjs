@@ -5,6 +5,7 @@
  */
 import fs from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 
 const out = path.resolve("out");
 if (!fs.existsSync(out)) {
@@ -72,6 +73,26 @@ for (const p of ["tools", "about", "privacy", "terms", "contact", "support"]) if
 let files = 0,
   bytes = 0;
 const big = [];
+// onnxruntime-web's WebGPU wasm (26.9 MB) is over Cloudflare's 25 MiB file limit: ship it gzipped at a versioned path
+// that src/processors/bgremove.ts inflates in the browser, and drop the bundler's raw copy.
+{
+  const zlib = await import("node:zlib");
+  const ortDir = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "node_modules", "onnxruntime-web");
+  const ver = JSON.parse(fs.readFileSync(path.join(ortDir, "package.json"), "utf8")).version;
+  const rel = `/ort/${ver}/ort-wasm-simd-threaded.asyncify.wasm.gz`;
+  const src = fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "src", "processors", "bgremove.ts"), "utf8");
+  if (!src.includes(`"${rel}"`)) {
+    console.error(`postbuild: bgremove.ts ORT_WASM_GZ must be "${rel}" (onnxruntime-web is now ${ver})`);
+    process.exit(1);
+  }
+  const dest = path.join(out, rel);
+  fs.mkdirSync(path.dirname(dest), { recursive: true });
+  fs.writeFileSync(dest, zlib.gzipSync(fs.readFileSync(path.join(ortDir, "dist", "ort-wasm-simd-threaded.asyncify.wasm")), { level: 9 }));
+  const media = path.join(out, "_next", "static", "media");
+  for (const f of fs.readdirSync(media)) if (/^ort-wasm-simd-threaded\.asyncify\..*\.wasm$/.test(f)) fs.rmSync(path.join(media, f));
+  console.log(`postbuild: onnxruntime wasm shipped gzipped at ${rel}`);
+}
+
 (function walk(d) {
   for (const e of fs.readdirSync(d, { withFileTypes: true })) {
     const p = path.join(d, e.name);

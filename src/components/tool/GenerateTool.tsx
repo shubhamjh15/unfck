@@ -7,7 +7,7 @@ import type { ToolDef } from "@/registry/types";
 import { downloadText } from "@/runtime/download";
 import { defaultOptions } from "@/runtime/run";
 import { Fields } from "./Fields";
-import { CopyButton, OutputExtras } from "./Output";
+import { CopyButton, CopyRichButton, OutputExtras, RichPreview } from "./Output";
 import { useRun } from "./useRun";
 
 /**
@@ -51,11 +51,23 @@ export function GenerateTool({ tool }: { tool: ToolDef }) {
               </div>
             ) : out ? (
               <>
-                {asList ? (
+                {out.richHtml ? (
+                  <>
+                    <RichPreview html={out.richHtml} title="Preview" />
+                    {out.text && (
+                      <details className="richcode">
+                        <summary>HTML code</summary>
+                        <pre className="out-code" tabIndex={0}>
+                          {out.text}
+                        </pre>
+                      </details>
+                    )}
+                  </>
+                ) : asList ? (
                   <ol className="genlist">
                     {lines.map((l, k) => (
                       <li key={k}>
-                        <code className="genlist__v">{l}</code>
+                        <code className={out.words ? "genlist__v genlist__v--text" : "genlist__v"}>{l}</code>
                         <CopyButton text={l} label="" className="iconbtn genlist__copy" />
                       </li>
                     ))}
@@ -74,12 +86,15 @@ export function GenerateTool({ tool }: { tool: ToolDef }) {
             )}
           </Marks>
           <div className="press__bar">
-            <button type="button" className={out ? "btn btn--ghost" : "btn btn--primary"} onClick={() => r.run({}, opts)} disabled={r.state === "processing"} data-busy={r.state === "processing" || undefined}>
+{!out?.richHtml && (
+                          <button type="button" className={out ? "btn btn--ghost" : "btn btn--primary"} onClick={() => r.run({}, opts)} disabled={r.state === "processing"} data-busy={r.state === "processing" || undefined}>
               <I.reset size={16} /> {out ? "Generate again" : "Generate"}
             </button>
+            )}
+            {out?.richHtml && <CopyRichButton html={out.richHtml} label={out.richLabel ?? "Copy formatted"} className="btn btn--primary" />}
             {out?.text && (
               <>
-                <CopyButton text={out.text} className="btn btn--ghost" label={asList ? "Copy all" : undefined} />
+                <CopyButton text={out.text} className="btn btn--ghost" label={asList ? "Copy all" : out.richHtml ? "Copy HTML" : undefined} />
                 <button type="button" className="btn btn--ghost" onClick={() => downloadText(out.text!, `${tool.id}.${ext}`)}>
                   <I.download size={16} /> Save as .{ext}
                 </button>

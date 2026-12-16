@@ -9562,5 +9562,228 @@
     "value": "8:03"
    }
   ]
+ },
+ "etsy-fee-calculator": {
+  "input": {
+   "values": {
+    "price": 25,
+    "shipping": 5,
+    "quantity": 1,
+    "cost": 8,
+    "shipCost": 4,
+    "offsiteAds": 0
+   }
+  },
+  "stats": [
+   {
+    "label": "Profit",
+    "value": "$14.70"
+   },
+   {
+    "label": "Total Etsy fees",
+    "value": "$3.30"
+   },
+   {
+    "label": "Fees as % of sale",
+    "value": "11%"
+   },
+   {
+    "label": "Listing fee",
+    "value": "$0.20"
+   },
+   {
+    "label": "Transaction fee (6.5%)",
+    "value": "$1.95"
+   },
+   {
+    "label": "Payment processing (3% + $0.25)",
+    "value": "$1.15"
+   }
+  ],
+  "table": {
+   "columns": [
+    "Line",
+    "Amount"
+   ],
+   "rows": [
+    [
+     "Order total (items + shipping)",
+     "$30.00"
+    ],
+    [
+     "Etsy fees",
+     "−$3.30"
+    ],
+    [
+     "Your item costs",
+     "−$8.00"
+    ],
+    [
+     "Your shipping cost",
+     "−$4.00"
+    ],
+    [
+     "Profit",
+     "$14.70"
+    ]
+   ]
+  }
+ },
+ "amazon-fba-calculator": {
+  "input": {
+   "values": {
+    "price": 29.99,
+    "referral": 15,
+    "fbaFee": 5.5,
+    "cost": 7,
+    "inbound": 0.8,
+    "storage": 0.3
+   }
+  },
+  "stats": [
+   {
+    "label": "Profit per unit",
+    "value": "$11.89"
+   },
+   {
+    "label": "Margin",
+    "value": "39.7%"
+   },
+   {
+    "label": "ROI on product cost",
+    "value": "152.5%"
+   },
+   {
+    "label": "Referral fee",
+    "value": "$4.50"
+   },
+   {
+    "label": "Amazon fees total",
+    "value": "$10.30"
+   },
+   {
+    "label": "Break-even price",
+    "value": "$16.00"
+   }
+  ]
+ },
+ "twitch-bits-calculator": {
+  "input": {
+   "values": {
+    "bits": 1000,
+    "where": "chat"
+   }
+  },
+  "stats": [
+   {
+    "label": "Streamer earns",
+    "value": "$10.00"
+   },
+   {
+    "label": "Rate",
+    "value": "$0.01 per Bit"
+   },
+   {
+    "label": "100 Bits",
+    "value": "$1.00"
+   },
+   {
+    "label": "1,000 Bits",
+    "value": "$10.00"
+   },
+   {
+    "label": "10,000 Bits",
+    "value": "$100.00"
+   }
+  ]
+ },
+ "roof-pitch-calculator": {
+  "input": {
+   "values": {
+    "mode": "rise",
+    "rise": 6,
+    "run": 12,
+    "span": 0
+   }
+  },
+  "stats": [
+   {
+    "label": "Pitch",
+    "value": "6/12"
+   },
+   {
+    "label": "Angle",
+    "value": "26.57°"
+   },
+   {
+    "label": "Slope",
+    "value": "50%"
+   },
+   {
+    "label": "Rafter multiplier",
+    "value": "1.118"
+   }
+  ]
+ },
+ "budget-template": {
+  "input": {
+   "values": {
+    "income": 4000,
+    "split": "50-30-20"
+   }
+  },
+  "stats": [
+   {
+    "label": "Needs",
+    "value": "50% · 2,000"
+   },
+   {
+    "label": "Wants",
+    "value": "30% · 1,200"
+   },
+   {
+    "label": "Savings",
+    "value": "20% · 800"
+   }
+  ],
+  "table": {
+   "columns": [
+    "Group",
+    "Category",
+    "Planned"
+   ],
+   "rows": [
+    [
+     "Needs",
+     "Rent or mortgage",
+     "1,000"
+    ],
+    [
+     "Needs",
+     "Utilities",
+     "200"
+    ],
+    [
+     "Needs",
+     "Groceries",
+     "400"
+    ],
+    [
+     "Needs",
+     "Transport",
+     "240"
+    ],
+    [
+     "Needs",
+     "Insurance and minimum debt payments",
+     "160"
+    ],
+    [
+     "Wants",
+     "Eating out",
+     "360"
+    ]
+   ]
+  }
  }
 }

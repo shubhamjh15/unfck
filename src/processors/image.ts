@@ -1,6 +1,7 @@
 import { ToolError, type EngineModule, type OutFile, type ProcessingContext, type ToolInput, type ToolOutput } from "@/registry/types";
 import { baseName } from "@/runtime/download";
 import { sniff } from "@/runtime/sniff";
+import { IMAGE_2026 } from "./files2026";
 
 /* ============================================================
    Image engine: decode \u2192 canvas \u2192 encode, all in this tab.
@@ -525,6 +526,23 @@ export const processors: EngineModule = {
       files: out,
       stats: [{ label: "Total saved", value: saved > 0 ? `${(saved / 1024).toFixed(saved > 1e6 ? 0 : 1)} KB (${pct.toFixed(1)}%)` : "0 KB" }],
       warnings: saved <= 0 ? ["These images were already well compressed: the new versions aren't smaller. Lower the quality, reduce the size, or keep your originals."] : out.some((x, k) => x.blob.size >= (i.files![k]?.size ?? Infinity)) ? ["Some images didn't get smaller at this quality. Keep the originals for those."] : [],
+    };
+  },
+  "remove-background": async (i, o, ctx) => {
+    const { removeBackground } = await import("./bgremove");
+    const out: OutFile[] = [];
+    let device = "";
+    for (const f of files(i)) {
+      const r = await removeBackground(f, ctx);
+      device = r.device;
+      out.push({ name: named(f.name, "image/png", "-no-bg"), blob: r.blob });
+    }
+    return {
+      files: out,
+      notes: [
+        `The person was found by an AI model running ${device === "webgpu" ? "on your graphics card" : "on your processor"}, entirely in this tab. The model downloaded once and is now cached, so the next photo is faster.`,
+        "Made for photos of people. For a logo, product or signature on a plain background, Make Background Transparent gives cleaner edges.",
+      ],
     };
   },
   "passport-photo": async (i, o, ctx) => {
@@ -1464,3 +1482,6 @@ function ctx_param(o: Record<string, any>) {
 }
 
 export type { ToolOutput };
+
+// added from the Dec 2026 growth plan
+Object.assign(processors, IMAGE_2026);

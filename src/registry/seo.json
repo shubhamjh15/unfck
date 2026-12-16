@@ -4736,6 +4736,17 @@
    "image border online"
   ]
  },
+ "remove-background": {
+  "title": "Remove Background from Photos of People, Free and Private",
+  "h1": "Remove Background from a Photo",
+  "description": "Cut the background out of a photo of a person with an AI model that runs in your browser. Get a transparent PNG, with no upload and no sign-up. Free.",
+  "lead": "Drop a photo of a person to get a transparent PNG with the background removed, by an AI model running in your browser. Nothing is uploaded.",
+  "keyword": "remove background",
+  "also": [
+   "background remover",
+   "remove background from image"
+  ]
+ },
  "make-background-transparent": {
   "title": "Make Background Transparent: Free, No Upload",
   "h1": "Make Background Transparent",
@@ -7816,6 +7827,160 @@
   "keyword": "invoice number generator",
   "also": [
    "invoice numbering"
+  ]
+ },
+ "etsy-fee-calculator": {
+  "title": "Etsy Fee Calculator: Fees, Profit and Margin per Sale",
+  "h1": "Etsy Fee Calculator",
+  "description": "See every Etsy fee on a sale: $0.20 listing, 6.5% transaction and 3% + $0.25 processing, plus Offsite Ads. Get your real profit after costs. Free.",
+  "lead": "Enter your price, shipping and costs to see every Etsy fee on the sale and the profit you keep. Uses Etsy's current US rates.",
+  "keyword": "etsy fee calculator",
+  "also": [
+   "etsy fees",
+   "etsy profit calculator"
+  ]
+ },
+ "amazon-fba-calculator": {
+  "title": "Amazon FBA Calculator: Profit, Margin and ROI per Unit",
+  "h1": "Amazon FBA Calculator",
+  "description": "Work out Amazon FBA profit per unit from your price, referral fee, FBA fee and product cost. Shows margin, ROI and your break-even price. Free.",
+  "lead": "Enter your price, referral fee, FBA fee and costs to see profit per unit, margin, ROI and your break-even price.",
+  "keyword": "amazon fba calculator",
+  "also": [
+   "fba profit calculator",
+   "amazon seller fees"
+  ]
+ },
+ "twitch-bits-calculator": {
+  "title": "Twitch Bits to USD: How Much Streamers Earn from Bits",
+  "h1": "Twitch Bits to USD",
+  "description": "Convert Twitch Bits to dollars: streamers get $0.01 per Bit cheered in chat and $0.008 per Bit in Extensions. See what 100, 1,000 or 10,000 Bits pay.",
+  "lead": "Streamers get $0.01 for every Bit cheered in chat, so 1,000 Bits is $10. Enter any number of Bits to see what they pay.",
+  "keyword": "twitch bits to usd",
+  "also": [
+   "bits to dollars",
+   "how much is 1000 bits"
+  ]
+ },
+ "roof-pitch-calculator": {
+  "title": "Roof Pitch Calculator: Pitch to Degrees and Rafter Length",
+  "h1": "Roof Pitch Calculator",
+  "description": "Turn rise and run into roof pitch (x/12), angle in degrees and slope %, or an angle back into pitch. Includes the rafter multiplier and length. Free.",
+  "lead": "Enter rise and run, or the angle, to get the roof pitch over 12, the angle in degrees, the slope and the rafter length.",
+  "keyword": "roof pitch calculator",
+  "also": [
+   "roof slope calculator",
+   "pitch to degrees"
+  ]
+ },
+ "budget-template": {
+  "title": "Free Budget Template (Excel): 50/30/20 Monthly Budget",
+  "h1": "Budget Template",
+  "description": "Download a monthly budget template for Excel or Google Sheets with Planned and Actual columns and live totals, filled in from your income. Free.",
+  "lead": "Enter your monthly take-home pay to download an Excel budget with planned amounts filled in, an Actual column and live totals.",
+  "keyword": "budget template",
+  "also": [
+   "monthly budget template",
+   "50 30 20 budget"
+  ]
+ },
+ "business-plan-template": {
+  "title": "Business Plan Template (Word): Free SBA-Style Outline",
+  "h1": "Business Plan Template",
+  "description": "Get a business plan template as a Word file: the traditional sections lenders expect, or a one-page lean plan, with prompts under each heading. Free.",
+  "lead": "Type your business name to download a Word business plan with every section laid out and prompts saying what goes in each.",
+  "keyword": "business plan template",
+  "also": [
+   "business plan template word",
+   "lean business plan"
+  ]
+ },
+ "email-signature-generator": {
+  "title": "Email Signature Generator for Gmail and Outlook, Free",
+  "h1": "Email Signature Generator",
+  "description": "Make a clean HTML email signature with your name, title, phone, email and website, then paste it into Gmail, Outlook or Apple Mail. Free, no sign-up.",
+  "lead": "Fill in your details to get a clean email signature that pastes straight into Gmail, Outlook or Apple Mail.",
+  "keyword": "email signature generator",
+  "also": [
+   "gmail signature",
+   "outlook signature"
+  ]
+ },
+ "band-name-generator": {
+  "title": "Band Name Generator: Random Band Name Ideas, Free",
+  "h1": "Band Name Generator",
+  "description": "Get random band name ideas in seconds, from \"The Velvet Drifters\" to \"Neon Harbor\". Generate as many as you like and copy your favourites. Free.",
+  "lead": "Press generate for a list of band name ideas, and again for more. Copy the ones you like with one click.",
+  "keyword": "band name generator",
+  "also": [
+   "band name ideas",
+   "random band name"
+  ]
+ },
+ "podcast-name-generator": {
+  "title": "Podcast Name Generator: Catchy Podcast Name Ideas",
+  "h1": "Podcast Name Generator",
+  "description": "Generate catchy podcast name ideas by format and topic, like \"Money Unpacked\" or \"The Curious Hour\". As many as you like, copy in one click. Free.",
+  "lead": "Press generate for podcast name ideas built around a topic and a format, then swap in your own niche.",
+  "keyword": "podcast name generator",
+  "also": [
+   "podcast name ideas",
+   "podcast names"
+  ]
+ },
+ "clan-name-generator": {
+  "title": "Clan Name Generator: Cool Clan and Guild Names for Games",
+  "h1": "Clan Name Generator",
+  "description": "Generate cool clan, guild and team names for games, like \"Iron Covenant\" or \"Order of the Raven\". As many as you like, copy in one click. Free.",
+  "lead": "Press generate for clan, guild and team names that sound right on a scoreboard, and copy the one your squad picks.",
+  "keyword": "clan name generator",
+  "also": [
+   "clan names",
+   "guild name generator"
+  ]
+ },
+ "fantasy-name-generator": {
+  "title": "Fantasy Name Generator for D&D Characters and Places",
+  "h1": "Fantasy Name Generator",
+  "description": "Generate fantasy names for D&D characters, NPCs and places, like \"Kaelithwen the Bold\" or \"Thaldor of the Vale\". Unlimited, copy in one click. Free.",
+  "lead": "Press generate for fantasy names for D&D characters, NPCs and places, as many as you need for the next session.",
+  "keyword": "fantasy name generator",
+  "also": [
+   "dnd name generator",
+   "fantasy names"
+  ]
+ },
+ "psd-to-png": {
+  "title": "PSD to PNG Converter: Open PSD Files Without Photoshop",
+  "h1": "PSD to PNG Converter",
+  "description": "Convert a Photoshop PSD to PNG or JPG in your browser, no Photoshop needed. Saves the flattened image exactly as it was last saved. Free, no upload.",
+  "lead": "Drop a Photoshop file to save it as a PNG or JPG, no Photoshop needed. Everything happens in your browser, so nothing is uploaded.",
+  "keyword": "psd to png",
+  "also": [
+   "psd to jpg",
+   "open psd without photoshop"
+  ]
+ },
+ "mp3-to-midi": {
+  "title": "MP3 to MIDI Converter: Turn a Melody into MIDI, Free",
+  "h1": "MP3 to MIDI Converter",
+  "description": "Turn a sung, hummed or solo-instrument melody in an MP3 or WAV into a MIDI file you can open in any music app. Runs in your browser, free, no upload.",
+  "lead": "Drop a recording of one melody (singing, humming or a solo instrument) to get a MIDI file of its notes. Nothing is uploaded.",
+  "keyword": "mp3 to midi",
+  "also": [
+   "audio to midi",
+   "hum to midi"
+  ]
+ },
+ "file-compressor": {
+  "title": "File Compressor: Make Any File Smaller, Free and Private",
+  "h1": "File Compressor",
+  "description": "Compress any file in your browser: photos are recompressed, PDFs repacked and other files zipped, keeping whichever is smallest. Free, no upload.",
+  "lead": "Drop any files to make them smaller: photos are recompressed, PDFs repacked and everything else zipped. Nothing is uploaded.",
+  "keyword": "file compressor",
+  "also": [
+   "compress file",
+   "reduce file size"
   ]
  }
 }
