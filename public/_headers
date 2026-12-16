@@ -34,6 +34,11 @@
 /.well-known/security.txt
   Content-Type: text/plain; charset=utf-8
 
+# Next.js page-data files (/tools/x.txt, /how-to/x.txt, __next.*.txt) are build internals, not pages:
+# keep them out of search indexes. llms.txt and the IndexNow key stay readable, just unindexed.
+/*.txt
+  X-Robots-Tag: noindex
+
 /tools/*.md
   Content-Type: text/markdown; charset=utf-8
   X-Robots-Tag: noindex
