@@ -261,7 +261,7 @@ export function FileTool({ tool }: { tool: ToolDef }) {
     );
 
   const runBtn = (
-    <button type="button" className="btn btn--primary btn--lg btn--run" disabled={processing || short} data-busy={processing || undefined} onClick={() => r.run({ files }, opts)}>
+    <button type="button" className={`btn ${done ? "btn--ghost" : "btn--primary"} btn--lg btn--run`} disabled={processing || short} data-busy={processing || undefined} onClick={() => r.run({ files }, opts)}>
       <span>{label}</span>
       {!processing && <I.arrow size={18} className="arrow" />}
     </button>

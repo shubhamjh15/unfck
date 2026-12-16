@@ -445,6 +445,29 @@ const ratio = (s: string): number => {
   return Number(m[1]) / Number(m[2]);
 };
 
+
+/** Write a print density into a canvas-made JPEG's JFIF header (browsers always write 72 or 96 dpi). */
+async function setJpegDpi(b: Blob, dpi: number): Promise<Blob> {
+  const u = new Uint8Array(await b.arrayBuffer());
+  // FFD8 FFE0 len "JFIF\0" ver(2) units(1) X(2) Y(2)
+  if (u[0] === 0xff && u[1] === 0xd8 && u[2] === 0xff && u[3] === 0xe0 && String.fromCharCode(u[6], u[7], u[8], u[9]) === "JFIF") {
+    u[13] = 1;
+    u[14] = dpi >> 8; u[15] = dpi & 255;
+    u[16] = dpi >> 8; u[17] = dpi & 255;
+  }
+  return new Blob([u], { type: "image/jpeg" });
+}
+
+/** Official sizes (checked Dec 2026): US State Dept 2x2 in; GOV.UK 35x45 mm; Canada.ca 50x70 mm; Indian missions 2x2 in. */
+const PASSPORT: Record<string, { w: number; h: number; label: string }> = {
+  us: { w: 50.8, h: 50.8, label: "US passport (2 × 2 in)" },
+  uk: { w: 35, h: 45, label: "UK passport (35 × 45 mm)" },
+  ca: { w: 50, h: 70, label: "Canada passport (50 × 70 mm)" },
+  in: { w: 50.8, h: 50.8, label: "India passport (2 × 2 in)" },
+  "35x45": { w: 35, h: 45, label: "35 × 45 mm" },
+};
+const mmPx = (mm: number, dpi: number) => Math.round((mm / 25.4) * dpi);
+
 /* ---------- processors ---------- */
 export const processors: EngineModule = {
   /** Format conversion. params.to = target extension; options may override quality. */
@@ -503,6 +526,116 @@ export const processors: EngineModule = {
       stats: [{ label: "Total saved", value: saved > 0 ? `${(saved / 1024).toFixed(saved > 1e6 ? 0 : 1)} KB (${pct.toFixed(1)}%)` : "0 KB" }],
       warnings: saved <= 0 ? ["These images were already well compressed: the new versions aren't smaller. Lower the quality, reduce the size, or keep your originals."] : out.some((x, k) => x.blob.size >= (i.files![k]?.size ?? Infinity)) ? ["Some images didn't get smaller at this quality. Keep the originals for those."] : [],
     };
+  },
+  "passport-photo": async (i, o, ctx) => {
+    const DPI = 300;
+    const preset = PASSPORT[String(o.preset ?? "us")];
+    const wMm = preset ? preset.w : Number(o.widthMm) || 35;
+    const hMm = preset ? preset.h : Number(o.heightMm) || 45;
+    if (wMm < 10 || hMm < 10 || wMm > 150 || hMm > 150) throw new ToolError("Enter a photo size between 10 and 150 mm.");
+    const W = mmPx(wMm, DPI), H = mmPx(hMm, DPI);
+    const zoom = Math.max(1, Math.min(3, Number(o.zoom ?? 100) / 100));
+    const out: OutFile[] = [];
+    await eachFile(i, ctx, async (f) => {
+      const d = await decode(f, f.name);
+      const r = W / H;
+      // the largest crop of the right shape, tightened by the zoom, anchored where the face usually is
+      let cw = d.w / d.h > r ? d.h * r : d.w;
+      let ch = cw / r;
+      cw /= zoom;
+      ch /= zoom;
+      const x = (d.w - cw) / 2;
+      const pos = String(o.position ?? "top");
+      const y = pos === "center" ? (d.h - ch) / 2 : pos === "bottom" ? d.h - ch : Math.max(0, Math.min(d.h - ch, (d.h - ch) * 0.25));
+      const c = makeCanvas(W, H);
+      const g = ctx2d(c);
+      g.fillStyle = "#ffffff";
+      g.fillRect(0, 0, W, H);
+      g.imageSmoothingQuality = "high";
+      g.drawImage(d.img as CanvasImageSource, x, y, cw, ch, 0, 0, W, H);
+      if ("close" in d.img) d.img.close();
+      out.push({ name: named(f.name, "image/jpeg", "-passport"), blob: await setJpegDpi(await encode(c, "image/jpeg", 0.95), DPI) });
+      if (o.sheet !== false) {
+        // 6 x 4 in print (the standard photo-lab size), as many copies as fit with 2 mm gaps and cut guides
+        const SW = 6 * DPI, SH = 4 * DPI, gap = mmPx(2, DPI);
+        const cols = Math.max(1, Math.floor((SW + gap) / (W + gap))), rows = Math.max(1, Math.floor((SH + gap) / (H + gap)));
+        if (cols * W <= SW && rows * H <= SH) {
+          const sc = makeCanvas(SW, SH);
+          const sg = ctx2d(sc);
+          sg.fillStyle = "#ffffff";
+          sg.fillRect(0, 0, SW, SH);
+          const ox = Math.round((SW - (cols * W + (cols - 1) * gap)) / 2), oy = Math.round((SH - (rows * H + (rows - 1) * gap)) / 2);
+          sg.strokeStyle = "#c8c8c8";
+          sg.lineWidth = 1;
+          for (let a = 0; a < rows; a++)
+            for (let b = 0; b < cols; b++) {
+              const px = ox + b * (W + gap), py = oy + a * (H + gap);
+              sg.drawImage(c as CanvasImageSource, px, py);
+              sg.strokeRect(px - 0.5, py - 0.5, W + 1, H + 1);
+            }
+          out.push({ name: named(f.name, "image/jpeg", "-print-6x4"), blob: await setJpegDpi(await encode(sc, "image/jpeg", 0.95), DPI) });
+        }
+      }
+      return [];
+    });
+    return {
+      files: out,
+      stats: [{ label: "Photo size", value: preset ? preset.label.replace(/^.*\((.*)\)$/, "$1") : `${wMm} × ${hMm} mm` }, { label: "Pixels", value: `${W} × ${H} at ${DPI} dpi` }],
+      notes: [
+        "Print the 6 × 4 in sheet at a photo shop or on photo paper at actual size (100%, no \u201cfit to page\u201d), then cut along the grey lines.",
+        "This crops and sizes the photo; it doesn't change the background or check your pose. Take it against a plain light wall, face the camera, and check your country's current rules before you submit.",
+      ],
+    };
+  },
+  "signature-resize": async (i, o, ctx) => {
+    const W = Math.round(Number(o.width) || 0), H = Math.round(Number(o.height) || 0);
+    if (W < 20 || H < 10 || W > 4000 || H > 4000) throw new ToolError("Enter a width and height in pixels, for example 300 × 100.");
+    const target = Number(o.targetKb ?? 20) * 1024;
+    if (!(target > 0)) throw new ToolError("Enter a size limit in KB.");
+    const files: OutFile[] = await eachFile(i, ctx, async (f) => {
+      const d = await decode(f, f.name);
+      // 1) trim the empty paper around the ink, so the signature fills the box
+      const c0 = makeCanvas(d.w, d.h);
+      const g0 = ctx2d(c0);
+      g0.fillStyle = "#ffffff";
+      g0.fillRect(0, 0, d.w, d.h);
+      g0.drawImage(d.img as CanvasImageSource, 0, 0);
+      if ("close" in d.img) d.img.close();
+      const px = g0.getImageData(0, 0, d.w, d.h).data;
+      let top = d.h, left = d.w, right = -1, bottom = -1;
+      for (let y = 0; y < d.h; y++)
+        for (let x = 0; x < d.w; x++) {
+          const k = (y * d.w + x) * 4;
+          if (px[k] + px[k + 1] + px[k + 2] < 600) {
+            if (x < left) left = x;
+            if (x > right) right = x;
+            if (y < top) top = y;
+            if (y > bottom) bottom = y;
+          }
+        }
+      if (right < 0) throw new ToolError(`No ink found in \u201c${f.name}\u201d. Use a dark pen on light paper.`);
+      const m = Math.round(Math.max(right - left, bottom - top) * 0.06);
+      const sx = Math.max(0, left - m), sy = Math.max(0, top - m), sw = Math.min(d.w, right + m + 1) - sx, sh = Math.min(d.h, bottom + m + 1) - sy;
+      // 2) fit inside the exact box on white
+      const c = makeCanvas(W, H);
+      const g = ctx2d(c);
+      g.fillStyle = "#ffffff";
+      g.fillRect(0, 0, W, H);
+      g.imageSmoothingQuality = "high";
+      const s2 = Math.min(W / sw, H / sh);
+      const dw = sw * s2, dh = sh * s2;
+      g.drawImage(c0 as CanvasImageSource, sx, sy, sw, sh, (W - dw) / 2, (H - dh) / 2, dw, dh);
+      // 3) highest JPG quality under the KB limit
+      let lo = 0.05, hi = 0.98, best: Blob | null = null;
+      for (let k = 0; k < 9; k++) {
+        const mid = (lo + hi) / 2;
+        const b = await encode(c, "image/jpeg", mid);
+        if (b.size <= target) { best = b; lo = mid; } else hi = mid;
+      }
+      if (!best) throw new ToolError(`A ${W} × ${H} px image can't get under ${Math.round(target / 1024)} KB. Use a smaller size or a bigger limit.`);
+      return { name: named(f.name, "image/jpeg", `-${W}x${H}`), blob: best };
+    });
+    return { files, notes: ["Empty paper around the signature is trimmed, then it's centred in the exact size on white and saved as the sharpest JPG under your limit."] };
   },
   "target-size": async (i, o, ctx) => {
     const target = Number(o.targetKb ?? 100) * 1024;

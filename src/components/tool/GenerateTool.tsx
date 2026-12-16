@@ -30,6 +30,9 @@ export function GenerateTool({ tool }: { tool: ToolDef }) {
   const ext = tool.outputExt ?? "txt";
   const hasOpts = !!tool.options?.length;
   const shortText = !!out?.text && out.text.length < 60 && !out.text.includes("\n");
+  // several short results (passwords, UUIDs, PINs): one row each, each with its own copy button
+  const lines = out?.text && !shortText ? out.text.split("\n") : [];
+  const asList = lines.length > 1 && lines.length <= 200 && lines.every((l) => l.length > 0 && l.length <= 160);
   return (
     <div className="ws ws--gen" data-opts={hasOpts || undefined}>
       <div className="press">
@@ -48,24 +51,35 @@ export function GenerateTool({ tool }: { tool: ToolDef }) {
               </div>
             ) : out ? (
               <>
-                {out.text && (
-                  <pre className={`out-code${shortText ? " out-code--hero" : ""}`} tabIndex={0}>
-                    {out.text}
-                  </pre>
+                {asList ? (
+                  <ol className="genlist">
+                    {lines.map((l, k) => (
+                      <li key={k}>
+                        <code className="genlist__v">{l}</code>
+                        <CopyButton text={l} label="" className="iconbtn genlist__copy" />
+                      </li>
+                    ))}
+                  </ol>
+                ) : (
+                  out.text && (
+                    <pre className={`out-code${shortText ? " out-code--hero" : ""}`} tabIndex={0}>
+                      {out.text}
+                    </pre>
+                  )
                 )}
-                <OutputExtras out={out} />
+                <OutputExtras out={out} quietStats={!!out.text || !!out.files?.length} />
               </>
             ) : (
               <p className="out-placeholder">{r.state === "processing" ? "Generating…" : "Pick your options and press Generate."}</p>
             )}
           </Marks>
           <div className="press__bar">
-            <button type="button" className="btn btn--primary" onClick={() => r.run({}, opts)} disabled={r.state === "processing"} data-busy={r.state === "processing" || undefined}>
+            <button type="button" className={out ? "btn btn--ghost" : "btn btn--primary"} onClick={() => r.run({}, opts)} disabled={r.state === "processing"} data-busy={r.state === "processing" || undefined}>
               <I.reset size={16} /> {out ? "Generate again" : "Generate"}
             </button>
             {out?.text && (
               <>
-                <CopyButton text={out.text} className="btn btn--ghost" />
+                <CopyButton text={out.text} className="btn btn--ghost" label={asList ? "Copy all" : undefined} />
                 <button type="button" className="btn btn--ghost" onClick={() => downloadText(out.text!, `${tool.id}.${ext}`)}>
                   <I.download size={16} /> Save as .{ext}
                 </button>

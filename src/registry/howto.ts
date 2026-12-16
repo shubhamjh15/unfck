@@ -7,7 +7,7 @@
  */
 import type { Block } from "./guides";
 
-export const HOWTO_UPDATED = "2026-12-12";
+export const HOWTO_UPDATED = "2026-12-13";
 
 export interface HowToMethod {
   id: string;

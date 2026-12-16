@@ -14,12 +14,14 @@ import { ContinueWith } from "@/components/tool/ContinueWith";
 import { Toc } from "@/components/tool/Toc";
 import { howToForTool } from "@/registry/howto";
 import { SponsorNote } from "@/components/v2/SponsorWall";
+import { LinkThis } from "@/components/tool/LinkThis";
 import { ORG_ID, WEBSITE_ID, founderPerson } from "@/config/schema";
 import { SITE } from "@/config/site";
 import { CATEGORY_MAP, TOOLS, TOOL_MAP, continueWith, relatedTools } from "@/registry";
 import type { ToolDef } from "@/registry/types";
 import { toolContent } from "@/registry/content";
 import { GUIDES } from "@/registry/guides";
+import { seoFor } from "@/registry/seo";
 import "../../v2/tool.css";
 
 export const dynamicParams = false;
@@ -46,13 +48,16 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const t = TOOL_MAP[slug];
   if (!t) return {};
   const g = GUIDES[t.id];
+  const seo = seoFor(t.id);
   // "no upload" only means something for tools that take a file
   const title =
+    seo?.title ??
     g?.title ??
     (t.kind === "file"
       ? fitTitle([`${t.name}: free, online, no upload`, `${t.name}: free, no upload`, `${t.name}, free online`, t.name])
       : fitTitle([`${t.name}: free online, instant results`, `${t.name}: free, instant`, `${t.name}, free online`, t.name]));
   const description =
+    seo?.description ??
     g?.description ??
     fitDescription(t.kind === "file" ? `${t.description} Free, no sign-up, and it runs in your browser so your files never leave your device.` : `${t.description} Free and instant, no sign-up. Works in any browser, and what you type never leaves your device.`);
   const meta = pageMeta({ title, description, path: `/tools/${t.id}`, image: `/og/t/${t.id}.jpg`, imageAlt: `${t.name} on UNFCK` });
@@ -60,7 +65,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     ...meta,
     // plain-Markdown twin for AI assistants and agents (built by src/app/md)
     alternates: { ...meta.alternates, types: { "text/markdown": `/tools/${t.id}.md` } },
-    keywords: [...t.keywords, ...t.aliases].slice(0, 20),
+    keywords: [...new Set([...(seo ? [seo.keyword, ...seo.also] : []), ...t.keywords, ...t.aliases])].slice(0, 20),
   };
 }
 
@@ -157,15 +162,15 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
       {studio && (
         <main className="studio-host" id="main">
           {/* studios render client-side; the page heading must exist in the static HTML */}
-          <h1 className="sr-only">{t.name}</h1>
+          <h1 className="sr-only">{seoFor(t.id)?.h1 ?? t.name}</h1>
           <ToolRunner tool={t} />
         </main>
       )}
       <Wrap id={studio ? undefined : "main"} className={`tp${studio ? " tp--after" : ""}`} data-kind={t.kind}>
         {!studio && (
           <div className="tp__work">
-            <ToolHeader id={t.id} name={t.name} description={t.description} meta={metaLine(t)} />
-            <ToolRunner tool={t} />
+            <ToolHeader id={t.id} name={seoFor(t.id)?.h1 ?? t.name} description={seoFor(t.id)?.lead ?? t.description} meta={metaLine(t)} />
+            <ToolRunner tool={t} example={c.example ? { input: c.example.input, opts: c.example.opts } : undefined} />
           </div>
         )}
         {!studio && next.length > 0 && (
@@ -352,6 +357,7 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
                 </ul>
               </section>
             )}
+            <LinkThis url={`${SITE.url}/tools/${t.id}`} name={seoFor(t.id)?.h1 ?? t.name} />
           </article>
           <SponsorNote seed={TOOLS.indexOf(t)} total={TOOLS.length} />
         </div>

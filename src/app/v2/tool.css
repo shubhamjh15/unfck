@@ -213,7 +213,7 @@
 .stats {
   margin: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
   border-top: 1px solid var(--line);
 }
 .readout > .stats:first-child {
@@ -242,6 +242,10 @@
   align-items: flex-start;
   gap: 8px;
   overflow-wrap: anywhere;
+}
+.stat dd.num {
+  font-variant-numeric: lining-nums proportional-nums;
+  font-feature-settings: "tnum" 0, "pnum", "lnum";
 }
 .stat dd.long {
   font-family: var(--f-mono);
@@ -295,7 +299,9 @@
 }
 .otable td {
   color: var(--text);
-  font-variant-numeric: tabular-nums;
+  /* proportional figures: Schibsted's tabular set gives the decimal point a full digit width (56 . 7) */
+  font-variant-numeric: lining-nums proportional-nums;
+  font-feature-settings: "tnum" 0, "pnum", "lnum";
 }
 .otable td[data-num] {
   text-align: right;
@@ -918,7 +924,8 @@
   display: flex;
   flex-direction: column;
   min-width: 0;
-  min-height: clamp(320px, 52vh, 600px);
+  /* compact by default; the editor grows with its content (field-sizing) up to 70vh */
+  min-height: clamp(240px, 32vh, 360px);
 }
 .pane + .pane {
   border-left: 1px solid var(--line);
@@ -1013,12 +1020,16 @@
   display: grid;
   gap: var(--s-5);
 }
-.formtool__fields .input[data-num] {
+.formtool__fields .input,
+.formtool__fields .select {
   min-height: 52px;
-  font-family: var(--f-display);
-  font-size: 1.375rem;
-  font-weight: 650;
-  letter-spacing: -0.01em;
+  font-size: 1.125rem;
+}
+.formtool__fields .input[data-num] {
+  font-family: var(--f-text);
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: 0;
 }
 .formtool__acts {
   display: flex;
@@ -1356,7 +1367,8 @@
   margin: 0;
   color: var(--text);
   text-align: right;
-  font-variant-numeric: tabular-nums;
+  font-variant-numeric: lining-nums proportional-nums;
+  font-feature-settings: "tnum" 0, "pnum", "lnum";
   overflow-wrap: anywhere;
 }
 .ex__table {
@@ -1537,9 +1549,6 @@
     padding: var(--s-3) var(--s-5) calc(var(--s-3) + env(safe-area-inset-bottom));
     background: var(--ink-1);
     border-top: 1px solid var(--line);
-  }
-  .formtool__out {
-    order: -1;
   }
   .guide {
     grid-template-columns: 1fr;
@@ -1793,4 +1802,153 @@
 }
 .guide__body .aka .label {
   margin-right: 6px;
+}
+
+/* ---------- 2026-12-13 root polish: prose tools read like text, empty results explain themselves ---------- */
+.ws--text:not([data-code]) .pane textarea,
+.ws--text:not([data-code]) .out-code {
+  font-family: var(--f-text);
+  font-size: 1rem;
+  line-height: 1.6;
+  font-feature-settings: normal;
+}
+.ws--text:not([data-code]) .pane textarea::placeholder {
+  font-family: var(--f-text);
+}
+.pane__foot {
+  font-family: var(--f-text);
+  font-variant-numeric: lining-nums proportional-nums;
+  font-feature-settings: "tnum" 0, "pnum", "lnum";
+}
+.pane__foot b {
+  color: var(--text-2);
+  font-weight: 600;
+}
+.out-empty {
+  display: grid;
+  justify-items: start;
+  gap: var(--s-2);
+  max-width: 46ch;
+  padding: var(--s-6) var(--s-5);
+}
+.out-empty__h {
+  margin: 0;
+  color: var(--text);
+  font-weight: 600;
+}
+.out-empty__p {
+  margin: 0 0 var(--s-2);
+  color: var(--text-2);
+  font-size: var(--t-small);
+  line-height: 1.55;
+}
+.genlist {
+  list-style: none;
+  margin: 0;
+  padding: var(--s-2) 0;
+  max-height: 60vh;
+  overflow: auto;
+}
+.genlist li {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  min-height: 48px;
+  padding: 0 var(--s-3) 0 var(--s-5);
+  border-bottom: 1px solid var(--line);
+}
+.genlist li:last-child {
+  border-bottom: 0;
+}
+.genlist li:hover {
+  background: color-mix(in oklab, var(--ink-2) 55%, transparent);
+}
+.genlist__v {
+  flex: 1;
+  min-width: 0;
+  font-family: var(--f-mono);
+  font-size: 0.95rem;
+  color: var(--text);
+  overflow-wrap: anywhere;
+  font-variant-ligatures: none;
+  font-feature-settings: "zero";
+}
+.genlist__copy {
+  flex: none;
+}
+.pane textarea {
+  field-sizing: content;
+  max-height: 70vh;
+}
+.out-swatch {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  margin: var(--s-4) var(--s-5) 0;
+}
+.out-swatch i {
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+}
+.out-swatch span {
+  color: var(--text-2);
+  font-size: var(--t-small);
+}
+@media (max-width: 640px) {
+  /* label on its own line, actions in one tidy row under it */
+  .pane__head {
+    flex-wrap: wrap;
+    row-gap: 2px;
+    padding: 8px 8px 8px var(--s-4);
+  }
+  .pane__head > .label {
+    flex: 1 0 100%;
+  }
+  .pane__actions {
+    justify-content: flex-start;
+    margin-left: -8px;
+  }
+}
+.genlist--rows li {
+  display: grid;
+  grid-template-columns: minmax(110px, 160px) minmax(0, 1fr) auto;
+  align-items: center;
+}
+.genlist__label {
+  color: var(--text-3);
+  font-size: var(--t-small);
+}
+.genlist__v--text {
+  font-family: var(--f-text);
+  font-size: 1.125rem;
+}
+@media (max-width: 640px) {
+  .genlist--rows li {
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+  .genlist--rows .genlist__label {
+    grid-column: 1 / -1;
+  }
+}
+.linkthis__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2);
+  margin-top: var(--s-3);
+}
+.linkthis__code {
+  flex: 1 1 320px;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--ink-1);
+  color: var(--text-2);
+  font-size: 0.8125rem;
+  overflow-wrap: anywhere;
 }

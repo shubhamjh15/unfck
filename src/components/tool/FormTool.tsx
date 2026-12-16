@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { I } from "@/components/icons";
 import { Marks } from "@/components/v2/Marks";
 import type { ToolDef } from "@/registry/types";
+import type { ToolExample } from "@/registry/content";
 import { defaultOptions } from "@/runtime/run";
 import { Fields } from "./Fields";
 import { CopyButton, OutputExtras } from "./Output";
@@ -13,7 +14,7 @@ import { useRun } from "./useRun";
  * The Readout (DESIGN-PLAN §7a, form kind): inputs on the left, the answer on the right in big
  * numerals, then the supporting figures. Live tools recalculate as you type.
  */
-export function FormTool({ tool }: { tool: ToolDef }) {
+export function FormTool({ tool, example }: { tool: ToolDef; example?: ToolExample }) {
   const [values, setValues] = useState<Record<string, unknown>>(() => defaultOptions(tool));
   const r = useRun(tool);
   const live = tool.live !== false;
@@ -26,6 +27,8 @@ export function FormTool({ tool }: { tool: ToolDef }) {
   }, [values, live]);
 
   const out = r.output;
+  // the text block often repeats a figure the readout already shows (e.g. an ISO date): skip it then
+  const textShown = !!out?.text && !(out.stats ?? []).some((s) => s.value.trim() === out.text!.trim());
   return (
     <div className="ws ws--form">
       <div className="formtool">
@@ -57,8 +60,8 @@ export function FormTool({ tool }: { tool: ToolDef }) {
             </div>
           ) : out ? (
             <>
-              <OutputExtras out={out} />
-              {out.text && (
+              <OutputExtras out={out} textShown={textShown} />
+              {textShown && out.text && (
                 <div className="formtool__text">
                   <div className="pane__head">
                     <span className="label">{tool.outputLabel ?? "Result"}</span>
@@ -71,7 +74,15 @@ export function FormTool({ tool }: { tool: ToolDef }) {
               )}
             </>
           ) : (
-            <p className="out-placeholder">{live ? "Fill in the fields and the answer appears here." : "Fill in the fields, then press Calculate."}</p>
+            <div className="out-empty">
+              <p className="out-empty__h">{live ? "Fill in the fields and the answer appears here." : "Fill in the fields, then press Calculate."}</p>
+              <p className="out-empty__p">{tool.description}</p>
+              {example?.input?.values && (
+                <button type="button" className="btn btn--ghost btn--sm" onClick={() => setValues({ ...defaultOptions(tool), ...example.input.values })}>
+                  <I.spark size={15} /> Try it with an example
+                </button>
+              )}
+            </div>
           )}
         </Marks>
       </div>

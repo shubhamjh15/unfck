@@ -22,7 +22,7 @@ const PAGES_UPDATED: Record<string, string> = {
   "/sponsor": "2026-12-12",
 };
 /** the shared tool page template (workspace, help, search phrasings) last changed on this date */
-const TEMPLATE_UPDATED = "2026-12-12";
+const TEMPLATE_UPDATED = "2026-12-16";
 
 const day = (d: string) => new Date(`${d}T00:00:00Z`);
 const later = (a: string, b: string) => (a > b ? a : b);

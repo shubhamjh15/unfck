@@ -1,4 +1,5 @@
 import { AUDIO_GUIDES } from "./audio";
+import { PLAN_2026_GUIDES } from "./plan2026";
 import { DEV_GUIDES } from "./dev";
 import { EVERYDAY_GUIDES } from "./everyday";
 import { WORK_GUIDES } from "./work";
@@ -120,6 +121,7 @@ const dated = (g: Record<string, Guide>, updated: string) => Object.fromEntries(
 /** Hand-written guides by tool id. Tools without one fall back to generated copy. Update a file's date when you revise it. */
 export const GUIDES: Record<string, Guide> = {
   ...dated(MATH_GUIDES, "2026-12-08"),
+  ...dated(PLAN_2026_GUIDES, "2026-12-16"),
   ...dated(TEXT_GUIDES, "2026-12-08"),
   ...dated(AUDIO_GUIDES, "2026-12-08"),
   ...dated(PDF_GUIDES, "2026-12-08"),

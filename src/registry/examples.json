@@ -749,6 +749,44 @@
   },
   "text": "ʜɪ"
  },
+ "font-generator": {
+  "input": {
+   "text": "Ab1"
+  },
+  "text": "𝐀𝐛𝟏\n𝐴𝑏1\n𝑨𝒃1\n𝓐𝓫1\n𝒜𝒷1\n𝔄𝔟1\n𝕬𝖇1\n𝔸𝕓𝟙\n𝖠𝖻𝟣\n𝗔𝗯𝟭\n𝘈𝘣1\n𝘼𝙗1\n𝙰𝚋𝟷\nＡｂ１\nⒶⓑ1\n🅐🅑1\n🄰🄱1\n🅰🅱1\nᴀʙ1\nƖq∀\nA̶b̶1̶\nA̲b̲1̲",
+  "table": {
+   "columns": [
+    "Style",
+    "Text"
+   ],
+   "rows": [
+    [
+     "Bold",
+     "𝐀𝐛𝟏"
+    ],
+    [
+     "Italic",
+     "𝐴𝑏1"
+    ],
+    [
+     "Bold italic",
+     "𝑨𝒃1"
+    ],
+    [
+     "Cursive (bold script)",
+     "𝓐𝓫1"
+    ],
+    [
+     "Script",
+     "𝒜𝒷1"
+    ],
+    [
+     "Fraktur (gothic)",
+     "𝔄𝔟1"
+    ]
+   ]
+  }
+ },
  "bold-text-generator": {
   "input": {
    "text": "Ab1"
@@ -2434,6 +2472,26 @@
    }
   },
   "text": ".glass {\n  background: rgba(255, 255, 255, 0.2);\n  backdrop-filter: blur(10px) saturate(160%);\n  -webkit-backdrop-filter: blur(10px) saturate(160%);\n  border: 1px solid rgba(255, 255, 255, 0.3);\n  border-radius: 12px;\n  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.18);\n}"
+ },
+ "military-time-converter": {
+  "input": {
+   "text": "2200"
+  },
+  "text": "2200 (22:00) = 10:00 PM",
+  "stats": [
+   {
+    "label": "Military time",
+    "value": "2200"
+   },
+   {
+    "label": "12-hour",
+    "value": "10:00 PM"
+   },
+   {
+    "label": "Said aloud",
+    "value": "twenty-two hundred hours"
+   }
+  ]
  },
  "unix-timestamp-converter": {
   "input": {
@@ -5759,7 +5817,7 @@
    },
    {
     "label": "Reverse",
-    "value": "1 cm = 0.3937007874 in"
+    "value": "1 cm = 0.393701 in"
    }
   ],
   "table": {
@@ -5808,7 +5866,7 @@
    },
    {
     "label": "Reverse",
-    "value": "0.3048 ft = 0.09290304 m"
+    "value": "0.3048 ft = 0.092903 m"
    }
   ],
   "table": {
@@ -5857,7 +5915,7 @@
    },
    {
     "label": "Reverse",
-    "value": "1 m = 3.280839895 ft"
+    "value": "1 m = 3.28084 ft"
    }
   ],
   "table": {
@@ -5906,7 +5964,7 @@
    },
    {
     "label": "Reverse",
-    "value": "1.609344 mi = 2.58998811 km"
+    "value": "1.609344 mi = 2.58999 km"
    }
   ],
   "table": {
@@ -5955,7 +6013,7 @@
    },
    {
     "label": "Reverse",
-    "value": "1 km = 0.6213711922 mi"
+    "value": "1 km = 0.621371 mi"
    }
   ],
   "table": {
@@ -6053,7 +6111,7 @@
    },
    {
     "label": "Reverse",
-    "value": "1 mm = 0.03937007874 in"
+    "value": "1 mm = 0.0393701 in"
    }
   ],
   "table": {
@@ -6102,7 +6160,7 @@
    },
    {
     "label": "Reverse",
-    "value": "1 cm = 0.03280839895 ft"
+    "value": "1 cm = 0.0328084 ft"
    }
   ],
   "table": {
@@ -6151,7 +6209,7 @@
    },
    {
     "label": "Reverse",
-    "value": "1 m = 1.093613298 yd"
+    "value": "1 m = 1.09361 yd"
    }
   ],
   "table": {
@@ -6200,7 +6258,7 @@
    },
    {
     "label": "Reverse",
-    "value": "0.9144 yd = 0.83612736 m"
+    "value": "0.9144 yd = 0.836127 m"
    }
   ],
   "table": {
@@ -6249,7 +6307,7 @@
    },
    {
     "label": "Reverse",
-    "value": "0.45359237 lb = 0.2057460381 kg"
+    "value": "0.45359237 lb = 0.205746 kg"
    }
   ],
   "table": {
@@ -6298,7 +6356,7 @@
    },
    {
     "label": "Reverse",
-    "value": "1 kg = 2.204622622 lb"
+    "value": "1 kg = 2.20462 lb"
    }
   ],
   "table": {
@@ -6347,7 +6405,7 @@
    },
    {
     "label": "Reverse",
-    "value": "28.34952313 oz = 803.6954614 g"
+    "value": "28.34952313 oz = 803.695 g"
    }
   ],
   "table": {
@@ -6396,7 +6454,7 @@
    },
    {
     "label": "Reverse",
-    "value": "1 g = 0.03527396195 oz"
+    "value": "1 g = 0.035274 oz"
    }
   ],
   "table": {
@@ -6445,7 +6503,7 @@
    },
    {
     "label": "Reverse",
-    "value": "1 kg = 0.1574730444 st"
+    "value": "1 kg = 0.157473 st"
    }
   ],
   "table": {
@@ -6494,7 +6552,7 @@
    },
    {
     "label": "Reverse",
-    "value": "6.35029318 st = 40.32622347 kg"
+    "value": "6.35029318 st = 40.3262 kg"
    }
   ],
   "table": {
@@ -6543,7 +6601,7 @@
    },
    {
     "label": "Reverse",
-    "value": "11.6638038 tola = 136.0443191 g"
+    "value": "11.6638038 tola = 136.044 g"
    }
   ],
   "table": {
@@ -6592,7 +6650,7 @@
    },
    {
     "label": "Reverse",
-    "value": "100 °F = 37.77777778 °C"
+    "value": "100 °F = 37.7778 °C"
    }
   ],
   "table": {
@@ -6788,7 +6846,7 @@
    },
    {
     "label": "Reverse",
-    "value": "3.785411784 gal = 14.32934237 L"
+    "value": "3.785411784 gal = 14.3293 L"
    }
   ],
   "table": {
@@ -6837,7 +6895,7 @@
    },
    {
     "label": "Reverse",
-    "value": "1 L = 0.2641720524 gal"
+    "value": "1 L = 0.264172 gal"
    }
   ],
   "table": {
@@ -6886,7 +6944,7 @@
    },
    {
     "label": "Reverse",
-    "value": "29.57352956 fl oz = 874.5936508 mL"
+    "value": "29.57352956 fl oz = 874.594 mL"
    }
   ],
   "table": {
@@ -6935,7 +6993,7 @@
    },
    {
     "label": "Reverse",
-    "value": "1 mL = 0.0338140227 fl oz"
+    "value": "1 mL = 0.033814 fl oz"
    }
   ],
   "table": {
@@ -6984,7 +7042,7 @@
    },
    {
     "label": "Reverse",
-    "value": "0.946352946 qt = 0.8955838984 L"
+    "value": "0.946352946 qt = 0.895584 L"
    }
   ],
   "table": {
@@ -7033,7 +7091,7 @@
    },
    {
     "label": "Reverse",
-    "value": "1 ft³ = 0.02831684659 m³"
+    "value": "1 ft³ = 0.0283168 m³"
    }
   ],
   "table": {
@@ -7082,7 +7140,7 @@
    },
    {
     "label": "Reverse",
-    "value": "1 ft² = 0.09290304 m²"
+    "value": "1 ft² = 0.092903 m²"
    }
   ],
   "table": {
@@ -7131,7 +7189,7 @@
    },
    {
     "label": "Reverse",
-    "value": "1 m² = 10.76391042 ft²"
+    "value": "1 m² = 10.7639 ft²"
    }
   ],
   "table": {
@@ -7180,7 +7238,7 @@
    },
    {
     "label": "Reverse",
-    "value": "1 ha = 2.471053815 ac"
+    "value": "1 ha = 2.47105 ac"
    }
   ],
   "table": {
@@ -7229,7 +7287,7 @@
    },
    {
     "label": "Reverse",
-    "value": "1 ac = 0.4046856422 ha"
+    "value": "1 ac = 0.404686 ha"
    }
   ],
   "table": {
@@ -7278,7 +7336,7 @@
    },
    {
     "label": "Reverse",
-    "value": "1 ft² = 0.00002295684114 ac"
+    "value": "1 ft² = 0.0000229568 ac"
    }
   ],
   "table": {
@@ -7327,7 +7385,7 @@
    },
    {
     "label": "Reverse",
-    "value": "1 ft² = 0.0009182736455 guntha"
+    "value": "1 ft² = 0.000918274 guntha"
    }
   ],
   "table": {
@@ -7376,7 +7434,7 @@
    },
    {
     "label": "Reverse",
-    "value": "1.609344 mph = 2.58998811 km/h"
+    "value": "1.609344 mph = 2.58999 km/h"
    }
   ],
   "table": {
@@ -7425,7 +7483,7 @@
    },
    {
     "label": "Reverse",
-    "value": "1 km/h = 0.6213711922 mph"
+    "value": "1 km/h = 0.621371 mph"
    }
   ],
   "table": {
@@ -7474,7 +7532,7 @@
    },
    {
     "label": "Reverse",
-    "value": "1 km/h = 0.5399568035 kn"
+    "value": "1 km/h = 0.539957 kn"
    }
   ],
   "table": {
@@ -7523,7 +7581,7 @@
    },
    {
     "label": "Reverse",
-    "value": "1 km/h = 0.2777777778 m/s"
+    "value": "1 km/h = 0.277778 m/s"
    }
   ],
   "table": {
@@ -7670,7 +7728,7 @@
    },
    {
     "label": "Reverse",
-    "value": "1 GiB = 1.073741824 GB"
+    "value": "1 GiB = 1.07374 GB"
    }
   ],
   "table": {
@@ -7768,7 +7826,7 @@
    },
    {
     "label": "Reverse",
-    "value": "14.50377377 bar = 210.3594537 psi"
+    "value": "14.50377377 bar = 210.359 psi"
    }
   ],
   "table": {
@@ -7817,7 +7875,7 @@
    },
    {
     "label": "Reverse",
-    "value": "1 psi = 0.06894757293 bar"
+    "value": "1 psi = 0.0689476 bar"
    }
   ],
   "table": {
@@ -7866,7 +7924,7 @@
    },
    {
     "label": "Reverse",
-    "value": "1 kJ = 0.2390057361 kcal"
+    "value": "1 kJ = 0.239006 kcal"
    }
   ],
   "table": {
@@ -7915,7 +7973,7 @@
    },
    {
     "label": "Reverse",
-    "value": "4.184 kcal = 17.505856 kJ"
+    "value": "4.184 kcal = 17.5059 kJ"
    }
   ],
   "table": {
@@ -7964,7 +8022,7 @@
    },
    {
     "label": "Reverse",
-    "value": "1 kW = 1.34102209 hp"
+    "value": "1 kW = 1.34102 hp"
    }
   ],
   "table": {
@@ -8013,7 +8071,7 @@
    },
    {
     "label": "Reverse",
-    "value": "1 hp = 0.7456998716 kW"
+    "value": "1 hp = 0.7457 kW"
    }
   ],
   "table": {
@@ -8062,7 +8120,7 @@
    },
    {
     "label": "Reverse",
-    "value": "180 rad = 10,313.24031 °"
+    "value": "180 rad = 10,313.2 °"
    }
   ],
   "table": {
@@ -8111,7 +8169,7 @@
    },
    {
     "label": "Reverse",
-    "value": "3.141592654 ° = 0.05483113556 rad"
+    "value": "3.141592654 ° = 0.0548311 rad"
    }
   ],
   "table": {
@@ -8160,7 +8218,7 @@
    },
    {
     "label": "Reverse",
-    "value": "1 mL = 0.004166666667 cup"
+    "value": "1 mL = 0.00416667 cup"
    }
   ],
   "table": {
@@ -8209,7 +8267,7 @@
    },
    {
     "label": "Reverse",
-    "value": "1 mL = 0.0676280454 tbsp"
+    "value": "1 mL = 0.067628 tbsp"
    }
   ],
   "table": {

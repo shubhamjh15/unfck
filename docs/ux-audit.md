@@ -44,6 +44,21 @@ Rule: no batch is "done" until a person-style pass has been completed in a real 
 - **Keyboard-unreachable lists (2026-12-13).** Meme text layers and PDF Organizer file rows were clickable `<li>`s; they are now buttons.
 - **Custom-tool findings (2026-12-13).** Studio status-bar contrast, invoice logo placeholder, Code to Image "Unfck Night" red (4.02 to 4.82:1), colour swatches and range sliders now 24px targets, Keyboard Tester board focusable, unnamed Meme "Add image" on phones.
 
+- **Root UI pass on the shared tool templates (2026-12-16).** Fixes that apply to every standard tool:
+  - Empty text tools offer "Try an example" from the tool's recorded test input.
+  - Empty results explain what will appear instead of leaving a dead box.
+  - Prose tools use the reading font; code-font numbers are gone (the text font's tabular figures widened decimal points: "56 . 7").
+  - Unit converters' reverse line shows 6 significant figures.
+  - Generators list each result with its own copy button.
+  - Stats only become the headline when they are the answer; otherwise they're a footnote under the file, text or table.
+  - Duplicate stats are removed: the before/after size block and figures repeating the main result.
+  - One primary button after a run.
+  - Calculator inputs are consistent; no "Required" noise.
+  - Panes start compact and grow with content.
+  - Colour tools show a swatch; the diff checker doesn't echo the raw diff; "1 words" is now "1 word"; a 99.7% saving no longer shows as "-100%".
+  - On phones, inputs come before results and pane headers no longer break apart.
+- **Growth plan applied (2026-12-16).** See docs/seo-plan-review.md.
+
 ## Search demand (from Search Console)
 - About 75% of impressions come from "prime number checker" (average position about 11.6). That page's title, meta, schema and guide are sound; the next lever is tool depth and links to that page.
 - Real query phrasings are now on the pages ("Also searched as"). Full per-tool keyword work is waiting on Search Console being connected to OpenSEO (free first-party data); only 173 OpenSEO credits are left.

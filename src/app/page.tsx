@@ -7,6 +7,7 @@ import { Ink } from "@/components/brand/Ink";
 import { Evidence } from "@/components/home/Evidence";
 import { FinePrint } from "@/components/home/FinePrint";
 import { Hero } from "@/components/home/Hero";
+import { Popular } from "@/components/home/Popular";
 import { HomeNav } from "@/components/home/HomeNav";
 import { Index, type IndexRow } from "@/components/home/Index";
 import { Receipt } from "@/components/home/Receipt";
@@ -65,6 +66,10 @@ export default function Home() {
       <HomeNav />
       <main id="main">
         <Hero total={total} />
+
+        <section className="ch ch--pop" aria-labelledby="c0">
+          <Popular />
+        </section>
 
         <section className="ch ch--rc" aria-labelledby="c1">
           <Receipt />

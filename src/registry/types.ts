@@ -138,6 +138,8 @@ export interface ToolDef {
   textAccept?: string;
   /** text tools: process on every keystroke (cheap ops) */
   live?: boolean;
+  /** text tools whose table is a list of label + value to copy one by one (font generator) */
+  rowCopy?: boolean;
 
   processingMode: ProcessingMode;
   capabilities: Capability[];

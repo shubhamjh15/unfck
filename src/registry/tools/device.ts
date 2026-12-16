@@ -284,7 +284,7 @@ export const deviceTools: ToolDef[] = [
     description: "Draw, type or upload your signature and download it as a clean transparent PNG for documents.",
     keywords: ["signature maker", "signature generator", "create signature", "transparent signature png", "e-signature", "draw signature online"],
     aliases: ["online signature", "signature creator", "digital signature image", "handwritten signature"],
-    related: ["pdf-editor", "image-compare"],
+    related: ["signature-resizer", "pdf-editor", "image-compare"],
     about: "Sign with a mouse, pen or finger on a smoothing pad, type your name in one of four signature styles, or upload a photo of your signature on paper and let the tool remove the paper background. The result is trimmed and saved as a transparent PNG (or on white), sized as you like, ready to drop into Word, Google Docs or the PDF Editor.",
     how: ["Draw, type or upload your signature.", "Choose transparent or white background and the size.", "Download the PNG."],
   }),

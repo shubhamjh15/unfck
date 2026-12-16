@@ -201,7 +201,64 @@ function allFormats(ms: number, tz: string) {
   ] as [string, string][];
 }
 
+
+/* ---------- military time ---------- */
+const ONES = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen"];
+const TENS = ["", "", "twenty", "thirty", "forty", "fifty"];
+const say = (n: number) => (n < 20 ? ONES[n] : TENS[Math.floor(n / 10)] + (n % 10 ? "-" + ONES[n % 10] : ""));
+/** How military time is said aloud: 0900 "zero nine hundred", 1305 "thirteen zero five", 2230 "twenty-two thirty". */
+const spokenMilitary = (h: number, m: number) => {
+  const hh = h < 10 ? `zero ${ONES[h]}` : say(h);
+  const mm = m === 0 ? "hundred" : m < 10 ? `zero ${ONES[m]}` : say(m);
+  return `${hh} ${mm} hours`;
+};
+/** Parse 2200, 930, 22:00, 10 pm, 10:30pm, 7.45 a.m. into [hours, minutes] on a 24-hour clock. */
+function parseClock(raw: string): { h: number; m: number; note?: string } {
+  const s = raw.trim().toLowerCase().replace(/\s+/g, " ").replace(/\b([ap])\.?\s?m\.?$/, "$1m");
+  let m = s.match(/^(\d{1,2})(?:[:.](\d{2}))?\s?(am|pm|a|p)$/);
+  if (m) {
+    let h = Number(m[1]);
+    const mi = Number(m[2] ?? 0);
+    if (h < 1 || h > 12 || mi > 59) throw new ToolError(`\u201c${raw}\u201d isn't a valid 12-hour time. Hours run 1\u201312 and minutes 00\u201359.`);
+    const pm = m[3].startsWith("p");
+    h = (h % 12) + (pm ? 12 : 0);
+    return { h, m: mi };
+  }
+  m = s.match(/^(\d{1,2})[:.](\d{2})(?::\d{2})?(?: ?hrs| ?hours| ?h)?$/) ?? s.match(/^(\d{1,2})(\d{2})(?: ?hrs| ?hours| ?h)?$/);
+  if (m) {
+    const h = Number(m[1]), mi = Number(m[2]);
+    if (h === 24 && mi === 0) return { h: 0, m: 0, note: "2400 is the end of the day; it's the same moment as 0000 the next day." };
+    if (h > 23 || mi > 59) throw new ToolError(`\u201c${raw}\u201d isn't a valid time. Hours run 00\u201323 and minutes 00\u201359.`);
+    return { h, m: mi };
+  }
+  throw new ToolError(`Couldn't read \u201c${raw}\u201d. Try 2200, 22:00, 10 PM or 10:30 pm.`);
+}
+
 export const processors: EngineModule = {
+  "military-time": (i) => {
+    const raw = (i.text ?? "").split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+    if (!raw.length) throw new ToolError("Type a time, like 2200 or 10:30 PM. One per line for several.");
+    const rows: string[][] = [];
+    const out: string[] = [];
+    const notes = new Set<string>();
+    for (const r of raw.slice(0, 500)) {
+      const { h, m, note } = parseClock(r);
+      if (note) notes.add(note);
+      const mil = `${pad(h)}${pad(m)}`;
+      const twelve = `${h % 12 === 0 ? 12 : h % 12}:${pad(m)} ${h < 12 ? "AM" : "PM"}`;
+      rows.push([r, mil, `${pad(h)}:${pad(m)}`, twelve, spokenMilitary(h, m)]);
+      out.push(`${mil} (${pad(h)}:${pad(m)}) = ${twelve}`);
+    }
+    const one = rows.length === 1 ? rows[0] : null;
+    return {
+      text: out.join("\n"),
+      stats: one ? [{ label: "Military time", value: one[1] }, { label: "12-hour", value: one[3] }, { label: "Said aloud", value: one[4] }] : [{ label: "Times converted", value: String(rows.length) }],
+      // one time reads best as the figures above; a list reads best as a table
+      ...(one ? {} : { table: { columns: ["You typed", "Military", "24-hour", "12-hour", "Said aloud"], rows } }),
+      notes: [...notes, "Military time is the 24-hour clock written without a colon: midnight is 0000, noon is 1200 and 10 PM is 2200."],
+    };
+  },
+
   timestamp(i, o) {
     const tz = String(o.timezone || Intl.DateTimeFormat().resolvedOptions().timeZone);
     if (!validTz(tz)) throw new ToolError(`Unknown time zone \u201c${tz}\u201d.`);

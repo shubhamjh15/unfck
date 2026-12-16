@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { I } from "@/components/icons";
 import type { ToolDef } from "@/registry/types";
+import type { ToolExample } from "@/registry/content";
 import { downloadText } from "@/runtime/download";
 import { bytes } from "@/runtime/format";
 import { defaultOptions } from "@/runtime/run";
@@ -22,15 +23,15 @@ function Status({ s, extra }: { s: string; extra?: React.ReactNode }) {
   return (
     <div className="pane__foot">
       <span>
-        <b>{n(s.length)}</b> chars
+        <b>{n(s.length)}</b> {s.length === 1 ? "char" : "chars"}
       </span>
       {words !== null && (
         <span>
-          <b>{n(words)}</b> words
+          <b>{n(words)}</b> {words === 1 ? "word" : "words"}
         </span>
       )}
       <span>
-        <b>{n(lines)}</b> lines
+        <b>{n(lines)}</b> {lines === 1 ? "line" : "lines"}
       </span>
       {!big && enc && <span>{bytes(enc.encode(s).length)}</span>}
       {extra ? <span className="pane__foot-end">{extra}</span> : null}
@@ -38,7 +39,7 @@ function Status({ s, extra }: { s: string; extra?: React.ReactNode }) {
   );
 }
 
-function InputPane({ id, label, value, onChange, placeholder, accept, onRun, example }: { id: string; label: string; value: string; onChange: (v: string) => void; placeholder?: string; accept?: string; onRun?: () => void; example?: string }) {
+function InputPane({ id, label, value, onChange, placeholder, accept, onRun, onExample }: { id: string; label: string; value: string; onChange: (v: string) => void; placeholder?: string; accept?: string; onRun?: () => void; onExample?: () => void }) {
   const file = useRef<HTMLInputElement>(null);
   const [fileErr, setFileErr] = useState<string | null>(null);
   return (
@@ -48,9 +49,9 @@ function InputPane({ id, label, value, onChange, placeholder, accept, onRun, exa
           {label}
         </label>
         <div className="pane__actions">
-          {example && !value && (
-            <button type="button" className="btn btn--quiet btn--sm" onClick={() => onChange(example)}>
-              Try an example
+          {onExample && !value && (
+            <button type="button" className="btn btn--quiet btn--sm" onClick={onExample}>
+              <I.spark size={15} /> Try an example
             </button>
           )}
           <button
@@ -120,7 +121,10 @@ function InputPane({ id, label, value, onChange, placeholder, accept, onRun, exa
   );
 }
 
-export function TextTool({ tool }: { tool: ToolDef }) {
+/** Engines whose input is code or data: keep the monospace editor. Prose tools get the reading face. */
+const CODE_ENGINES = new Set(["dev", "encode", "hash", "data", "web"]);
+
+export function TextTool({ tool, example }: { tool: ToolDef; example?: ToolExample }) {
   const [text, setText] = useState("");
   const [text2, setText2] = useState("");
   const [opts, setOpts] = useState<Record<string, unknown>>(() => defaultOptions(tool));
@@ -129,6 +133,14 @@ export function TextTool({ tool }: { tool: ToolDef }) {
   const live = !!tool.live && text.length + text2.length < LIVE_LIMIT;
   const go = () => r.run({ text, text2 }, opts);
   const hasOpts = !!tool.options?.length;
+  const ex = example?.input?.text || example?.input?.text2 ? example : undefined;
+  const loadExample = ex
+    ? () => {
+        setText(ex.input.text ?? "");
+        setText2(ex.input.text2 ?? "");
+        if (ex.opts) setOpts({ ...defaultOptions(tool), ...ex.opts });
+      }
+    : undefined;
 
   useEffect(() => {
     if (!live) return;
@@ -144,6 +156,8 @@ export function TextTool({ tool }: { tool: ToolDef }) {
   const out = r.output;
   const ext = tool.outputExt ?? "txt";
   const outName = `${tool.id}-output.${ext}`;
+  // colour tools: show the colour itself, not just its notation
+  const swatch = tool.engine === "color" && typeof CSS !== "undefined" ? [out?.text?.split("\n")[0], ...(out?.stats ?? []).map((s) => s.value)].map((v) => v?.trim()).find((v) => !!v && v.length < 60 && CSS.supports("color", v)) : undefined;
   const hasExtras = !!(out && (out.stats?.length || out.table?.rows.length || out.diff || out.html || out.files?.length || out.warnings?.length || out.notes?.length));
 
   const outputPane = (
@@ -172,12 +186,46 @@ export function TextTool({ tool }: { tool: ToolDef }) {
           </div>
         ) : out ? (
           <>
-            {hasExtras && <OutputExtras out={out} />}
-            {out.text !== undefined && out.text !== "" && <pre className="out-code" tabIndex={0}>{out.text}</pre>}
+            {swatch && (
+              <div className="out-swatch">
+                <i style={{ background: swatch }} aria-hidden="true" />
+                <span>Preview of {swatch}</span>
+              </div>
+            )}
+            {tool.rowCopy && out.table?.rows.length ? (
+              <>
+                <ol className="genlist genlist--rows">
+                  {out.table.rows.map((r, k) => (
+                    <li key={k}>
+                      <span className="genlist__label">{String(r[0])}</span>
+                      <span className="genlist__v genlist__v--text">{String(r[1])}</span>
+                      <CopyButton text={String(r[1])} label="" className="iconbtn genlist__copy" />
+                    </li>
+                  ))}
+                </ol>
+                <OutputExtras out={{ ...out, table: undefined, text: undefined }} quietStats />
+              </>
+            ) : hasExtras ? (
+              <OutputExtras out={out} quietStats={!!out.text || !!out.table?.rows.length}>
+                {out.text !== undefined && out.text !== "" && !out.diff && <pre className="out-code" tabIndex={0}>{out.text}</pre>}
+              </OutputExtras>
+            ) : (
+              out.text !== undefined && out.text !== "" && <pre className="out-code" tabIndex={0}>{out.text}</pre>
+            )}
             {out.text === "" && !hasExtras && <p className="out-placeholder">The result is empty.</p>}
           </>
+        ) : r.state === "processing" ? (
+          <p className="out-placeholder">Working…</p>
         ) : (
-          <p className="out-placeholder">{r.state === "processing" ? "Working…" : live ? "Results appear here as you type." : "Press Run (or Ctrl + Enter) to see the result."}</p>
+          <div className="out-empty">
+            <p className="out-empty__h">{live ? "Results appear here as you type." : "Press Run, or Ctrl + Enter, to see the result."}</p>
+            <p className="out-empty__p">{tool.description}</p>
+            {loadExample && !text && !text2 && (
+              <button type="button" className="btn btn--ghost btn--sm" onClick={loadExample}>
+                <I.spark size={15} /> Try it with an example
+              </button>
+            )}
+          </div>
         )}
       </div>
       {out?.text ? <Status s={out.text} extra={r.state === "done" && r.ms > 50 ? `${Math.round(r.ms)} ms` : undefined} /> : null}
@@ -185,7 +233,7 @@ export function TextTool({ tool }: { tool: ToolDef }) {
   );
 
   return (
-    <div className="ws ws--text" data-live={live || undefined}>
+    <div className="ws ws--text" data-live={live || undefined} data-code={CODE_ENGINES.has(tool.engine) || undefined}>
       {(hasOpts || !live) && (
         <div className="instr" role="group" aria-label="Options">
           {hasOpts && <Fields idPrefix={tool.id} specs={tool.options!} values={opts} onChange={(k, v) => setOpts((o) => ({ ...o, [k]: v }))} layout="row" />}
@@ -207,14 +255,14 @@ export function TextTool({ tool }: { tool: ToolDef }) {
       {two ? (
         <>
           <div className="panes">
-            <InputPane id={`${tool.id}-in`} label={tool.inputLabel ?? "Text A"} value={text} onChange={setText} placeholder={tool.placeholder} accept={tool.textAccept} onRun={go} />
+            <InputPane id={`${tool.id}-in`} label={tool.inputLabel ?? "Text A"} value={text} onChange={setText} placeholder={tool.placeholder} accept={tool.textAccept} onRun={go} onExample={loadExample} />
             <InputPane id={`${tool.id}-in2`} label={tool.input2Label ?? "Text B"} value={text2} onChange={setText2} placeholder={tool.placeholder2} accept={tool.textAccept} onRun={go} />
           </div>
           <div className="panes panes--stack">{outputPane}</div>
         </>
       ) : (
         <div className="panes">
-          <InputPane id={`${tool.id}-in`} label={tool.inputLabel ?? "Input"} value={text} onChange={setText} placeholder={tool.placeholder ?? "Paste or type here…"} accept={tool.textAccept} onRun={go} example={tool.placeholder && tool.placeholder.length > 3 ? tool.placeholder : undefined} />
+          <InputPane id={`${tool.id}-in`} label={tool.inputLabel ?? "Input"} value={text} onChange={setText} placeholder={tool.placeholder ?? "Paste or type here…"} accept={tool.textAccept} onRun={go} onExample={loadExample} />
           {outputPane}
         </div>
       )}

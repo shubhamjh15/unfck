@@ -426,22 +426,57 @@ export const processors: EngineModule = {
         notes: ["Lossless mode repacks the file's internal structure. Text stays selectable and quality is unchanged."],
       };
     }
-    const dpi = mode === "extreme" ? 72 : mode === "balanced" ? 150 : 110;
-    const quality = mode === "extreme" ? 0.45 : mode === "balanced" ? 0.78 : 0.62;
     const { PDFDocument } = await lib();
-    const out = await PDFDocument.create();
     const sizes = src.getPages().map((p) => {
       const r = p.getRotation().angle % 180 !== 0;
       const { width, height } = p.getSize();
       return r ? [height, width] : [width, height];
     });
-    await renderPages(f, dpi, ctx, undefined, async (c, n) => {
-      const jpg = await canvasBlob(c, "image/jpeg", quality);
-      const img = await out.embedJpg(new Uint8Array(await jpg.arrayBuffer()));
-      const [w, h] = sizes[n];
-      out.addPage([w, h]).drawImage(img, { x: 0, y: 0, width: w, height: h });
-    });
-    const rendered = await out.save({ useObjectStreams: true });
+    const renderAt = async (dpi: number, quality: number) => {
+      const out = await PDFDocument.create();
+      await renderPages(f, dpi, ctx, undefined, async (c, n) => {
+        const jpg = await canvasBlob(c, "image/jpeg", quality);
+        const img = await out.embedJpg(new Uint8Array(await jpg.arrayBuffer()));
+        const [w, h] = sizes[n];
+        out.addPage([w, h]).drawImage(img, { x: 0, y: 0, width: w, height: h });
+      });
+      return out.save({ useObjectStreams: true });
+    };
+    if (mode === "target") {
+      const target = Math.max(10, Number(o.targetKb ?? 200)) * 1024;
+      const want = `${Math.round(target / 1024)} KB`;
+      // 1) lossless first: if repacking alone fits, text stays selectable
+      ctx.progress(null, "Trying lossless first");
+      const packed = await src.save({ useObjectStreams: true });
+      const smallest = packed.length < f.size ? packed : original;
+      if (smallest.length <= target)
+        return { files: [{ name: `${baseName(f.name)}-compressed.pdf`, blob: pdfBlob(smallest) }], stats: sizeStats(smallest.length), notes: [`Already under ${want} without re-rendering, so text stays selectable and quality is unchanged.`] };
+      // 2) binary search a quality ladder (sharpest first) for the best render that fits
+      const LADDER: [number, number][] = [[150, 0.8], [130, 0.72], [110, 0.62], [96, 0.55], [85, 0.5], [72, 0.45], [60, 0.4], [50, 0.35], [40, 0.3]];
+      let lo = 0, hi = LADDER.length - 1, fit: Uint8Array | null = null, fitAt = -1, last: Uint8Array | null = null;
+      while (lo <= hi) {
+        const mid = (lo + hi) >> 1;
+        ctx.progress(null, `Trying ${LADDER[mid][0]} DPI`);
+        const b = await renderAt(...LADDER[mid]);
+        if (b.length <= target) { fit = b; fitAt = mid; hi = mid - 1; }
+        else { last = b; lo = mid + 1; }
+      }
+      if (fit)
+        return {
+          files: [{ name: `${baseName(f.name)}-compressed.pdf`, blob: pdfBlob(fit) }],
+          stats: sizeStats(fit.length),
+          warnings: [`To fit under ${want}, pages were re-rendered as images at ${LADDER[fitAt][0]} DPI, so text is no longer selectable.`],
+        };
+      const floor = last && last.length < smallest.length ? last : smallest;
+      return {
+        files: [{ name: `${baseName(f.name)}-compressed.pdf`, blob: pdfBlob(floor) }],
+        stats: sizeStats(floor.length),
+        warnings: [`This PDF can't get under ${want} in the browser without becoming unreadable; the smallest readable version is ${kb(floor.length)}. Split it with Split PDF and send the parts, or remove pages you don't need.`],
+      };
+    }
+    const dpi = mode === "extreme" ? 72 : mode === "balanced" ? 150 : 110;
+    const quality = mode === "extreme" ? 0.45 : mode === "balanced" ? 0.78 : 0.62;
+    const rendered = await renderAt(dpi, quality);
     ctx.progress(null, "Comparing results");
     const packed = await src.save({ useObjectStreams: true });
     // never hand back a bigger file: keep whichever is smallest

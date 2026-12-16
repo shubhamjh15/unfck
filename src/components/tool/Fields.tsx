@@ -199,13 +199,13 @@ export function Fields({ specs, values, onChange, idPrefix, layout = "panel" }: 
                 {s.label}
                 {s.unit ? <span className="sr-only"> ({s.unit})</span> : null}
               </span>
-              {s.required ? <span className="field__req">Required</span> : null}
             </label>
             <span className={`inputwrap${s.unit ? " inputwrap--unit" : ""}`}>
               <input
                 id={id}
                 className="input"
                 data-num={isNum || undefined}
+                aria-required={s.required || undefined}
                 type={type}
                 inputMode={isNum ? "decimal" : undefined}
                 value={String(v ?? "")}

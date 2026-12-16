@@ -98,6 +98,28 @@ export const suite: Suite = {
   "png-compressor": [img("png", () => pngFile(200, 200), fmt(isPng, "PNG"), { colors: 8 })],
   "webp-compressor": [img("webp", () => webpFile(200, 200), fmt(isWebp, "WebP"))],
   "avif-compressor": [img("avif", () => pngFile(100, 80), fmt(isAvif, "AVIF"))],
+  "compress-image-to-20kb": [img("under 20 KB", () => jpgFile(1600, 1200), async (b) => (b.size <= 20 * 1024 && (await isJpg(b)) ? undefined : `${b.size} bytes`), { targetKb: 20, format: "jpg" })],
+  "signature-resizer": [
+    img("exact box under limit", () => pngFile(400, 200), async (b) => {
+      const [w, h] = await imageSize(b);
+      return w === 300 && h === 100 && b.size <= 20 * 1024 && (await isJpg(b)) ? undefined : `${w}x${h} ${b.size} bytes`;
+    }, { width: 300, height: 100, targetKb: 20 }),
+    { name: "too small a box is rejected", input: async () => ({ files: [await pngFile(400, 200)] }), opts: { width: 5, height: 5, targetKb: 20 }, error: true },
+  ],
+  "passport-photo-maker": [
+    fn("US 2x2 at 300 dpi + 6x4 sheet", async () => ({ files: [await jpgFile(1200, 1600)] }), async (o) => {
+      if (o.files?.length !== 2) return `expected 2 files, got ${o.files?.length}`;
+      const [w, h] = await imageSize(o.files[0].blob);
+      const [sw, sh] = await imageSize(o.files[1].blob);
+      const u = new Uint8Array(await o.files[0].blob.arrayBuffer());
+      const dpi = (u[14] << 8) | u[15];
+      return w === 600 && h === 600 && sw === 1800 && sh === 1200 && dpi === 300 ? undefined : `${w}x${h}, sheet ${sw}x${sh}, ${dpi} dpi`;
+    }, { preset: "us", position: "top", zoom: 100, sheet: true }),
+    fn("UK 35x45 mm", async () => ({ files: [await jpgFile(1200, 1600)] }), async (o) => {
+      const [w, h] = await imageSize(o.files![0].blob);
+      return w === 413 && h === 531 ? undefined : `${w}x${h}`;
+    }, { preset: "uk", sheet: false }),
+  ],
   "compress-image-to-size": [img("under 8 KB", () => jpgFile(1200, 900), async (b) => (b.size <= 8 * 1024 ? undefined : `${b.size} bytes`), { targetKb: 8, format: "jpg" })],
   "image-resizer": [img("to width keeps ratio", pngFile, size(32, 24), { mode: "pixels", width: 32, height: "" }), img("percent", pngFile, size(16, 12), { mode: "percent", percent: 25 }), img("pad exact", pngFile, size(100, 100), { mode: "pixels", width: 100, height: 100, fit: "pad" }), img("cover exact", pngFile, size(30, 30), { mode: "pixels", width: 30, height: 30, fit: "cover" }), err({ files: [garbageFile("x.png", "image/png")] })],
   "image-cropper": [img("ratio 1:1", pngFile, size(48, 48), { mode: "ratio", ratio: "1:1" }), img("pixels", pngFile, both(size(10, 10), pixel(5, 5, [255, 0, 0])), { mode: "pixels", x: 0, y: 0, width: 10, height: 10 }), img("trim border", async () => { const { processors } = await import("@/processors/image"); const o = await processors.border({ files: [await pngFile(20, 20)] }, { width: 10, color: "#00ffff" }, { signal: new AbortController().signal, progress: () => {}, params: {} }); return new File([o.files![0].blob], "b.png", { type: "image/png" }); }, size(20, 20), { mode: "trim", tolerance: 5 })],

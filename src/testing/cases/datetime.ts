@@ -60,6 +60,15 @@ export const suite: Suite = {
     }),
     err({ values: { datetime: "2024-01-15T09:00", from: "Mars/Base", to: "UTC" } }),
   ],
+  "military-time-converter": [
+    eq("2200", "2200 (22:00) = 10:00 PM"),
+    eq("7:30 am", "0730 (07:30) = 7:30 AM", undefined, "12-hour in"),
+    eq("12 am\n12 pm", "0000 (00:00) = 12:00 AM\n1200 (12:00) = 12:00 PM", undefined, "midnight and noon"),
+    tstat("0905", {}, "Said aloud", "zero nine zero five hours"),
+    tstat("2400", {}, "Military time", "0000"),
+    err("banana"),
+    err("2575"),
+  ],
   "time-duration-calculator": [eq("1:30\n45m\n- 0:15", "2:00:00"), eq("2h 15m + 30s", "2:15:30", undefined, "units"), eq("90", "1:30:00", undefined, "bare minutes"), err("banana")],
   "leap-year-checker": [stat({ year: 2000 }, "Leap year?", /^Yes/), stat({ year: 1900 }, "Leap year?", /^No/), stat({ year: 2024 }, "Next leap years", "2028, 2032, 2036, 2040, 2044")],
   "date-format-converter": [

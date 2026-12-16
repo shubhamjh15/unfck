@@ -141,6 +141,35 @@ const UPSIDE: Record<string, string> = {
 };
 const SMALLCAPS: Record<string, string> = { a: "\u1d00", b: "\u0299", c: "\u1d04", d: "\u1d05", e: "\u1d07", f: "\ua730", g: "\u0262", h: "\u029c", i: "\u026a", j: "\u1d0a", k: "\u1d0b", l: "\u029f", m: "\u1d0d", n: "\u0274", o: "\u1d0f", p: "\u1d18", q: "\u01eb", r: "\u0280", s: "\ua731", t: "\u1d1b", u: "\u1d1c", v: "\u1d20", w: "\u1d21", x: "x", y: "\u028f", z: "\u1d22" };
 
+
+/** Every Unicode letter style at once, for the font generator hub. Script, Fraktur and double-struck borrow the
+ * older Letterlike Symbols for the letters missing from the Mathematical Alphanumeric block. */
+const upperOnly = (s: string, start: number) => Array.from(s.toUpperCase()).map((c) => (c >= "A" && c <= "Z" ? String.fromCodePoint(start + c.charCodeAt(0) - 65) : c)).join("");
+const FONT_STYLES: [string, (s: string) => string][] = [
+  ["Bold", (s) => mapAlpha(s, 0x1d400, 0x1d41a, 0x1d7ce)],
+  ["Italic", (s) => mapAlpha(s, 0x1d434, 0x1d44e, undefined, { h: "\u210e" })],
+  ["Bold italic", (s) => mapAlpha(s, 0x1d468, 0x1d482)],
+  ["Cursive (bold script)", (s) => mapAlpha(s, 0x1d4d0, 0x1d4ea)],
+  ["Script", (s) => mapAlpha(s, 0x1d49c, 0x1d4b6, undefined, { B: "\u212c", E: "\u2130", F: "\u2131", H: "\u210b", I: "\u2110", L: "\u2112", M: "\u2133", R: "\u211b", e: "\u212f", g: "\u210a", o: "\u2134" })],
+  ["Fraktur (gothic)", (s) => mapAlpha(s, 0x1d504, 0x1d51e, undefined, { C: "\u212d", H: "\u210c", I: "\u2111", R: "\u211c", Z: "\u2128" })],
+  ["Bold Fraktur", (s) => mapAlpha(s, 0x1d56c, 0x1d586)],
+  ["Double-struck", (s) => mapAlpha(s, 0x1d538, 0x1d552, 0x1d7d8, { C: "\u2102", H: "\u210d", N: "\u2115", P: "\u2119", Q: "\u211a", R: "\u211d", Z: "\u2124" })],
+  ["Sans-serif", (s) => mapAlpha(s, 0x1d5a0, 0x1d5ba, 0x1d7e2)],
+  ["Sans-serif bold", (s) => mapAlpha(s, 0x1d5d4, 0x1d5ee, 0x1d7ec)],
+  ["Sans-serif italic", (s) => mapAlpha(s, 0x1d608, 0x1d622)],
+  ["Sans-serif bold italic", (s) => mapAlpha(s, 0x1d63c, 0x1d656)],
+  ["Monospace", (s) => mapAlpha(s, 0x1d670, 0x1d68a, 0x1d7f6)],
+  ["Full-width", (s) => mapAlpha(s, 0xff21, 0xff41, 0xff10).replace(/ /g, "\u3000")],
+  ["Circled", (s) => mapAlpha(s, 0x24b6, 0x24d0)],
+  ["Negative circled", (s) => upperOnly(s, 0x1f150)],
+  ["Squared", (s) => upperOnly(s, 0x1f130)],
+  ["Negative squared", (s) => upperOnly(s, 0x1f170)],
+  ["Small caps", (s) => Array.from(s.toLowerCase()).map((c) => SMALLCAPS[c] ?? c).join("")],
+  ["Upside down", (s) => Array.from(s).reverse().map((c) => UPSIDE[c] ?? c).join("")],
+  ["Strikethrough", (s) => Array.from(s).map((c) => (c === "\n" ? c : c + "\u0336")).join("")],
+  ["Underline", (s) => Array.from(s).map((c) => (c === "\n" ? c : c + "\u0332")).join("")],
+];
+
 /* ---------- processors ---------- */
 export const processors: EngineModule = {
   "word-counter": (i) => {
@@ -574,6 +603,13 @@ export const processors: EngineModule = {
   },
   "upside-down-text": (i) => out(Array.from(T(i)).reverse().map((c) => UPSIDE[c] ?? c).join("")),
   "small-caps-text": (i) => out(Array.from(T(i).toLowerCase()).map((c) => SMALLCAPS[c] ?? c).join("")),
+  "font-generator": (i) => {
+    const s = T(i).replace(/\r?\n/g, " ").trim();
+    if (!s) throw new ToolError("Type some text to see it in every style.");
+    if (s.length > 500) throw new ToolError("Keep it under 500 characters; fancy fonts are for names, bios and short posts.");
+    const rows = FONT_STYLES.map(([name, f]) => [name, f(s)]);
+    return { text: rows.map((r) => r[1]).join("\n"), table: { columns: ["Style", "Text"], rows }, notes: ["These are Unicode characters, not a font file, so they paste anywhere that shows text. Screen readers may read them oddly or not at all, so keep important words in plain text."] };
+  },
   "bold-text-generator": (i) => out(mapAlpha(T(i), 0x1d400, 0x1d41a, 0x1d7ce)),
   "italic-text-generator": (i) => out(mapAlpha(T(i), 0x1d434, 0x1d44e, undefined, { h: "\u210e" })),
   "cursive-text-generator": (i) => out(mapAlpha(T(i), 0x1d4d0, 0x1d4ea)),

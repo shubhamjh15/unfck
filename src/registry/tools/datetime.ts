@@ -8,6 +8,15 @@ const tz = opt.text("timezone", "Time zone (IANA, empty = yours)", "", { placeho
 const ZONES = "Pacific/Honolulu, America/Los_Angeles, America/Denver, America/Chicago, America/New_York, America/Sao_Paulo, Europe/London, Europe/Paris, Europe/Istanbul, Asia/Dubai, Asia/Kolkata, Asia/Singapore, Asia/Tokyo, Australia/Sydney, Pacific/Auckland";
 
 export const datetimeTools: ToolDef[] = [
+  txt("military-time-converter", "Military Time Converter", "Convert military time like 2200 to 10:00 PM and back, with how it's said aloud.", {
+    processor: "military-time",
+    placeholder: "2200\n0730\n10:30 PM",
+    inputLabel: "Times, one per line",
+    keywords: ["military time", "military time converter", "24 hour time", "2200 military time", "military time chart"],
+    aliases: ["24 hour to 12 hour", "12 hour to 24 hour", "military time to standard time", "convert military time"],
+    about: "Type a time either way: military (2200), 24-hour (22:00) or 12-hour (10 PM). Each line comes back in all three forms, plus how it's said aloud, for example \u201ctwenty-two hundred hours\u201d. Paste a whole shift schedule to convert it at once.",
+    related: ["timezone-converter", "time-duration-calculator", "time-converter"],
+  }),
   txt("unix-timestamp-converter", "Unix Timestamp Converter", "Convert Unix timestamps (seconds, ms, \u00b5s or ns, auto-detected) to dates and back. Batch friendly.", {
     processor: "timestamp",
     options: [tz],
@@ -75,7 +84,7 @@ export const datetimeTools: ToolDef[] = [
     keywords: ["time zone converter", "timezone converter", "world clock", "meeting planner", "est to ist", "utc converter", "pst to est"],
     aliases: ["time converter", "convert time zones", "world time converter"],
     about: "Uses your browser's IANA time-zone database, so daylight-saving changes are exact for the date you pick. Enter any IANA zone such as Europe/Berlin, Asia/Kolkata or Australia/Sydney.",
-    related: ["unix-timestamp-converter", "date-to-timestamp"],
+    related: ["military-time-converter", "unix-timestamp-converter", "date-to-timestamp"],
   }),
   txt("time-duration-calculator", "Time Duration Calculator", "Add and subtract durations like 1:30 + 45m \u2212 0:10 and get the total in h:mm:ss and decimal hours.", {
     processor: "duration",

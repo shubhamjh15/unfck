@@ -38,7 +38,13 @@ const BAD = err({ files: [garbageFile("x.pdf", "application/pdf")] }, undefined,
 export const suite: Suite = {
   "merge-pdf": [run("3 + 2 pages", [() => pdfFile(3, "a.pdf"), () => pdfFile(2, "b.pdf")], pagesIs(5)), run("keeps order", [() => pdfFile(1, "a.pdf", "Page"), () => pdfFile(2, "b.pdf", "Page")], order("Page 1", "Page 1", "Page 2")), err({ files: [] }), err({ files: [garbageFile("a.pdf"), garbageFile("b.pdf")] })],
   "split-pdf": [run("each page", [pdf3], async (o) => (o.files?.length === 3 && (await pdfPageCount(o.files[2].blob)) === 1 ? undefined : `${o.files?.length} files`), { mode: "each" }), run("ranges", [pdf3], async (o) => (o.files?.length === 2 && (await pdfPageCount(o.files[1].blob)) === 1 ? undefined : `${o.files?.length} files`), { mode: "ranges", ranges: "1-2; 3" }), run("every 2", [pdf3], (o) => (o.files?.length === 2 ? undefined : `${o.files?.length}`), { mode: "every", every: 2 }), BAD],
-  "compress-pdf": [run("strong", [pdf3], pagesIs(3), { mode: "strong" }), run("lossless", [pdf3], pagesIs(3), { mode: "lossless" }), BAD],
+  "compress-pdf": [
+    run("strong", [pdf3], pagesIs(3), { mode: "strong" }),
+    run("lossless", [pdf3], pagesIs(3), { mode: "lossless" }),
+    // a tiny PDF already fits 200 KB, so it must come back via the lossless path with every page
+    run("target size fits", [pdf3], async (o) => (o.files![0].blob.size <= 200 * 1024 && (await pagesIs(3)(o)) === undefined ? undefined : "not under target"), { mode: "target", targetKb: 200 }),
+    BAD,
+  ],
   "rotate-pdf": [run("rotated", [pdf3], async (o) => {
     const { PDFDocument } = await import("pdf-lib");
     const d = await PDFDocument.load(await o.files![0].blob.arrayBuffer());

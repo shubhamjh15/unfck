@@ -79,6 +79,15 @@ export const suite: Suite = {
   "anagram-checker": [stat({ text: "Listen", text2: "Silent" }, "Anagrams", "Yes"), stat({ text: "abc", text2: "abd" }, "Anagrams", "No")],
   "upside-down-text": [eq("hello", "oll\u01dd\u0265")],
   "small-caps-text": [eq("Hi", "\u029c\u026a")],
+  "font-generator": [
+    fn("22 styles, bold correct", { text: "Ab1" }, (o) => {
+      const rows = o.table?.rows ?? [];
+      const bold = rows.find((r) => r[0] === "Bold");
+      return rows.length === 22 && bold?.[1] === "\ud835\udc00\ud835\udc1b\ud835\udfcf" ? undefined : `${rows.length} rows, bold ${bold?.[1]}`;
+    }),
+    fn("script uses letterlike B", { text: "B" }, (o) => (o.table?.rows.find((r) => r[0] === "Script")?.[1] === "\u212c" ? undefined : "wrong script B")),
+    err(""),
+  ],
   "bold-text-generator": [eq("Ab1", "\ud835\udc00\ud835\udc1b\ud835\udfcf")],
   "italic-text-generator": [eq("ah", "\ud835\udc4e\u210e")],
   "cursive-text-generator": [eq("A", "\ud835\udcd0")],

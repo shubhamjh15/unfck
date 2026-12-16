@@ -225,7 +225,9 @@ function SizeReadout({ before, after }: { before: number; after: number }) {
     const t = setTimeout(() => setShowDelta(true), 600);
     return () => clearTimeout(t);
   }, []);
-  const pct = Math.round(Math.abs(delta) * 100);
+  // never claim 100%: a 99.7% saving shows as 99.7, not a rounded "100%" that reads like a broken file
+  const raw = Math.abs(delta) * 100;
+  const pct = raw >= 99.5 && raw < 100 ? Math.min(99.9, Math.floor(raw * 10) / 10) : Math.round(raw);
   return (
     <div className="sizeread" aria-label={`${bytes(before)} before, ${bytes(after)} after, ${delta < 0 ? `${pct}% smaller` : delta > 0 ? `${pct}% larger` : "same size"}`}>
       <div className="sizeread__col">
@@ -321,21 +323,29 @@ export function HtmlPreview({ html }: { html: string }) {
 }
 
 /** Everything except text (text tools place text in their own pane). */
-export function OutputExtras({ out, inputSize, input, skipFiles = false }: { out: ToolOutput; inputSize?: number; input?: File; skipFiles?: boolean }) {
+export function OutputExtras({ out, inputSize, input, skipFiles = false, quietStats = false, textShown = true, children }: { out: ToolOutput; inputSize?: number; input?: File; skipFiles?: boolean; quietStats?: boolean; textShown?: boolean; children?: React.ReactNode }) {
   const previews = useMemo(() => out.previews ?? (out.files ?? []).filter((f) => /^(image|video|audio)\//.test(f.blob.type)).slice(0, 60).map((f) => f.blob), [out]);
   // one browser-viewable image in, one image out: a before/after slider instead of a plain preview
   // one file in, one out: the size readout is the headline, so stats drop their hero figure
   const sizeShown = !skipFiles && !!inputSize && out.files?.length === 1;
+  // the big before/after readout already shows these: don't repeat them as stats underneath
+  const shownText = textShown ? out.text?.trim() : undefined;
+  const stats = (sizeShown ? (out.stats ?? []).filter((s) => !/^(before|after|saved|original|original size|new size|output size|file size|size|compressed)$/i.test(s.label.trim())) : (out.stats ?? []))
+    // a stat that only repeats the main text result adds nothing
+    .filter((s) => !shownText || s.value.trim() !== shownText);
+  const statsEl = stats.length > 0 && <Stats stats={stats} noHero={sizeShown || quietStats} />;
   const compare = input && out.files?.length === 1 && /^image\/(png|jpeg|webp|gif|avif|bmp)$/.test(input.type) && /^image\/(png|jpeg|webp|gif|avif|bmp)$/.test(out.files[0].blob.type) ? out.files[0].blob : null;
   return (
     <>
       {sizeShown && <OutFiles files={out.files!} inputSize={inputSize} />}
-      {out.stats && out.stats.length > 0 && <Stats stats={out.stats} noHero={sizeShown} />}
+      {!quietStats && statsEl}
       {out.diff && <Diff diff={out.diff} />}
       {out.html && <HtmlPreview html={out.html} />}
       {out.table && out.table.rows.length > 0 && <Table table={out.table} />}
       {!sizeShown && !skipFiles && out.files && out.files.length > 0 && <OutFiles files={out.files} inputSize={inputSize} />}
       {compare && input ? <Compare before={input} after={compare} /> : previews.length > 0 && <Previews blobs={previews} />}
+      {children}
+      {quietStats && statsEl}
       <Messages out={out} />
     </>
   );

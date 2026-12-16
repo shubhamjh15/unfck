@@ -146,7 +146,7 @@ export const processors: EngineModule = {
     return {
       stats: [
         { label: `${fmtSig(val)} ${unitName(dim, from)} =`, value: `${fmtSig(r)} ${unitName(dim, to)}` },
-        { label: "Reverse", value: `${fmtSig(val)} ${unitName(dim, to)} = ${fmtSig(convert(dim, val, to, from))} ${unitName(dim, from)}` },
+        { label: "Reverse", value: `${fmtSig(val)} ${unitName(dim, to)} = ${fmtSig(convert(dim, val, to, from), 6)} ${unitName(dim, from)}` },
       ],
       notes: factor ? [`1 ${unitName(dim, from)} = ${fmtSig(factor)} ${unitName(dim, to)}`] : dim === "temperature" ? [from === "C" && to === "F" ? "\u00b0F = \u00b0C \u00d7 9/5 + 32" : from === "F" && to === "C" ? "\u00b0C = (\u00b0F \u2212 32) \u00d7 5/9" : "Converted through kelvin."] : [],
       table: { columns: [unitName(dim, from), unitName(dim, to)], rows: ref },

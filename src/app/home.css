@@ -1493,3 +1493,60 @@
 .listed__a { display: inline-flex; align-items: center; min-height: 40px; color: rgba(241, 238, 230, 0.78); font-size: 15px; text-decoration: none; transition: color 0.15s; }
 .listed__a:hover { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
 .listed__a img { display: block; height: 40px; width: auto; }
+
+/* most-used tools: direct links under the hero */
+.pop__list {
+  list-style: none;
+  margin: clamp(40px, 5vw, 72px) 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: clamp(24px, 4vw, 56px);
+}
+.pop__list li {
+  border-bottom: 1px solid #2a2223;
+}
+.pop__list a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 56px;
+  padding: 10px 0;
+  color: var(--fg);
+  text-decoration: none;
+}
+.pop__name {
+  font: 600 clamp(1.05rem, 1.35vw, 1.3rem) / 1.2 var(--f-display);
+  letter-spacing: -0.02em;
+  transition: color 0.2s;
+}
+.pop__arrow {
+  color: var(--blood);
+  opacity: 0;
+  transform: translateX(-8px);
+  transition: opacity 0.2s, transform 0.35s var(--ease-ink);
+}
+.pop__list a:hover .pop__name,
+.pop__list a:focus-visible .pop__name {
+  color: var(--blood);
+}
+.pop__list a:hover .pop__arrow,
+.pop__list a:focus-visible .pop__arrow {
+  opacity: 1;
+  transform: none;
+}
+@media (max-width: 900px) {
+  .pop__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 560px) {
+  .pop__list {
+    grid-template-columns: 1fr;
+  }
+  .pop__arrow {
+    opacity: 1;
+    transform: none;
+  }
+}
