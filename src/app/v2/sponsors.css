@@ -9,7 +9,7 @@
 }
 .spw__h {
   font-size: var(--t-h3);
-  font-weight: 750;
+  font-weight: 650;
   letter-spacing: -0.015em;
 }
 .spw__note {
@@ -42,11 +42,11 @@
   color: var(--text-3);
 }
 .spx__name {
-  font-family: var(--f-display);
-  font-weight: 800;
+  font-family: var(--f-text);
+  font-weight: 700;
   font-size: clamp(1.375rem, 2vw, 1.75rem);
   line-height: 1;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.02em;
   color: var(--text);
 }
 .spx__line {
@@ -96,7 +96,7 @@
   border-radius: var(--radius-s);
   background: var(--paper);
   color: var(--ink-0);
-  font: 800 1.5rem/1 var(--f-display);
+  font: 700 1.5rem/1 var(--f-text);
   overflow: hidden;
 }
 .spx--tip {
@@ -164,8 +164,8 @@
   line-height: 1.45;
 }
 .spn__link b {
-  font-family: var(--f-display);
-  font-weight: 750;
+  font-family: var(--f-text);
+  font-weight: 650;
   font-size: 1.125rem;
   letter-spacing: -0.015em;
   color: var(--text-2);

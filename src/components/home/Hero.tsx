@@ -486,20 +486,6 @@ export function Hero({ total }: { total: number }) {
           </div>
         )}
       </div>
-      <div className="h-ticker" aria-label="What UNFCK costs you">
-        <span>
-          <i>$0.00</i> spent
-        </span>
-        <span>
-          <i>0</i> accounts
-        </span>
-        <span>
-          <i>0</i> bytes uploaded
-        </span>
-        <span>
-          <i>∞</i> files per day
-        </span>
-      </div>
       <input ref={fileInput} type="file" hidden onChange={(e) => handle(e.target.files?.[0])} />
     </section>
   );

@@ -323,3 +323,57 @@ All state changes stay visible.
 - File tools with 2 to 5 long choices show them as a radio list in the panel instead of a select, so no option label gets truncated.
 - Compare pages (§3d) are deferred. They need competitor facts checked on the day of publishing, with sources. They are not shipped in the V2 launch.
 - Page wrappers use the 1600px width (`--maxw-wide`) so content aligns with the top bar. Reading measures are capped by their own column widths.
+
+---
+
+## 16. V3 refinement: from "styled" to "built" (2026-12-17)
+
+**Why.** The owner's verdict on V2 after launch: the tools still read as AI-made and the buy-me-a-coffee buttons dominate. Audit of the live UI (shots at 1440 and 390) found the cause is decoration, not structure. The grid, the workspaces and the guides work; the ornaments on top of them are what read as generated.
+
+**Found and removed** (each one a "removal test" failure: it carries no information):
+1. Two red Buy-me-a-coffee buttons on every page (sidebar and top bar), louder than the tool's own primary action.
+2. A coloured icon tile per category in the sidebar (the category cliché §2 refuses).
+3. Registration-mark brackets around drop zones, results and studios (`Marks`).
+4. A red dot plus an uppercase letter-spaced kicker under every title, and uppercase letter-spaced labels on every panel.
+5. Red on every on-state (switches, slider fill, segmented dot, radio dot), so red stopped meaning "do it".
+6. Tool titles at weight 800 with -0.035em tracking: shouted, and tracked tighter than the text face allows.
+7. Dashboard: six placeholder "YOUR LOGO / Claim slot" cards, a paper tip-jar card and a script "Kept free by", taking the space where tools should be.
+8. Home: a torn-paper search field with an "OPEN" stamp, and a "$0.00 spent · 0 accounts" stat strip.
+9. "Continue with" as four equal cards with big bold titles.
+
+**References (technique only).**
+- **Vercel Geist:** a neutral grey ramp, 1px borders, an 8px radius and one control height. On-states are neutral; colour is reserved for the action and for status.
+- **Linear:** the sidebar is monochrome icons and text, the active row a quiet filled pill; density without boxes.
+- **Raycast:** the command bar is the hero of search. It's a plain field with a keyboard hint, not a prop.
+- **Squoosh:** the tool is the page.
+
+All of this is built on the Radix primitives already in the project (Dialog, Popover, Select, Slider, Tabs, ToggleGroup, Tooltip), restyled to one token set.
+
+**System rules.**
+- **Red (`--action`) appears only on:**
+  - the primary action button;
+  - the focus ring and selection;
+  - live progress;
+  - the logo's F bar and the home dot-matrix.
+- **Controls:** on-states use `--text` (bone) on ink. Switch on = bone track with an ink knob, slider fill = bone, segmented on = raised ink-3 with no dot, radio = bone dot.
+- **Labels:** sentence case at 13px/500 `--text-2`. Uppercase letter-spaced labels are allowed only for tabular column heads.
+- **Tool title:** the text face at 650, clamp(1.75rem, 2.4vw, 2.5rem), -0.02em. The display face is kept for the home hero and the wordmark.
+- **The privacy line under the title** is a quiet chip: lock icon plus "Runs on your device · nothing uploaded", in sentence case.
+- **Surfaces:**
+  - workspace panels are ink-1 with a 1px `--line` border and a 10px radius;
+  - the drop zone has a 1.5px dashed `--line-2` border, which turns bone, then red, while a file is over it;
+  - nothing gets corner marks.
+- **Sidebar:**
+  - 16px monochrome icons in `--text-3`, which turn `--text` when active or hovered;
+  - active row: ink-2 fill;
+  - counts in `--text-3` tabular numerals;
+  - no tiles.
+- **Support:**
+  - one quiet sidebar row ("Support UNFCK", coffee icon, the same style as the other rows);
+  - the top-bar button is removed;
+  - the dashboard gets one slim sponsor line instead of the slot wall.
+- **Continue with:** a two-column list of rows (name, one line, arrow) with hairline dividers.
+
+**Kept on purpose:** the dark ink palette, the logo, the dot-matrix "UNFCKED" hero (the owner restored it in V2.1), the command palette, every workspace layout, and the guides.
+
+**Verification:** all 782 tool tests and the 203 studio checks must pass. Check desktop and mobile screenshots of home, dashboard, a category page and each workspace kind (text, text2, file, form, generate, studio). axe must report 0 serious issues.

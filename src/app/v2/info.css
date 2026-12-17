@@ -17,9 +17,9 @@
 }
 .info__h1 {
   font-size: var(--t-display);
-  font-weight: 800;
+  font-weight: 700;
   line-height: 0.92;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.02em;
   font-variation-settings: "opsz" 96;
 }
 .info__lede {
@@ -36,7 +36,7 @@
 }
 .info__body h2 {
   font-size: var(--t-h2);
-  font-weight: 750;
+  font-weight: 650;
   letter-spacing: -0.025em;
   color: var(--text);
   margin: var(--s-8) 0 var(--s-4);
@@ -116,9 +116,9 @@
   color: var(--text-2);
 }
 .info__rows b {
-  font-family: var(--f-display);
+  font-family: var(--f-text);
   font-size: 1.25rem;
-  font-weight: 750;
+  font-weight: 650;
   letter-spacing: -0.015em;
   color: var(--text);
 }

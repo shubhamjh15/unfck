@@ -2332,22 +2332,23 @@
   }
 }
 
-/* ---------- V2: studio empty state framed by registration marks, no dashed boxes ---------- */
+/* ---------- V3 (DESIGN-PLAN §16): studio empty state is the same dashed well as the tool drop zones ---------- */
 .st-empty__card {
-  border: 0;
-  border-radius: 0;
+  border: 1.5px dashed var(--line-2);
+  border-radius: var(--radius-l);
   background: var(--ink-1);
-  padding: 64px 40px 48px;
+  padding: 56px 40px 44px;
 }
 .st-empty__card h2 {
-  font-family: var(--f-display);
-  font-weight: 750;
-  font-size: 1.75rem;
+  font-family: var(--f-text);
+  font-weight: 650;
+  font-size: 1.5rem;
   letter-spacing: -0.02em;
 }
 .st-empty[data-over="true"] .st-empty__card {
   transform: none;
   background: var(--ink-2);
+  border-color: var(--signal);
 }
 .st-empty__privacy {
   display: inline-flex;
@@ -2358,10 +2359,7 @@
   color: var(--text-3) !important;
 }
 .st-empty__dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--signal);
+  display: none;
 }
 
 .st-empty__formats {

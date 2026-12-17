@@ -65,9 +65,9 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
             <h2 className="cpage__h2" id="faq">
               Questions
             </h2>
-            <dl className="qa">
+            <dl className="faq">
               {c.faq.map((f) => (
-                <div key={f.q} className="qa__item">
+                <div key={f.q} className="faq__item">
                   <dt>{f.q}</dt>
                   <dd>{f.a}</dd>
                 </div>

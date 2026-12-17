@@ -26,18 +26,18 @@ import "../../v2/tool.css";
 
 export const dynamicParams = false;
 
-/** The label-style meta line under the tool name: what goes in, what comes out, where it runs. */
+/** The quiet line under the tool name: what goes in, what comes out, where it runs. */
 function metaLine(t: ToolDef) {
   const f = (a: string[]) => (a.length > 3 ? `${a.slice(0, 3).join(", ")} +${a.length - 3}` : a.join(", ")).toUpperCase();
   const outs = t.outputFormats.filter((x) => x !== "info");
   if (t.kind === "file") {
     const io = !t.outputFormats.length ? `${f(t.inputFormats)} in, same format out` : !outs.length ? `${f(t.inputFormats)} → Report` : `${f(t.inputFormats)} → ${f(outs)}`;
-    return `${io} · Runs in this tab, nothing uploaded`;
+    return `${io} · runs in this tab, nothing uploaded`;
   }
-  if (t.kind === "form") return "Answers as you type · Nothing leaves this tab";
-  if (t.kind === "generate") return "Made in this tab · Nothing leaves it";
-  if (t.kind === "text" || t.kind === "text2") return `${t.live ? "Live as you type" : "Run with Ctrl + Enter"} · Nothing leaves this tab`;
-  return "Runs in this tab · Nothing uploaded";
+  if (t.kind === "form") return "Answers as you type · nothing leaves this tab";
+  if (t.kind === "generate") return "Made in this tab · nothing leaves it";
+  if (t.kind === "text" || t.kind === "text2") return `${t.live ? "Live as you type" : "Run with Ctrl + Enter"} · nothing leaves this tab`;
+  return "Runs in this tab · nothing uploaded";
 }
 export function generateStaticParams() {
   return TOOLS.map((t) => ({ slug: t.id }));
@@ -332,9 +332,9 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
             </section>
             <section aria-labelledby="faq">
               <h2 id="faq">Questions</h2>
-              <dl className="qa">
+              <dl className="faq">
                 {c.faq.map((f) => (
-                  <div key={f.q} className="qa__item">
+                  <div key={f.q} className="faq__item">
                     <dt>{f.q}</dt>
                     <dd>{lk(f.a)}</dd>
                   </div>

@@ -1,7 +1,6 @@
 /**
- * Registration marks (DESIGN-PLAN §6, §8.2): four L-shaped crop marks that frame "your output".
- * They replace boxes and borders around the workspace. `live` shows them brighter; `over` pulls them
- * in and turns them signal red while a file is dragged over.
+ * Workspace frame wrapper. V2 drew four L-shaped crop marks here; V3 (DESIGN-PLAN §16) removed them as
+ * decoration. It keeps the `data-live` / `data-over` states so each surface styles them itself.
  */
 export function Marks({
   as: Tag = "div",
@@ -13,10 +12,6 @@ export function Marks({
 }: { as?: "div" | "section" | "figure" | "label"; live?: boolean; over?: boolean; className?: string; children?: React.ReactNode } & React.HTMLAttributes<HTMLElement>) {
   return (
     <Tag className={`marks ${className}`} data-live={live || undefined} data-over={over || undefined} {...rest}>
-      <i className="mk mk--tl" aria-hidden="true" />
-      <i className="mk mk--tr" aria-hidden="true" />
-      <i className="mk mk--bl" aria-hidden="true" />
-      <i className="mk mk--br" aria-hidden="true" />
       {children}
     </Tag>
   );

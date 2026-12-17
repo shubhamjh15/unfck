@@ -98,6 +98,8 @@ export function SponsorWall({ total, variant = "full", headingId = "kept-free" }
 export function SponsorNote({ seed, total }: { seed: number; total: number }) {
   const k = seed % SPONSOR_SLOTS.length;
   const s = SPONSOR_SLOTS[k];
+  // no placeholder ads (V3 §16): the rail stays empty until a real sponsor fills the slot
+  if (!s) return null;
   return (
     <aside className="spn" aria-label="Sponsor">
       <span className="label">{s ? "Sponsor" : "Kept free by"}</span>

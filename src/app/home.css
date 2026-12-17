@@ -208,53 +208,32 @@
   color: var(--fg);
   font-weight: 600;
 }
-/* search: a torn strip of bone paper over a misregistered red print */
+/* search (V3 §16): a plain command field, Raycast-style. The dot matrix above is the show. */
 .h-bar {
-  --torn: polygon(0% 7%, 8% 2%, 22% 5%, 37% 1%, 55% 4%, 71% 0%, 86% 3%, 100% 1%, 98.8% 18%, 100% 34%, 98.9% 52%, 100% 70%, 98.6% 86%, 99.7% 100%, 84% 96%, 66% 100%, 48% 95%, 31% 99%, 15% 96%, 0% 100%, 1.2% 80%, 0% 62%, 1.4% 44%, 0.2% 26%);
   position: relative;
-  isolation: isolate;
-  margin-top: 30px;
-  width: min(660px, 100%);
-  height: 72px;
+  margin-top: 28px;
+  width: min(640px, 100%);
+  height: 60px;
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 0 14px 0 24px;
-  color: #1a1112;
+  gap: 10px;
+  padding: 0 8px 0 18px;
+  border: 1px solid #3a3233;
+  border-radius: 14px;
+  background: #141011;
+  box-shadow: 0 20px 50px -28px rgba(0, 0, 0, 0.9);
+  color: var(--fg);
   text-align: left;
+  transition: border-color 0.16s, box-shadow 0.16s;
 }
-.h-bar::before,
-.h-bar::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  clip-path: var(--torn);
-  transition: transform 0.45s var(--ease-stamp);
-}
-.h-bar::before {
-  z-index: -1;
-  background-color: #efe6d8;
-  background-image: var(--paper-grain), linear-gradient(180deg, #f6eee2, #e4d7c2);
-  background-blend-mode: multiply, normal;
-  transform: rotate(-0.8deg);
-}
-.h-bar::after {
-  z-index: -2;
-  background: #e11d2a;
-  transform: translate(8px, 8px) rotate(-0.8deg);
-}
-.h-bar:focus-within::before {
-  transform: rotate(0deg);
-}
-.h-bar:focus-within::after {
-  transform: translate(11px, 11px) rotate(0.4deg);
+.h-bar:focus-within {
+  border-color: #e11d2a;
+  box-shadow: 0 0 0 3px rgba(225, 29, 42, 0.18), 0 20px 50px -28px rgba(0, 0, 0, 0.9);
 }
 .h-bar__prompt {
-  font-family: var(--f-marker);
-  font-size: 21px;
-  color: #c8101d;
+  font: 500 15px var(--f-mono);
+  color: #a3958f; /* AA on the field (#141011) */
   white-space: nowrap;
-  transform: rotate(-3deg) translateY(-1px);
 }
 .h-bar input {
   flex: 1;
@@ -262,22 +241,22 @@
   background: none;
   border: 0;
   outline: 0;
-  color: #1a1112;
-  caret-color: #c8101d;
-  font: 600 19px var(--f-body);
-  letter-spacing: -0.005em;
+  color: var(--fg);
+  caret-color: #e11d2a;
+  font: 500 17px var(--f-body);
+  letter-spacing: 0;
 }
 .h-bar input.is-auto {
   flex: 0 0 auto;
   width: auto;
 }
 .h-bar input::placeholder {
-  color: #8b7e72;
+  color: #a3958f;
 }
 .h-bar__caret {
-  width: 10px;
-  height: 25px;
-  margin-left: -9px;
+  width: 2px;
+  height: 22px;
+  margin-left: -8px;
   background: #e11d2a;
   animation: hm-blink 1s steps(1) infinite;
 }
@@ -288,31 +267,24 @@
   flex: 1;
 }
 .h-bar__go {
-  height: 46px;
+  height: 44px;
   padding: 0 16px;
-  border: 3px double #c8101d;
-  border-radius: 7px;
-  background: transparent;
-  color: #c8101d;
-  font: 700 14px/1 var(--f-display);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  border: 0;
+  border-radius: 9px;
+  background: #d92a1c;
+  color: #fff;
+  font: 600 15px/1 var(--f-body);
   white-space: nowrap;
   cursor: pointer;
-  transform: rotate(-4deg);
-  -webkit-mask-image: var(--stamp-wear);
-  mask-image: var(--stamp-wear);
-  transition: transform 0.25s var(--ease-stamp), background 0.15s, color 0.15s;
+  transition: background-color 0.15s;
 }
 .h-bar__go:hover,
 .h-bar__go:focus-visible {
-  background: #c8101d;
-  color: #fff4ef;
-  transform: rotate(0deg) scale(1.04);
+  background: #e5301f;
   outline: none;
 }
-.h-bar__go:active {
-  transform: rotate(-1deg) scale(0.93);
+.h-bar__go:focus-visible {
+  box-shadow: 0 0 0 2px #141011, 0 0 0 4px var(--fg);
 }
 .h-bar__results {
   position: absolute;
@@ -353,32 +325,6 @@
 .h-alt button:hover,
 .h-alt a:hover {
   color: var(--fg);
-}
-.h-ticker {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 3;
-  height: 52px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: clamp(18px, 4vw, 56px);
-  border-top: 1px solid var(--hair);
-  background: linear-gradient(rgba(11, 11, 12, 0.6), rgba(11, 11, 12, 0.95));
-  font-family: var(--f-mono);
-  font-size: 12px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--mute);
-  white-space: nowrap;
-  overflow: hidden;
-}
-.h-ticker i {
-  font-style: normal;
-  color: var(--blood);
-  margin-right: 6px;
 }
 .h-dropveil {
   position: absolute;
@@ -1424,9 +1370,6 @@
   }
   .h-bar input {
     font-size: 17px;
-  }
-  .h-ticker span:nth-child(n + 3) {
-    display: none;
   }
   .rc__paper {
     padding: 34px 20px 30px;

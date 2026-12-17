@@ -15,9 +15,9 @@
 }
 .cpage__h1 {
   font-size: var(--t-display);
-  font-weight: 800;
+  font-weight: 700;
   line-height: 0.92;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.02em;
   font-variation-settings: "opsz" 96;
 }
 .cpage__lede {
@@ -35,7 +35,7 @@
 }
 .cpage__h2 {
   font-size: var(--t-h2);
-  font-weight: 750;
+  font-weight: 650;
   letter-spacing: -0.025em;
   margin-bottom: var(--s-5);
 }
@@ -48,25 +48,25 @@
   gap: var(--s-3) var(--s-6);
   font-weight: 600;
 }
-.cpage .qa {
+.cpage .faq {
   margin: 0;
   display: grid;
 }
-.cpage .qa__item {
+.cpage .faq__item {
   padding: var(--s-5) 0;
   border-top: 1px solid var(--line);
 }
-.cpage .qa__item:last-child {
+.cpage .faq__item:last-child {
   border-bottom: 1px solid var(--line);
 }
-.cpage .qa dt {
-  font-family: var(--f-display);
+.cpage .faq dt {
+  font-family: var(--f-text);
   font-weight: 700;
   font-size: 1.1875rem;
   line-height: 1.3;
   color: var(--text);
 }
-.cpage .qa dd {
+.cpage .faq dd {
   margin: var(--s-3) 0 0;
   color: var(--text-2);
   line-height: 1.65;
@@ -151,7 +151,7 @@
   outline: 0;
   background: none;
   color: var(--text);
-  font: 600 1.25rem/1 var(--f-display);
+  font: 600 1.25rem/1 var(--f-text);
   letter-spacing: -0.01em;
 }
 .cat__input::placeholder {
@@ -206,7 +206,7 @@
   align-items: baseline;
   gap: var(--s-3);
   font-size: var(--t-h3);
-  font-weight: 750;
+  font-weight: 650;
   padding-bottom: var(--s-3);
 }
 .cgroup__h a {
@@ -261,8 +261,8 @@
   display: inline-flex;
   align-items: center;
   gap: 12px;
-  font-family: var(--f-display);
-  font-weight: 750;
+  font-family: var(--f-text);
+  font-weight: 650;
   font-size: 1.375rem;
   letter-spacing: -0.02em;
 }
@@ -283,7 +283,7 @@
   text-overflow: ellipsis;
 }
 .crow__fmt.num {
-  font: 600 1.125rem/1 var(--f-display);
+  font: 600 1.125rem/1 var(--f-text);
   color: var(--text-3);
   letter-spacing: 0;
   text-transform: none;
@@ -404,7 +404,7 @@
 }
 .dsec__h {
   font-size: var(--t-h3);
-  font-weight: 750;
+  font-weight: 650;
   letter-spacing: -0.015em;
 }
 .dsec__h--all {
@@ -441,8 +441,8 @@
   background: var(--ink-1);
 }
 .launch__name {
-  font-family: var(--f-display);
-  font-weight: 750;
+  font-family: var(--f-text);
+  font-weight: 650;
   font-size: 1.25rem;
   letter-spacing: -0.02em;
   color: var(--text);
@@ -496,8 +496,8 @@
   transform: scale(1.04);
 }
 .shelf__name {
-  font-family: var(--f-display);
-  font-weight: 750;
+  font-family: var(--f-text);
+  font-weight: 650;
   font-size: 1.25rem;
   letter-spacing: -0.02em;
   color: var(--text);
