@@ -80,3 +80,13 @@ scripts/                  test runners, asset copy, commit helper, registration 
 ## Testing
 
 See `TESTING.md`. In short: a typed in-browser harness runs every processor tool against real fixtures in Chromium (`/selftest`), and a Playwright suite drives every studio and custom tool end to end (`scripts/studio-e2e.mjs`), checking real downloaded files.
+
+## The npm package (`packages/sdk`)
+
+`packages/sdk` publishes the tools as the `unfck` npm package: a Node library, a CLI and a local HTTP API (`unfck serve`). It contains no tool code of its own; `scripts/build.mjs` bundles the site's registry, `src/runtime/run.ts` and the processors.
+
+- **Two runtimes.** Tools listed in `packages/sdk/node-tools.json` run in the Node process; all other non-interactive tools run in a local headless Chrome/Edge/Chromium on `dist/runtime` (the same pipeline as a tool page, loaded from a loopback server). Interactive (`kind: "custom"`) tools stay site-only.
+- **Changing a processor changes the package.** After editing processors, the registry or `src/runtime`, run `npm run build && npm test` in `packages/sdk`: it runs every tool's cases (`src/testing`) through the built package, and checks that each Node tool gives the same output in the browser runtime. A Node tool that starts using a browser API (DOM, canvas, Web Audio) fails there; move it out of `node-tools.json`.
+- **Bundling rules** (`scripts/esbuild-fixes.mjs`): bare dynamic imports in `src/` go through an interop helper (esbuild exposes only `default` for a dynamically imported CommonJS package; webpack also exposes its named exports), libraries that read their own JSON through `createRequire` get it inlined, and `new URL("x.wasm", import.meta.url)` assets are copied next to their chunk.
+- **Licences.** The build refuses to bundle GPL/AGPL code (`ua-parser-js` is stubbed, so User Agent Parser is site-only) and writes `THIRD_PARTY_NOTICES.md`.
+- **Release.** `.github/workflows/sdk.yml` tests every change and publishes when a `sdk-v<version>` tag matching `packages/sdk/package.json` is pushed (needs the `NPM_TOKEN` secret).

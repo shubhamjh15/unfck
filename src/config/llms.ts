@@ -68,6 +68,7 @@ export function llmsShort() {
     "## Optional",
     "",
     `- [Full tool list](${SITE.url}/llms-full.txt): every tool with a one-line description`,
+    `- [Developers](${SITE.url}/developers): the unfck npm package, CLI and local HTTP API (the same tools, run on your own machine)`,
     `- [Sitemap](${SITE.url}/sitemap.xml)`,
     "",
   ].join("\n");

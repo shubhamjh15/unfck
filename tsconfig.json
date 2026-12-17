@@ -38,6 +38,9 @@
   ],
   "exclude": [
     "node_modules",
-    "out"
+    "out",
+    "packages/*/dist",
+    "packages/*/.build",
+    "packages/*/.test-build"
   ]
 }

@@ -134,6 +134,10 @@ export function Shell({ cats, total, children, crumb, studio: initialStudio = fa
             <I.swap size={17} />
             <span>Compare</span>
           </Link>
+          <Link href="/developers" className="sh-item sh-item--sm" aria-current={path.startsWith("/developers") ? "page" : undefined}>
+            <CAT_ICON.developer size={17} />
+            <span>Developers</span>
+          </Link>
           <Link href="/contact" className="sh-item sh-item--sm">
             <I.arrowUpRight size={17} />
             <span>Contact</span>

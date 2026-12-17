@@ -1,0 +1,67 @@
+{
+  "name": "unfck",
+  "version": "0.1.0",
+  "description": "700+ PDF, image, audio, video, text, data and developer tools from unfck.site as a Node library, a CLI and a local HTTP API. Everything runs on your machine; nothing is uploaded.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./manifest.json": "./dist/manifest.json",
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "unfck": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=20.10"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node test/run.mjs",
+    "prepublishOnly": "npm run build && npm test"
+  },
+  "optionalDependencies": {
+    "playwright-core": "^1.65.2"
+  },
+  "keywords": [
+    "pdf",
+    "image",
+    "convert",
+    "compress",
+    "ffmpeg",
+    "cli",
+    "api",
+    "automation",
+    "file-converter",
+    "json",
+    "csv",
+    "text",
+    "unfck",
+    "offline",
+    "privacy"
+  ],
+  "author": "Shubham (https://unfck.site)",
+  "license": "MIT",
+  "homepage": "https://unfck.site/developers",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/shubhamjh15/unfck.git",
+    "directory": "packages/sdk"
+  },
+  "bugs": {
+    "url": "https://github.com/shubhamjh15/unfck/issues"
+  },
+  "sideEffects": false
+}

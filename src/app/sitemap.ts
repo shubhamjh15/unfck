@@ -20,6 +20,7 @@ const PAGES_UPDATED: Record<string, string> = {
   "/contact": "2026-12-12",
   "/support": "2026-12-12",
   "/sponsor": "2026-12-12",
+  "/developers": "2026-12-17",
 };
 /** the shared tool page template (workspace, help, search phrasings) last changed on this date */
 const TEMPLATE_UPDATED = "2026-12-16";

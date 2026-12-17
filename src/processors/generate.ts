@@ -34,7 +34,9 @@ const count = (o: Record<string, any>, key = "count", def = 1, max = 10000) => {
 /* ---------- QR ---------- */
 async function qr(text: string, o: Record<string, any>): Promise<ToolOutput> {
   if (!text) throw new ToolError("Enter the content for the QR code.");
-  const QR = await import("qrcode");
+  // CommonJS package: take module.exports (bundlers differ on copying its keys onto the namespace)
+  const qrMod = await import("qrcode");
+  const QR = ((qrMod as unknown as { default?: typeof qrMod }).default ?? qrMod) as typeof qrMod;
   const opts = { errorCorrectionLevel: (o.ec ?? "M") as "L" | "M" | "Q" | "H", margin: Number(o.margin ?? 2), color: { dark: String(o.fg ?? "#000000"), light: String(o.bg ?? "#ffffff") } };
   let svg: string, png: string;
   try {

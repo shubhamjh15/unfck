@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-17: unfck npm package
+
+- New `packages/sdk`: the `unfck` npm package runs 747 tools from Node, the terminal (`npx unfck`) or a local HTTP API (`unfck serve`), on the user's machine. 530 run in Node; the rest run in a local headless browser on the site's own code. Tested with every tool's cases through the built package.
+- New page: /developers.
+- QR code generators read the qrcode module's default export, so they work under any bundler.
+
 ## Unreleased (2026-12-03)
 
 ### App shell & dashboard

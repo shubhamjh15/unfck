@@ -15,3 +15,11 @@ TOOL_STATUS.json
 STUDIO_E2E.json
 .next-build
 .indexnow-state.json
+
+# unfck SDK build output and test artefacts
+packages/sdk/dist/
+packages/sdk/.build/
+packages/sdk/.test-build/
+packages/sdk/test/e2e-report.json
+sdk-node-probe.json
+*.tgz
