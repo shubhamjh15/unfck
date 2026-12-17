@@ -62,6 +62,7 @@ export default function ToolsPage() {
                   Edit PDFs, shrink images, cut audio, convert video and clean up code, right here in your browser. No sign-up, no paywall, no daily limit, and your files never leave this device.
                 </p>
               </header>
+              <SponsorStage total={TOOLS.length} />
             </>
           }
           below={<UniversalDrop />}
@@ -147,7 +148,6 @@ export default function ToolsPage() {
           </ul>
         </section>
 
-        <SponsorStage total={TOOLS.length} />
         </DashboardSearch>
       </main>
     </AppShell>

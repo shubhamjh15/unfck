@@ -441,3 +441,86 @@ li[data-open="true"] > .sh-cat .sh-item svg {
 @keyframes shdrawer {
   from { transform: translateX(-24px); opacity: 0; }
 }
+
+/* ---------- Buy me a coffee (V3): Buy Me a Coffee's own yellow, so it reads as the tip jar, not as an action ---------- */
+.sh-coffee {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 38px;
+  margin-bottom: 6px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 221, 0, 0.22);
+  background: rgba(255, 221, 0, 0.07);
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 560;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+}
+.sh-coffee svg {
+  flex: none;
+  color: #ffdd00;
+}
+.sh-coffee:hover,
+.sh-coffee:focus-visible {
+  background: #ffdd00;
+  border-color: #ffdd00;
+  color: #0e0d0c;
+}
+.sh-coffee:hover svg,
+.sh-coffee:focus-visible svg {
+  color: #0e0d0c;
+}
+.sh[data-collapsed="true"] .sh-coffee {
+  justify-content: center;
+  padding: 6px;
+}
+.sh[data-collapsed="true"] .sh-coffee span {
+  display: none;
+}
+.sh-cta {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 221, 0, 0.28);
+  background: rgba(255, 221, 0, 0.07);
+  color: var(--text);
+  font: 560 13.5px/1 var(--f-text);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+}
+.sh-cta svg {
+  color: #ffdd00;
+}
+.sh-cta:hover,
+.sh-cta:focus-visible {
+  background: #ffdd00;
+  border-color: #ffdd00;
+  color: #0e0d0c;
+  outline: none;
+}
+.sh-cta:hover svg,
+.sh-cta:focus-visible svg {
+  color: #0e0d0c;
+}
+.sh-cta:focus-visible {
+  box-shadow: 0 0 0 2px var(--ink-0), 0 0 0 4px #ffdd00;
+}
+@media (max-width: 640px) {
+  .sh-cta span {
+    display: none;
+  }
+  .sh-cta {
+    width: 38px;
+    padding: 0;
+    justify-content: center;
+  }
+}

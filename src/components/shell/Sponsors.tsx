@@ -3,7 +3,7 @@ import { CoffeeCup } from "@/components/brand/CoffeeCup";
 import { Ink } from "@/components/brand/Ink";
 import { SITE, supportExternal, supportHref } from "@/config/site";
 const DM = { href: SITE.sponsorLinkedIn, target: "_blank", rel: "noopener" } as const;
-import { SPONSOR_SLOTS, SPONSORS, STANDARD_SLOTS } from "@/config/sponsors";
+import { SPONSOR_SLOTS, STANDARD_SLOTS } from "@/config/sponsors";
 
 /**
  * The sponsor wall at the top of the dashboard: a tip-jar coffee card and a
@@ -130,31 +130,70 @@ const PITCH = [
 ] as const;
 
 /**
- * The dashboard's sponsor line (V3, DESIGN-PLAN §16): real sponsors as plain links when there are
- * any; until then one quiet sentence inviting them, with the tip link. No placeholder posters.
+ * "Kept free by" at the top of the dashboard (V3, DESIGN-PLAN §16): one panel, two parts.
+ * Left, the sponsor billboard: the real sponsors when there are any, otherwise the pitch and an honest
+ * count of open slots. Right, the tip jar. No placeholder logo boxes. Plain links, no tracking.
  */
 export function SponsorStage({ total }: { total: number }) {
-  const real = SPONSORS;
   const tip = { href: supportHref(), ...(supportExternal() ? { target: "_blank", rel: "noopener" } : {}) };
+  const taken = SPONSOR_SLOTS.filter(Boolean).length;
+  const open = SPONSOR_SLOTS.length - taken;
   return (
-    <section className="spline" aria-label="Sponsors">
-      {real.length ? (
-        <p>
-          <span className="spline__k">Kept free by</span>
-          {real.map((s, k) => (
-            <span key={s.url}>
-              {k > 0 && <span aria-hidden="true"> · </span>}
-              <a href={s.url} target="_blank" rel="sponsored noopener">
-                {s.name}
-              </a>
+    <section className="kf" aria-labelledby="kf-h">
+      <div className="kf__board">
+        <p className="kf__k" id="kf-h">
+          Kept free by
+        </p>
+        {taken > 0 ? (
+          <ul className="kf__sponsors">
+            {SPONSOR_SLOTS.filter((s): s is NonNullable<typeof s> => !!s).map((s) => (
+              <li key={s.url}>
+                <a href={s.url} target="_blank" rel="sponsored noopener">
+                  <span className="kf__logo">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    {s.logo ? <img src={s.logo} alt="" width={36} height={36} /> : s.name[0]}
+                  </span>
+                  <span>
+                    <b>{s.name}</b>
+                    <span>{s.tagline}</span>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <>
+            <h2 className="kf__h">Put your brand above {total} tools.</h2>
+            <p className="kf__p">One logo and one line, seen first by people with a job to do. A plain link: no scripts, no cookies, no tracking, and never inside a tool.</p>
+          </>
+        )}
+        <div className="kf__acts">
+          {open > 0 && (
+            <a className="kf__btn" {...DM}>
+              Sponsor UNFCK
+            </a>
+          )}
+          <span className="kf__slots">
+            <span className="kf__pips" aria-hidden="true">
+              {SPONSOR_SLOTS.map((s, k) => (
+                <i key={k} data-on={!!s || undefined} />
+              ))}
             </span>
-          ))}
-        </p>
-      ) : (
-        <p>
-          All {total} tools are free, with no ads and no limits. <a {...DM}>Sponsor UNFCK</a> to put one plain link here, or <a {...tip}>buy me a coffee</a>.
-        </p>
-      )}
+            {open > 0 ? `${open} of ${SPONSOR_SLOTS.length} premium slots open` : "All premium slots taken"}
+          </span>
+          <a className="kf__mail" href={`mailto:${SITE.sponsorEmail}`}>
+            {SITE.sponsorEmail}
+          </a>
+        </div>
+      </div>
+      <a className="kf__tip" {...tip}>
+        <CoffeeCup className="kf__cup" />
+        <span className="kf__tiptxt">
+          <b>Saved you a subscription?</b>
+          <span>A coffee keeps all {total} tools free for everyone.</span>
+        </span>
+        <span className="kf__bmc">{SITE.supportLabel}</span>
+      </a>
     </section>
   );
 }

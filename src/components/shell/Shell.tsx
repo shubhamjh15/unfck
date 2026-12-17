@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 import { CommandPalette } from "@/components/app/CommandPalette";
 import { CAT_ICON, I } from "@/components/icons";
 import { LogoMark } from "@/components/brand/LogoMark";
-import { supportExternal, supportHref } from "@/config/site";
+import { SITE, supportExternal, supportHref } from "@/config/site";
 import { useFavorites, useRecent } from "@/runtime/local";
 import { TipLayer } from "@/components/v2/TipLayer";
 import type { NavCat } from "./nav-data";
@@ -120,9 +120,9 @@ export function Shell({ cats, total, children, crumb, studio: initialStudio = fa
           </ul>
         </nav>
         <div className="sh-side__foot">
-          <a className="sh-item sh-item--sm" href={supportHref()} {...(supportExternal() ? { target: "_blank", rel: "noopener" } : {})}>
+          <a className="sh-coffee" href={supportHref()} {...(supportExternal() ? { target: "_blank", rel: "noopener" } : {})}>
             <I.coffee size={17} />
-            <span>Support UNFCK</span>
+            <span>{SITE.supportLabel}</span>
           </a>
           <Link href="/how-to" className="sh-item sh-item--sm" aria-current={path.startsWith("/how-to") ? "page" : undefined}>
             <I.check size={17} />
@@ -154,6 +154,10 @@ export function Shell({ cats, total, children, crumb, studio: initialStudio = fa
           </button>
           <div className="sh-top__crumb">{crumb}</div>
           <CommandPalette cats={cats.map(({ id, name, count }) => ({ id, name, count }))} total={total} />
+          <a className="sh-cta" aria-label={SITE.supportLabel} href={supportHref()} {...(supportExternal() ? { target: "_blank", rel: "noopener" } : {})}>
+            <I.coffee size={16} />
+            <span>{SITE.supportLabel}</span>
+          </a>
         </header>
         <div className="sh-content">{children}</div>
       </div>
