@@ -1,5 +1,5 @@
 /**
- * Builds the `unfck` package from the site's source.
+ * Builds the `unfck-tools` package from the site's source.
  *   dist/manifest.json   tool list (from src/registry, light data only)
  *   dist/*.js            library + CLI for Node (in-process engines for Node tools)
  *   dist/runtime/        the page the browser runtime loads in headless Chromium (every engine)
@@ -170,7 +170,7 @@ const sorted = [...pkgs.values()].sort((a, b) => a.name.localeCompare(b.name));
 const permissive = /\b(MIT|ISC|BSD|Apache|0BSD|Unlicense|Zlib|BlueOak|CC0|Python)\b/i;
 const copyleft = sorted.filter((p) => /\b(A?GPL|SSPL|EUPL)/i.test(p.license.replace(/LGPL/gi, "")) && !(/\bOR\b/i.test(p.license) && permissive.test(p.license)));
 if (copyleft.length) throw new Error(`GPL code would be bundled: ${copyleft.map((p) => p.name).join(", ")}`);
-let notices = `# Third-party notices\n\nThe \`unfck\` package bundles the open-source packages below. Their licences follow.\n\nThe video engine (FFmpeg compiled to WebAssembly, \`@ffmpeg/core\`) and the background-removal model (\`Xenova/modnet\`) are not bundled: the browser runtime downloads them from their public CDNs the first time a tool needs them.\n\n| Package | Version | Licence |\n| --- | --- | --- |\n`;
+let notices = `# Third-party notices\n\nThe \`unfck-tools\` package bundles the open-source packages below. Their licences follow.\n\nThe video engine (FFmpeg compiled to WebAssembly, \`@ffmpeg/core\`) and the background-removal model (\`Xenova/modnet\`) are not bundled: the browser runtime downloads them from their public CDNs the first time a tool needs them.\n\n| Package | Version | Licence |\n| --- | --- | --- |\n`;
 notices += sorted.map((p) => `| ${p.name} | ${p.version} | ${p.license} |`).join("\n") + "\n";
 for (const p of sorted) notices += `\n## ${p.name} ${p.version}\n\nLicence: ${p.license}${p.repo ? `  \nSource: ${p.repo.replace(/^git\+/, "")}` : ""}\n\n${p.text ? "```\n" + p.text + "\n```" : "(No licence file in the package; see its licence field above.)"}\n`;
 fs.writeFileSync(path.join(PKG, "THIRD_PARTY_NOTICES.md"), notices);

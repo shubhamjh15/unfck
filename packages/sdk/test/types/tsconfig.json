@@ -1,4 +1,4 @@
 {
-  "compilerOptions": { "strict": true, "noEmit": true, "target": "ES2022", "module": "ESNext", "moduleResolution": "bundler", "lib": ["ES2022", "DOM"], "types": [], "skipLibCheck": false, "paths": { "unfck": ["../../dist/index.d.ts"] } },
+  "compilerOptions": { "strict": true, "noEmit": true, "target": "ES2022", "module": "ESNext", "moduleResolution": "bundler", "lib": ["ES2022", "DOM"], "types": [], "skipLibCheck": false, "paths": { "unfck-tools": ["../../dist/index.d.ts"] } },
   "files": ["consumer.ts"]
 }

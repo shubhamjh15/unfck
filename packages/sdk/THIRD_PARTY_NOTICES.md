@@ -1,6 +1,6 @@
 # Third-party notices
 
-The `unfck` package bundles the open-source packages below. Their licences follow.
+The `unfck-tools` package bundles the open-source packages below. Their licences follow.
 
 The video engine (FFmpeg compiled to WebAssembly, `@ffmpeg/core`) and the background-removal model (`Xenova/modnet`) are not bundled: the browser runtime downloads them from their public CDNs the first time a tool needs them.
 

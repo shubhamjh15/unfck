@@ -12,15 +12,15 @@ const IN_NODE = SDK.filter((t) => (nodeTools.tools as string[]).includes(t.id)).
 const INTERACTIVE = TOOLS.filter((t) => t.kind === "custom").length;
 const README = `${SITE.repoUrl}/tree/main/packages/sdk#readme`;
 
-const DESC = `Use ${SDK.length} UNFCK tools from Node, the terminal or a local HTTP API with the free unfck npm package. Files stay on your machine: no API key, no upload, no limits.`;
+const DESC = `Use ${SDK.length} UNFCK tools from Node, the terminal or a local HTTP API with the free unfck-tools npm package. Files stay on your machine: no API key, no upload, no limits.`;
 export const metadata: Metadata = pageMeta({ title: "UNFCK for developers: npm package, CLI and local API", description: DESC, path: "/developers" });
 
 export default function Developers() {
   return (
-    <InfoPage schema={{ name: "UNFCK for developers", path: "/developers", description: DESC }} crumb="Developers" title="Every tool, in your code." lede={`The unfck package runs ${SDK.length} of these tools from your terminal, your Node code or a local HTTP API. On your machine, with no key and no limits.`}>
+    <InfoPage schema={{ name: "UNFCK for developers", path: "/developers", description: DESC }} crumb="Developers" title="Every tool, in your code." lede={`The unfck-tools package runs ${SDK.length} of these tools from your terminal, your Node code or a local HTTP API. On your machine, with no key and no limits.`}>
       <h2>Install</h2>
       <pre tabIndex={0}>
-        <code>npm install unfck</code>
+        <code>npm install unfck-tools</code>
       </pre>
       <p>
         Node 20.10 or newer. Tool ids are the slugs on this site: <Link href="/tools/compress-pdf">/tools/compress-pdf</Link> is <code>compress-pdf</code>.
@@ -28,17 +28,17 @@ export default function Developers() {
 
       <h2>From the terminal</h2>
       <pre tabIndex={0}>
-        <code>{`npx unfck compress-pdf report.pdf -o out/
-npx unfck json-formatter data.json --indent 4
-cat notes.md | npx unfck markdown-to-html > notes.html
-npx unfck list pdf          # find tools
-npx unfck info merge-pdf    # every option a tool takes`}</code>
+        <code>{`npx unfck-tools compress-pdf report.pdf -o out/
+npx unfck-tools json-formatter data.json --indent 4
+cat notes.md | npx unfck-tools markdown-to-html > notes.html
+npx unfck-tools list pdf          # find tools
+npx unfck-tools info merge-pdf    # every option a tool takes`}</code>
       </pre>
       <p>Text results go to stdout and files go to the folder you name, so the CLI fits into scripts and pipes. Exit codes tell a rejected input apart from a usage mistake.</p>
 
       <h2>From Node</h2>
       <pre tabIndex={0}>
-        <code>{`import { run } from "unfck";
+        <code>{`import { run } from "unfck-tools";
 
 const { files } = await run("merge-pdf", {
   files: ["a.pdf", "b.pdf"],
@@ -53,7 +53,7 @@ const { text } = await run("json-formatter", {
 
       <h2>From any language or workflow tool</h2>
       <pre tabIndex={0}>
-        <code>{`npx unfck serve        # http://127.0.0.1:8787
+        <code>{`npx unfck-tools serve        # http://127.0.0.1:8787
 
 curl -F file=@report.pdf -o small.pdf \\
   "http://127.0.0.1:8787/v1/run/compress-pdf?download=1"`}</code>

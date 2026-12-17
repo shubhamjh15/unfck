@@ -1,17 +1,17 @@
-# unfck
+# unfck-tools
 
 The 748 tools from [unfck.site](https://unfck.site) for your code, your terminal and your workflows: PDF, image, audio, video, text, data, developer tools, generators and calculators.
 
 Everything runs on your machine. No API key, no account, no upload, no usage limit.
 
 ```sh
-npx unfck compress-pdf report.pdf -o out/
-npx unfck json-formatter data.json --indent 4
-cat notes.md | npx unfck markdown-to-html > notes.html
+npx unfck-tools compress-pdf report.pdf -o out/
+npx unfck-tools json-formatter data.json --indent 4
+cat notes.md | npx unfck-tools markdown-to-html > notes.html
 ```
 
 ```js
-import { run } from "unfck";
+import { run } from "unfck-tools";
 
 const { files } = await run("merge-pdf", { files: ["a.pdf", "b.pdf"] });
 ```
@@ -19,15 +19,17 @@ const { files } = await run("merge-pdf", { files: ["a.pdf", "b.pdf"] });
 ## Install
 
 ```sh
-npm install unfck
+npm install unfck-tools
 ```
+
+The command it installs is `unfck` (with a global install, `npm install -g unfck-tools`, run `unfck <tool>` anywhere; otherwise `npx unfck-tools <tool>`).
 
 Node 20.10 or newer. ES modules only (`import`, or `require()` on Node 22.12+).
 
 531 tools run directly in Node. The other 217 (image, audio, video, most PDF work, QR codes and barcodes) need a browser engine, so they run in a local headless Chrome, Edge or Chromium. The package finds Chrome or Edge if you have one. If you don't:
 
 ```sh
-npx unfck browser install
+npx unfck-tools browser install
 ```
 
 AAC/M4A audio and H.264 video can only be decoded by Chrome or Edge, not by open-source Chromium. For those formats, have Chrome or Edge installed (or set `UNFCK_BROWSER` to its path).
@@ -75,7 +77,7 @@ Exit codes: `0` done, `1` the tool rejected the input (the message says why), `2
 ## Library
 
 ```js
-import { run, createClient, listTools, getTool, searchTools, UnfckError } from "unfck";
+import { run, createClient, listTools, getTool, searchTools, UnfckError } from "unfck-tools";
 
 // text in, text out
 const { text } = await run("json-formatter", { text: '{"a":1}', options: { indent: "4" } });
@@ -160,8 +162,8 @@ Every failure is an `UnfckError` with a `code`:
 For workflow tools (n8n, Make, Zapier, cron jobs) and other languages:
 
 ```sh
-npx unfck serve                         # http://127.0.0.1:8787
-npx unfck serve --host 0.0.0.0 --token "$UNFCK_TOKEN" --port 8787
+npx unfck-tools serve                         # http://127.0.0.1:8787
+npx unfck-tools serve --host 0.0.0.0 --token "$UNFCK_TOKEN" --port 8787
 ```
 
 | Endpoint | |

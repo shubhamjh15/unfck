@@ -2,7 +2,7 @@
 
 ## 2026-12-17: unfck npm package
 
-- New `packages/sdk`: the `unfck` npm package runs 748 tools from Node, the terminal (`npx unfck`) or a local HTTP API (`unfck serve`), on the user's machine. 531 run in Node; the rest run in a local headless browser on the site's own code. Tested with every tool's cases through the built package.
+- New `packages/sdk`: the `unfck-tools` npm package runs 748 tools from Node, the terminal (`npx unfck`) or a local HTTP API (`unfck serve`), on the user's machine. 531 run in Node; the rest run in a local headless browser on the site's own code. Tested with every tool's cases through the built package.
 - New page: /developers.
 - User Agent Parser uses ua-parser-js 1.x (MIT) instead of 2.x (AGPL-3.0); same results.
 - QR code generators read the qrcode module's default export, so they work under any bundler.

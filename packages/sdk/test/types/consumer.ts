@@ -1,5 +1,5 @@
 // Compiled against dist/index.d.ts by test/run.mjs: the public types must describe real usage.
-import { run, createClient, getTool, listTools, searchTools, UnfckError, type RunResult, type Tool, type ErrorCode } from "unfck";
+import { run, createClient, getTool, listTools, searchTools, UnfckError, type RunResult, type Tool, type ErrorCode } from "unfck-tools";
 
 async function main(): Promise<void> {
   const r: RunResult = await run("json-formatter", { text: "{}", options: { indent: "2" } });

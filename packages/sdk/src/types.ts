@@ -1,5 +1,5 @@
 /**
- * Public types of the `unfck` package. Self-contained on purpose: this file is what ships as the
+ * Public types of the `unfck-tools` package. Self-contained on purpose: this file is what ships as the
  * package's type definitions, so it imports nothing from the site.
  */
 
