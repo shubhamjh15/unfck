@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { CoffeeCup } from "@/components/brand/CoffeeCup";
+import { CoffeeButton } from "@/components/brand/CoffeeButton";
 import { Ink } from "@/components/brand/Ink";
 import { SITE, supportExternal, supportHref } from "@/config/site";
 const DM = { href: SITE.sponsorLinkedIn, target: "_blank", rel: "noopener" } as const;
@@ -129,71 +130,71 @@ const PITCH = [
   ["One logo. One line. No tracking.", () => "A plain link: no scripts, no cookies, no pixels. Your brand next to a tool people trust."],
 ] as const;
 
-/**
- * "Kept free by" at the top of the dashboard (V3, DESIGN-PLAN §16): one panel, two parts.
- * Left, the sponsor billboard: the real sponsors when there are any, otherwise the pitch and an honest
- * count of open slots. Right, the tip jar. No placeholder logo boxes. Plain links, no tracking.
- */
 export function SponsorStage({ total }: { total: number }) {
-  const tip = { href: supportHref(), ...(supportExternal() ? { target: "_blank", rel: "noopener" } : {}) };
-  const taken = SPONSOR_SLOTS.filter(Boolean).length;
-  const open = SPONSOR_SLOTS.length - taken;
   return (
-    <section className="kf" aria-labelledby="kf-h">
-      <div className="kf__board">
-        <p className="kf__k" id="kf-h">
-          Kept free by
+    <section className="stage" aria-labelledby="stage-h">
+      <header className="stage__head">
+        <h2 id="stage-h">Kept free by</h2>
+        <p>
+          No paywall, no daily limit, no upload queue. These slots pay for that. <a {...DM}>Put your brand here →</a>
         </p>
-        {taken > 0 ? (
-          <ul className="kf__sponsors">
-            {SPONSOR_SLOTS.filter((s): s is NonNullable<typeof s> => !!s).map((s) => (
-              <li key={s.url}>
-                <a href={s.url} target="_blank" rel="sponsored noopener">
-                  <span className="kf__logo">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    {s.logo ? <img src={s.logo} alt="" width={36} height={36} /> : s.name[0]}
-                  </span>
-                  <span>
-                    <b>{s.name}</b>
-                    <span>{s.tagline}</span>
-                  </span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <>
-            <h2 className="kf__h">Put your brand above {total} tools.</h2>
-            <p className="kf__p">One logo and one line, seen first by people with a job to do. A plain link: no scripts, no cookies, no tracking, and never inside a tool.</p>
-          </>
-        )}
-        <div className="kf__acts">
-          {open > 0 && (
-            <a className="kf__btn" {...DM}>
-              Sponsor UNFCK
+      </header>
+      <div className="stage__board">
+        {SPONSOR_SLOTS.map((s, k) => {
+          const no = String(k + 1).padStart(2, "0");
+          return s ? (
+            <a key={k} className="poster" href={s.url} target="_blank" rel="sponsored noopener">
+              <span className="poster__top">
+                <span>Sponsor</span>
+                <span>{no}</span>
+              </span>
+              <span className="poster__logo">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                {s.logo ? <img src={s.logo} alt="" width={88} height={88} /> : s.name[0]}
+              </span>
+              <b className="poster__h">{s.name}</b>
+              <span className="poster__p">{s.tagline}</span>
+              <span className="poster__cta">Visit {s.name} →</span>
             </a>
-          )}
-          <span className="kf__slots">
-            <span className="kf__pips" aria-hidden="true">
-              {SPONSOR_SLOTS.map((s, k) => (
-                <i key={k} data-on={!!s || undefined} />
-              ))}
-            </span>
-            {open > 0 ? `${open} of ${SPONSOR_SLOTS.length} premium slots open` : "All premium slots taken"}
+          ) : (
+            <a key={k} className="poster poster--open" {...DM} aria-label={`Premium sponsor slot ${no} is open: message the founder on LinkedIn`}>
+              <span className="poster__top">
+                <span>Premium slot</span>
+                <span>{no}</span>
+              </span>
+              <span className="poster__logo" aria-hidden="true">
+                <span>Your
+                  <br />
+                  logo</span>
+              </span>
+              <b className="poster__h">{PITCH[k % 3][0]}</b>
+              <span className="poster__p">{PITCH[k % 3][1](total)}</span>
+              <span className="poster__cta">Claim slot {no} →</span>
+            </a>
+          );
+        })}
+        <a className="poster poster--tip paper" href={supportHref()} {...(supportExternal() ? { target: "_blank", rel: "noopener" } : {})}>
+          <span className="poster__top">
+            <span>Tip jar</span>
+            <span>☕</span>
           </span>
-          <a className="kf__mail" href={`mailto:${SITE.sponsorEmail}`}>
-            {SITE.sponsorEmail}
-          </a>
+          <CoffeeCup className="poster__cup" />
+          <b className="poster__h">Saved you a subscription?</b>
+          <span className="poster__p">A coffee keeps all {total} tools free for everyone.</span>
+          <CoffeeButton as="span" className="poster__bmc" />
+        </a>
+      </div>
+      <div className="stage__std">
+        <p className="stage__label">
+          Standard slots · <a {...DM}>Message me on LinkedIn</a> or <a href={`mailto:${SITE.sponsorEmail}`}>{SITE.sponsorEmail}</a>
+        </p>
+        <div className="wall__row" aria-label="Standard sponsor slots">
+          {STANDARD_SLOTS.map((_, k) => (
+            <Ticket key={k} k={k} />
+          ))}
         </div>
       </div>
-      <a className="kf__tip" {...tip}>
-        <CoffeeCup className="kf__cup" />
-        <span className="kf__tiptxt">
-          <b>Saved you a subscription?</b>
-          <span>A coffee keeps all {total} tools free for everyone.</span>
-        </span>
-        <span className="kf__bmc">{SITE.supportLabel}</span>
-      </a>
+      <p className="stage__fine">Sponsors are plain links. They never see your files and never appear inside a tool.</p>
     </section>
   );
 }

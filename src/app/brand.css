@@ -192,3 +192,117 @@
 @media (prefers-reduced-motion: reduce) {
   .cup__steam path { animation: none; opacity: 0.4; stroke-dasharray: none; }
 }
+
+/* ---------- Buy me a coffee: the custom button (components/brand/CoffeeButton.tsx) ---------- */
+.cbtn {
+  --cbtn-bg: #efe6d8;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 42px;
+  padding: 0 16px 0 12px;
+  border-radius: 11px;
+  /* the site's bone paper (home buttons, tip-jar card), ink text, red mug */
+  background: linear-gradient(180deg, #f6eee2 0%, #e6d9c4 100%);
+  color: #1a1112;
+  font: 650 14.5px/1 var(--f-text);
+  letter-spacing: -0.005em;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    inset 0 -2px 0 rgba(120, 92, 62, 0.3),
+    0 1px 2px rgba(0, 0, 0, 0.4),
+    0 10px 22px -14px rgba(225, 29, 42, 0.45);
+  transition: transform 0.14s var(--ease-out, ease-out), box-shadow 0.18s, filter 0.18s;
+  cursor: pointer;
+}
+.cbtn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.03);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.75),
+    inset 0 -2px 0 rgba(120, 92, 62, 0.3),
+    0 2px 4px rgba(0, 0, 0, 0.4),
+    0 14px 28px -12px rgba(225, 29, 42, 0.6);
+}
+.cbtn:active {
+  transform: translateY(1px);
+  box-shadow:
+    inset 0 2px 3px rgba(120, 92, 62, 0.4),
+    0 1px 1px rgba(0, 0, 0, 0.3);
+}
+.cbtn:focus-visible {
+  outline: 2px solid #efe6d8;
+  outline-offset: 3px;
+}
+.cbtn__mug {
+  flex: none;
+  color: #d92a1c;
+  overflow: visible;
+}
+.cbtn__steam path {
+  opacity: 0;
+  transform: translateY(2px);
+  transform-box: fill-box;
+}
+.cbtn:hover .cbtn__steam path,
+a:hover > .cbtn .cbtn__steam path,
+a:focus-visible > .cbtn .cbtn__steam path {
+  animation: cbtn-steam 1.3s ease-in-out infinite;
+}
+.cbtn:hover .cbtn__steam path:nth-child(2),
+a:hover > .cbtn .cbtn__steam path:nth-child(2) {
+  animation-delay: 0.22s;
+}
+.cbtn:hover .cbtn__steam path:nth-child(3),
+a:hover > .cbtn .cbtn__steam path:nth-child(3) {
+  animation-delay: 0.44s;
+}
+@keyframes cbtn-steam {
+  0% { opacity: 0; transform: translateY(3px); }
+  35% { opacity: 0.9; }
+  100% { opacity: 0; transform: translateY(-4px); }
+}
+/* at rest the steam shows as a faint hint, so the mug reads as hot */
+.cbtn .cbtn__steam path:nth-child(2) {
+  opacity: 0.45;
+  transform: none;
+}
+.cbtn--sm {
+  height: 36px;
+  padding: 0 13px 0 10px;
+  border-radius: 9px;
+  font-size: 13.5px;
+}
+.cbtn--lg {
+  height: 50px;
+  padding: 0 20px 0 15px;
+  font-size: 16px;
+  border-radius: 12px;
+}
+.cbtn--block {
+  display: flex;
+  width: 100%;
+}
+@media (max-width: 640px) {
+  .cbtn--sm {
+    width: 38px;
+    padding: 0;
+  }
+  .cbtn--sm .cbtn__label {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cbtn,
+  .cbtn:hover {
+    transform: none;
+  }
+  .cbtn .cbtn__steam path {
+    animation: none !important;
+    opacity: 0.45;
+  }
+}

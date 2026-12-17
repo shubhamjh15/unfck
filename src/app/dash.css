@@ -425,7 +425,7 @@ kbd {
   color: var(--acid-ink);
 }
 .spcoffee b {
-  font-family: var(--f-text);
+  font-family: var(--f-display);
   font-size: 1.25rem;
   font-weight: 600;
 }
@@ -863,7 +863,7 @@ kbd {
 .tip__h {
   display: block;
   margin: 6px 0 8px;
-  font: 600 clamp(1.5rem, 2vw, 1.9rem) / 1 var(--f-text);
+  font: 600 clamp(1.5rem, 2vw, 1.9rem) / 1 var(--f-display);
   letter-spacing: -0.008em;
   color: #140d0e;
 }
@@ -909,7 +909,7 @@ kbd {
   color: #b00d19;
 }
 .flyer__h {
-  font: 600 clamp(1.05rem, 1.35vw, 1.28rem) / 1.08 var(--f-text);
+  font: 600 clamp(1.05rem, 1.35vw, 1.28rem) / 1.08 var(--f-display);
   letter-spacing: -0.008em;
 }
 .flyer__mark {
@@ -959,7 +959,7 @@ kbd {
   height: 56px;
   border: 3px solid #140d0e;
   border-radius: 50%;
-  font: 600 1.6rem var(--f-text);
+  font: 600 1.6rem var(--f-display);
   overflow: hidden;
 }
 .flyer__logo img {
@@ -968,7 +968,7 @@ kbd {
   object-fit: cover;
 }
 .flyer__name {
-  font: 600 1.3rem / 1.05 var(--f-text);
+  font: 600 1.3rem / 1.05 var(--f-display);
   letter-spacing: -0.008em;
 }
 .flyer__line {
@@ -1208,7 +1208,7 @@ kbd {
   color: #b00d19;
 }
 .tkt__stub b {
-  font: 600 30px/1 var(--f-text);
+  font: 600 30px/1 var(--f-display);
   letter-spacing: -0.008em;
 }
 .tkt__stub i {
@@ -1224,7 +1224,7 @@ kbd {
   padding: 14px 18px;
 }
 .tkt__name {
-  font: 600 18px/1.1 var(--f-text);
+  font: 600 18px/1.1 var(--f-display);
   letter-spacing: -0.015em;
 }
 .tkt__line {
@@ -1619,7 +1619,7 @@ kbd {
   border-radius: 18px;
   background: #241c1d;
   border: 1px solid #3a2f30;
-  font: 700 2rem var(--f-text);
+  font: 700 2rem var(--f-display);
   color: var(--bone);
   transition: transform 0.3s var(--ease-stamp);
 }
@@ -1643,7 +1643,7 @@ kbd {
   object-fit: cover;
 }
 .poster__h {
-  font-family: var(--f-text);
+  font-family: var(--f-display);
   font-weight: 600;
   font-size: clamp(1.15rem, 1.5vw, 1.4rem);
   line-height: 1.08;
@@ -1882,201 +1882,21 @@ kbd {
   border-radius: 9px;
 }
 
-/* ---------- "Kept free by" (V3): a sponsor billboard and the tip jar in one panel ---------- */
-.kf {
-  margin-top: var(--s-2);
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(260px, 330px);
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  background: var(--ink-1);
-  overflow: hidden;
-}
-.kf__board {
-  padding: 28px 32px;
-  display: grid;
-  align-content: start;
-  gap: 10px;
-}
-.kf__k {
-  font-size: 12.5px;
-  font-weight: 550;
-  color: var(--text-3);
-}
-.kf__h {
-  font-size: clamp(1.5rem, 2.2vw, 1.875rem);
-  font-weight: 650;
-  letter-spacing: -0.022em;
-  line-height: 1.15;
-  color: var(--text);
-}
-.kf__p {
-  max-width: 56ch;
-  font-size: 14.5px;
-  line-height: 1.55;
-  color: var(--text-2);
-}
-.kf__acts {
-  margin-top: 10px;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px 20px;
-}
-.kf__btn {
-  display: inline-flex;
-  align-items: center;
-  height: 40px;
-  padding: 0 16px;
-  border-radius: 9px;
-  background: var(--text);
-  color: var(--ink-0);
-  font-size: 14px;
-  font-weight: 600;
-  text-decoration: none;
-  transition: background-color 0.15s;
-}
-.kf__btn:hover {
-  background: #fff;
-}
-.kf__btn:focus-visible {
-  outline: 2px solid var(--text);
-  outline-offset: 3px;
-}
-.kf__slots {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  font-size: 13px;
-  color: var(--text-3);
-}
-.kf__pips {
-  display: inline-flex;
-  gap: 4px;
-}
-.kf__pips i {
-  width: 18px;
-  height: 6px;
-  border-radius: 3px;
-  background: var(--line-2);
-}
-.kf__pips i[data-on] {
-  background: var(--text);
-}
-.kf__mail {
-  font-size: 13px;
-  color: var(--text-3);
-}
-.kf__mail:hover {
-  color: var(--text);
-}
-.kf__sponsors {
-  list-style: none;
-  margin: 4px 0 0;
-  padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-.kf__sponsors a {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 10px 14px 10px 10px;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  background: var(--ink-0);
-  color: var(--text-2);
-  text-decoration: none;
-  font-size: 13px;
-}
-.kf__sponsors a:hover {
-  border-color: var(--line-2);
-}
-.kf__sponsors b {
-  display: block;
-  font-size: 14.5px;
-  font-weight: 600;
-  color: var(--text);
-}
-.kf__logo {
-  width: 36px;
-  height: 36px;
-  display: grid;
-  place-items: center;
-  border-radius: 8px;
-  background: var(--ink-3);
-  color: var(--text);
-  font-weight: 650;
-  overflow: hidden;
-}
-.kf__logo img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-/* tip jar: Buy Me a Coffee yellow, the only warm thing on the page */
-.kf__tip {
-  position: relative;
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  grid-template-rows: auto auto;
-  align-content: center;
-  gap: 14px 16px;
-  padding: 28px;
-  border-left: 1px solid var(--line);
-  background: radial-gradient(120% 90% at 100% 0%, rgba(255, 221, 0, 0.1), transparent 60%), var(--ink-1);
-  color: var(--text-2);
-  text-decoration: none;
-  transition: background-color 0.15s;
-}
-.kf__cup {
-  width: 40px;
-  height: auto;
+.poster__bmc {
+  margin-top: auto;
   align-self: start;
-}
-.kf__tiptxt {
-  display: grid;
-  gap: 4px;
-  font-size: 13.5px;
-  line-height: 1.45;
-}
-.kf__tiptxt b {
-  font-size: 15.5px;
-  font-weight: 620;
-  color: var(--text);
-}
-.kf__bmc {
-  grid-column: 1 / -1;
   justify-self: start;
-  display: inline-flex;
-  align-items: center;
-  height: 40px;
-  padding: 0 16px;
-  border-radius: 9px;
-  background: #ffdd00;
-  color: #0e0d0c;
-  font-size: 14px;
-  font-weight: 620;
-  transition: background-color 0.15s;
 }
-.kf__tip:hover .kf__bmc,
-.kf__tip:focus-visible .kf__bmc {
-  background: #ffe633;
+/* on the bone tip-jar card the coffee button flips to ink, so it stands off the paper */
+.poster__bmc.cbtn {
+  --cbtn-bg: #1a1112;
+  background: linear-gradient(180deg, #2a1d1e 0%, #150e0f 100%);
+  color: #f3efea;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 1px 2px rgba(0, 0, 0, 0.35),
+    0 10px 20px -12px rgba(0, 0, 0, 0.6);
 }
-.kf__tip:focus-visible {
-  outline: 2px solid #ffdd00;
-  outline-offset: -2px;
-}
-@media (max-width: 900px) {
-  .kf {
-    grid-template-columns: 1fr;
-  }
-  .kf__tip {
-    border-left: 0;
-    border-top: 1px solid var(--line);
-  }
-  .kf__board {
-    padding: 24px;
-  }
+.poster__bmc.cbtn .cbtn__mug {
+  color: #ff4a3d;
 }
