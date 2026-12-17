@@ -7,6 +7,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { TOOLS } from "@/registry";
 import { CATEGORIES } from "@/registry/categories";
 import type { OptionSpec, ToolDef } from "@/registry/types";
+import { SDK_ADAPTERS } from "@/registry/sdk-adapters";
 
 const [nodeListPath, outPath] = process.argv.slice(2);
 const nodeTools = new Set<string>(JSON.parse(readFileSync(nodeListPath, "utf8")).tools);
@@ -30,7 +31,16 @@ const opt = (o: OptionSpec) => ({
  * device tests, recorders, timers) are pages, not functions, and stay on the site. */
 /** Site tools the SDK leaves out, with the reason (shown by getTool). */
 const EXCLUDED: Record<string, string> = {};
-const sdkTools = TOOLS.filter((t) => t.kind !== "custom" && !EXCLUDED[t.id]);
+// interactive (kind "custom") tools join through their function adapters; the rest stay site-only
+const sdkTools: ToolDef[] = TOOLS.filter((t) => !EXCLUDED[t.id] && (t.kind !== "custom" || SDK_ADAPTERS[t.id])).map((t) => {
+  const a = SDK_ADAPTERS[t.id];
+  if (!a) return t;
+  const { sdkNote, ...def } = a;
+  void sdkNote;
+  return { ...t, ...def, options: def.options ?? [], fields: def.fields ?? [] } as ToolDef;
+});
+const unknownAdapters = Object.keys(SDK_ADAPTERS).filter((id) => !TOOLS.some((t) => t.id === id));
+if (unknownAdapters.length) throw new Error(`sdk-adapters.ts names tools that don't exist: ${unknownAdapters.join(", ")}`);
 const unknown = [...nodeTools].filter((id) => !sdkTools.some((t) => t.id === id));
 if (unknown.length) throw new Error(`node-tools.json lists tools that aren't SDK tools: ${unknown.join(", ")}`);
 
@@ -59,7 +69,7 @@ const tools = sdkTools.map((t: ToolDef) => ({
 }));
 
 const categories = CATEGORIES.filter((c) => tools.some((t) => t.category === c.id)).map((c) => ({ id: c.id, name: c.name, description: c.description, count: tools.filter((t) => t.category === c.id).length }));
-const skipped = TOOLS.filter((t) => t.kind === "custom").map((t) => ({ id: t.id, name: t.name }));
+const skipped = TOOLS.filter((t) => t.kind === "custom" && !SDK_ADAPTERS[t.id]).map((t) => ({ id: t.id, name: t.name }));
 const excluded = Object.entries(EXCLUDED).map(([id, why]) => ({ id, name: TOOLS.find((t) => t.id === id)?.name ?? id, why }));
 
 writeFileSync(outPath, JSON.stringify({ generated: new Date().toISOString().slice(0, 10), tools, categories, interactiveOnly: skipped, excluded }));

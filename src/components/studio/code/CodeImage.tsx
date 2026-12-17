@@ -8,7 +8,7 @@ import { useHistory } from "../history";
 import { canvasBlob, ColorField, ExportMenu, Section, Seg, SelectField, Slider, Studio, TextField, Toggle, UndoRedo, useZoom, Viewport, ZoomControls } from "../Studio";
 import { GRADIENTS } from "../screenshot/render";
 import { detect, LANGS, prism, tokenize, type Tok } from "./prism";
-import { layout, renderCode, THEMES, type CodeDoc } from "./render";
+import { CODE_DOC0, layout, renderCode, THEMES, type CodeDoc } from "./render";
 
 const SAMPLE = `// Debounce: run fn once input settles
 export function debounce<T extends (...a: any[]) => void>(fn: T, ms = 250) {
@@ -22,28 +22,9 @@ export function debounce<T extends (...a: any[]) => void>(fn: T, ms = 250) {
 const search = debounce((q: string) => console.log("searching", q), 300);
 search("unfck");`;
 
-const DOC0: CodeDoc = {
-  code: SAMPLE,
-  lang: "typescript",
-  auto: true,
-  theme: 0,
-  frame: "mac",
-  title: "debounce.ts",
-  bg: "gradient",
-  g1: "#ff4b3e",
-  g2: "#5a0610",
-  angle: 135,
-  solid: "#f1eee6",
-  pad: 64,
-  radius: 14,
-  shadow: true,
-  font: 15,
-  lh: 1.6,
-  numbers: true,
-  start: 1,
-  highlight: "",
-  minWidth: 40,
-};
+const DOC0: CodeDoc = { ...CODE_DOC0, code: SAMPLE };
+
+
 
 export default function CodeImage({ tool }: { tool: ToolDef }) {
   const h = useHistory<CodeDoc>(DOC0);

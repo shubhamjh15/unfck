@@ -4,6 +4,7 @@
  * Node, and run the case's own check on what the SDK returned.
  */
 import { allCases } from "@/testing";
+import { STUDIO_SUITE } from "@/testing/cases/studio";
 import type { Case } from "@/testing/types";
 import type { ToolInput, ToolOutput } from "@/registry/types";
 import { sniff } from "@/runtime/sniff";
@@ -12,7 +13,7 @@ import { sniff } from "@/runtime/sniff";
 const EXT_SIG: Record<string, string[]> = { png: ["png"], jpg: ["jpg"], jpeg: ["jpg"], webp: ["webp"], gif: ["gif"], pdf: ["pdf"], zip: ["zip"], docx: ["zip"], xlsx: ["zip"], epub: ["zip"], wav: ["wav"], mp3: ["mp3"], ogg: ["ogg"], flac: ["flac"], mp4: ["mp4", "mov", "m4a"], m4a: ["mp4", "m4a"], webm: ["webm"], ico: ["ico"], bmp: ["bmp"], gz: ["gz"], svg: ["svg", "xml"], tiff: ["tiff"], avif: ["avif"] };
 
 let suites: Record<string, Case[]> | null = null;
-const get = async () => (suites ??= await allCases());
+const get = async () => (suites ??= { ...(await allCases()), ...STUDIO_SUITE });
 
 const b64 = (u8: Uint8Array) => {
   let s = "";

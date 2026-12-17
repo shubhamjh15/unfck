@@ -210,3 +210,27 @@ export function renderCode(c: HTMLCanvasElement, d: CodeDoc, lines: Tok[][], fam
   x.restore();
   return L;
 }
+
+/** The studio's starting document (also the npm package's defaults). */
+export const CODE_DOC0: CodeDoc = {
+  code: "",
+  lang: "typescript",
+  auto: true,
+  theme: 0,
+  frame: "mac",
+  title: "debounce.ts",
+  bg: "gradient",
+  g1: "#ff4b3e",
+  g2: "#5a0610",
+  angle: 135,
+  solid: "#f1eee6",
+  pad: 64,
+  radius: 14,
+  shadow: true,
+  font: 15,
+  lh: 1.6,
+  numbers: true,
+  start: 1,
+  highlight: "",
+  minWidth: 40,
+};

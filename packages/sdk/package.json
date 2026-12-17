@@ -1,6 +1,6 @@
 {
   "name": "unfck-tools",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "700+ PDF, image, audio, video, text, data and developer tools from unfck.site as a Node library, a CLI and a local HTTP API. Everything runs on your machine; nothing is uploaded.",
   "type": "module",
   "main": "./dist/index.js",

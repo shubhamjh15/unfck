@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.0
+
+- 14 more tools as functions, running each studio's own renderer: invoice-generator, code-to-image, screenshot-studio, photo-editor, meme-generator, pdf-organizer, pdf-editor, audio-editor, online-whiteboard, image-compare, signature-maker, color-studio, tone-generator and metronome. 762 tools in all; only the 20 that need a person at the screen (device tests, recorders, timers) stay on the site.
+
 ## 0.1.0
 
 First release.

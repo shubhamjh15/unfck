@@ -3,49 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import { SI } from "../icons";
 import { Seg, Slider } from "../Studio";
-
-export interface Sig {
-  url: string;
-  w: number;
-  h: number;
-}
-
-const INKS = ["#111111", "#1a3fb8", "#0b6e4f", "#b3261e"];
-const SCRIPTS = [
-  { id: "a", css: '"Segoe Script", "Brush Script MT", "Snell Roundhand", cursive', label: "Script" },
-  { id: "b", css: '"Lucida Handwriting", "Apple Chancery", "URW Chancery L", cursive', label: "Chancery" },
-  { id: "c", css: '"Ink Free", "Bradley Hand", "Comic Sans MS", cursive', label: "Hand" },
-  { id: "d", css: 'Georgia, "Times New Roman", serif', label: "Formal", italic: true },
-];
-
-/** Crop to the inked area and return a transparent PNG. */
-function trim(c: HTMLCanvasElement): Sig | null {
-  const x = c.getContext("2d", { willReadFrequently: true })!;
-  const d = x.getImageData(0, 0, c.width, c.height).data;
-  let x0 = c.width,
-    y0 = c.height,
-    x1 = -1,
-    y1 = -1;
-  for (let y = 0; y < c.height; y++)
-    for (let xx = 0; xx < c.width; xx++)
-      if (d[(y * c.width + xx) * 4 + 3] > 10) {
-        if (xx < x0) x0 = xx;
-        if (xx > x1) x1 = xx;
-        if (y < y0) y0 = y;
-        if (y > y1) y1 = y;
-      }
-  if (x1 < 0) return null;
-  const pad = 6;
-  x0 = Math.max(0, x0 - pad);
-  y0 = Math.max(0, y0 - pad);
-  x1 = Math.min(c.width - 1, x1 + pad);
-  y1 = Math.min(c.height - 1, y1 + pad);
-  const o = document.createElement("canvas");
-  o.width = x1 - x0 + 1;
-  o.height = y1 - y0 + 1;
-  o.getContext("2d")!.drawImage(c, x0, y0, o.width, o.height, 0, 0, o.width, o.height);
-  return { url: o.toDataURL("image/png"), w: o.width, h: o.height };
-}
+import { INKS, SCRIPTS, trim, typedCanvas, type Sig } from "./sig";
+export type { Sig };
 
 export function SignaturePad({ onDone, onClose }: { onDone: (s: Sig) => void; onClose: () => void }) {
   const [tab, setTab] = useState<"draw" | "type" | "upload">("draw");
@@ -105,18 +64,7 @@ export function SignaturePad({ onDone, onClose }: { onDone: (s: Sig) => void; on
     return { x: e.clientX - r.left, y: e.clientY - r.top, t: e.timeStamp };
   };
 
-  const typed = () => {
-    const c = document.createElement("canvas");
-    c.width = 1400;
-    c.height = 360;
-    const x = c.getContext("2d")!;
-    const sc = SCRIPTS.find((s) => s.id === script)!;
-    x.font = `${sc.italic ? "italic " : ""}400 150px ${sc.css}`;
-    x.fillStyle = ink;
-    x.textBaseline = "middle";
-    x.fillText(name || " ", 30, 190, 1340);
-    return c;
-  };
+  const typed = () => typedCanvas(name, script, ink);
   const uploaded = () => {
     if (!up) return null;
     const c = document.createElement("canvas");

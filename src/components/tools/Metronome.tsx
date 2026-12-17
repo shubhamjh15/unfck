@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { audioCtx, Chip, Note, Panel, Range, Row, Stat, Stats } from "./kit";
+import { metronomeClick, type ClickKind } from "./audiogen";
 
 const TEMPO = (b: number) => (b < 60 ? "Largo" : b < 76 ? "Adagio" : b < 108 ? "Andante" : b < 120 ? "Moderato" : b < 156 ? "Allegro" : b < 176 ? "Vivace" : "Presto");
 
@@ -21,38 +22,7 @@ export default function Metronome() {
   const cfg = useRef({ bpm, beats, sub, accent, sound, vol, trainer });
   cfg.current = { bpm, beats, sub, accent, sound, vol, trainer };
 
-  const click = (ctx: AudioContext, t: number, kind: "accent" | "beat" | "sub") => {
-    const c = cfg.current;
-    const g = ctx.createGain();
-    const lvl = ((c.vol / 100) ** 2) * (kind === "sub" ? 0.45 : 1);
-    g.connect(ctx.destination);
-    if (c.sound === "wood") {
-      const s = ctx.createBufferSource();
-      const len = Math.floor(ctx.sampleRate * 0.04);
-      const b = ctx.createBuffer(1, len, ctx.sampleRate);
-      const d = b.getChannelData(0);
-      for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / (len * 0.12));
-      s.buffer = b;
-      const f = ctx.createBiquadFilter();
-      f.type = "bandpass";
-      f.frequency.value = kind === "accent" ? 2400 : 1700;
-      f.Q.value = 6;
-      g.gain.value = lvl * 3;
-      s.connect(f).connect(g);
-      s.start(t);
-      return;
-    }
-    const o = ctx.createOscillator();
-    o.type = c.sound === "beep" ? "sine" : "square";
-    o.frequency.value = kind === "accent" ? 1600 : kind === "beat" ? 1000 : 800;
-    const len = c.sound === "beep" ? 0.08 : 0.03;
-    g.gain.setValueAtTime(0, t);
-    g.gain.linearRampToValueAtTime(lvl * (c.sound === "beep" ? 0.6 : 0.35), t + 0.002);
-    g.gain.exponentialRampToValueAtTime(0.0001, t + len);
-    o.connect(g);
-    o.start(t);
-    o.stop(t + len + 0.01);
-  };
+  const click = (ctx: AudioContext, t: number, kind: ClickKind) => metronomeClick(ctx, ctx.destination, t, kind, cfg.current.sound, cfg.current.vol);
 
   useEffect(() => {
     if (!on) return;

@@ -1,6 +1,6 @@
 # unfck-tools
 
-The 748 tools from [unfck.site](https://unfck.site) for your code, your terminal and your workflows: PDF, image, audio, video, text, data, developer tools, generators and calculators.
+The 762 tools from [unfck.site](https://unfck.site) for your code, your terminal and your workflows: PDF, image, audio, video, text, data, developer tools, generators and calculators.
 
 Everything runs on your machine. No API key, no account, no upload, no usage limit.
 
@@ -26,13 +26,49 @@ The command it installs is `unfck` (with a global install, `npm install -g unfck
 
 Node 20.10 or newer. ES modules only (`import`, or `require()` on Node 22.12+).
 
-531 tools run directly in Node. The other 217 (image, audio, video, most PDF work, QR codes and barcodes) need a browser engine, so they run in a local headless Chrome, Edge or Chromium. The package finds Chrome or Edge if you have one. If you don't:
+532 tools run directly in Node. The other 230 (image, audio, video, most PDF work, QR codes and barcodes) need a browser engine, so they run in a local headless Chrome, Edge or Chromium. The package finds Chrome or Edge if you have one. If you don't:
 
 ```sh
 npx unfck-tools browser install
 ```
 
 AAC/M4A audio and H.264 video can only be decoded by Chrome or Edge, not by open-source Chromium. For those formats, have Chrome or Edge installed (or set `UNFCK_BROWSER` to its path).
+
+## Studios as functions
+
+The site's studios are here as plain functions, running the studio's own renderer:
+
+| Tool | Takes | Gives |
+| --- | --- | --- |
+| `invoice-generator` | the document as JSON (`from`, `to`, `items`, `currency`...) | a vector PDF |
+| `code-to-image` | code | a PNG (themes, window, background) |
+| `screenshot-studio` | a screenshot | it framed on a background, any social size |
+| `photo-editor` | a photo | filter, 16 adjustments, rotate, crop |
+| `meme-generator` | 1 to 4 images and text | the meme |
+| `pdf-organizer` | PDFs | joined, reordered, rotated, pages removed |
+| `pdf-editor` | a PDF and objects as JSON | text, shapes, highlight, whiteout, redaction, form values |
+| `audio-editor` | audio | trimmed, faded, normalized, sped up, reversed, WAV or MP3 |
+| `online-whiteboard` | a board as JSON | PNG or SVG |
+| `image-compare` | two images | a difference map and % changed |
+| `signature-maker` | a name | a transparent signature PNG |
+| `color-studio` | a colour | formats, harmony, scale, contrast |
+| `tone-generator` | frequency, wave, length | WAV or MP3 (tones, sweeps, binaural, noise) |
+| `metronome` | tempo, beats, bars | a click track |
+
+```js
+const { files } = await run("invoice-generator", {
+  text: JSON.stringify({
+    number: "INV-0042",
+    currency: "EUR",
+    from: { name: "Studio Ltd", address: "1 Main St" },
+    to: { name: "Client Co", address: "9 Side Rd" },
+    items: [{ desc: "Design", qty: 2, price: 400, tax: 21 }],
+  }),
+  options: { template: "bold" },
+});
+```
+
+`unfck info <tool>` lists every option.
 
 ## Find a tool
 
@@ -206,7 +242,7 @@ Dates, times and number formats follow your machine's locale and time zone in bo
 
 ## What's not in the package
 
-- **Interactive tools** (34): studios, editors, recorders, device tests and timers need a person at the screen. `interactiveOnly()` lists them; they stay on the site.
+- **Live tools** (20): device tests, recorders, timers, the tuner and the typing and reaction tests need a person at the screen. `interactiveOnly()` lists them; they stay on the site.
 
 ## Limits
 

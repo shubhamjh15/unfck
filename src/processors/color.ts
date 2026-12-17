@@ -1,4 +1,4 @@
-import { ToolError, type EngineModule, type OutFile } from "@/registry/types";
+import { ToolError, type EngineModule, type OutFile, type ToolInput, type ToolOutput } from "@/registry/types";
 import { baseName } from "@/runtime/download";
 import * as C from "./colorlib";
 
@@ -12,7 +12,37 @@ const need = (s: unknown, label = "colour"): C.RGBA => {
 const hex = (c: C.RGBA) => C.toHex(c);
 const yes = (b: boolean) => (b ? "Pass \u2713" : "Fail \u2717");
 
+
+/* Colour Studio as a function (unfck-tools package; interface in registry/sdk-adapters.ts) */
+function colorStudio(i: ToolInput, o: Record<string, unknown>): ToolOutput {
+  const c = C.parseColor(String(i.text ?? "").trim());
+  if (!c) throw new ToolError("That isn't a colour. Try #e11d2a, rgb(225 29 42), hsl(355 77% 50%), oklch(0.58 0.21 25) or a name like tomato.");
+  const bg = C.parseColor(String(o.background ?? "#0b0b0c")) ?? { r: 11, g: 11, b: 12, a: 1 };
+  const shown = C.over(c, bg);
+  const all = C.formats(c);
+  const f = Object.fromEntries(Object.entries(all).filter(([, v]) => typeof v === "string")) as Record<string, string>;
+  const ratio = C.contrast(shown, bg);
+  const fix = ratio < 4.5 ? C.fixContrast(c, bg, 4.5) : null;
+  const kind = String(o.harmony ?? "analogous");
+  const rows: (string | number)[][] = [
+    ...Object.entries(f).map(([k, v]) => ["Format", k, v]),
+    ...C.harmony({ ...c, a: 1 }, kind).map((x, k) => ["Harmony", `${kind} ${k + 1}`, C.toHex(x)]),
+    ...C.scale(c).map((s) => ["Scale", String(s.step), C.toHex(s.color)]),
+  ];
+  return {
+    text: f.hex,
+    table: { columns: ["Group", "Name", "Value"], rows },
+    stats: [
+      { label: "Contrast vs background", value: `${ratio.toFixed(2)}:1` },
+      { label: "WCAG AA body text", value: ratio >= 4.5 ? "Pass" : "Fail" },
+      { label: "APCA Lc", value: String(Math.round(C.apca(shown, bg))) },
+      ...(fix ? [{ label: "Nearest AA colour", value: C.toHex(fix) }] : []),
+    ],
+  };
+}
+
 export const processors: EngineModule = {
+  "color-studio": colorStudio,
   convert(i) {
     const c = need(i.text);
     const f = C.formats(c);

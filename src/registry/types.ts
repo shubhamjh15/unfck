@@ -43,7 +43,9 @@ export type EngineId =
   | "doc"
   | "archive"
   | "media"
-  | "video";
+  | "video"
+  /** studio and interactive tools as functions (unfck-tools package only; see sdk-adapters.ts) */
+  | "studio";
 
 export type ProcessingMode =
   | "main-thread"

@@ -5,11 +5,13 @@ import { InfoPage } from "@/components/shell/InfoPage";
 import { SITE } from "@/config/site";
 import { TOOLS } from "@/registry";
 import nodeTools from "../../../packages/sdk/node-tools.json";
+import { SDK_ADAPTERS } from "@/registry/sdk-adapters";
 
-/* Same rule as the package's manifest (packages/sdk/scripts/manifest-entry.ts): every tool except the interactive ones. */
-const SDK = TOOLS.filter((t) => t.kind !== "custom");
+/* Same rule as the package's manifest (packages/sdk/scripts/manifest-entry.ts): every tool, with the
+ * studios as functions, except the ones that need a person at the screen. */
+const SDK = TOOLS.filter((t) => t.kind !== "custom" || SDK_ADAPTERS[t.id]);
 const IN_NODE = SDK.filter((t) => (nodeTools.tools as string[]).includes(t.id)).length;
-const INTERACTIVE = TOOLS.filter((t) => t.kind === "custom").length;
+const INTERACTIVE = TOOLS.filter((t) => t.kind === "custom" && !SDK_ADAPTERS[t.id]).length;
 const README = `${SITE.repoUrl}/tree/main/packages/sdk#readme`;
 
 const DESC = `Use ${SDK.length} UNFCK tools from Node, the terminal or a local HTTP API with the free unfck-tools npm package. Files stay on your machine: no API key, no upload, no limits.`;
@@ -60,6 +62,14 @@ curl -F file=@report.pdf -o small.pdf \\
       </pre>
       <p>A small HTTP API on your own machine, for n8n, Make, cron jobs or code in other languages. It takes multipart uploads or JSON, and it asks for a token before it will listen on a network address.</p>
 
+      <h2>Studios too</h2>
+      <p>The studios work as functions: make an invoice PDF from JSON, frame a screenshot, render code as an image, edit a photo, make a meme, organize or edit a PDF, edit audio, draw a whiteboard from JSON. Each one runs the studio&apos;s own renderer, so the file matches what the studio exports.</p>
+      <pre tabIndex={0}>
+        <code>{`npx unfck-tools invoice-generator invoice.json -o out/
+npx unfck-tools code-to-image app.ts --theme paper
+npx unfck-tools screenshot-studio shot.png --size og`}</code>
+      </pre>
+
       <h2>Where the work happens</h2>
       <ul>
         <li>
@@ -76,7 +86,7 @@ curl -F file=@report.pdf -o small.pdf \\
 
       <h2>What isn&apos;t in it</h2>
       <p>
-        The {INTERACTIVE} interactive tools (editors, recorders, device tests, timers) need a person at the screen, so they stay here.
+        The {INTERACTIVE} tools that need a person at the screen (device tests, recorders, timers, the tuner, typing and reaction tests) stay here.
       </p>
 
       <h2>Source and licence</h2>
