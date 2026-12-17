@@ -6,10 +6,8 @@ import { SITE } from "@/config/site";
 import { TOOLS } from "@/registry";
 import nodeTools from "../../../packages/sdk/node-tools.json";
 
-/* Same rule as the package's manifest (packages/sdk/scripts/manifest-entry.ts): every tool except the
- * interactive ones, minus the one whose library licence can't ship in an MIT package. */
-const EXCLUDED = ["user-agent-parser"];
-const SDK = TOOLS.filter((t) => t.kind !== "custom" && !EXCLUDED.includes(t.id));
+/* Same rule as the package's manifest (packages/sdk/scripts/manifest-entry.ts): every tool except the interactive ones. */
+const SDK = TOOLS.filter((t) => t.kind !== "custom");
 const IN_NODE = SDK.filter((t) => (nodeTools.tools as string[]).includes(t.id)).length;
 const INTERACTIVE = TOOLS.filter((t) => t.kind === "custom").length;
 const README = `${SITE.repoUrl}/tree/main/packages/sdk#readme`;
@@ -78,7 +76,7 @@ curl -F file=@report.pdf -o small.pdf \\
 
       <h2>What isn&apos;t in it</h2>
       <p>
-        The {INTERACTIVE} interactive tools (editors, recorders, device tests, timers) need a person at the screen, so they stay here. The User Agent Parser is left out because the library it uses is AGPL-licensed.
+        The {INTERACTIVE} interactive tools (editors, recorders, device tests, timers) need a person at the screen, so they stay here.
       </p>
 
       <h2>Source and licence</h2>

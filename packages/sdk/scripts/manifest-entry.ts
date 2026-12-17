@@ -29,9 +29,7 @@ const opt = (o: OptionSpec) => ({
 /** The SDK covers every tool whose work is a function of its inputs. Interactive tools (studios,
  * device tests, recorders, timers) are pages, not functions, and stay on the site. */
 /** Site tools the SDK leaves out, with the reason (shown by getTool). */
-const EXCLUDED: Record<string, string> = {
-  "user-agent-parser": "it uses ua-parser-js, whose AGPL-3.0 licence can't be shipped inside an MIT package",
-};
+const EXCLUDED: Record<string, string> = {};
 const sdkTools = TOOLS.filter((t) => t.kind !== "custom" && !EXCLUDED[t.id]);
 const unknown = [...nodeTools].filter((id) => !sdkTools.some((t) => t.id === id));
 if (unknown.length) throw new Error(`node-tools.json lists tools that aren't SDK tools: ${unknown.join(", ")}`);

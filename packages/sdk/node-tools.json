@@ -495,6 +495,7 @@
   "url-encoder",
   "url-extractor",
   "url-parser",
+  "user-agent-parser",
   "utf8-decoder",
   "utf8-encoder",
   "utm-builder",

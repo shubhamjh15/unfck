@@ -49,7 +49,7 @@ test("errors carry codes and helpful messages", async () => {
   await assert.rejects(sdk.run("password-generator", { text: "x" }), (e) => e.code === "BAD_INPUT");
   const interactive = sdk.interactiveOnly()[0];
   await assert.rejects(sdk.run(interactive.id), (e) => e.code === "UNKNOWN_TOOL" && /only on the site/.test(e.message));
-  await assert.rejects(sdk.run("user-agent-parser", { text: "x" }), (e) => e.code === "UNKNOWN_TOOL" && /AGPL/.test(e.message));
+  assert.match((await sdk.run("user-agent-parser", { text: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36" })).table.rows[0][1], /^Chrome 120/);
 });
 
 test("options are checked and coerced", async () => {

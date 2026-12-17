@@ -707,7 +707,10 @@ export const processors: EngineModule = {
   "user-agent-parser": async (i) => {
     const ua = (T(i).trim() || (typeof navigator !== "undefined" ? navigator.userAgent : "")).trim();
     if (!ua) throw new ToolError("Paste a user-agent string.");
-    const { UAParser } = await import("ua-parser-js");
+    // ua-parser-js 1.x is CommonJS (module.exports = UAParser, plus .UAParser); bundlers expose it differently
+    const uaMod = (await import("ua-parser-js")) as unknown as { UAParser?: typeof import("ua-parser-js").UAParser; default?: typeof import("ua-parser-js").UAParser & { UAParser?: typeof import("ua-parser-js").UAParser } };
+    const UAParser = uaMod.UAParser ?? uaMod.default?.UAParser ?? uaMod.default;
+    if (typeof UAParser !== "function") throw new Error("the user-agent parser didn't load");
     const r = new UAParser(ua).getResult();
     const v = (x?: string) => x || "\u2014";
     return { table: { columns: ["Field", "Value"], rows: [["Browser", `${v(r.browser.name)} ${r.browser.version ?? ""}`.trim()], ["Engine", `${v(r.engine.name)} ${r.engine.version ?? ""}`.trim()], ["OS", `${v(r.os.name)} ${r.os.version ?? ""}`.trim()], ["Device", [r.device.vendor, r.device.model, r.device.type].filter(Boolean).join(" ") || "Desktop / unknown"], ["CPU", v(r.cpu.architecture)], ["Raw", ua]] }, notes: T(i).trim() ? [] : ["Showing your own browser's user agent. Paste another to parse it."] };

@@ -82,7 +82,7 @@
     "sql-formatter": "^15.10.0",
     "terser": "^5.51.4",
     "turndown": "^7.2.5",
-    "ua-parser-js": "^2.0.10",
+    "ua-parser-js": "^1.0.42",
     "upng-js": "^2.1.0",
     "utif": "^3.1.0",
     "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz"

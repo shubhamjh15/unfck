@@ -31,10 +31,11 @@ const define = { "process.env.NODE_ENV": '"production"' };
 
 /* Packages kept out of the SDK because their licence doesn't fit an MIT package. The site's tools that
  * use them are left out of the SDK too (scripts/manifest-entry.ts, EXCLUDED). */
-const NOT_BUNDLED = { "ua-parser-js": "AGPL-3.0" };
+const NOT_BUNDLED = {};
 const notBundled = {
   name: "unfck-not-bundled",
   setup(b) {
+    if (!Object.keys(NOT_BUNDLED).length) return;
     const filter = new RegExp(`^(${Object.keys(NOT_BUNDLED).map((n) => n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})(/|$)`);
     b.onResolve({ filter }, (a) => ({ path: a.path, namespace: "not-bundled" }));
     b.onLoad({ filter: /.*/, namespace: "not-bundled" }, (a) => ({ contents: `throw new Error(${JSON.stringify(`${a.path} (${NOT_BUNDLED[a.path.split("/")[0]]}) isn't part of the unfck package`)});`, loader: "js" }));

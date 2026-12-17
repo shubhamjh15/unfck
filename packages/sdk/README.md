@@ -1,6 +1,6 @@
 # unfck
 
-The 747 tools from [unfck.site](https://unfck.site) for your code, your terminal and your workflows: PDF, image, audio, video, text, data, developer tools, generators and calculators.
+The 748 tools from [unfck.site](https://unfck.site) for your code, your terminal and your workflows: PDF, image, audio, video, text, data, developer tools, generators and calculators.
 
 Everything runs on your machine. No API key, no account, no upload, no usage limit.
 
@@ -24,7 +24,7 @@ npm install unfck
 
 Node 20.10 or newer. ES modules only (`import`, or `require()` on Node 22.12+).
 
-530 tools run directly in Node. The other 217 (image, audio, video, most PDF work, QR codes and barcodes) need a browser engine, so they run in a local headless Chrome, Edge or Chromium. The package finds Chrome or Edge if you have one. If you don't:
+531 tools run directly in Node. The other 217 (image, audio, video, most PDF work, QR codes and barcodes) need a browser engine, so they run in a local headless Chrome, Edge or Chromium. The package finds Chrome or Edge if you have one. If you don't:
 
 ```sh
 npx unfck browser install
@@ -205,7 +205,6 @@ Dates, times and number formats follow your machine's locale and time zone in bo
 ## What's not in the package
 
 - **Interactive tools** (34): studios, editors, recorders, device tests and timers need a person at the screen. `interactiveOnly()` lists them; they stay on the site.
-- **User Agent Parser**: it depends on ua-parser-js, whose AGPL-3.0 licence can't ship inside an MIT package.
 
 ## Limits
 

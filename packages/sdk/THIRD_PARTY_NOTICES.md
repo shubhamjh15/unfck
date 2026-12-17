@@ -82,6 +82,7 @@ The video engine (FFmpeg compiled to WebAssembly, `@ffmpeg/core`) and the backgr
 | terser | 5.51.4 | BSD-2-Clause |
 | tslib | 2.9.1 | 0BSD |
 | turndown | 7.2.5 | MIT |
+| ua-parser-js | 1.0.42 | MIT |
 | underscore | 1.13.8 | MIT |
 | upng-js | 2.1.0 | MIT |
 | utif | 3.1.0 | MIT |
@@ -3667,6 +3668,35 @@ Source: https://github.com/mixmark-io/turndown.git
 MIT License
 
 Copyright (c) 2017 Dom Christie
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+## ua-parser-js 1.0.42
+
+Licence: MIT  
+Source: https://github.com/faisalman/ua-parser-js.git
+
+```
+MIT License
+
+Copyright (c) 2012-2025 Faisal Salman <<f@faisalman.com>>
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
