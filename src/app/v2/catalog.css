@@ -537,3 +537,17 @@
     animation: none;
   }
 }
+
+/* shelf pages: "Start here" row and the task groups (copy v2) */
+.cpage__start {
+  margin-bottom: var(--s-8);
+  max-width: 68ch;
+}
+.cpage__grp + .cpage__grp {
+  margin-top: var(--s-7);
+}
+.cpage__gh {
+  display: block;
+  margin-bottom: var(--s-3);
+  color: var(--text-2);
+}

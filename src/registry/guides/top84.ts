@@ -25,7 +25,7 @@ export const TOP_GUIDES_84: Record<string, Guide> = {
               "URL-safe Base64 (- and _ instead of + and /), and text wrapped over several lines",
             ],
           },
-          "If the data decodes to something that isn't an image, such as a PDF or a ZIP, you're told what it is. Use Base64 to File for those. You can often recognise the type from the start of the string: iVBORw0KGgo is PNG, /9j/ is JPEG, R0lGOD is GIF, UklGR is WebP, and PHN2Zy is SVG.",
+          "If the data decodes to something that isn't an image, such as a PDF or a ZIP, you're told what it is. This tool saves images only, so decode other file types with a script or desktop tool. You can often recognise the type from the start of the string: iVBORw0KGgo is PNG, /9j/ is JPEG, R0lGOD is GIF, UklGR is WebP, and PHN2Zy is SVG.",
         ],
       },
       {
@@ -39,7 +39,7 @@ export const TOP_GUIDES_84: Record<string, Guide> = {
     faq: [
       { q: "How do I convert Base64 to an image?", a: "Paste the Base64 or data URL here. The image is decoded and previewed, its format is detected, and you can download it as a file." },
       { q: "Do I need the data:image prefix?", a: "No. Raw Base64 works too. The format is detected from the decoded bytes, so even a wrong prefix doesn't matter." },
-      { q: "Why does it say this isn't an image?", a: "The Base64 decodes to another file type, such as a PDF or a ZIP, or to text. The message names the type. Use Base64 to File to save it." },
+      { q: "Why does it say this isn't an image?", a: "The Base64 decodes to another file type, such as a PDF or a ZIP, or to text. The message names the type. This tool only saves images, so use a script or desktop tool for other files." },
       { q: "How do I decode Base64 to an image in Python?", a: "base64.b64decode(string) gives the bytes; write them to a file with the right extension. Strip any data:...;base64, prefix first." },
       { q: "Why is my Base64 invalid?", a: "Usually it's truncated, or includes extra characters such as quotes or JSON escapes (\\/ or \\n). Remove those and paste only the Base64 part." },
       { q: "Is my data uploaded?", a: "No. Decoding happens in your browser." },

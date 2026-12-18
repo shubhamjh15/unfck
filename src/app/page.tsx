@@ -16,15 +16,23 @@ import { JsonLd } from "@/components/JsonLd";
 import { ORG_ID, WEBSITE_ID , FOUNDER_ID, founderPerson } from "@/config/schema";
 import { SITE, supportExternal, supportHref } from "@/config/site";
 import { ACTIVE_CATEGORIES, TOOLS, toolsByCategory } from "@/registry";
+import { hubV2 } from "@/registry/copy-v2";
 import "./app.css";
 import "./home.css";
 
 export const metadata: Metadata = pageMeta({
-  title: `${SITE.name}: ${TOOLS.length} free online tools. No uploads, no paywalls.`,
+  title: `Free Online Tools for PDF, Image, Video and Text | ${SITE.name}`,
   absoluteTitle: true,
-  description: `${TOOLS.length} free tools for PDFs, images, video, audio, text, code and data. No accounts, no paywalls, no uploads: everything runs in your browser.`,
+  description: `${TOOLS.length} free online tools for PDFs, images, video, audio, text, code and data. They run in your browser, so there is no sign-up, no paywall and no upload.`,
   path: "/",
 });
+
+const FAQ = [
+  { q: "Do I need to install anything?", a: "No. Every tool runs in your web browser on a phone, tablet or computer. Open the page and use it." },
+  { q: "How do I find a tool fast?", a: "Press Ctrl K (Cmd K on a Mac) anywhere on the site and type what you need, like \u201ccompress pdf\u201d or \u201c20 kb\u201d. Or open a shelf such as PDF Tools or Image Tools." },
+  { q: "Who makes UNFCK?", a: "UNFCK is built by Shubham, the founder, who writes and checks each tool page. The About page has the full story." },
+  { q: "Can I use the tools on my phone?", a: "Yes. They work in the phone browser like any web page. Big videos and large PDFs take longer, because your phone does the work." },
+];
 
 export default function Home() {
   const total = TOOLS.length;
@@ -32,7 +40,9 @@ export default function Home() {
   const rows: IndexRow[] = ACTIVE_CATEGORIES.map((c) => {
     const list = toolsByCategory(c.id);
     const top = [...list].sort((a, b) => Number(!!b.isFeatured) - Number(!!a.isFeatured)).slice(0, 5).map((t) => t.name);
-    return { id: c.id, nav: c.nav, description: c.description, count: list.length, top, img: IMG[c.id] };
+    // the shelf's one-line summary: the first sentence of its hand-written intro
+    const line = hubV2(c.id)?.intro.match(/^.+?[.!?](\s|$)/)?.[0].trim();
+    return { id: c.id, nav: c.nav, description: line ?? c.description, count: list.length, top, img: IMG[c.id] };
   }).sort((a, b) => b.count - a.count);
   const jsonLd = {
     "@context": "https://schema.org",
@@ -57,6 +67,7 @@ export default function Home() {
         publisher: { "@id": ORG_ID },
         potentialAction: { "@type": "SearchAction", target: `${SITE.url}/tools?q={search_term_string}`, "query-input": "required name=search_term_string" },
       },
+      { "@type": "FAQPage", mainEntity: FAQ.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) },
     ],
   };
   return (
@@ -85,6 +96,20 @@ export default function Home() {
 
         <section className="ch ch--ix" aria-labelledby="c4">
           <Index rows={rows} total={total} />
+        </section>
+
+        <section className="ch hm-faq" aria-labelledby="cq">
+          <h2 id="cq" className="ix__h">
+            Questions
+          </h2>
+          <dl>
+            {FAQ.map((f) => (
+              <div key={f.q}>
+                <dt>{f.q}</dt>
+                <dd>{f.a}</dd>
+              </div>
+            ))}
+          </dl>
         </section>
 
         <section className="ch ch--fp" aria-labelledby="c5">

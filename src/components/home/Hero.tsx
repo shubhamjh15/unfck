@@ -404,8 +404,9 @@ export function Hero({ total }: { total: number }) {
       <div className="h-copy">
         {!file ? (
           <>
+            <h2 className="h-sub h-tag">Free online tools for PDFs, images, video, audio, text and code.</h2>
             <p className="h-sub">
-              Stop paying for basic tools. {total} free tools that run in your browser. <b>No accounts. No paywalls. No uploads.</b>
+              {total} free tools that do the job and get out of the way. Merge a PDF, shrink a photo for an exam form, cut a ringtone or format JSON, all inside your browser. <b>No account, no daily limit, no watermark, and your files never leave your device.</b>
             </p>
             <form
               className="h-bar"

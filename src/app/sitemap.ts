@@ -23,7 +23,7 @@ const PAGES_UPDATED: Record<string, string> = {
   "/developers": "2026-12-17",
 };
 /** the shared tool page template (workspace, help, search phrasings) last changed on this date */
-const TEMPLATE_UPDATED = "2026-12-16";
+const TEMPLATE_UPDATED = "2026-12-18"; // hand-written copy for every tool page and shelf (docs/unfck-tool-pages-v2.md)
 
 const day = (d: string) => new Date(`${d}T00:00:00Z`);
 const later = (a: string, b: string) => (a > b ? a : b);

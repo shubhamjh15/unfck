@@ -22,6 +22,7 @@ import type { ToolDef } from "@/registry/types";
 import { toolContent } from "@/registry/content";
 import { GUIDES } from "@/registry/guides";
 import { seoFor } from "@/registry/seo";
+import { copyV2 } from "@/registry/copy-v2";
 import "../../v2/tool.css";
 
 export const dynamicParams = false;
@@ -49,14 +50,17 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!t) return {};
   const g = GUIDES[t.id];
   const seo = seoFor(t.id);
+  const v2 = copyV2(t.id);
   // "no upload" only means something for tools that take a file
   const title =
+    v2?.title ??
     seo?.title ??
     g?.title ??
     (t.kind === "file"
       ? fitTitle([`${t.name}: free, online, no upload`, `${t.name}: free, no upload`, `${t.name}, free online`, t.name])
       : fitTitle([`${t.name}: free online, instant results`, `${t.name}: free, instant`, `${t.name}, free online`, t.name]));
   const description =
+    v2?.description ??
     seo?.description ??
     g?.description ??
     fitDescription(t.kind === "file" ? `${t.description} Free, no sign-up, and it runs in your browser so your files never leave your device.` : `${t.description} Free and instant, no sign-up. Works in any browser, and what you type never leaves your device.`);
@@ -77,8 +81,13 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
   const raw = toolContent(t);
   const c = { ...raw, faq: raw.faq.filter((f, k, a) => a.findIndex((x) => x.q === f.q) === k) };
   const guide = GUIDES[t.id];
-  const next = continueWith(t, 4);
-  const rel = relatedTools(t, 8, guide ? mentionedTools(guide, t.id) : []).filter((r) => !next.includes(r)).slice(0, 6);
+  const v2 = copyV2(t.id);
+  const pick = (ids: string[]) => ids.map((id) => TOOL_MAP[id]).filter((x): x is ToolDef => !!x && x.id !== t.id);
+  // hand-picked by what people do next; the computed lists only fill in for a tool without written copy
+  const next = v2?.next.length ? pick(v2.next) : continueWith(t, 4);
+  const rel = v2?.related.length ? pick(v2.related).filter((r) => !next.includes(r)) : relatedTools(t, 8, guide ? mentionedTools(guide, t.id) : []).filter((r) => !next.includes(r)).slice(0, 6);
+  const h1 = v2?.name ?? seoFor(t.id)?.h1 ?? t.name;
+  const lead = v2?.lead ?? seoFor(t.id)?.lead ?? t.description;
   const lk = makeLinkify(t.id);
   const jsonLd = [
     {
@@ -118,9 +127,9 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Tools", item: `${SITE.url}/tools` },
+        { "@type": "ListItem", position: 1, name: "Home", item: `${SITE.url}/` },
         { "@type": "ListItem", position: 2, name: cat.name, item: `${SITE.url}/categories/${cat.id}` },
-        { "@type": "ListItem", position: 3, name: t.name, item: `${SITE.url}/tools/${t.id}` },
+        { "@type": "ListItem", position: 3, name: h1, item: `${SITE.url}/tools/${t.id}` },
       ],
     },
     { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: c.faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: plainText(f.a) } })) },
@@ -140,6 +149,7 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
     ...(c.example ? [["example", "Example"] as [string, string]] : []),
     ...c.sections.map((sec, k) => [`g${k}`, sec.h] as [string, string]),
     ["how", "How to use it"],
+    ...(c.tips.length ? [["tips", "Tips and common mistakes"] as [string, string]] : []),
     ["facts", "At a glance"],
     ...(c.limitations.length ? [["limits", "Limitations"] as [string, string]] : []),
     ["privacy", "Privacy"],
@@ -152,9 +162,12 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
       crumb={
         <ol className="crumbs">
           <li>
+            <Link href="/">Home</Link>
+          </li>
+          <li>
             <Link href={`/categories/${cat.id}`}>{cat.nav}</Link>
           </li>
-          <li aria-current="page">{t.name}</li>
+          <li aria-current="page">{h1}</li>
         </ol>
       }
     >
@@ -162,14 +175,14 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
       {studio && (
         <main className="studio-host" id="main">
           {/* studios render client-side; the page heading must exist in the static HTML */}
-          <h1 className="sr-only">{seoFor(t.id)?.h1 ?? t.name}</h1>
+          <h1 className="sr-only">{h1}</h1>
           <ToolRunner tool={t} />
         </main>
       )}
       <Wrap id={studio ? undefined : "main"} className={`tp${studio ? " tp--after" : ""}`} data-kind={t.kind}>
         {!studio && (
           <div className="tp__work">
-            <ToolHeader id={t.id} name={seoFor(t.id)?.h1 ?? t.name} description={seoFor(t.id)?.lead ?? t.description} meta={metaLine(t)} />
+            <ToolHeader id={t.id} name={h1} description={lead} meta={metaLine(t)} />
             <ToolRunner tool={t} example={c.example ? { input: c.example.input, opts: c.example.opts } : undefined} />
           </div>
         )}
@@ -300,6 +313,16 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
                 ))}
               </ol>
             </section>
+            {c.tips.length > 0 && (
+              <section aria-labelledby="tips">
+                <h2 id="tips">Tips and common mistakes</h2>
+                <ul className="bullets">
+                  {c.tips.map((u) => (
+                    <li key={u}>{lk(u)}</li>
+                  ))}
+                </ul>
+              </section>
+            )}
             <section aria-labelledby="facts">
               <h2 id="facts">At a glance</h2>
               <dl className="glance">
@@ -357,7 +380,7 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
                 </ul>
               </section>
             )}
-            <LinkThis url={`${SITE.url}/tools/${t.id}`} name={seoFor(t.id)?.h1 ?? t.name} />
+            <LinkThis url={`${SITE.url}/tools/${t.id}`} name={h1} />
           </article>
           <SponsorNote seed={TOOLS.indexOf(t)} total={TOOLS.length} />
         </div>

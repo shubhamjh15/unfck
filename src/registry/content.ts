@@ -1,5 +1,6 @@
 import { CATEGORY_MAP } from "./categories";
 import { COPY } from "./copy";
+import { copyV2 } from "./copy-v2";
 import { GUIDES, type Guide } from "./guides";
 import EXAMPLES from "./examples.json";
 import type { EngineId, OptionSpec, ToolDef } from "./types";
@@ -51,6 +52,8 @@ export interface ToolContent {
   /** human labels for example input values and options */
   exampleInputs: [string, string][];
   steps: string[];
+  /** tips and common mistakes (hand-written copy) */
+  tips: string[];
   facts: [string, string][];
   limitations: string[];
   privacy: string;
@@ -58,6 +61,7 @@ export interface ToolContent {
 }
 
 const list = (a: string[]) => (a.length <= 1 ? a.join("") : `${a.slice(0, -1).join(", ")} and ${a[a.length - 1]}`);
+const sameText = (x: string) => x.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 const fmt = (f: string) => (f.length <= 5 ? f.toUpperCase() : f);
 
 export function toolContent(t: ToolDef): ToolContent {
@@ -70,10 +74,14 @@ export function toolContent(t: ToolDef): ToolContent {
   if (!guide && t.about && copy?.intro) about.push(copy.intro);
   about.push(ENGINE_HOW[t.engine]);
   const optLabels = (t.options ?? []).map((o) => o.label.replace(/\s*\(.*\)$/, "").toLowerCase());
+  const v2 = copyV2(t.id);
+  // the hand-written About replaces the old opening paragraphs; the engine line stays
+  if (v2?.about) about.splice(0, about.length - 1, v2.about);
   if (optLabels.length) about.push(`You can adjust ${list(optLabels.slice(0, 5))}${optLabels.length > 5 ? " and more" : ""} before you run it; the defaults suit most cases.`);
 
   const steps: string[] = [];
-  if (guide?.steps) steps.push(...guide.steps);
+  if (v2?.steps.length) steps.push(...v2.steps);
+  else if (guide?.steps) steps.push(...guide.steps);
   else if (t.kind === "file") {
     steps.push(t.multiple ? `Drop your ${t.inputFormats.filter((f) => f !== "any").map(fmt).join(" or ") || ""} files onto the box, or choose them (you can also paste with Ctrl + V).`.replace("your  files", "your files") : `Drop your ${t.inputFormats.filter((f) => f !== "any").map(fmt).join(" or ") || ""} file onto the box, or choose it.`.replace("your  file", "your file"));
     if (t.multiple && /merge|join|combine|sequence|collage|to-pdf/.test(t.id)) steps.push("Put them in the order you want with the up and down arrows.");
@@ -115,15 +123,21 @@ export function toolContent(t: ToolDef): ToolContent {
       ? `Your ${ins.includes("any") ? "file" : ins.slice(0, 2).map(fmt).join("/") + " file"} is opened by your browser and processed in this tab. It is not uploaded to UNFCK or anyone else, it isn't stored, and it disappears when you close the page.`
       : "What you enter stays in this tab. Nothing is sent to a server, logged or stored, and it's gone when you close the page.";
 
-  const faq = [
-    ...(guide?.faq ?? []),
-    ...(t.faq ?? []),
-    { q: `Is ${t.name} free?`, a: "Yes. No account, no trial, no daily limit and no watermark. UNFCK is kept running by voluntary support and clearly marked sponsors." },
-    t.kind === "file"
-      ? { q: "Are my files uploaded?", a: `No. ${ENGINE_HOW[t.engine]}` }
-      : { q: "Is my input sent anywhere?", a: `No. ${ENGINE_HOW[t.engine]}` },
-  ];
-  if (t.engine !== "media" && !guide) faq.push({ q: "Does it work offline?", a: "Once this page has loaded, yes for most tools: the processing happens on your device. Heavier tools download their engine the first time you use them." });
+  // hand-written questions first; the standard free and privacy answers only when the page doesn't already ask them
+  const own = [...(v2?.faq ?? []), ...(guide?.faq ?? []), ...(t.faq ?? [])];
+  const norm = (q: string) => q.toLowerCase().replace(/[^a-z0-9 ]/g, "").replace(/\b(or|and|the|a|an)\b/g, " ").replace(/\s+/g, " ").trim();
+  const faq: { q: string; a: string }[] = [];
+  for (const f of own) {
+    const n = norm(f.q);
+    // drop near-duplicates (one question that only extends another, e.g. "...without spaces, or count words?")
+    if (faq.some((x) => { const m = norm(x.q); return m === n || n.startsWith(m) || m.startsWith(n); })) continue;
+    faq.push(f);
+  }
+  const asksFree = faq.some((f) => /^is\b.*\bfree( and [a-z]+)?\?$/i.test(f.q));
+  const asksPrivacy = faq.some((f) => /\b(uploaded|upload|sent anywhere|sent to a server|stored|saved|private|safe to (paste|type)|leave (my|the) (device|browser))\b/i.test(f.q));
+  if (!asksFree) faq.push({ q: `Is ${t.name} free?`, a: "Yes. No account, no trial, no daily limit and no watermark. UNFCK is kept running by voluntary support and clearly marked sponsors." });
+  if (!asksPrivacy) faq.push(t.kind === "file" ? { q: "Are my files uploaded?", a: `No. ${ENGINE_HOW[t.engine]}` } : { q: "Is my input sent anywhere?", a: `No. ${ENGINE_HOW[t.engine]}` });
+  if (t.engine !== "media" && !guide && !faq.some((f) => /offline/i.test(f.q))) faq.push({ q: "Does it work offline?", a: "Once this page has loaded, yes for most tools: the processing happens on your device. Heavier tools download their engine the first time you use them." });
 
   const example = EX[t.id];
   const exampleInputs: [string, string][] = [];
@@ -144,5 +158,12 @@ export function toolContent(t: ToolDef): ToolContent {
     }
   }
 
-  return { about, uses: copy?.uses ?? [], sections: guide?.sections ?? [], example, exampleInputs, steps, facts, limitations: t.limitations, privacy, faq };
+  // a tip or use the page's own guide sections already state is not repeated
+  const guideText = sameText(JSON.stringify(guide?.sections ?? []));
+  const stepText = steps.map(sameText);
+  const tips = (v2?.tips ?? []).filter((x) => !guideText.includes(sameText(x)) && !stepText.includes(sameText(x)));
+  // never say the same thing twice: a limitation the written tips already make is dropped
+  const said = new Set([...tips, ...(v2?.uses ?? [])].map(sameText));
+  const limitations = t.limitations.filter((l) => !said.has(sameText(l)));
+  return { about, uses: v2?.uses.length ? v2.uses : copy?.uses ?? [], tips, sections: guide?.sections ?? [], example, exampleInputs, steps, facts, limitations, privacy, faq };
 }
