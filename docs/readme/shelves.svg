@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 690" width="900" height="690" role="img" aria-label="782 tools across 19 shelves. Text tools are the biggest shelf with 88.">
+<style>
+.lb{font:500 15px 'Segoe UI',Helvetica,Arial,sans-serif;fill:#efe6d8}
+.nm{font:600 14px ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace;fill:#9b948c}
+.bar{transform-box:fill-box;transform-origin:left center;animation:grow 1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+</style>
+<rect width="900" height="690" rx="14" fill="#0e0d0c" stroke="#2c2924"/>
+<text x="32" y="46" font-family="'Segoe UI',Helvetica,Arial,sans-serif" font-weight="800" font-size="26" fill="#efe6d8">782 tools, 19 shelves</text>
+<text x="32" y="70" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="14" fill="#9b948c">every one runs in the browser tab</text>
+<text x="236" y="109" text-anchor="end" class="lb">Text Tools</text>
+<rect x="250" y="95" width="520" height="16" rx="3" class="bar" style="animation-delay:0.00s" fill="#ff4632"/>
+<text x="780" y="109" class="nm">88</text>
+<text x="236" y="139" text-anchor="end" class="lb">Developer Tools</text>
+<rect x="250" y="125" width="496" height="16" rx="3" class="bar" style="animation-delay:0.06s" fill="#d9cfc0"/>
+<text x="756" y="139" class="nm">84</text>
+<text x="236" y="169" text-anchor="end" class="lb">Image Tools</text>
+<rect x="250" y="155" width="479" height="16" rx="3" class="bar" style="animation-delay:0.12s" fill="#d9cfc0"/>
+<text x="739" y="169" class="nm">81</text>
+<text x="236" y="199" text-anchor="end" class="lb">Unit Converters</text>
+<rect x="250" y="185" width="390" height="16" rx="3" class="bar" style="animation-delay:0.18s" fill="#d9cfc0"/>
+<text x="650" y="199" class="nm">66</text>
+<text x="236" y="229" text-anchor="end" class="lb">Math &amp; Education</text>
+<rect x="250" y="215" width="372" height="16" rx="3" class="bar" style="animation-delay:0.24s" fill="#d9cfc0"/>
+<text x="632" y="229" class="nm">63</text>
+<text x="236" y="259" text-anchor="end" class="lb">Calculators</text>
+<rect x="250" y="245" width="290" height="16" rx="3" class="bar" style="animation-delay:0.30s" fill="#d9cfc0"/>
+<text x="550" y="259" class="nm">49</text>
+<text x="236" y="289" text-anchor="end" class="lb">Data &amp; Spreadsheets</text>
+<rect x="250" y="275" width="278" height="16" rx="3" class="bar" style="animation-delay:0.36s" fill="#d9cfc0"/>
+<text x="538" y="289" class="nm">47</text>
+<text x="236" y="319" text-anchor="end" class="lb">PDF Tools</text>
+<rect x="250" y="305" width="260" height="16" rx="3" class="bar" style="animation-delay:0.42s" fill="#d9cfc0"/>
+<text x="520" y="319" class="nm">44</text>
+<text x="236" y="349" text-anchor="end" class="lb">Security &amp; Encoding</text>
+<rect x="250" y="335" width="248" height="16" rx="3" class="bar" style="animation-delay:0.48s" fill="#d9cfc0"/>
+<text x="508" y="349" class="nm">42</text>
+<text x="236" y="379" text-anchor="end" class="lb">Audio Tools</text>
+<rect x="250" y="365" width="201" height="16" rx="3" class="bar" style="animation-delay:0.54s" fill="#d9cfc0"/>
+<text x="461" y="379" class="nm">34</text>
+<text x="236" y="409" text-anchor="end" class="lb">Generators</text>
+<rect x="250" y="395" width="177" height="16" rx="3" class="bar" style="animation-delay:0.60s" fill="#d9cfc0"/>
+<text x="437" y="409" class="nm">30</text>
+<text x="236" y="439" text-anchor="end" class="lb">Video Tools</text>
+<rect x="250" y="425" width="160" height="16" rx="3" class="bar" style="animation-delay:0.66s" fill="#d9cfc0"/>
+<text x="420" y="439" class="nm">27</text>
+<text x="236" y="469" text-anchor="end" class="lb">Web &amp; SEO</text>
+<rect x="250" y="455" width="154" height="16" rx="3" class="bar" style="animation-delay:0.72s" fill="#d9cfc0"/>
+<text x="414" y="469" class="nm">26</text>
+<text x="236" y="499" text-anchor="end" class="lb">Color &amp; Design</text>
+<rect x="250" y="485" width="148" height="16" rx="3" class="bar" style="animation-delay:0.78s" fill="#d9cfc0"/>
+<text x="408" y="499" class="nm">25</text>
+<text x="236" y="529" text-anchor="end" class="lb">Document Tools</text>
+<rect x="250" y="515" width="112" height="16" rx="3" class="bar" style="animation-delay:0.84s" fill="#d9cfc0"/>
+<text x="372" y="529" class="nm">19</text>
+<text x="236" y="559" text-anchor="end" class="lb">Date &amp; Time</text>
+<rect x="250" y="545" width="112" height="16" rx="3" class="bar" style="animation-delay:0.90s" fill="#d9cfc0"/>
+<text x="372" y="559" class="nm">19</text>
+<text x="236" y="589" text-anchor="end" class="lb">Files &amp; Archives</text>
+<rect x="250" y="575" width="100" height="16" rx="3" class="bar" style="animation-delay:0.96s" fill="#d9cfc0"/>
+<text x="360" y="589" class="nm">17</text>
+<text x="236" y="619" text-anchor="end" class="lb">Device &amp; Hardware Tests</text>
+<rect x="250" y="605" width="65" height="16" rx="3" class="bar" style="animation-delay:1.02s" fill="#d9cfc0"/>
+<text x="325" y="619" class="nm">11</text>
+<text x="236" y="649" text-anchor="end" class="lb">Productivity</text>
+<rect x="250" y="635" width="59" height="16" rx="3" class="bar" style="animation-delay:1.08s" fill="#d9cfc0"/>
+<text x="319" y="649" class="nm">10</text>
+</svg>

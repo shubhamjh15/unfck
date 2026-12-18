@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="960" height="500" role="img" aria-label="Terminal: npm install unfck-tools, then unfck merge-pdf and unfck json-formatter, with their real output.">
+<style>
+.p{font:700 20px ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace;fill:#ff4632}
+.c{font:500 20px ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace;fill:#efe6d8}
+.o{font:400 20px ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace;fill:#9b948c;white-space:pre}
+@keyframes ty0{0%,2.67%{transform:translateX(0)}11.33%,96%{transform:translateX(262px)}100%{transform:translateX(0)}}
+.cv0{animation:ty0 15s steps(23) infinite}
+@keyframes ty1{0%,21.33%{transform:translateX(0)}34.67%,96%{transform:translateX(475px)}100%{transform:translateX(0)}}
+.cv1{animation:ty1 15s steps(42) infinite}
+@keyframes ty2{0%,46.67%{transform:translateX(0)}60%,96%{transform:translateX(508px)}100%{transform:translateX(0)}}
+.cv2{animation:ty2 15s steps(45) infinite}
+@keyframes ou0{0%,16%{opacity:0}17.33%,96%{opacity:1}100%{opacity:0}}
+.o0{animation:ou0 15s infinite;opacity:0}
+@keyframes ou1{0%,16%{opacity:0}17.33%,96%{opacity:1}100%{opacity:0}}
+.o1{animation:ou1 15s infinite;opacity:0}
+@keyframes ou2{0%,38.67%{opacity:0}40%,96%{opacity:1}100%{opacity:0}}
+.o2{animation:ou2 15s infinite;opacity:0}
+@keyframes ou3{0%,38.67%{opacity:0}40%,96%{opacity:1}100%{opacity:0}}
+.o3{animation:ou3 15s infinite;opacity:0}
+@keyframes ou4{0%,38.67%{opacity:0}40%,96%{opacity:1}100%{opacity:0}}
+.o4{animation:ou4 15s infinite;opacity:0}
+@keyframes ou5{0%,64%{opacity:0}65.33%,96%{opacity:1}100%{opacity:0}}
+.o5{animation:ou5 15s infinite;opacity:0}
+@keyframes ou6{0%,64%{opacity:0}65.33%,96%{opacity:1}100%{opacity:0}}
+.o6{animation:ou6 15s infinite;opacity:0}
+@keyframes ou7{0%,64%{opacity:0}65.33%,96%{opacity:1}100%{opacity:0}}
+.o7{animation:ou7 15s infinite;opacity:0}
+@keyframes ou8{0%,64%{opacity:0}65.33%,96%{opacity:1}100%{opacity:0}}
+.o8{animation:ou8 15s infinite;opacity:0}
+@keyframes ou9{0%,64%{opacity:0}65.33%,96%{opacity:1}100%{opacity:0}}
+.o9{animation:ou9 15s infinite;opacity:0}
+@keyframes cur{50%{opacity:0}}
+.cur{animation:cur 1s steps(1) infinite}
+</style>
+<rect width="960" height="500" rx="14" fill="#0e0d0c" stroke="#2c2924"/>
+<path d="M0 14a14 14 0 0 1 14-14h932a14 14 0 0 1 14 14v28H0z" fill="#1e1c1a"/>
+<circle cx="28" cy="22" r="6" fill="#3a352f"/><circle cx="50" cy="22" r="6" fill="#3a352f"/><circle cx="72" cy="22" r="6" fill="#3a352f"/>
+<text x="480" y="27" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="14" fill="#9b948c">unfck-tools</text>
+<g transform="translate(0,-34)">
+<text x="40" y="118" class="p">$</text><text x="76" y="118" class="c">npm install unfck-tools</text>
+<rect class="cv0" x="76" y="94" width="860" height="34" fill="#0e0d0c"/>
+<text x="40" y="232" class="p">$</text><text x="76" y="232" class="c">npx unfck merge-pdf a.pdf b.pdf -o merged/</text>
+<rect class="cv1" x="76" y="208" width="860" height="34" fill="#0e0d0c"/>
+<text x="40" y="346" class="p">$</text><text x="76" y="346" class="c">npx unfck json-formatter data.json --indent 2</text>
+<rect class="cv2" x="76" y="322" width="860" height="34" fill="#0e0d0c"/>
+<text xml:space="preserve" class="o o0" x="40" y="146">added 2 packages, and audited 3 packages in 5s</text>
+<text xml:space="preserve" class="o o1" x="40" y="174">found 0 vulnerabilities</text>
+<text xml:space="preserve" class="o o2" x="40" y="260">wrote C:\tmp\unfck-demo\merged\merged.pdf (66.2 KB)</text>
+<text xml:space="preserve" class="o o3" x="40" y="288">Pages         2</text>
+<text xml:space="preserve" class="o o4" x="40" y="316">Files merged  2</text>
+<text xml:space="preserve" class="o o5" x="40" y="374">{</text>
+<text xml:space="preserve" class="o o6" x="40" y="402">  "name": "unfck",</text>
+<text xml:space="preserve" class="o o7" x="40" y="430">  "tools": 762,</text>
+<text xml:space="preserve" class="o o8" x="40" y="458">  "free": true</text>
+<text xml:space="preserve" class="o o9" x="40" y="486">}</text>
+
+</g>
+</svg>
