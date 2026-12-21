@@ -31,3 +31,17 @@ export interface HubCopyV2 {
 const D = V2 as unknown as { tools: Record<string, ToolCopyV2>; hubs: Record<string, HubCopyV2> };
 export const copyV2 = (id: string): ToolCopyV2 | undefined => D.tools[id];
 export const hubV2 = (id: string): HubCopyV2 | undefined => D.hubs[id];
+
+/**
+ * The reverse of the hand-picked "next" and "related" lists: which tools point to this one. A tool page links
+ * back to them, so every link between two tools goes both ways and no tool depends on its shelf page alone.
+ * Tools with the fewest inbound links come first, so the link goes where it helps most.
+ */
+const INBOUND: Record<string, string[]> = {};
+for (const [id, t] of Object.entries(D.tools)) {
+  for (const to of new Set([...t.next, ...t.related])) {
+    if (to !== id) (INBOUND[to] ??= []).push(id);
+  }
+}
+export const linkedFrom = (id: string): string[] =>
+  [...(INBOUND[id] ?? [])].sort((a, b) => (INBOUND[a]?.length ?? 0) - (INBOUND[b]?.length ?? 0) || a.localeCompare(b));

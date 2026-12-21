@@ -22,7 +22,8 @@ import type { ToolDef } from "@/registry/types";
 import { toolContent } from "@/registry/content";
 import { GUIDES } from "@/registry/guides";
 import { seoFor } from "@/registry/seo";
-import { copyV2 } from "@/registry/copy-v2";
+import { copyV2, linkedFrom } from "@/registry/copy-v2";
+import { toolUpdated } from "@/registry/dates";
 import "../../v2/tool.css";
 
 export const dynamicParams = false;
@@ -69,7 +70,6 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     ...meta,
     // plain-Markdown twin for AI assistants and agents (built by src/app/md)
     alternates: { ...meta.alternates, types: { "text/markdown": `/tools/${t.id}.md` } },
-    keywords: [...new Set([...(seo ? [seo.keyword, ...seo.also] : []), ...t.keywords, ...t.aliases])].slice(0, 20),
   };
 }
 
@@ -85,7 +85,10 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
   const pick = (ids: string[]) => ids.map((id) => TOOL_MAP[id]).filter((x): x is ToolDef => !!x && x.id !== t.id);
   // hand-picked by what people do next; the computed lists only fill in for a tool without written copy
   const next = v2?.next.length ? pick(v2.next) : continueWith(t, 4);
-  const rel = v2?.related.length ? pick(v2.related).filter((r) => !next.includes(r)) : relatedTools(t, 8, guide ? mentionedTools(guide, t.id) : []).filter((r) => !next.includes(r)).slice(0, 6);
+  const own = v2?.related.length ? pick(v2.related).filter((r) => !next.includes(r)) : relatedTools(t, 8, guide ? mentionedTools(guide, t.id) : []).filter((r) => !next.includes(r)).slice(0, 6);
+  // plus the tools that link here, so links between tools run both ways (up to 6 more)
+  const back = pick(linkedFrom(t.id)).filter((r) => !next.includes(r) && !own.includes(r)).slice(0, 6);
+  const rel = [...own, ...back];
   const h1 = v2?.name ?? seoFor(t.id)?.h1 ?? t.name;
   const lead = v2?.lead ?? seoFor(t.id)?.lead ?? t.description;
   const lk = makeLinkify(t.id);
@@ -103,7 +106,7 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
       url: `${SITE.url}/tools/${t.id}`,
       serviceType: t.name,
       category: cat.name,
-      ...(t.aliases.length ? { alternateName: t.aliases.slice(0, 5) } : {}),
+      ...(t.aliases.length ? { alternateName: t.aliases.slice(0, 2) } : {}),
       areaServed: "Worldwide",
       availableChannel: { "@type": "ServiceChannel", serviceUrl: `${SITE.url}/tools/${t.id}`, name: "Runs in the web browser" },
       offers: { "@type": "Offer", price: "0", priceCurrency: "USD", availability: "https://schema.org/InStock", url: `${SITE.url}/tools/${t.id}` },
@@ -121,7 +124,7 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
       isPartOf: { "@id": WEBSITE_ID },
       about: { "@id": `${SITE.url}/tools/${t.id}#tool` },
       primaryImageOfPage: `${SITE.url}/og/t/${t.id}.jpg`,
-      ...(guide ? { author: founderPerson(), ...(guide.updated ? { dateModified: guide.updated } : {}) } : {}),
+      ...(guide ? { author: founderPerson(), dateModified: toolUpdated(t.id) } : {}),
     },
     {
       "@context": "https://schema.org",
@@ -135,14 +138,17 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
     { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: c.faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: plainText(f.a) } })) },
   ];
 
-  // the phrasings people really type, shown once so the page carries the words it answers to
-  const aka = [...t.aliases, ...t.keywords]
-    .map((x) => x.trim())
-    .filter((x, k, a) => x && x.toLowerCase() !== t.name.toLowerCase() && a.findIndex((y) => y.toLowerCase() === x.toLowerCase()) === k)
-    .slice(0, 8);
   const studio = t.layout === "studio";
   // a studio page's landmark is the studio itself; the guide below it is a plain region
   const Wrap = studio ? "div" : "main";
+  const MainOrFragment = ({ studio: s, children }: { studio: boolean; children: React.ReactNode }) =>
+    s ? (
+      <main id="main" className="studio-main">
+        {children}
+      </main>
+    ) : (
+      <>{children}</>
+    );
   const toc: [string, string][] = [
     ["about", "About this tool"],
     ...(c.uses.length ? [["uses", "When you’d use it"] as [string, string]] : []),
@@ -172,12 +178,14 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
       }
     >
       <JsonLd data={jsonLd} />
+      {/* a studio page: one <main> holds the studio and its guide, so the guide counts as the page's content */}
+      <MainOrFragment studio={studio}>
       {studio && (
-        <main className="studio-host" id="main">
+        <div className="studio-host">
           {/* studios render client-side; the page heading must exist in the static HTML */}
           <h1 className="sr-only">{h1}</h1>
           <ToolRunner tool={t} />
-        </main>
+        </div>
       )}
       <Wrap id={studio ? undefined : "main"} className={`tp${studio ? " tp--after" : ""}`} data-kind={t.kind}>
         {!studio && (
@@ -203,12 +211,8 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
                     {SITE.founder.name}
                   </Link>
                   , founder of {SITE.name}
-                  {guide.updated && (
-                    <>
-                      {" "}
-                      · Updated <time dateTime={guide.updated}>{new Date(`${guide.updated}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}</time>
-                    </>
-                  )}
+                  {" "}
+                  · Updated <time dateTime={toolUpdated(t.id)}>{new Date(`${toolUpdated(t.id)}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}</time>
                 </p>
               )}
               {c.about.map((p, k) => (
@@ -224,11 +228,6 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
                   </Link>
                 </p>
               ))}
-              {aka.length > 0 && (
-                <p className="aka">
-                  <span className="label">Also searched as</span> {aka.join(" · ")}
-                </p>
-              )}
             </section>
             {c.uses.length > 0 && (
               <section aria-labelledby="uses">
@@ -385,6 +384,7 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
           <SponsorNote seed={TOOLS.indexOf(t)} total={TOOLS.length} />
         </div>
       </Wrap>
+      </MainOrFragment>
     </AppShell>
   );
 }

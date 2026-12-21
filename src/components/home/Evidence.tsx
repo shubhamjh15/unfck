@@ -18,8 +18,8 @@ export function Evidence() {
 
       <div className="ev__desk">
         <Reveal as="figure" className="ev__shot">
-          <span className="tape" style={{ left: "6%", top: -14, transform: "rotate(-6deg)" }} aria-hidden="true" />
-          <span className="tape" style={{ right: "8%", top: -12, transform: "rotate(4deg)" }} aria-hidden="true" />
+          <span className="tape tape--a" aria-hidden="true" />
+          <span className="tape tape--b" aria-hidden="true" />
           <div className="ev__frame">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/showcase/pdf-editor.webp" width={1280} height={786} alt="UNFCK's PDF Editor with a contract open: a highlight, a text field, a checkbox, a drawn signature and the status line 'Processed on this device'." loading="lazy" decoding="async" />

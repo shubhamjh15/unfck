@@ -6,6 +6,7 @@ import { Misprint } from "@/components/brand/Misprint";
 import { Ink } from "@/components/brand/Ink";
 import { Evidence } from "@/components/home/Evidence";
 import { FinePrint } from "@/components/home/FinePrint";
+import { Guide } from "@/components/home/Guide";
 import { Hero } from "@/components/home/Hero";
 import { Popular } from "@/components/home/Popular";
 import { HomeNav } from "@/components/home/HomeNav";
@@ -30,7 +31,10 @@ export const metadata: Metadata = pageMeta({
 const FAQ = [
   { q: "Do I need to install anything?", a: "No. Every tool runs in your web browser on a phone, tablet or computer. Open the page and use it." },
   { q: "How do I find a tool fast?", a: "Press Ctrl K (Cmd K on a Mac) anywhere on the site and type what you need, like \u201ccompress pdf\u201d or \u201c20 kb\u201d. Or open a shelf such as PDF Tools or Image Tools." },
-  { q: "Who makes UNFCK?", a: "UNFCK is built by Shubham, the founder, who writes and checks each tool page. The About page has the full story." },
+  { q: "Who makes UNFCK?", a: "UNFCK is built by Shubham, the founder. The About page has the full story, and the source code is public on GitHub." },
+  { q: "Are my files uploaded anywhere?", a: "No. The tool runs in your browser and your file never leaves your device. You can confirm it in your browser\u2019s Network tab while a tool runs." },
+  { q: "Can I use UNFCK from code or the command line?", a: "Yes. The tools are on npm as unfck-tools, free and MIT licensed, with a command-line tool and a library. See the developer page for the install steps." },
+  { q: "How do I report a bug or ask for a tool?", a: "Email hello@unfck.site with the tool name and what happened, or open an issue on the GitHub repository. Requests for new tools are welcome." },
   { q: "Can I use the tools on my phone?", a: "Yes. They work in the phone browser like any web page. Big videos and large PDFs take longer, because your phone does the work." },
 ];
 
@@ -55,7 +59,7 @@ export default function Home() {
         logo: { "@type": "ImageObject", url: `${SITE.url}/icon-512.png`, width: 512, height: 512 },
         email: SITE.email,
         founder: { "@id": FOUNDER_ID },
-        ...(SITE.repoUrl ? { sameAs: [SITE.repoUrl] } : {}),
+        sameAs: [...(SITE.repoUrl ? [SITE.repoUrl] : []), "https://www.npmjs.com/package/unfck-tools"],
       },
       founderPerson(),
       {
@@ -98,6 +102,10 @@ export default function Home() {
           <Index rows={rows} total={total} />
         </section>
 
+        <section className="ch ch--gd" aria-labelledby="cg">
+          <Guide total={total} shelves={rows.length} />
+        </section>
+
         <section className="ch hm-faq" aria-labelledby="cq">
           <h2 id="cq" className="ix__h">
             Questions
@@ -105,7 +113,9 @@ export default function Home() {
           <dl>
             {FAQ.map((f) => (
               <div key={f.q}>
-                <dt>{f.q}</dt>
+                <dt>
+                  <h3>{f.q}</h3>
+                </dt>
                 <dd>{f.a}</dd>
               </div>
             ))}

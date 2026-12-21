@@ -58,7 +58,7 @@ export function FinePrint() {
         <p className="fp__sub">(the usual ones, from the usual tool sites)</p>
         <ol className="fp__list">
           {CLAUSES.map((c, i) => (
-            <li key={i} className="fp__clause" style={{ ["--tilt" as string]: `${i % 2 ? 1.2 : -1.6}deg` }}>
+            <li key={i} className="fp__clause">
               <span className="fp__num">§{i + 1}</span>
               <p className="fp__law">
                 <s>{c.law}</s>

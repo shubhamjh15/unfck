@@ -123,7 +123,7 @@ export function toolContent(t: ToolDef): ToolContent {
       ? `Your ${ins.includes("any") ? "file" : ins.slice(0, 2).map(fmt).join("/") + " file"} is opened by your browser and processed in this tab. It is not uploaded to UNFCK or anyone else, it isn't stored, and it disappears when you close the page.`
       : "What you enter stays in this tab. Nothing is sent to a server, logged or stored, and it's gone when you close the page.";
 
-  // hand-written questions first; the standard free and privacy answers only when the page doesn't already ask them
+  // hand-written questions only, near-duplicates dropped
   const own = [...(v2?.faq ?? []), ...(guide?.faq ?? []), ...(t.faq ?? [])];
   const norm = (q: string) => q.toLowerCase().replace(/[^a-z0-9 ]/g, "").replace(/\b(or|and|the|a|an)\b/g, " ").replace(/\s+/g, " ").trim();
   const faq: { q: string; a: string }[] = [];
@@ -133,11 +133,8 @@ export function toolContent(t: ToolDef): ToolContent {
     if (faq.some((x) => { const m = norm(x.q); return m === n || n.startsWith(m) || m.startsWith(n); })) continue;
     faq.push(f);
   }
-  const asksFree = faq.some((f) => /^is\b.*\bfree( and [a-z]+)?\?$/i.test(f.q));
-  const asksPrivacy = faq.some((f) => /\b(uploaded|upload|sent anywhere|sent to a server|stored|saved|private|safe to (paste|type)|leave (my|the) (device|browser))\b/i.test(f.q));
-  if (!asksFree) faq.push({ q: `Is ${t.name} free?`, a: "Yes. No account, no trial, no daily limit and no watermark. UNFCK is kept running by voluntary support and clearly marked sponsors." });
-  if (!asksPrivacy) faq.push(t.kind === "file" ? { q: "Are my files uploaded?", a: `No. ${ENGINE_HOW[t.engine]}` } : { q: "Is my input sent anywhere?", a: `No. ${ENGINE_HOW[t.engine]}` });
-  if (t.engine !== "media" && !guide && !faq.some((f) => /offline/i.test(f.q))) faq.push({ q: "Does it work offline?", a: "Once this page has loaded, yes for most tools: the processing happens on your device. Heavier tools download their engine the first time you use them." });
+  // no stock "Is it free?" / "Are my files uploaded?" questions: the facts table and the privacy section already
+  // say both on every page, and the same two questions on 780 pages read as template, not help
 
   const example = EX[t.id];
   const exampleInputs: [string, string][] = [];

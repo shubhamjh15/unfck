@@ -1900,3 +1900,16 @@ kbd {
 .poster__bmc.cbtn .cbtn__mug {
   color: #ff4a3d;
 }
+/* a studio page's <main> wraps the studio and its guide without adding a box of its own */
+.studio-main { display: contents; }
+
+/* /tools: every tool as plain links, grouped by shelf */
+.az__cols { columns: 4 240px; column-gap: 32px; }
+.az__shelf { break-inside: avoid; margin: 0 0 28px; }
+.az__shelf h3 { margin: 0 0 8px; font-size: 1rem; }
+.az__shelf h3 a { color: var(--bone); text-decoration: none; }
+.az__shelf h3 a:hover { color: var(--signal); }
+.az__shelf ul { margin: 0; padding: 0; list-style: none; }
+.az__shelf li { padding: 2px 0; font-size: .9rem; line-height: 1.45; }
+.az__shelf li a { color: var(--bone-3); text-decoration: none; }
+.az__shelf li a:hover, .az__shelf li a:focus-visible { color: var(--bone); text-decoration: underline; text-underline-offset: .18em; }

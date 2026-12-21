@@ -149,6 +149,36 @@ export default function ToolsPage() {
         </section>
 
         </DashboardSearch>
+
+        {/* the full list as plain links, in the static HTML: the search above filters on the client */}
+        <section className="dsec az" aria-labelledby="az">
+          <div className="dsec__head">
+            <h2 id="az">Every tool, by shelf</h2>
+            <span className="dsec__note">All {TOOLS.length}, in plain links.</span>
+          </div>
+          <div className="az__cols">
+            {ACTIVE_CATEGORIES.map((c) => (
+              <section key={c.id} className="az__shelf" aria-labelledby={`az-${c.id}`}>
+                <h3 id={`az-${c.id}`}>
+                  <Link href={`/categories/${c.id}`} prefetch={false}>
+                    {c.name}
+                  </Link>
+                </h3>
+                <ul>
+                  {[...toolsByCategory(c.id)]
+                    .sort((a, b) => a.name.localeCompare(b.name))
+                    .map((t) => (
+                      <li key={t.id}>
+                        <Link href={`/tools/${t.id}`} prefetch={false}>
+                          {t.name}
+                        </Link>
+                      </li>
+                    ))}
+                </ul>
+              </section>
+            ))}
+          </div>
+        </section>
       </main>
     </AppShell>
   );

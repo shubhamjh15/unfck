@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { SITE } from "@/config/site";
 import { ACTIVE_CATEGORIES, TOOLS, toolsByCategory } from "@/registry";
-import { GUIDES } from "@/registry/guides";
+import { TEMPLATE_UPDATED, toolUpdated } from "@/registry/dates";
 import { COMPETITORS, FACTS_CHECKED } from "@/registry/compare";
 import { HOWTOS, HOWTO_UPDATED } from "@/registry/howto";
 
@@ -22,14 +22,12 @@ const PAGES_UPDATED: Record<string, string> = {
   "/sponsor": "2026-12-12",
   "/developers": "2026-12-17",
 };
-/** the shared tool page template (workspace, help, search phrasings) last changed on this date */
-const TEMPLATE_UPDATED = "2026-12-18"; // hand-written copy for every tool page and shelf (docs/unfck-tool-pages-v2.md)
 
 const day = (d: string) => new Date(`${d}T00:00:00Z`);
 const later = (a: string, b: string) => (a > b ? a : b);
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const toolDate = (id: string) => later(GUIDES[id]?.updated ?? TEMPLATE_UPDATED, TEMPLATE_UPDATED);
+  const toolDate = toolUpdated;
   const newest = TOOLS.map((t) => toolDate(t.id)).reduce(later, TEMPLATE_UPDATED);
   const entry = (path: string, date: string) => ({ url: `${SITE.url}${path}`, lastModified: day(date) });
   return [

@@ -156,9 +156,6 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
                 </li>
               ))}
             </ul>
-            <p className="ht__searched">
-              <span className="label">This guide answers</span> {h.searched.join(" · ")}
-            </p>
           </section>
           <section className="ht__sec" aria-labelledby="tools">
             <h2 id="tools">Related free tools</h2>
