@@ -1,6 +1,7 @@
 import { UnfckError } from "./errors";
 import { suggest, type ToolEntry } from "./manifest";
 import type { ToolOption } from "./types";
+import { parseNumber } from "@/runtime/number";
 
 const SETTING_TYPES = new Set(["select", "checkbox", "range", "color"]);
 const TRUE = new Set(["true", "1", "yes", "on"]);
@@ -19,7 +20,7 @@ function coerce(tool: ToolEntry, spec: ToolOption, raw: unknown): unknown {
     case "number":
     case "range": {
       if (raw === "" || raw === null) return "";
-      const n = typeof raw === "number" ? raw : Number(String(raw).trim());
+      const n = parseNumber(raw); // "1,234.5", "1,5" and "½" too, as on the site
       if (!Number.isFinite(n)) throw bad(`must be a number, got ${JSON.stringify(raw)}.`);
       if (spec.min !== undefined && n < spec.min) throw bad(`must be at least ${spec.min}${spec.unit ? ` ${spec.unit}` : ""}, got ${n}.`);
       if (spec.max !== undefined && n > spec.max) throw bad(`must be at most ${spec.max}${spec.unit ? ` ${spec.unit}` : ""}, got ${n}.`);

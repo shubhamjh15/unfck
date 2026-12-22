@@ -81,7 +81,11 @@ function render() {
     else {
       const p = document.createElement("p");
       p.className = "empty";
-      p.innerHTML = `No tool matches that yet. <a href="${SITE}/tools" data-open>Browse all ${TOTAL} tools</a>`;
+      const a = document.createElement("a");
+      a.href = `${SITE}/tools`;
+      a.dataset.open = "";
+      a.textContent = `Browse all ${TOTAL} tools`;
+      p.append("No tool matches that yet. ", a);
       list.append(p);
     }
   } else {
@@ -112,9 +116,12 @@ function renderShelves() {
     const a = document.createElement("a");
     a.href = categoryUrl(id);
     a.dataset.open = "";
-    a.innerHTML = `<span></span><span class="n"></span>`;
-    a.firstChild.textContent = name;
-    a.lastChild.textContent = n;
+    const label = document.createElement("span");
+    label.textContent = name;
+    const count = document.createElement("span");
+    count.className = "n";
+    count.textContent = n;
+    a.append(label, count);
     li.append(a);
     ul.append(li);
   }

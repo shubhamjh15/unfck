@@ -1,3 +1,4 @@
+import { movingDefault } from "@/runtime/moving";
 /**
  * Business documents (invoice, quote, receipt, purchase order, proforma):
  * data model, totals, and a vector PDF writer (pdf-lib, standard fonts).
@@ -48,10 +49,10 @@ export const KIND_LABEL: Record<DocKind, { title: string; num: string; to: strin
 let n = 0;
 export const itemId = () => `it${Date.now().toString(36)}${n++}`;
 
-export const today = () => new Date().toISOString().slice(0, 10);
+export const today = () => String(movingDefault("today"));
 export const addDays = (iso: string, d: number) => {
-  const t = new Date(iso + "T12:00:00");
-  t.setDate(t.getDate() + d);
+  const t = new Date(iso + "T12:00:00Z");
+  t.setUTCDate(t.getUTCDate() + d);
   return t.toISOString().slice(0, 10);
 };
 

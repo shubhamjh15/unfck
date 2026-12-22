@@ -6,7 +6,7 @@ import { useHistory } from "../history";
 import { SI } from "../icons";
 import { pdfjs } from "../pdf/pdfdoc";
 import { ColorField, ExportMenu, Section, Seg, SelectField, Studio, TextField, Toggle, UndoRedo, useToast } from "../Studio";
-import { addDays, blank, COMMON_CURRENCIES, CURRENCIES, invoicePdf, itemId, KIND_LABEL, money, nextNumber, totals, type DocKind, type InvDoc, type Item } from "./model";
+import { addDays, blank, COMMON_CURRENCIES, CURRENCIES, invoicePdf, itemId, KIND_LABEL, money, nextNumber, today, totals, type DocKind, type InvDoc, type Item } from "./model";
 
 const DRAFT = "unfck:invoice:draft";
 const ME = "unfck:invoice:me";
@@ -332,7 +332,7 @@ export default function InvoiceStudio({ tool }: { tool: ToolDef }) {
       <Section title="Drafts">
         <Toggle label="Autosave draft in this browser" checked={autosave} onChange={(v) => { setAutosave(v); if (!v) try { localStorage.removeItem(DRAFT); } catch { /* ignore */ } }} />
         <div className="sbtnrow">
-          <button type="button" className="sbtn" onClick={() => { h.set((s) => ({ ...s, number: nextNumber(s.number), issued: new Date().toISOString().slice(0, 10), due: s.terms === "custom" ? s.due : addDays(new Date().toISOString().slice(0, 10), +s.terms), paid: 0 })); toast.show("Next number, same client and items."); }}>
+          <button type="button" className="sbtn" onClick={() => { h.set((s) => ({ ...s, number: nextNumber(s.number), issued: today(), due: s.terms === "custom" ? s.due : addDays(today(), +s.terms), paid: 0 })); toast.show("Next number, same client and items."); }}>
             Next number
           </button>
           <button type="button" className="sbtn" onClick={() => { const b = blank(); h.set({ ...b, from: d.from, currency: d.currency, locale: d.locale, accent: d.accent, template: d.template, number: nextNumber(d.number), items: [{ id: itemId(), desc: "", qty: 1, price: 0, tax: 0 }], to: { name: "", address: "", email: "" }, notes: d.notes, payment: d.payment }); }}>

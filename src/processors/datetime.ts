@@ -137,6 +137,62 @@ function zonedToInstant(local: string, tz: string) {
   t = guess - tzOffset(t, tz) * 60000; // second pass settles DST edges
   return t;
 }
+/* Abbreviations people use, by zone: [standard, its offset in minutes, summer]. Browsers disagree
+ * (Kolkata is "IST" in one and "GMT+5:30" in the next), so these are ours. */
+const ABBR: [string, number, string | null, string][] = [
+  ["GMT", 0, "BST", "Europe/London"],
+  ["GMT", 0, "IST", "Europe/Dublin"],
+  ["GMT", 0, null, "Africa/Accra Africa/Abidjan Atlantic/Reykjavik"],
+  ["WET", 0, "WEST", "Europe/Lisbon"],
+  ["CET", 60, "CEST", "Europe/Paris Europe/Berlin Europe/Madrid Europe/Rome Europe/Amsterdam Europe/Brussels Europe/Vienna Europe/Zurich Europe/Stockholm Europe/Oslo Europe/Copenhagen Europe/Prague Europe/Warsaw Europe/Budapest Europe/Belgrade Europe/Zagreb Europe/Luxembourg"],
+  ["EET", 120, "EEST", "Europe/Athens Europe/Helsinki Europe/Kyiv Europe/Kiev Europe/Bucharest Europe/Sofia Europe/Riga Europe/Tallinn Europe/Vilnius Africa/Cairo Asia/Beirut"],
+  ["MSK", 180, null, "Europe/Moscow"],
+  ["WAT", 60, null, "Africa/Lagos"],
+  ["SAST", 120, null, "Africa/Johannesburg"],
+  ["EAT", 180, null, "Africa/Nairobi Africa/Addis_Ababa"],
+  ["IST", 120, "IDT", "Asia/Jerusalem"],
+  ["GST", 240, null, "Asia/Dubai"],
+  ["PKT", 300, null, "Asia/Karachi"],
+  ["IST", 330, null, "Asia/Kolkata Asia/Calcutta"],
+  ["NPT", 345, null, "Asia/Kathmandu"],
+  ["ICT", 420, null, "Asia/Bangkok Asia/Ho_Chi_Minh"],
+  ["WIB", 420, null, "Asia/Jakarta"],
+  ["SGT", 480, null, "Asia/Singapore"],
+  ["HKT", 480, null, "Asia/Hong_Kong"],
+  ["CST", 480, null, "Asia/Shanghai Asia/Taipei"],
+  ["PHT", 480, null, "Asia/Manila"],
+  ["JST", 540, null, "Asia/Tokyo"],
+  ["KST", 540, null, "Asia/Seoul"],
+  ["AWST", 480, null, "Australia/Perth"],
+  ["ACST", 570, "ACDT", "Australia/Adelaide"],
+  ["ACST", 570, null, "Australia/Darwin"],
+  ["AEST", 600, "AEDT", "Australia/Sydney Australia/Melbourne Australia/Hobart Australia/Canberra"],
+  ["AEST", 600, null, "Australia/Brisbane"],
+  ["NZST", 720, "NZDT", "Pacific/Auckland"],
+  ["BRT", -180, null, "America/Sao_Paulo"],
+  ["ART", -180, null, "America/Argentina/Buenos_Aires America/Buenos_Aires"],
+  ["NST", -210, "NDT", "America/St_Johns"],
+  ["AST", -240, "ADT", "America/Halifax"],
+  ["AST", -240, null, "America/Puerto_Rico"],
+  ["EST", -300, "EDT", "America/New_York America/Toronto America/Detroit US/Eastern"],
+  ["COT", -300, null, "America/Bogota"],
+  ["CST", -360, "CDT", "America/Chicago America/Winnipeg US/Central"],
+  ["CST", -360, null, "America/Mexico_City"],
+  ["MST", -420, "MDT", "America/Denver America/Edmonton US/Mountain"],
+  ["MST", -420, null, "America/Phoenix"],
+  ["PST", -480, "PDT", "America/Los_Angeles America/Vancouver America/Tijuana US/Pacific"],
+  ["AKST", -540, "AKDT", "America/Anchorage"],
+  ["HST", -600, null, "Pacific/Honolulu"],
+  ["UTC", 0, null, "UTC Etc/UTC"],
+];
+/** "IST", "EDT"…, or the plain offset when the zone has no common abbreviation at that offset. */
+function zoneAbbr(tz: string, off: number) {
+  const row = ABBR.find((r) => r[3].split(" ").some((z) => z.toLowerCase() === tz.toLowerCase()));
+  if (row && off === row[1]) return row[0];
+  if (row?.[2] && off === row[1] + 60) return row[2];
+  return offStr(off);
+}
+
 const validTz = (tz: string) => {
   try {
     new Intl.DateTimeFormat("en", { timeZone: tz });
@@ -412,7 +468,7 @@ export const processors: EngineModule = {
     const ms = zonedToInstant(String(v.datetime ?? ""), from);
     const rows = [from, ...targets].map((z) => {
       const off = tzOffset(ms, z);
-      return [z, fmtIn(ms, z), offStr(off), new Intl.DateTimeFormat("en-US", { timeZone: z, timeZoneName: "short" }).formatToParts(ms).find((x) => x.type === "timeZoneName")?.value ?? ""];
+      return [z, fmtIn(ms, z), offStr(off), zoneAbbr(z, off)];
     });
     return { table: { columns: ["Time zone", "Local time", "Offset", "Abbr."], rows }, text: rows.map((r) => `${r[0]}: ${r[1]} (${r[2]})`).join("\n") };
   },

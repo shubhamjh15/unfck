@@ -5,7 +5,7 @@ import { I } from "@/components/icons";
 import { Marks } from "@/components/v2/Marks";
 import type { ToolDef } from "@/registry/types";
 import type { ToolExample } from "@/registry/content";
-import { defaultOptions } from "@/runtime/run";
+import { defaultOptions, freshDefaults } from "@/runtime/run";
 import { Fields } from "./Fields";
 import { CopyButton, OutputExtras } from "./Output";
 import { useRun } from "./useRun";
@@ -25,6 +25,14 @@ export function FormTool({ tool, example }: { tool: ToolDef; example?: ToolExamp
     setTouched(true);
     setValues(v);
   };
+
+  // the page was prerendered on deploy day: move "today" and friends to the visitor's date
+  useEffect(() => {
+    const moving = (tool.fields ?? []).filter((s) => s.now);
+    if (!moving.length) return;
+    const fresh = freshDefaults(tool);
+    setValues((v) => (moving.some((s) => v[s.id] === s.default && fresh[s.id] !== s.default) ? { ...v, ...Object.fromEntries(moving.filter((s) => v[s.id] === s.default).map((s) => [s.id, fresh[s.id]])) } : v));
+  }, [tool]);
 
   useEffect(() => {
     if (!live) return;
@@ -67,7 +75,7 @@ export function FormTool({ tool, example }: { tool: ToolDef; example?: ToolExamp
               </button>
             )}
             <button type="button" className="btn btn--quiet btn--sm" onClick={() => {
-                setValues(defaultOptions(tool));
+                setValues(freshDefaults(tool));
                 setTouched(false);
               }}>
               <I.reset size={15} /> Reset
@@ -102,7 +110,7 @@ export function FormTool({ tool, example }: { tool: ToolDef; example?: ToolExamp
               <p className="out-empty__p">{tool.description}</p>
               {example?.input?.values && (
                 <button type="button" className="btn btn--ghost btn--sm" onClick={() => {
-                    const v = { ...defaultOptions(tool), ...example.input.values };
+                    const v = { ...freshDefaults(tool), ...example.input.values };
                     set(v);
                     if (!live) r.run({ values: v }, {}); // live tools run on change; the others need the press
                   }}>

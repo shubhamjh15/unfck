@@ -1,4 +1,4 @@
-// Service worker: address-bar keyword ("unfck <query>") and the right-click menu.
+// Background script (service worker in Chrome, event page in Firefox): address-bar keyword ("unfck <query>") and the right-click menu.
 // It makes no network requests. It only opens unfck.site pages in a tab.
 import { search, toolUrl, categoryUrl, categoryName, shelfForUrl, SITE, TOTAL } from "./search.js";
 
@@ -11,11 +11,15 @@ const open = (url, disposition = "newForegroundTab") => {
 
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&apos;");
 
+// Chrome styles suggestions with small XML tags; Firefox shows the text exactly as given.
+const PLAIN = chrome.runtime.getURL("").startsWith("moz-extension:");
+const describe = (t) => (PLAIN ? `${t.name} (${categoryName(t.cat)})` : `<match>${esc(t.name)}</match> <dim>${esc(categoryName(t.cat))}</dim>`);
+
 chrome.omnibox.setDefaultSuggestion({ description: `Search ${TOTAL} free tools on UNFCK` });
 
 chrome.omnibox.onInputChanged.addListener((text, suggest) => {
   const hits = search(text, 6);
-  suggest(hits.map((t) => ({ content: toolUrl(t.id), description: `<match>${esc(t.name)}</match> <dim>${esc(categoryName(t.cat))}</dim>` })));
+  suggest(hits.map((t) => ({ content: toolUrl(t.id), description: describe(t) })));
 });
 
 chrome.omnibox.onInputEntered.addListener((text, disposition) => {

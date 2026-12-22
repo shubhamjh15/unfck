@@ -1,3 +1,4 @@
+import { movingDefault } from "./moving";
 import { loadProcessor } from "@/processors";
 import { ToolError, type ToolDef, type ToolInput, type ToolOutput } from "@/registry/types";
 import { signatureAllowed, sniff } from "./sniff";
@@ -7,6 +8,13 @@ export function defaultOptions(tool: ToolDef): Record<string, unknown> {
   const o: Record<string, unknown> = {};
   for (const s of tool.options ?? []) if (s.default !== undefined) o[s.id] = s.default;
   for (const s of tool.fields ?? []) if (s.default !== undefined) o[s.id] = s.default;
+  return o;
+}
+
+/** The same defaults with the calendar ones ("today") worked out now rather than when the page was built. */
+export function freshDefaults(tool: ToolDef, now = new Date()): Record<string, unknown> {
+  const o = defaultOptions(tool);
+  for (const s of [...(tool.options ?? []), ...(tool.fields ?? [])]) if (s.now) o[s.id] = movingDefault(s.now, now);
   return o;
 }
 

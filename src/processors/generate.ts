@@ -1,3 +1,4 @@
+import { movingDefault } from "@/runtime/moving";
 import { ToolError, type EngineModule, type OutFile, type ToolInput, type ToolOutput } from "@/registry/types";
 import { GENERATE_2026 } from "./generate2026";
 import { WORDS, FIRST_NAMES, LAST_NAMES, CITIES, STREETS, COMPANIES, LOREM } from "./wordlists";
@@ -480,7 +481,7 @@ export const processors: EngineModule = {
     const bad = urls.find((u) => !/^https?:\/\/[^\s]+$/i.test(u));
     if (bad) throw new ToolError(`\u201c${bad}\u201d isn't a full URL (it needs https://).`);
     if (urls.length > 50000) throw new ToolError("A sitemap holds at most 50,000 URLs. Split into several files.");
-    const today = new Date().toISOString().slice(0, 10);
+    const today = String(movingDefault("today"));
     const escX = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/'/g, "&apos;").replace(/"/g, "&quot;");
     const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[...new Set(urls)].map((u) => `  <url>\n    <loc>${escX(u)}</loc>\n${o.lastmod !== false ? `    <lastmod>${today}</lastmod>\n` : ""}${o.changefreq && o.changefreq !== "none" ? `    <changefreq>${o.changefreq}</changefreq>\n` : ""}  </url>`).join("\n")}\n</urlset>\n`;
     return { text: xml, lang: "xml", stats: [{ label: "URLs", value: String(new Set(urls).size) }] };

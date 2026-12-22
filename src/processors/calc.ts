@@ -1,3 +1,4 @@
+import { movingDefault } from "@/runtime/moving";
 import { ToolError, type EngineModule, type ToolOutput } from "@/registry/types";
 import { parseNumber } from "@/runtime/number";
 import { CALC_2026 } from "./calc2026";
@@ -513,7 +514,7 @@ export const processors: EngineModule = {
   "age-calculator": ({ values: v = {} }) => {
     const dob = String(v.dob ?? "");
     if (!/^\d{4}-\d{2}-\d{2}$/.test(dob)) throw new ToolError("Pick a date of birth.");
-    const at = String(v.at || new Date().toISOString().slice(0, 10));
+    const at = String(v.at || movingDefault("today"));
     const [y1, m1, d1] = dob.split("-").map(Number);
     const [y2, m2, d2] = at.split("-").map(Number);
     if (Date.UTC(y2, m2 - 1, d2) < Date.UTC(y1, m1 - 1, d1)) throw new ToolError("The date of birth is after the comparison date.");

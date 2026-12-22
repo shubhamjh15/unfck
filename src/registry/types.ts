@@ -71,6 +71,8 @@ export interface OptionSpec {
   label: string;
   type: OptionType;
   default?: string | number | boolean;
+  /** a default that follows the calendar; `default` is then only the prerendered stand-in */
+  now?: import("@/runtime/moving").MovingDefault;
   options?: { value: string; label: string }[];
   min?: number;
   max?: number;

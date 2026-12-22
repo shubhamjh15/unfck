@@ -3,7 +3,6 @@ import type { ToolDef } from "../types";
 
 const form = family("datetime", "datetime", "form", { live: true });
 const txt = family("datetime", "datetime", "text", { live: true });
-const today = new Date().toISOString().slice(0, 10);
 const tz = opt.text("timezone", "Time zone (IANA, empty = yours)", "", { placeholder: "Europe/London, America/New_York, Asia/Kolkata\u2026" });
 const ZONES = "Pacific/Honolulu, America/Los_Angeles, America/Denver, America/Chicago, America/New_York, America/Sao_Paulo, Europe/London, Europe/Paris, Europe/Istanbul, Asia/Dubai, Asia/Kolkata, Asia/Singapore, Asia/Tokyo, Australia/Sydney, Pacific/Auckland";
 
@@ -30,7 +29,7 @@ export const datetimeTools: ToolDef[] = [
   }),
   form("date-to-timestamp", "Date to Unix Timestamp", "Turn a date and time in any time zone into Unix seconds and milliseconds.", {
     processor: "toTimestamp",
-    fields: [opt.datetime("datetime", "Date and time", `${today}T12:00`, { required: true }), opt.text("timezone", "Time zone", "UTC")],
+    fields: [opt.datetimeNow("datetime", "Date and time", "todayT12:00", { required: true }), opt.text("timezone", "Time zone", "UTC")],
     keywords: ["date to timestamp", "date to epoch", "convert date to unix time"],
     aliases: ["date to epoch converter"],
     about: "Interprets the wall-clock time in the zone you give (handling daylight saving) and returns the exact instant.",
@@ -39,7 +38,7 @@ export const datetimeTools: ToolDef[] = [
   form("date-difference-calculator", "Date Difference Calculator", "Exact time between two dates in years, months and days, plus total days, weeks and business days.", {
     processor: "diff",
     isFeatured: true,
-    fields: [opt.date("from", "Start date", today, { required: true }), opt.date("to", "End date", `${new Date().getFullYear() + 1}-01-01`, { required: true }), opt.check("includeEnd", "Include the end date", false)],
+    fields: [opt.dateNow("from", "Start date", "today", { required: true }), opt.dateNow("to", "End date", "newyear", { required: true }), opt.check("includeEnd", "Include the end date", false)],
     keywords: ["date difference", "days between dates", "how many days", "date duration", "time between dates"],
     aliases: ["days between dates calculator", "date calculator", "day counter", "how many days until"],
     about: "Counts calendar years, months and days the way people do (31 Jan to 28 Feb is 28 days, not a month), alongside total days, weeks, hours and Monday\u2013Friday working days. Works in either direction.",
@@ -47,7 +46,7 @@ export const datetimeTools: ToolDef[] = [
   }),
   form("date-calculator", "Date Calculator (Add / Subtract)", "Add or subtract years, months, weeks and days, or working days, from a date.", {
     processor: "add",
-    fields: [opt.date("date", "Start date", today, { required: true }), opt.select("op", "Operation", [["add", "Add"], ["subtract", "Subtract"]]), opt.num("years", "Years", 0), opt.num("months", "Months", 0), opt.num("weeks", "Weeks", 0), opt.num("days", "Days", 30), opt.check("business", "Count business days only (Mon\u2013Fri)", false)],
+    fields: [opt.dateNow("date", "Start date", "today", { required: true }), opt.select("op", "Operation", [["add", "Add"], ["subtract", "Subtract"]]), opt.num("years", "Years", 0), opt.num("months", "Months", 0), opt.num("weeks", "Weeks", 0), opt.num("days", "Days", 30), opt.check("business", "Count business days only (Mon\u2013Fri)", false)],
     keywords: ["add days to date", "date calculator", "subtract days", "date plus days", "90 days from today", "deadline calculator"],
     aliases: ["add days calculator", "days from date", "date adder", "date add", "add days to date", "add weeks to date", "add months to date", "add years to date", "add months calculator", "date plus months"],
     about: "Month arithmetic clamps to the end of the month (31 January + 1 month = 28 or 29 February), matching how calendars and contracts work. Business-day mode skips Saturdays and Sundays.",
@@ -55,7 +54,7 @@ export const datetimeTools: ToolDef[] = [
   }),
   form("business-days-calculator", "Business Days Calculator", "Count working days between two dates, excluding weekends and your own holidays.", {
     processor: "business",
-    fields: [opt.date("from", "Start date", today, { required: true }), opt.date("to", "End date", `${new Date().getFullYear()}-12-31`, { required: true }), opt.select("weekend", "Weekend", [["sat-sun", "Saturday & Sunday"], ["fri-sat", "Friday & Saturday"], ["sun", "Sunday only"], ["none", "No weekend"]]), opt.area("holidays", "Holidays (one date per line)", "", { placeholder: "2026-12-25\n2026-12-26" }), opt.check("includeEnd", "Include the end date", true)],
+    fields: [opt.dateNow("from", "Start date", "today", { required: true }), opt.dateNow("to", "End date", "next:12-31", { required: true }), opt.select("weekend", "Weekend", [["sat-sun", "Saturday & Sunday"], ["fri-sat", "Friday & Saturday"], ["sun", "Sunday only"], ["none", "No weekend"]]), opt.area("holidays", "Holidays (one date per line)", "", { placeholder: "2026-12-25\n2026-12-26" }), opt.check("includeEnd", "Include the end date", true)],
     keywords: ["business days", "working days calculator", "workdays between dates", "exclude weekends", "net working days"],
     aliases: ["working days calculator", "networkdays", "workday calculator"],
     about: "Like Excel's NETWORKDAYS but with any weekend pattern (including Friday\u2013Saturday) and your own list of holidays; holidays that fall on weekends aren't double-counted.",
@@ -63,7 +62,7 @@ export const datetimeTools: ToolDef[] = [
   }),
   form("week-number-calculator", "Week Number Calculator", "ISO week number, day of year and quarter for any date.", {
     processor: "week",
-    fields: [opt.date("date", "Date", today, { required: true })],
+    fields: [opt.dateNow("date", "Date", "today", { required: true })],
     keywords: ["week number", "what week is it", "iso week", "week of year", "calendar week", "kw"],
     aliases: ["current week number", "week number today", "kalenderwoche"],
     about: "Uses ISO 8601 weeks (Monday start; week 1 contains the first Thursday), which most of Europe and business software use, and also shows the US-style Sunday-start week, the day of year and the quarter.",
@@ -71,7 +70,7 @@ export const datetimeTools: ToolDef[] = [
   }),
   form("day-of-the-week-calculator", "Day of the Week Calculator", "What day of the week was (or will be) any date?", {
     processor: "weekday",
-    fields: [opt.date("date", "Date", today, { required: true })],
+    fields: [opt.dateNow("date", "Date", "today", { required: true })],
     keywords: ["day of the week", "what day was", "weekday calculator", "what day of the week"],
     aliases: ["what day is it", "day finder", "birthday weekday"],
     about: "Works for any date in the proleptic Gregorian calendar, and tells you how far it is from today.",
@@ -80,7 +79,7 @@ export const datetimeTools: ToolDef[] = [
   form("timezone-converter", "Time Zone Converter", "Convert a time between any time zones, with daylight saving handled automatically.", {
     processor: "timezone",
     isFeatured: true,
-    fields: [opt.datetime("datetime", "Date and time", `${today}T09:00`, { required: true }), opt.text("from", "From time zone", "America/New_York"), opt.area("to", "To time zones (comma or line separated)", ZONES)],
+    fields: [opt.datetimeNow("datetime", "Date and time", "todayT09:00", { required: true }), opt.text("from", "From time zone", "America/New_York"), opt.area("to", "To time zones (comma or line separated)", ZONES)],
     keywords: ["time zone converter", "timezone converter", "world clock", "meeting planner", "est to ist", "utc converter", "pst to est"],
     aliases: ["time converter", "convert time zones", "world time converter"],
     about: "Uses your browser's IANA time-zone database, so daylight-saving changes are exact for the date you pick. Enter any IANA zone such as Europe/Berlin, Asia/Kolkata or Australia/Sydney.",
@@ -97,7 +96,7 @@ export const datetimeTools: ToolDef[] = [
   }),
   form("leap-year-checker", "Leap Year Checker", "Is a year a leap year? With the rule that decides it and the next leap years.", {
     processor: "leap",
-    fields: [opt.num("year", "Year", new Date().getFullYear(), { required: true })],
+    fields: [opt.numNow("year", "Year", "year", { required: true })],
     keywords: ["leap year", "is it a leap year", "february 29", "leap year checker"],
     aliases: ["leap year calculator"],
     about: "Gregorian rule: divisible by 4, except centuries, unless divisible by 400 (so 2000 was a leap year and 1900 wasn't).",
@@ -115,7 +114,7 @@ export const datetimeTools: ToolDef[] = [
   }),
   form("days-until-calculator", "Days Until / Since Calculator", "Count the days until a date (or since it), with weeks and business days.", {
     processor: "until",
-    fields: [opt.date("date", "Date", `${new Date().getFullYear()}-12-25`, { required: true })],
+    fields: [opt.dateNow("date", "Date", "next:12-25", { required: true })],
     keywords: ["days until", "how many days until", "days since", "countdown days", "days until christmas"],
     aliases: ["countdown calculator", "days left until", "day counter"],
     about: "Counts from today in your time zone. Handy for deadlines, trips, birthdays and holidays.",

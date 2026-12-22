@@ -139,3 +139,10 @@ test("a script that never calls close() still exits", () => {
   assert.equal(r.status, 0, r.stderr);
   assert.equal(r.stdout.trim(), "&");
 });
+
+test("number options read the way people type them", async () => {
+  const pct = sdk.getTool("percentage-calculator").fields.filter((f) => f.type === "number").slice(0, 2).map((f) => f.id);
+  const run = (a, b) => sdk.run("percentage-calculator", { options: { [pct[0]]: a, [pct[1]]: b } });
+  assert.deepEqual((await run("12,5", "1,234.5")).stats, (await run(12.5, 1234.5)).stats);
+  await assert.rejects(run("twelve", 1), (e) => e.code === "BAD_OPTION");
+});

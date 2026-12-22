@@ -95,6 +95,14 @@ const serial = (r) => ({ text: r.text, lang: r.lang, html: r.html, table: r.tabl
 const fingerprint = (r) => createHash("sha256").update(JSON.stringify({ text: r.text, html: r.html, table: r.table, stats: r.stats, diff: r.diff, files: r.files.map((f) => [f.name, createHash("sha256").update(f.data).digest("hex")]) })).digest("hex");
 const timeoutFor = (t) => (["video", "media"].includes(t._engine) ? 300_000 : 90_000);
 
+/** the text around the first difference, so a failure in CI says what actually differs */
+const firstDiff = (a, b) => {
+  let i = 0;
+  while (i < a.length && a[i] === b[i]) i++;
+  const from = Math.max(0, i - 60);
+  return `node=…${a.slice(from, i + 80)} chromium=…${b.slice(from, i + 80)}`;
+};
+
 let pageLock = Promise.resolve();
 const onPage = (fn, arg) => {
   const p = pageLock.then(() => page.evaluate(fn, arg));
@@ -178,7 +186,7 @@ async function runTask(task) {
       // random or clock-based tools: Node itself gives different results run to run
       let random = false;
       for (let i = 0; i < 4 && !random; i++) random = fingerprint(await client.run(t.id, input, { timeout: timeoutFor(t) })) !== fingerprint(res);
-      if (!random) return done(c.name, "fail", `parity: Node and Chromium differ. node=${JSON.stringify(serial(res)).slice(0, 160)} chromium=${JSON.stringify(serial(other)).slice(0, 160)}`);
+      if (!random) return done(c.name, "fail", `parity: Node and Chromium differ. ${firstDiff(JSON.stringify(serial(res)), JSON.stringify(serial(other)))}`);
       return done(c.name, "pass", "non-deterministic output: parity compared by shape only");
     }
   }

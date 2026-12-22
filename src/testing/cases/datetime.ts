@@ -59,6 +59,10 @@ export const suite: Suite = {
       return /14:00:00/.test(String(r[1]?.[1])) && /19:30:00/.test(String(r[2]?.[1])) ? undefined : JSON.stringify(r);
     }),
     err({ values: { datetime: "2024-01-15T09:00", from: "Mars/Base", to: "UTC" } }),
+    fn("abbreviations follow summer time", { values: { datetime: "2024-07-15T09:00", from: "America/New_York", to: "Europe/London, Europe/Paris, Asia/Kolkata, Australia/Sydney, America/Phoenix, Asia/Tashkent" } }, (o) => {
+      const got = (o.table?.rows ?? []).map((r) => r[3]).join(" ");
+      return got === "EDT BST CEST IST AEST MST UTC+05:00" ? undefined : got;
+    }),
   ],
   "military-time-converter": [
     eq("2200", "2200 (22:00) = 10:00 PM"),

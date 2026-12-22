@@ -16,7 +16,8 @@ const opt = (o: OptionSpec) => ({
   id: o.id,
   label: o.label,
   type: o.type,
-  ...(o.default !== undefined && { default: o.default }),
+  // defaults like "today" belong to the page being open; baked into a package they would be wrong
+  ...(o.default !== undefined && !o.now && { default: o.default }),
   ...(o.options && { choices: o.options }),
   ...(o.min !== undefined && { min: o.min }),
   ...(o.max !== undefined && { max: o.max }),

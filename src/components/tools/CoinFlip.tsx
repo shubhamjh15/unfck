@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { ToolDef } from "@/registry/types";
+import { loadProcessor } from "@/processors";
 import { runTool } from "@/runtime/run";
 import { CopyButton } from "../tool/Output";
 import { Chip, Note, Panel, Row, Stat, Stats } from "./kit";
@@ -60,6 +61,11 @@ export default function CoinFlip({ tool }: { tool: ToolDef }) {
       still ? 0 : 900,
     );
   };
+
+  // fetch the engine up front so the first flip is as quick as the rest
+  useEffect(() => {
+    void loadProcessor(tool).catch(() => {});
+  }, [tool]);
 
   useEffect(() => {
     const k = (e: KeyboardEvent) => {

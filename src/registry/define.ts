@@ -1,3 +1,4 @@
+import { movingDefault, type MovingDefault } from "@/runtime/moving";
 import type { CategoryId, EngineId, OptionSpec, ToolDef, ToolKind } from "./types";
 
 type Req = Pick<ToolDef, "id" | "name" | "description" | "category" | "kind" | "engine">;
@@ -37,6 +38,9 @@ export function family(category: CategoryId, engine: EngineId, kind: ToolKind, b
     tool({ id, name, description, category, engine, kind, ...base, ...extra });
 }
 
+/** A field whose default follows the calendar (see runtime/moving.ts). */
+const moving = (type: "date" | "datetime" | "number") => (id: string, label: string, now: MovingDefault, extra: Partial<OptionSpec> = {}): OptionSpec => ({ id, label, type, default: movingDefault(now), now, ...extra });
+
 export const opt = {
   num: (id: string, label: string, def: number, extra: Partial<OptionSpec> = {}): OptionSpec => ({ id, label, type: "number", default: def, ...extra }),
   text: (id: string, label: string, def = "", extra: Partial<OptionSpec> = {}): OptionSpec => ({ id, label, type: "text", default: def, ...extra }),
@@ -62,6 +66,9 @@ export const opt = {
   color: (id: string, label: string, def: string, extra: Partial<OptionSpec> = {}): OptionSpec => ({ id, label, type: "color", default: def, ...extra }),
   area: (id: string, label: string, def = "", extra: Partial<OptionSpec> = {}): OptionSpec => ({ id, label, type: "textarea", default: def, ...extra }),
   date: (id: string, label: string, def = "", extra: Partial<OptionSpec> = {}): OptionSpec => ({ id, label, type: "date", default: def, ...extra }),
+  dateNow: moving("date"),
+  datetimeNow: moving("datetime"),
+  numNow: moving("number"),
   time: (id: string, label: string, def = "", extra: Partial<OptionSpec> = {}): OptionSpec => ({ id, label, type: "time", default: def, ...extra }),
   datetime: (id: string, label: string, def = "", extra: Partial<OptionSpec> = {}): OptionSpec => ({ id, label, type: "datetime", default: def, ...extra }),
 };

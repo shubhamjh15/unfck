@@ -26,5 +26,6 @@ sdk-node-probe.json
 
 # browser extension build output
 packages/extension/dist/
+packages/extension/dist-firefox/
 packages/extension/*.zip
 packages/extension/store/out/

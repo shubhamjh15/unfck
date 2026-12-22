@@ -47,6 +47,23 @@ function send(res: ServerResponse, status: number, body: unknown, headers: Recor
   res.end(json);
 }
 
+/** Answers a request whose body is still arriving. Closing the socket on unread data makes the system reset
+ * the connection, and the caller sees "connection reset" instead of the answer. So: answer now, throw the
+ * rest of the upload away, and close once it has stopped (or after a few seconds of it not stopping). */
+function sendEarly(req: IncomingMessage, res: ServerResponse, status: number, body: unknown) {
+  const json = JSON.stringify(body);
+  res.writeHead(status, { "content-type": "application/json; charset=utf-8", "content-length": Buffer.byteLength(json), "cache-control": "no-store", connection: "close" });
+  res.write(json);
+  const end = () => {
+    clearTimeout(timer);
+    if (!res.writableEnded) res.end();
+  };
+  const timer = setTimeout(end, 5000);
+  req.once("end", end).once("close", end).once("error", end);
+  if (req.readableEnded || req.destroyed) end();
+  else req.resume();
+}
+
 const safeName = (n: string) => n.replace(/["\\\r\n]/g, "_");
 
 export async function serve(o: ServeOptions): Promise<void> {
@@ -183,7 +200,7 @@ export async function serve(o: ServeOptions): Promise<void> {
       const message = (e as Error)?.message ?? String(e);
       log(`${req.method} ${url.pathname} ${status} ${code}: ${message.slice(0, 160)}`);
       if (res.headersSent) return void res.destroy();
-      if (status === 413) res.setHeader("connection", "close");
+      if (status === 413) return sendEarly(req, res, status, { error: { code, message } });
       send(res, status, { error: { code, message } });
     }
   });

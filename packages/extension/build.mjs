@@ -1,4 +1,4 @@
-// Builds the UNFCK Chrome extension into packages/extension/dist and a Web Store zip.
+// Builds the UNFCK extension: Chrome into dist/ and Firefox into dist-firefox/, each with its store zip.
 // Usage (from the repo root, after `npm run build`): node packages/extension/build.mjs
 import fs from "node:fs";
 import path from "node:path";
@@ -67,18 +67,38 @@ const manifest = {
 if (manifest.description.length > 132) throw new Error(`manifest description is ${manifest.description.length} chars; the Web Store limit is 132`);
 fs.writeFileSync(path.join(dist, "manifest.json"), JSON.stringify(manifest, null, 2));
 
-// Web Store upload zip
-const files = {};
-const walk = (dir, rel = "") => {
-  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
-    const p = path.join(dir, e.name);
-    const r = rel ? `${rel}/${e.name}` : e.name;
-    if (e.isDirectory()) walk(p, r);
-    else files[r] = new Uint8Array(fs.readFileSync(p));
-  }
+// Firefox: same files, an event page instead of a service worker, plus Mozilla's id and data declaration.
+const distFx = path.join(here, "dist-firefox");
+fs.rmSync(distFx, { recursive: true, force: true });
+fs.cpSync(dist, distFx, { recursive: true });
+const { minimum_chrome_version: _chromeOnly, background: _worker, ...shared } = manifest;
+const firefox = {
+  ...shared,
+  background: { scripts: ["background.js"], type: "module" },
+  browser_specific_settings: {
+    gecko: {
+      id: "extension@unfck.site",
+      // the first version, on desktop and Android, that understands the data declaration below
+      strict_min_version: "142.0",
+      data_collection_permissions: { required: ["none"] },
+    },
+  },
 };
-walk(dist);
-const zipPath = path.join(here, `unfck-extension-${pkg.version}.zip`);
-fs.writeFileSync(zipPath, zipSync(files, { level: 9 }));
-const kb = (n) => `${Math.round(n / 1024)} KB`;
-console.log(`Built ${Object.keys(files).length} files, ${tools.length} tools -> ${path.relative(root, dist)}; zip ${kb(fs.statSync(zipPath).size)} -> ${path.relative(root, zipPath)}`);
+fs.writeFileSync(path.join(distFx, "manifest.json"), JSON.stringify(firefox, null, 2));
+
+// store upload zips
+const pack = (dir, zipPath) => {
+  const files = {};
+  const walk = (d, rel = "") => {
+    for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+      const r = rel ? `${rel}/${e.name}` : e.name;
+      if (e.isDirectory()) walk(path.join(d, e.name), r);
+      else files[r] = new Uint8Array(fs.readFileSync(path.join(d, e.name)));
+    }
+  };
+  walk(dir);
+  fs.writeFileSync(zipPath, zipSync(files, { level: 9 }));
+  console.log(`${path.relative(root, dir)}: ${Object.keys(files).length} files, ${tools.length} tools; ${path.relative(root, zipPath)} ${Math.round(fs.statSync(zipPath).size / 1024)} KB`);
+};
+pack(dist, path.join(here, `unfck-extension-${pkg.version}.zip`));
+pack(distFx, path.join(here, `unfck-extension-firefox-${pkg.version}.zip`));
