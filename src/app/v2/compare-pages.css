@@ -271,6 +271,9 @@
   color: var(--text);
 }
 .cmpx__alt {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   font-size: var(--t-small);
   color: var(--text-2);
   white-space: nowrap;

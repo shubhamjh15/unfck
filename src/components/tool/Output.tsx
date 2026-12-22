@@ -72,33 +72,6 @@ export function useCount(to: number, from = 0, ms = 600) {
   return v;
 }
 
-/** Splits "1,234.5 KB" into its number and the rest, so the number can count up and keep its format. */
-function splitNumber(value: string): { pre: string; n: number; dec: number; post: string; grouped: boolean } | null {
-  const m = /^([^\d-]*)(-?[\d,]*\.?\d+)(.*)$/s.exec(value.trim());
-  if (!m || m[2].length > 15 || /\d/.test(m[3]) || /\d/.test(m[1])) return null;
-  const raw = m[2];
-  const n = Number(raw.replace(/,/g, ""));
-  if (!Number.isFinite(n)) return null;
-  return { pre: m[1], n, dec: raw.includes(".") ? raw.split(".")[1].length : 0, post: m[3], grouped: raw.includes(",") };
-}
-
-function CountText({ value }: { value: string }) {
-  const p = useMemo(() => splitNumber(value), [value]);
-  const v = useCount(p?.n ?? 0, 0);
-  if (!p) return <>{value}</>;
-  const shown = v.toLocaleString("en-US", { minimumFractionDigits: p.dec, maximumFractionDigits: p.dec, useGrouping: p.grouped });
-  return (
-    <>
-      <span aria-hidden="true">
-        {p.pre}
-        {shown}
-        {p.post}
-      </span>
-      <span className="sr-only">{value}</span>
-    </>
-  );
-}
-
 /** yes/no style verdicts get a state colour; everything else stays neutral */
 const tone = (v: string) => {
   const s = v.trim();
@@ -118,7 +91,7 @@ export function Stats({ stats, noHero = false }: { stats: NonNullable<ToolOutput
         <div className="readout__hero" data-tone={tone(first)}>
           <span className="label">{stats[0].label}</span>
           <span className="readout__big num">
-            <CountText value={first} />
+            {first}
           </span>
         </div>
       )}

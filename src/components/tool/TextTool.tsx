@@ -138,7 +138,9 @@ export function TextTool({ tool, example }: { tool: ToolDef; example?: ToolExamp
     ? () => {
         setText(ex.input.text ?? "");
         setText2(ex.input.text2 ?? "");
-        if (ex.opts) setOpts({ ...defaultOptions(tool), ...ex.opts });
+        const o = ex.opts ? { ...defaultOptions(tool), ...ex.opts } : opts;
+        setOpts(o);
+        if (!tool.live) r.run({ text: ex.input.text ?? "", text2: ex.input.text2 ?? "" }, o); // an example shows its result, not just its input
       }
     : undefined;
 

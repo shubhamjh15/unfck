@@ -78,7 +78,11 @@ export function FormTool({ tool, example }: { tool: ToolDef; example?: ToolExamp
               <p className="out-empty__h">{live ? "Fill in the fields and the answer appears here." : "Fill in the fields, then press Calculate."}</p>
               <p className="out-empty__p">{tool.description}</p>
               {example?.input?.values && (
-                <button type="button" className="btn btn--ghost btn--sm" onClick={() => setValues({ ...defaultOptions(tool), ...example.input.values })}>
+                <button type="button" className="btn btn--ghost btn--sm" onClick={() => {
+                    const v = { ...defaultOptions(tool), ...example.input.values };
+                    setValues(v);
+                    if (!live) r.run({ values: v }, {}); // live tools run on change; the others need the press
+                  }}>
                   <I.spark size={15} /> Try it with an example
                 </button>
               )}
