@@ -1,0 +1,7 @@
+{
+  "name": "unfck-extension",
+  "version": "1.0.0",
+  "private": true,
+  "description": "UNFCK browser extension: search 782 free tools from the toolbar or address bar.",
+  "type": "module"
+}

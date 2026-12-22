@@ -39,6 +39,10 @@ export default function Privacy() {
       <p>
         To know which tools people use, we count page views with Cloudflare Web Analytics. It sets no cookies, stores no personal data and doesn&apos;t follow you across sites: we see totals like &ldquo;Merge PDF was opened 1,200 times this week&rdquo;, the country and the site that sent the visit. Each page load sends a small timing report (about 1&nbsp;KB) to Cloudflare. It never contains your files or anything you type into a tool.
       </p>
+      <h2>Browser extension</h2>
+      <p>
+        The UNFCK browser extension searches the tool list and opens tools on unfck.site. It has no access to the pages you visit, collects no data and makes no network requests of its own. The only thing it keeps is the list of your last five tools, in the extension&apos;s local storage on your device. The right-click item reads only the address of the link or file you clicked, to pick the matching tools, and sends it nowhere.
+      </p>
     </InfoPage>
   );
 }

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="color-scheme" content="dark" />
+    <title>UNFCK</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="top">
+      <a class="brand" href="https://unfck.site" data-open aria-label="Open unfck.site">
+        <img src="icons/icon-32.png" width="22" height="22" alt="" />
+        <span>UNFCK</span>
+      </a>
+      <span class="count" id="count"></span>
+    </header>
+
+    <div class="field">
+      <svg class="field__icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" /><path d="M13 13l4.5 4.5" /></svg>
+      <input
+        id="q"
+        type="search"
+        autocomplete="off"
+        spellcheck="false"
+        role="combobox"
+        aria-expanded="true"
+        aria-controls="list"
+        aria-autocomplete="list"
+        aria-label="Search tools"
+      />
+      <kbd class="field__key" id="key" aria-hidden="true">Enter</kbd>
+    </div>
+
+    <main class="body" id="body">
+      <div id="list" role="listbox" aria-label="Tools"></div>
+      <section class="shelves" id="shelves" aria-labelledby="shelves-h">
+        <h2 class="label" id="shelves-h">Shelves</h2>
+        <ul id="shelf-list"></ul>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <p>Tools run in your browser. Files are not uploaded.</p>
+      <a href="https://buymeacoffee.com/shubham115" data-open>Buy me a coffee</a>
+    </footer>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

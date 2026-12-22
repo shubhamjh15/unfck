@@ -21,12 +21,16 @@ import { hubV2 } from "@/registry/copy-v2";
 import "./app.css";
 import "./home.css";
 
-export const metadata: Metadata = pageMeta({
-  title: `Free Online Tools for PDF, Image, Video and Text | ${SITE.name}`,
-  absoluteTitle: true,
-  description: `${TOOLS.length} free online tools for PDFs, images, video, audio, text, code and data. They run in your browser, so there is no sign-up, no paywall and no upload.`,
-  path: "/",
-});
+export const metadata: Metadata = {
+  ...pageMeta({
+    title: `Free Online Tools for PDF, Image, Video and Text | ${SITE.name}`,
+    absoluteTitle: true,
+    description: `${TOOLS.length} free online tools for PDFs, images, video, audio, text, code and data. They run in your browser, so there is no sign-up, no paywall and no upload.`,
+    path: "/",
+  }),
+  // ownership checks for directory listings (homepage only)
+  other: { "toolfound-verify": "d5f5611c032349fcbf7a3b8b4943642938e084e8c4917d01" },
+};
 
 const FAQ = [
   { q: "Do I need to install anything?", a: "No. Every tool runs in your web browser on a phone, tablet or computer. Open the page and use it." },

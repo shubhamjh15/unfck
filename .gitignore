@@ -23,3 +23,8 @@ packages/sdk/.test-build/
 packages/sdk/test/e2e-report.json
 sdk-node-probe.json
 *.tgz
+
+# browser extension build output
+packages/extension/dist/
+packages/extension/*.zip
+packages/extension/store/out/

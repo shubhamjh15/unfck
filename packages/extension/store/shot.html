@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      @font-face { font-family: "Bricolage"; src: url(../fonts/bricolage.woff2) format("woff2"); font-weight: 200 800; }
+      @font-face { font-family: "Schibsted"; src: url(../fonts/schibsted.woff2) format("woff2"); font-weight: 400 900; }
+      html, body { margin: 0; }
+      body {
+        width: 1280px;
+        height: 800px;
+        background: #0e0d0c;
+        color: #f3efea;
+        font-family: "Schibsted", sans-serif;
+        display: grid;
+        grid-template-columns: 1fr 380px;
+        gap: 96px;
+        align-items: center;
+        padding: 0 112px;
+        box-sizing: border-box;
+        overflow: hidden;
+      }
+      body.tile { width: 440px; height: 280px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 0 36px; gap: 0; }
+      h1 { margin: 0 0 24px; font: 800 64px/0.95 "Bricolage", sans-serif; letter-spacing: -0.035em; }
+      h1 em { font-style: normal; color: #ff4632; }
+      p { margin: 0; font-size: 21px; line-height: 1.5; color: #aba49c; max-width: 30ch; }
+      .tile h1 { font-size: 40px; margin-bottom: 14px; }
+      .tile p { font-size: 15px; }
+      .mark { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; font: 800 20px/1 "Bricolage", sans-serif; }
+      .mark img { width: 28px; height: 28px; border-radius: 6px; }
+      iframe { width: 380px; height: 560px; border: 1px solid #3b3733; border-radius: 12px; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55); background: #0e0d0c; }
+      ul { list-style: none; margin: 32px 0 0; padding: 0; display: grid; gap: 12px; font-size: 17px; color: #f3efea; }
+      li::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 12px; background: #ff4632; vertical-align: 2px; }
+    </style>
+  </head>
+  <body>
+    <script>
+      const p = new URLSearchParams(location.search);
+      const v = p.get("v") ?? "search";
+      const copy = {
+        search: ["Every free tool,<br><em>one keystroke</em> away.", "Search 782 tools for PDF, image, video, audio and text from your toolbar. Press Alt+Shift+U to open it."],
+        private: ["Your files<br><em>stay with you.</em>", "Every tool runs in your browser on unfck.site. Nothing is uploaded, there is no account, and the extension sends no data anywhere."],
+        omni: ["Type <em>unfck</em><br>in the address bar.", "Then a space and what you need, like \u201cheic to jpg\u201d. Right-click a PDF, image or video link to see the tools for that file."],
+      }[v];
+      if (v === "tile") {
+        document.body.className = "tile";
+        document.body.innerHTML = `<div class="mark"><img src="../icons/icon-128.png" alt="">UNFCK</div><h1>782 free tools.<br><em>Zero uploads.</em></h1><p>PDF, image, video, audio and text, from your toolbar.</p>`;
+      } else {
+        document.body.innerHTML = `<div><div class="mark"><img src="../icons/icon-128.png" alt="">UNFCK</div><h1>${copy[0]}</h1><p>${copy[1]}</p>${v === "private" ? "<ul><li>No sign-up</li><li>No paywall or daily limit</li><li>No file ever leaves your device</li></ul>" : ""}</div><iframe src="../popup.html${v === "omni" ? "#q=heic" : v === "private" ? "#q=compress" : ""}"></iframe>`;
+      }
+    </script>
+  </body>
+</html>
