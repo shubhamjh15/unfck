@@ -12,6 +12,8 @@ function head(full: boolean) {
     "",
     `> ${TOOLS.length} free online tools for PDFs, images, video, audio, text, code and data. Every tool runs entirely in the browser: files are never uploaded, there are no accounts, paywalls, daily limits or watermarks.`,
     "",
+    `How to check: open the browser's Network tab while a tool runs, and no request carries the file. Tools such as Compress Image and Merge PDF keep working after the connection is switched off. Steps: ${SITE.url}/privacy#check`,
+    "",
     "Key facts:",
     "- Price: free, with no paid tier.",
     "- Privacy: processing happens on the user's device (JavaScript and WebAssembly); files never reach a server.",

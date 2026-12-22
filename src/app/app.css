@@ -603,8 +603,8 @@
 /* ---------- breadcrumbs ---------- */
 .crumbs {
   display: flex;
-  flex-wrap: wrap;
   gap: 6px;
+  min-width: 0;
   font-size: 0.82rem;
   color: var(--bone-3);
   list-style: none;
@@ -617,6 +617,16 @@
 }
 .crumbs a:hover {
   color: var(--bone);
+}
+.crumbs li {
+  flex: none;
+  white-space: nowrap;
+}
+.crumbs li:last-child {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .crumbs li + li::before {
   content: "/";

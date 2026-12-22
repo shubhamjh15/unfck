@@ -61,3 +61,49 @@ export const suite: Suite = {
 };
 
 export { eq2 };
+
+// real-world input that used to lose data; kept after the plain cases, which the tool pages show as examples
+const careful: Suite = {
+  "json-formatter": [
+    eq('{"id":12345678901234567890,"p":1.10,"a":1,"a":2}', '{\n  "id": 12345678901234567890,\n  "p": 1.10,\n  "a": 1,\n  "a": 2\n}'),
+    fn("repeated key warning", { text: '{"id":12345678901234567890,"p":1.10,"a":1,"a":2}' }, (o) => (o.warnings?.some((w) => /\u201ca\u201d appears more than once/.test(w)) ? undefined : JSON.stringify(o))),
+  ],
+  "json-minifier": [
+    eq('{ "id" : 12345678901234567890, "e": 1E400 }', '{"id":12345678901234567890,"e":1E400}'),
+  ],
+  "json-sorter": [
+    has('{"b":12345678901234567890,"a":1,"a":2}', /"a": 1,\n {2}"a": 2,\n {2}"b": 12345678901234567890/),
+  ],
+  "json-array-sorter": [
+    has('[{"n":12345678901234567891},{"n":12345678901234567890}]', /890\n[\s\S]*891\n/, { key: "n" }, "long ids"),
+  ],
+  "json-key-extractor": [
+    fn("long number", { text: '{"id":12345678901234567890}' }, (o) => (o.table?.rows[0].join() === "$.id,number,12345678901234567890" ? undefined : JSON.stringify(o.table))),
+  ],
+  "json-to-yaml": [
+    eq('{"id":12345678901234567890,"zip":"00501"}', "id: 12345678901234567890\nzip: '00501'\n"),
+  ],
+  "yaml-to-json": [
+    has("id: 12345678901234567890\nzip: '00501'", '"id": 12345678901234567890,\n  "zip": "00501"'),
+    fn("unquoted zeros", { text: "zip: 01234" }, (o) => (o.warnings?.some((w) => /01234/.test(w)) ? undefined : JSON.stringify(o))),
+    fn("infinity", { text: "a: .inf" }, (o) => (o.warnings?.some((w) => /null/.test(w)) ? undefined : JSON.stringify(o))),
+  ],
+  "json-to-toml": [
+    has('{"a":9007199254740993,"b":12345678901234567890}', /a = 9007199254740993\nb = "12345678901234567890"/),
+    fn("null left out", { text: '{"a":null,"b":1}' }, (o) => (o.warnings?.some((w) => /\$\.a was left out/.test(w)) ? undefined : JSON.stringify(o))),
+  ],
+  "json-to-xml": [
+    has('{"r":{"id":12345678901234567890}}', "<id>12345678901234567890</id>"),
+  ],
+  "xml-to-json": [
+    has("<r><zip>00501</zip><tel>+4912345</tel><id>12345678901234567890</id><n>5</n><b>true</b></r>", '"zip": "00501",\n    "tel": "+4912345",\n    "id": "12345678901234567890",\n    "n": 5,\n    "b": true'),
+    has("<r><n>5</n></r>", '"n": "5"', { parseValues: false }, "types off"),
+  ],
+  "json-diff": [
+    stat({ text: '{"id":12345678901234567890}', text2: '{"id":12345678901234567891}' }, "Differences", "1"),
+  ],
+  "json-path-tester": [
+    eq('[{"id":12345678901234567890,"n":1}]', "[\n  12345678901234567890\n]", { path: "$[*].id" }),
+  ],
+};
+for (const [id, cases] of Object.entries(careful)) suite[id].push(...cases);

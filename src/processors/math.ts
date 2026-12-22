@@ -1,3 +1,4 @@
+import { normalizeNumber } from "@/runtime/number";
 import { ToolError, type EngineModule, type ToolInput } from "@/registry/types";
 import { f, num } from "./calc";
 
@@ -7,7 +8,8 @@ const T = (i: ToolInput) => i.text ?? "";
 
 /* ---------- number lists ---------- */
 export function numbers(s: string): number[] {
-  const parts = s.split(/[\s,;]+/).map((x) => x.trim()).filter(Boolean);
+  // "1,5; 2,5; 3": with semicolons between the values, a comma is a decimal mark
+  const parts = (/;/.test(s) ? s.split(/[;\n]+/).map((x) => normalizeNumber(x) ?? x) : s.split(/[\s,]+/)).map((x) => x.trim()).filter(Boolean);
   const bad = parts.find((p) => !Number.isFinite(Number(p)));
   if (bad) throw new ToolError(`\u201c${bad}\u201d isn't a number. Separate numbers with spaces, commas or new lines.`);
   if (!parts.length) throw new ToolError("Enter some numbers, separated by spaces, commas or new lines.");
@@ -43,7 +45,7 @@ const g = (n: number) => f(n, 10);
 
 /* ---------- BigInt helpers ---------- */
 function big(v: unknown, label: string): bigint {
-  const s = String(v ?? "").trim().replace(/[, _]/g, "");
+  const s = normalizeNumber(v) ?? "";
   if (!/^-?\d+$/.test(s)) throw new ToolError(`\u201c${label}\u201d must be a whole number.`);
   return BigInt(s);
 }
@@ -606,8 +608,9 @@ export const processors: EngineModule = {
       const den = (10n ** BigInt(nonrep.length + repd.length)) - (10n ** BigInt(nonrep.length));
       r = norm([sign ? -whole : whole, den]);
     } else {
-      if (!/^-?\d*\.?\d+$/.test(s)) throw new ToolError("Enter a decimal like 0.75, or 0.(3) for a repeating decimal.");
-      r = norm(parseFrac(s));
+      const d = normalizeNumber(s) ?? "";
+      if (!/^-?\d*\.?\d+$/.test(d)) throw new ToolError("Enter a decimal like 0.75, or 0.(3) for a repeating decimal.");
+      r = norm(parseFrac(d));
     }
     return { stats: [S("Fraction", fracStr(r)), S("Mixed number", mixed(r))] };
   },
@@ -778,7 +781,7 @@ export const processors: EngineModule = {
     return { stats: [S("Number", String(fromRoman(s))), S("Valid", "Yes \u2713")] };
   },
   "number-to-words": ({ values: v = {} }) => {
-    const s = String(v.value ?? "").trim().replace(/[, _]/g, "");
+    const s = normalizeNumber(v.value) ?? "";
     const m = s.match(/^(-?\d+)(?:\.(\d+))?$/);
     if (!m) throw new ToolError("Enter a number like 1234 or 1234.56.");
     let w = toWords(BigInt(m[1]), v.system === "indian" ? "indian" : "intl");

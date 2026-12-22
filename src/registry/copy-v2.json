@@ -11072,7 +11072,7 @@
    "faq": [
     {
      "q": "Why are my phone numbers or IDs stored as numbers?",
-     "a": "Columns with only digits are guessed as numbers. Change the column type to VARCHAR or TEXT in the CREATE TABLE before running it, so leading zeros and long IDs are kept."
+     "a": "Columns with only digits are treated as numbers. If any value starts with a zero or has 19 or more digits, the whole column becomes TEXT, so pin codes and long IDs stay as they are. To store other codes as text, change that column to TEXT in the CREATE TABLE and put quotes around its values."
     },
     {
      "q": "Can I insert into a table that already exists?",
@@ -14543,7 +14543,7 @@
    ],
    "steps": [],
    "tips": [
-    "Check for duplicate keys first with the duplicate key detector. Sorting keeps only the last value of a repeated key.",
+    "If a key appears twice, both copies are kept side by side and you get a warning, so you can decide which one is right.",
     "Sort both files before comparing them in the text diff checker, so only real changes show.",
     "Pick the same indent your project uses so git doesn't show every line as changed.",
     "Arrays keep their order. To sort the items of an array, use the JSON array sorter."

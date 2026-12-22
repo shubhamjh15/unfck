@@ -24,6 +24,15 @@ export function Stat({ label, value, unit, big }: { label: string; value: React.
   );
 }
 
+/** Digits that don't jitter, with normal-width separators (Schibsted's tabular set also widens the colon and the point). */
+export function Clock({ children }: { children: string }) {
+  return (
+    <>
+      {children.split(/([:.])/).map((p, k) => (k % 2 ? <i key={k} className="clk-sep">{p}</i> : p))}
+    </>
+  );
+}
+
 export function Stats({ children }: { children: React.ReactNode }) {
   return <div className="tk-stats">{children}</div>;
 }

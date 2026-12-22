@@ -497,7 +497,8 @@ time {
   color: var(--text-3);
 }
 .input[data-num] {
-  font-variant-numeric: tabular-nums;
+  /* proportional: the tabular set opens a gap around the decimal point */
+  font-variant-numeric: lining-nums proportional-nums;
 }
 .select {
   appearance: none;

@@ -1,5 +1,6 @@
 import { ToolError, type EngineModule, type OutFile, type ToolInput, type ToolOutput } from "@/registry/types";
-import { parseJSON } from "./dev";
+import { inferValue, stringifyKeep, unmark } from "@/runtime/json";
+import { parseKeep, repeatedKeyWarning } from "./dev";
 
 type Row = string[];
 
@@ -40,8 +41,48 @@ export async function toCsv(rows: unknown[][], delimiter = ",", o: Record<string
 
 const headerAndBody = (rows: Row[], hasHeader = true) => {
   if (!rows.length) throw new ToolError("The table is empty.");
-  return hasHeader ? { header: rows[0], body: rows.slice(1) } : { header: rows[0].map((_c, k) => `Column ${k + 1}`), body: rows };
+  return hasHeader ? { header: rows[0], body: rows.slice(1) } : { header: Array.from({ length: widest(rows) }, (_c, k) => `Column ${k + 1}`), body: rows };
 };
+const widest = (rows: Row[]) => rows.reduce((n, r) => Math.max(n, r.length), 0);
+/**
+ * Gives every column its own name, so nothing is lost when rows become records: cells beyond the header get column_3,
+ * a repeated name gets _2, and fully empty unnamed columns (trailing commas) go away.
+ */
+function nameColumns(rows: Row[]): { rows: Row[]; warnings: string[] } {
+  if (!rows.length) throw new ToolError("The table is empty.");
+  const width = widest(rows), had = rows[0].length;
+  const used = new Set(rows[0].filter((h) => h.trim()));
+  const seen = new Set<string>();
+  const header: string[] = [], keep: number[] = [], extra: string[] = [], renamed: string[] = [];
+  for (let k = 0; k < width; k++) {
+    let h = rows[0][k] ?? "";
+    if (!h.trim()) {
+      if (rows.every((r) => !(r[k] ?? "").trim())) continue;
+      h = `column_${k + 1}`;
+      while (used.has(h)) h += "_";
+      used.add(h);
+      extra.push(h);
+    } else if (seen.has(h)) {
+      let n = 2;
+      while (used.has(`${h}_${n}`)) n++;
+      h = `${h}_${n}`;
+      used.add(h);
+      renamed.push(h);
+    }
+    seen.add(h);
+    header.push(h);
+    keep.push(k);
+  }
+  const warnings: string[] = [];
+  const list = (a: string[]) => a.slice(0, 5).join(", ") + (a.length > 5 ? ` and ${a.length - 5} more` : "");
+  if (extra.length) {
+    const row = rows.findIndex((r, k) => k > 0 && r.slice(had).some((x) => x.trim()));
+    warnings.push(row > 0 ? `Row ${row + 1} has more cells than the header. The extra values are kept as ${list(extra)}. An unquoted comma is the usual cause.` : `Columns without a name are called ${list(extra)}.`);
+  }
+  if (renamed.length) warnings.push(`Some column names repeat, so the later ones are called ${list(renamed)}.`);
+  if (keep.length === had && width === had && !extra.length && !renamed.length) return { rows, warnings };
+  return { rows: [header, ...rows.slice(1).map((r) => keep.map((k) => r[k] ?? ""))], warnings };
+}
 const colIndex = (header: Row, spec: string) => {
   const s = spec.trim();
   if (/^\d+$/.test(s)) {
@@ -65,15 +106,6 @@ const csvResult = async (rows: Row[], o: Record<string, any>, delimiter = ","): 
   stats: [{ label: "Rows", value: Math.max(0, rows.length - 1).toLocaleString("en-US") + " (+ header)" }, { label: "Columns", value: String(rows[0]?.length ?? 0) }],
 });
 
-/** Typed value inference used by JSON export and the type inspector. */
-export function inferValue(v: string): unknown {
-  const t = v.trim();
-  if (t === "") return "";
-  if (/^-?(0|[1-9]\d*)(\.\d+)?([eE][-+]?\d+)?$/.test(t) && t.length < 16) return Number(t);
-  if (/^(true|false)$/i.test(t)) return t.toLowerCase() === "true";
-  if (/^null$/i.test(t)) return null;
-  return v;
-}
 function typeName(v: string): string {
   const t = v.trim();
   if (!t) return "empty";
@@ -129,15 +161,17 @@ function jsonToRows(v: unknown, o: Record<string, any> = {}): Row[] {
   const recs = arr.map((x) => (x && typeof x === "object" && !Array.isArray(x) ? (o.flatten === false ? (x as Record<string, unknown>) : flatten(x)) : { value: x }));
   const cols: string[] = [];
   for (const r of recs) for (const k of Object.keys(r)) if (!cols.includes(k)) cols.push(k);
-  const cell = (x: unknown) => (x === null || x === undefined ? "" : typeof x === "object" ? JSON.stringify(x) : String(x));
+  const cell = (x: unknown) => (x === null || x === undefined ? "" : typeof x === "object" ? stringifyKeep(x) : unmark(String(x)));
   return [cols, ...recs.map((r) => cols.map((c) => cell(r[c])))];
 }
 function rowsToJson(rows: Row[], o: Record<string, any> = {}) {
-  const { header, body } = headerAndBody(rows, o.header !== false);
-  return body.map((r) => {
+  const named = o.header === false ? { rows, warnings: [] } : nameColumns(rows);
+  const { header, body } = headerAndBody(named.rows, o.header !== false);
+  const data = body.map((r) => {
     const rec = Object.fromEntries(header.map((h, k) => [h, o.inferTypes !== false ? inferValue(r[k] ?? "") : r[k] ?? ""]));
     return o.unflatten ? unflatten(rec) : rec;
   });
+  return { data, warnings: named.warnings };
 }
 
 /* ---------- XLSX via SheetJS ---------- */
@@ -201,7 +235,7 @@ function parseHtmlTable(s: string): Row[] {
 const escHtml = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 export function markdownTable(rows: Row[], align: string = "left") {
   if (!rows.length) return "";
-  const w = rows[0].map((_c, k) => Math.max(3, ...rows.map((r) => (r[k] ?? "").replace(/\|/g, "\\|").length)));
+  const w = Array.from({ length: widest(rows) }, (_c, k) => Math.max(3, ...rows.map((r) => (r[k] ?? "").replace(/\|/g, "\\|").length)));
   const line = (r: Row) => "| " + w.map((n, k) => (r[k] ?? "").replace(/\|/g, "\\|").padEnd(n)).join(" | ") + " |";
   const sep = "| " + w.map((n) => (align === "center" ? ":" + "-".repeat(n - 2) + ":" : align === "right" ? "-".repeat(n - 1) + ":" : "-".repeat(n))).join(" | ") + " |";
   return [line(rows[0]), sep, ...rows.slice(1).map(line)].join("\n");
@@ -217,12 +251,13 @@ export function htmlTable(rows: Row[], header = true) {
 export const processors: EngineModule = {
   "csv-to-json": async (i, o) => {
     const rows = await rowsFrom(i, o);
-    const data = rowsToJson(rows, o);
-    return { text: JSON.stringify(data, null, 2), lang: "json", stats: [{ label: "Records", value: data.length.toLocaleString("en-US") }] };
+    const { data, warnings } = rowsToJson(rows, o);
+    return { text: JSON.stringify(data, null, 2), lang: "json", stats: [{ label: "Records", value: data.length.toLocaleString("en-US") }], warnings };
   },
   "json-to-csv": async (i, o) => {
-    const rows = jsonToRows(parseJSON(await sourceText(i)), o);
-    return csvResult(rows, o, delimOf(o, "outDelimiter") || ",");
+    const src = await sourceText(i);
+    const rows = jsonToRows(parseKeep(src), o);
+    return { ...(await csvResult(rows, o, delimOf(o, "outDelimiter") || ",")), warnings: repeatedKeyWarning(src) };
   },
   "csv-to-tsv": async (i, o) => ({ text: await toCsv(await rowsFrom(i, o), "\t") }),
   "tsv-to-csv": async (i, o) => ({ text: await toCsv((await parseCsv(await sourceText(i), { ...o, delimiter: "\t" })).rows, ",", o) }),
@@ -421,39 +456,41 @@ export const processors: EngineModule = {
   "csv-to-markdown-table": async (i, o) => ({ text: markdownTable(await rowsFrom(i, o), String(o.align || "left")), lang: "markdown" }),
   "csv-to-html-table": async (i, o) => ({ text: htmlTable(await rowsFrom(i, o), o.header !== false), lang: "html" }),
   "csv-to-sql": async (i, o) => {
-    const rows = await rowsFrom(i, o);
+    const { rows, warnings } = nameColumns(await rowsFrom(i, o));
     const [h, ...b] = rows;
     const table = String(o.table || "my_table").replace(/[^\w.]/g, "_");
     const q = (s: string) => (o.dialect === "mysql" ? `\`${s.replace(/`/g, "``")}\`` : `"${s.replace(/"/g, '""')}"`);
-    const val = (v: string) => {
-      const x = inferValue(v);
-      if (x === "" || x === null) return "NULL";
-      if (typeof x === "number") return String(x);
-      if (typeof x === "boolean") return x ? "TRUE" : "FALSE";
-      return `'${String(x).replace(/'/g, "''")}'`;
+    // numbers are written exactly as in the file, and only in columns where every value is a number
+    const val = (v: string, type: string) => {
+      const t = v.trim();
+      if (!t || /^null$/i.test(t)) return "NULL";
+      if (type === "BOOLEAN") return /^(true|yes)$/i.test(t) ? "TRUE" : "FALSE";
+      if (type !== "TEXT") return t;
+      const s = o.dialect === "mysql" ? v.replace(/\\/g, "\\\\") : v; // MySQL reads a backslash as an escape
+      return `'${s.replace(/'/g, "''")}'`;
     };
+    const types = h.map((_c, k) => {
+      const vals = b.map((r) => (r[k] ?? "").trim()).filter((v) => v && !/^null$/i.test(v));
+      const ts = vals.map(typeName);
+      if (!ts.length) return "TEXT";
+      // 00501 and 20-digit ids are codes, not amounts
+      if (ts.every((t) => t === "integer")) return vals.some((v) => /^-?0\d/.test(v) || v.length > 18) ? "TEXT" : vals.some((v) => Math.abs(Number(v)) > 2147483647) ? "BIGINT" : "INTEGER";
+      if (ts.every((t) => t === "integer" || t === "decimal")) return vals.some((v) => /^-?0\d/.test(v)) ? "TEXT" : "NUMERIC";
+      return ts.every((t) => t === "boolean") ? "BOOLEAN" : "TEXT";
+    });
     const cols = h.map((c) => q(c.trim() || "col"));
     const stmts: string[] = [];
-    if (o.create) {
-      const types = h.map((_c, k) => {
-        const ts = b.map((r) => typeName(r[k] ?? "")).filter((t) => t !== "empty");
-        if (ts.length && ts.every((t) => t === "integer")) return "INTEGER";
-        if (ts.length && ts.every((t) => t === "integer" || t === "decimal")) return "NUMERIC";
-        if (ts.length && ts.every((t) => t === "boolean")) return "BOOLEAN";
-        return "TEXT";
-      });
-      stmts.push(`CREATE TABLE ${q(table)} (\n${cols.map((c, k) => `  ${c} ${types[k]}`).join(",\n")}\n);`);
-    }
+    if (o.create) stmts.push(`CREATE TABLE ${q(table)} (\n${cols.map((c, k) => `  ${c} ${types[k]}`).join(",\n")}\n);`);
     const batch = Math.max(1, Number(o.batch ?? 100));
-    for (let k = 0; k < b.length; k += batch) stmts.push(`INSERT INTO ${q(table)} (${cols.join(", ")}) VALUES\n${b.slice(k, k + batch).map((r) => `  (${h.map((_c, j) => val(r[j] ?? "")).join(", ")})`).join(",\n")};`);
-    return { text: stmts.join("\n\n"), lang: "sql" };
+    for (let k = 0; k < b.length; k += batch) stmts.push(`INSERT INTO ${q(table)} (${cols.join(", ")}) VALUES\n${b.slice(k, k + batch).map((r) => `  (${h.map((_c, j) => val(r[j] ?? "", types[j])).join(", ")})`).join(",\n")};`);
+    return { text: stmts.join("\n\n"), lang: "sql", warnings };
   },
   "csv-to-xml": async (i, o) => {
-    const rows = await rowsFrom(i, o);
+    const { rows, warnings } = nameColumns(await rowsFrom(i, o));
     const [h, ...b] = rows;
     const tag = (s: string) => (s.trim().replace(/[^\w.-]/g, "_").replace(/^([^A-Za-z_])/, "_$1") || "field");
     const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-    return { text: `<?xml version="1.0" encoding="UTF-8"?>\n<${o.root || "rows"}>\n${b.map((r) => `  <${o.row || "row"}>\n${h.map((c, k) => `    <${tag(c)}>${esc(r[k] ?? "")}</${tag(c)}>`).join("\n")}\n  </${o.row || "row"}>`).join("\n")}\n</${o.root || "rows"}>`, lang: "xml" };
+    return { text: `<?xml version="1.0" encoding="UTF-8"?>\n<${o.root || "rows"}>\n${b.map((r) => `  <${o.row || "row"}>\n${h.map((c, k) => `    <${tag(c)}>${esc(r[k] ?? "")}</${tag(c)}>`).join("\n")}\n  </${o.row || "row"}>`).join("\n")}\n</${o.root || "rows"}>`, lang: "xml", warnings };
   },
   "markdown-table-to-csv": async (i) => {
     const rows = parseMarkdownTable(i.text ?? "");
@@ -466,27 +503,28 @@ export const processors: EngineModule = {
   "table-to-json": async (i, o) => {
     const s = i.text ?? "";
     const rows = /<table/i.test(s) ? parseHtmlTable(s) : s.includes("|") ? parseMarkdownTable(s) : (await parseCsv(s, o)).rows;
-    return { text: JSON.stringify(rowsToJson(rows, o), null, 2), lang: "json" };
+    const { data, warnings } = rowsToJson(rows, o);
+    return { text: JSON.stringify(data, null, 2), lang: "json", warnings };
   },
   "json-to-table": (i, o) => {
-    const rows = jsonToRows(parseJSON(i.text ?? ""), o);
+    const rows = jsonToRows(parseKeep(i.text ?? ""), o);
     return { table: tableOut(rows, 5000), text: markdownTable(rows) };
   },
   "json-array-flattener": (i, o) => {
-    const v = parseJSON(i.text ?? "");
+    const v = parseKeep(i.text ?? "");
     const sep = String(o.separator || ".");
     const flat = Array.isArray(v) ? v.map((x) => (x && typeof x === "object" ? flatten(x, "", {}, sep) : x)) : flatten(v, "", {}, sep);
-    return { text: JSON.stringify(flat, null, 2), lang: "json" };
+    return { text: stringifyKeep(flat, 2), lang: "json", warnings: repeatedKeyWarning(i.text ?? "") };
   },
   "json-unflattener": (i, o) => {
-    const v = parseJSON(i.text ?? "");
+    const v = parseKeep(i.text ?? "");
     const sep = String(o.separator || ".");
     const r = Array.isArray(v) ? v.map((x) => (x && typeof x === "object" ? unflatten(x as Record<string, unknown>, sep) : x)) : unflatten(v as Record<string, unknown>, sep);
-    return { text: JSON.stringify(r, null, 2), lang: "json" };
+    return { text: stringifyKeep(r, 2), lang: "json", warnings: repeatedKeyWarning(i.text ?? "") };
   },
   "json-array-merger": (i, o) => {
-    const a = parseJSON(i.text ?? "");
-    const b = parseJSON(i.text2 ?? "");
+    const a = parseKeep(i.text ?? "");
+    const b = parseKeep(i.text2 ?? "");
     if (!Array.isArray(a) || !Array.isArray(b)) throw new ToolError("Both inputs must be JSON arrays.");
     let r = [...a, ...b];
     if (o.unique) {
@@ -498,11 +536,11 @@ export const processors: EngineModule = {
         return true;
       });
     }
-    return { text: JSON.stringify(r, null, 2), lang: "json", stats: [{ label: "Items", value: String(r.length) }] };
+    return { text: stringifyKeep(r, 2), lang: "json", stats: [{ label: "Items", value: String(r.length) }], warnings: repeatedKeyWarning(i.text ?? "", i.text2 ?? "") };
   },
   "json-object-merger": (i, o) => {
-    const a = parseJSON(i.text ?? "");
-    const b = parseJSON(i.text2 ?? "");
+    const a = parseKeep(i.text ?? "");
+    const b = parseKeep(i.text2 ?? "");
     const isObj = (x: unknown): x is Record<string, any> => !!x && typeof x === "object" && !Array.isArray(x);
     if (!isObj(a) || !isObj(b)) throw new ToolError("Both inputs must be JSON objects.");
     const deep = (x: any, y: any): any => {
@@ -514,10 +552,10 @@ export const processors: EngineModule = {
       if (Array.isArray(x) && Array.isArray(y) && o.arrays === "concat") return [...x, ...y];
       return y;
     };
-    return { text: JSON.stringify(o.deep === false ? { ...a, ...b } : deep(a, b), null, 2), lang: "json" };
+    return { text: stringifyKeep(o.deep === false ? { ...a, ...b } : deep(a, b), 2), lang: "json", warnings: repeatedKeyWarning(i.text ?? "", i.text2 ?? "") };
   },
   "json-key-renamer": (i, o) => {
-    const v = parseJSON(i.text ?? "");
+    const v = parseKeep(i.text ?? "");
     const map: Record<string, string> = {};
     for (const line of String(o.map ?? "").split(/\n|,/)) {
       const m = line.match(/^\s*([^=:>]+?)\s*(?:=>|=|:|->)\s*(.+?)\s*$/);
@@ -531,10 +569,10 @@ export const processors: EngineModule = {
       return x;
     };
     const r = walk(v);
-    return { text: JSON.stringify(r, null, 2), lang: "json", stats: [{ label: "Keys renamed", value: String(n) }] };
+    return { text: stringifyKeep(r, 2), lang: "json", stats: [{ label: "Keys renamed", value: String(n) }], warnings: repeatedKeyWarning(i.text ?? "") };
   },
   "json-key-remover": (i, o) => {
-    const v = parseJSON(i.text ?? "");
+    const v = parseKeep(i.text ?? "");
     const keys = new Set(String(o.keys ?? "").split(",").map((s) => s.trim()).filter(Boolean));
     if (!keys.size) throw new ToolError("List keys to remove, separated by commas.");
     let n = 0;
@@ -544,7 +582,7 @@ export const processors: EngineModule = {
       return x;
     };
     const r = walk(v);
-    return { text: JSON.stringify(r, null, 2), lang: "json", stats: [{ label: "Keys removed", value: String(n) }] };
+    return { text: stringifyKeep(r, 2), lang: "json", stats: [{ label: "Keys removed", value: String(n) }], warnings: repeatedKeyWarning(i.text ?? "") };
   },
   "excel-to-csv": async (i, o) => {
     const f = fileOf(i);
@@ -555,9 +593,9 @@ export const processors: EngineModule = {
   "excel-to-json": async (i, o) => {
     const f = fileOf(i);
     const { rows, name } = await sheetRows(f, o.sheet ? String(o.sheet) : undefined);
-    const data = rowsToJson(rows, o);
+    const { data, warnings } = rowsToJson(rows, o);
     const text = JSON.stringify(data, null, 2);
-    return { text, lang: "json", files: [{ name: `${base(f.name)}.json`, blob: new Blob([text], { type: "application/json" }) }], stats: [{ label: "Sheet", value: name }, { label: "Records", value: String(data.length) }] };
+    return { text, lang: "json", files: [{ name: `${base(f.name)}.json`, blob: new Blob([text], { type: "application/json" }) }], stats: [{ label: "Sheet", value: name }, { label: "Records", value: String(data.length) }], warnings };
   },
   "csv-to-excel": async (i, o) => {
     const rows = await rowsFrom(i, o);
@@ -565,9 +603,10 @@ export const processors: EngineModule = {
     return { files: [{ name: `${i.files?.[0] ? base(i.files[0].name) : "data"}.xlsx`, blob: await bookBlob([{ name: "Sheet1", rows: typed }]) }], table: tableOut(rows) };
   },
   "json-to-excel": async (i, o) => {
-    const rows = jsonToRows(parseJSON(await sourceText(i)), o);
+    const src = await sourceText(i);
+    const rows = jsonToRows(parseKeep(src), o);
     const typed = rows.map((r, k) => (k === 0 ? r : r.map((c) => inferValue(c))));
-    return { files: [{ name: "data.xlsx", blob: await bookBlob([{ name: "Sheet1", rows: typed }]) }], table: tableOut(rows) };
+    return { files: [{ name: "data.xlsx", blob: await bookBlob([{ name: "Sheet1", rows: typed }]) }], table: tableOut(rows), warnings: repeatedKeyWarning(src) };
   },
   "excel-sheet-viewer": async (i, o) => {
     const f = fileOf(i);

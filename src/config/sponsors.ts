@@ -12,7 +12,7 @@ export interface Sponsor {
   logo?: string;
 }
 
-/** Premium: the three slots at the top of the dashboard, on the home page and beside tool guides. */
+/** Premium: the three slots on the dashboard, on the home page and beside tool guides. */
 export const SPONSOR_SLOTS: (Sponsor | null)[] = [null, null, null];
 /** Standard: one-line slots in a row under the premium ones on the dashboard. */
 export const STANDARD_SLOTS: (Sponsor | null)[] = [null, null, null, null, null, null];

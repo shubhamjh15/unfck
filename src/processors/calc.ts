@@ -1,4 +1,5 @@
 import { ToolError, type EngineModule, type ToolOutput } from "@/registry/types";
+import { parseNumber } from "@/runtime/number";
 import { CALC_2026 } from "./calc2026";
 
 /* ---------- helpers ---------- */
@@ -6,7 +7,7 @@ type V = Record<string, unknown>;
 export const num = (v: V, k: string, label = k, opts: { min?: number; allowZero?: boolean; optional?: boolean } = {}): number => {
   const raw = v[k];
   if ((raw === "" || raw === undefined || raw === null) && opts.optional) return 0;
-  const n = typeof raw === "number" ? raw : Number(String(raw ?? "").replace(/[, _]/g, ""));
+  const n = parseNumber(raw);
   if (raw === "" || raw === undefined || raw === null || !Number.isFinite(n)) throw new ToolError(`Enter a number for \u201c${label}\u201d.`);
   if (opts.min !== undefined && n < opts.min) throw new ToolError(`\u201c${label}\u201d must be at least ${opts.min}.`);
   if (opts.allowZero === false && n === 0) throw new ToolError(`\u201c${label}\u201d can't be zero.`);

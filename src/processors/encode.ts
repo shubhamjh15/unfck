@@ -147,7 +147,18 @@ function shiftChar(c: string, k: number) {
   return c;
 }
 const MORSE: Record<string, string> = { A: ".-", B: "-...", C: "-.-.", D: "-..", E: ".", F: "..-.", G: "--.", H: "....", I: "..", J: ".---", K: "-.-", L: ".-..", M: "--", N: "-.", O: "---", P: ".--.", Q: "--.-", R: ".-.", S: "...", T: "-", U: "..-", V: "...-", W: ".--", X: "-..-", Y: "-.--", Z: "--..", "0": "-----", "1": ".----", "2": "..---", "3": "...--", "4": "....-", "5": ".....", "6": "-....", "7": "--...", "8": "---..", "9": "----.", ".": ".-.-.-", ",": "--..--", "?": "..--..", "'": ".----.", "!": "-.-.--", "/": "-..-.", "(": "-.--.", ")": "-.--.-", "&": ".-...", ":": "---...", ";": "-.-.-.", "=": "-...-", "+": ".-.-.", "-": "-....-", _: "..--.-", '"': ".-..-.", $: "...-..-", "@": ".--.-." };
-const MORSE_REV = Object.fromEntries(Object.entries(MORSE).map(([k, v]) => [v, k]));
+/** Accented letters used on air in German, French, Spanish and the Nordic countries. */
+const MORSE_EXTRA: Record<string, string> = { "\u00c5": ".--.-", "\u00c0": ".--.-", "\u00c4": ".-.-", "\u00c6": ".-.-", "\u00c7": "-.-..", "\u00c9": "..-..", "\u00c8": ".-..-", "\u00d1": "--.--", "\u00d6": "---.", "\u00d8": "---.", "\u00dc": "..--" };
+const MORSE_REV: Record<string, string> = { ...Object.fromEntries(Object.entries(MORSE).map(([k, v]) => [v, k])), ".--.-": "\u00c0", ".-.-": "\u00c4", "-.-..": "\u00c7", "..-..": "\u00c9", ".-..-": "\u00c8", "--.--": "\u00d1", "---.": "\u00d6", "..--": "\u00dc" };
+const MORSE_LIKE: Record<string, string> = { "\u2019": "'", "\u2018": "'", "\u201c": '"', "\u201d": '"', "\u2013": "-", "\u2014": "-", "\u2026": "...", "\u0141": "L" };
+/** Morse for one character: its own code, else the plain letter under the accent, else nothing. */
+function morseOf(c: string): string {
+  const own = MORSE[c] ?? MORSE_EXTRA[c];
+  if (own) return own;
+  const plain = MORSE_LIKE[c] ?? c.normalize("NFD").replace(/\p{M}/gu, "");
+  const codes = Array.from(plain).map((x) => MORSE[x]);
+  return codes.length && codes.every(Boolean) ? codes.join(" ") : "";
+}
 const NATO: Record<string, string> = { A: "Alfa", B: "Bravo", C: "Charlie", D: "Delta", E: "Echo", F: "Foxtrot", G: "Golf", H: "Hotel", I: "India", J: "Juliett", K: "Kilo", L: "Lima", M: "Mike", N: "November", O: "Oscar", P: "Papa", Q: "Quebec", R: "Romeo", S: "Sierra", T: "Tango", U: "Uniform", V: "Victor", W: "Whiskey", X: "X-ray", Y: "Yankee", Z: "Zulu", "0": "Zero", "1": "One", "2": "Two", "3": "Three", "4": "Four", "5": "Five", "6": "Six", "7": "Seven", "8": "Eight", "9": "Niner" };
 
 /* punycode (RFC 3492) */
@@ -376,14 +387,27 @@ export const processors: EngineModule = {
   },
   "morse-code-translator": (i, o) => {
     const s = T(i).trim();
-    const looksMorse = /^[.\-\s/|]+$/.test(s);
+    const looksMorse = /^[.\-\s/|\u2022\u00b7\u22c5\u2219\u2026\u2010-\u2015\u2212_]+$/.test(s);
     const mode = o.mode === "auto" || !o.mode ? (looksMorse ? "decode" : "encode") : o.mode;
     if (mode === "decode") {
-      return {
-        text: s.split(/\s*(?:\/|\|)\s*|\s{3,}/).map((w) => w.trim().split(/\s+/).map((c) => MORSE_REV[c] ?? (c ? "\ufffd" : "")).join("")).join(" "),
+      // phones and word processors swap in \u2022 \u00b7 \u2013 \u2014 \u2212; read them as dots and dashes
+      const plain = s.replace(/[\u2022\u00b7\u22c5\u2219]/g, ".").replace(/\u2026/g, "...").replace(/[\u2010-\u2015\u2212_]/g, "-");
+      const unknown = new Set<string>();
+      const read = (c: string) => {
+        if (!c || MORSE_REV[c]) return MORSE_REV[c] ?? "";
+        unknown.add(c);
+        return "\ufffd";
       };
+      const text = plain.split(/\s*(?:\/|\|)\s*|\s{3,}|\s*\n\s*/).map((w) => w.trim().split(/\s+/).map(read).join("")).join(" ");
+      return { text, warnings: unknown.size ? [`Not a Morse letter: ${[...unknown].slice(0, 8).join("  ")}. Check that there is a space between letters.`] : [] };
     }
-    return { text: s.toUpperCase().split(/\s+/).map((w) => Array.from(w).map((c) => MORSE[c] ?? "").filter(Boolean).join(" ")).join(" / ") };
+    const skipped = new Set<string>();
+    const text = s.toUpperCase().normalize("NFC").split(/\s+/).map((w) => Array.from(w).map((c) => {
+      const m = morseOf(c);
+      if (!m) skipped.add(c);
+      return m;
+    }).filter(Boolean).join(" ")).filter(Boolean).join(" / ");
+    return { text, warnings: skipped.size ? [`Morse has no code for ${[...skipped].slice(0, 12).join(" ")}, so ${skipped.size > 1 ? "they were" : "it was"} left out.`] : [] };
   },
   "nato-phonetic-alphabet": (i) => ({ text: Array.from(T(i).toUpperCase()).map((c) => (NATO[c] ? NATO[c] : c === " " ? "(space)" : c)).filter((x) => x.trim()).join(" ") }),
   "string-escaper": (i, o) => {

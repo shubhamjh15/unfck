@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { download, Note, Panel, Row } from "./kit";
+import { Clock, download, Note, Panel, Row } from "./kit";
 import { fmt, useTicker, useTitle } from "./time";
 
 export default function Stopwatch() {
@@ -46,9 +46,9 @@ export default function Stopwatch() {
     <div className="sw">
       <Panel label="Stopwatch">
         <div className="tk-big sw-time" aria-live="off">
-          {fmt(total)}
+          <Clock>{fmt(total)}</Clock>
         </div>
-        {laps.length > 0 && <p className="sw-cur">Lap {laps.length + 1}: {fmt(current)}</p>}
+        {laps.length > 0 && <p className="sw-cur">Lap {laps.length + 1}: <Clock>{fmt(current)}</Clock></p>}
         <Row>
           <button type="button" className="tg-play" aria-pressed={since !== null} onClick={toggle}>
             {since !== null ? "Pause" : total ? "Resume" : "Start"}
@@ -79,8 +79,8 @@ export default function Stopwatch() {
                 .map((t, i) => (
                   <tr key={i} data-best={splits[i] === best} data-worst={splits[i] === worst}>
                     <td>{i + 1}</td>
-                    <td>{fmt(splits[i])}</td>
-                    <td>{fmt(t)}</td>
+                    <td><Clock>{fmt(splits[i])}</Clock></td>
+                    <td><Clock>{fmt(t)}</Clock></td>
                   </tr>
                 ))
                 .reverse()}

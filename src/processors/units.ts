@@ -1,3 +1,4 @@
+import { parseNumber } from "@/runtime/number";
 import { ToolError, type EngineModule } from "@/registry/types";
 
 /** Factor = how many base units one unit is. Exact definitions where they exist (NIST SP 811). */
@@ -93,6 +94,34 @@ export function fmtSig(n: number, sig = 10): string {
   return s.toLocaleString("en-US", { maximumFractionDigits: 12, maximumSignificantDigits: sig });
 }
 
+/** Headline precision: 6 figures, but never fewer than 2 decimals' worth on big numbers (so 1,234,567.89 isn't cut). */
+export function fmtShort(n: number): string {
+  const a = Math.abs(n);
+  return fmtSig(n, a >= 1e5 && a < 1e13 ? Math.floor(Math.log10(a)) + 3 : 6);
+}
+/** Lengths people read as feet and inches, weights they read as stones or pounds and ounces. */
+function mixed(dim: string, r: number, to: string): { label: string; value: string }[] {
+  const split = (big: number, per: number, a: string, b: string) => {
+    let whole = Math.trunc(big), rest = Math.round((big - whole) * per * 100) / 100;
+    if (rest >= per) {
+      whole++;
+      rest = 0;
+    }
+    return `${whole.toLocaleString("en-US")} ${a} ${rest} ${b}`;
+  };
+  if (dim === "length" && (to === "ft" || to === "in")) {
+    const ft = to === "ft" ? r : r / 12;
+    if (ft >= 1 && ft < 10000 && (to === "in" || !Number.isInteger(ft))) return [{ label: "Feet and inches", value: split(ft, 12, "ft", "in") }];
+  }
+  if (dim === "weight" && to === "lb") {
+    const out: { label: string; value: string }[] = [];
+    if (r >= 1 && r < 10000 && !Number.isInteger(r)) out.push({ label: "Pounds and ounces", value: split(r, 16, "lb", "oz") });
+    if (r >= 14 && r < 10000) out.push({ label: "Stones and pounds", value: split(r / 14, 14, "st", "lb") });
+    return out;
+  }
+  return [];
+}
+
 export function convert(dim: string, value: number, from: string, to: string): number {
   if (dim === "temperature") {
     const a = TEMP[from], b = TEMP[to];
@@ -117,9 +146,8 @@ export const unitList = (dim: string): [string, string][] =>
   dim === "temperature" ? Object.entries(TEMP).map(([k, v]) => [k, `${v.name} (${v.sym})`]) : Object.entries(UNITS[dim].units).map(([k, v]) => [k, `${v.name} (${v.sym})`]);
 
 const readValue = (v: Record<string, unknown>) => {
-  const raw = String(v.value ?? "").replace(/[, _]/g, "");
-  const n = Number(raw);
-  if (raw === "" || !Number.isFinite(n)) throw new ToolError("Enter a number to convert.");
+  const n = parseNumber(v.value);
+  if (!Number.isFinite(n)) throw new ToolError("Enter a number to convert.");
   return n;
 };
 
@@ -132,7 +160,7 @@ export const processors: EngineModule = {
     const r = convert(dim, val, from, to);
     const all = (dim === "temperature" ? Object.keys(TEMP) : Object.keys(UNITS[dim].units)).filter((u) => u !== from);
     return {
-      stats: [{ label: `${fmtSig(val)} ${unitName(dim, from)} =`, value: `${fmtSig(r)} ${unitName(dim, to)}` }],
+      stats: [{ label: `${fmtSig(val)} ${unitName(dim, from)} =`, value: `${fmtShort(r)} ${unitName(dim, to)}` }, ...mixed(dim, r, to), ...(fmtSig(r) !== fmtShort(r) ? [{ label: "More decimals", value: `${fmtSig(r)} ${unitName(dim, to)}` }] : [])],
       table: { columns: ["Unit", "Value"], rows: all.map((u) => [dim === "temperature" ? TEMP[u].name : UNITS[dim].units[u].name, `${fmtSig(convert(dim, val, from, u))} ${unitName(dim, u)}`]) },
     };
   },
@@ -145,7 +173,9 @@ export const processors: EngineModule = {
     const factor = dim === "temperature" || dim === "fuel" ? null : convert(dim, 1, from, to);
     return {
       stats: [
-        { label: `${fmtSig(val)} ${unitName(dim, from)} =`, value: `${fmtSig(r)} ${unitName(dim, to)}` },
+        { label: `${fmtSig(val)} ${unitName(dim, from)} =`, value: `${fmtShort(r)} ${unitName(dim, to)}` },
+        ...mixed(dim, r, to),
+        ...(fmtSig(r) !== fmtShort(r) ? [{ label: "More decimals", value: `${fmtSig(r)} ${unitName(dim, to)}` }] : []),
         { label: "Reverse", value: `${fmtSig(val)} ${unitName(dim, to)} = ${fmtSig(convert(dim, val, to, from), 6)} ${unitName(dim, from)}` },
       ],
       notes: factor ? [`1 ${unitName(dim, from)} = ${fmtSig(factor)} ${unitName(dim, to)}`] : dim === "temperature" ? [from === "C" && to === "F" ? "\u00b0F = \u00b0C \u00d7 9/5 + 32" : from === "F" && to === "C" ? "\u00b0C = (\u00b0F \u2212 32) \u00d7 5/9" : "Converted through kelvin."] : [],

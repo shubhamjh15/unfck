@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { I } from "@/components/icons";
 import { Marks } from "@/components/v2/Marks";
 import type { ToolDef } from "@/registry/types";
@@ -18,6 +18,13 @@ export function FormTool({ tool, example }: { tool: ToolDef; example?: ToolExamp
   const [values, setValues] = useState<Record<string, unknown>>(() => defaultOptions(tool));
   const r = useRun(tool);
   const live = tool.live !== false;
+  // blank required fields are not a mistake until someone has typed or pressed the button
+  const [touched, setTouched] = useState(false);
+  const outRef = useRef<HTMLDivElement>(null);
+  const set = (v: Record<string, unknown>) => {
+    setTouched(true);
+    setValues(v);
+  };
 
   useEffect(() => {
     if (!live) return;
@@ -29,6 +36,8 @@ export function FormTool({ tool, example }: { tool: ToolDef; example?: ToolExamp
   const out = r.output;
   // the text block often repeats a figure the readout already shows (e.g. an ISO date): skip it then
   const textShown = !!out?.text && !(out.stats ?? []).some((s) => s.value.trim() === out.text!.trim());
+  const answer = out?.stats?.[0];
+  const peek = live && (tool.fields?.length ?? 0) > 1;
   return (
     <div className="ws ws--form">
       <div className="formtool">
@@ -37,23 +46,37 @@ export function FormTool({ tool, example }: { tool: ToolDef; example?: ToolExamp
           aria-label="Inputs"
           onSubmit={(e) => {
             e.preventDefault();
+            setTouched(true);
             r.run({ values }, {});
           }}
         >
-          <Fields idPrefix={tool.id} specs={tool.fields ?? []} values={values} onChange={(k, v) => setValues((o) => ({ ...o, [k]: v }))} />
+          {peek && (
+            // phones: the answer stays in view above the fields while you type (the full result sits below them)
+            <button type="button" className="peek" onClick={() => outRef.current?.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" })}>
+              <span className="peek__l">{answer?.label ?? (out ? "Result" : "Your answer")}</span>
+              <span className="peek__v num" data-long={(answer?.value.length ?? 0) > 18 || undefined}>{answer?.value ?? (out ? "View" : "\u2013")}</span>
+              <I.arrow size={16} className="peek__go" />
+              <span className="sr-only">Go to the full result</span>
+            </button>
+          )}
+          <Fields idPrefix={tool.id} specs={tool.fields ?? []} values={values} onChange={(k, v) => set({ ...values, [k]: v })} />
           <div className="formtool__acts">
             {!live && (
               <button type="submit" className="btn btn--primary btn--lg" data-busy={r.state === "processing" || undefined}>
                 Calculate <I.arrow size={18} className="arrow" />
               </button>
             )}
-            <button type="button" className="btn btn--quiet btn--sm" onClick={() => setValues(defaultOptions(tool))}>
+            <button type="button" className="btn btn--quiet btn--sm" onClick={() => {
+                setValues(defaultOptions(tool));
+                setTouched(false);
+              }}>
               <I.reset size={15} /> Reset
             </button>
           </div>
         </form>
-        <Marks as="section" className="formtool__out" live={!!out} aria-live="polite" aria-label="Result">
-          {r.error ? (
+        <div className="formtool__outwrap" ref={outRef}>
+          <Marks as="section" className="formtool__out" live={!!out} aria-live="polite" aria-label="Result">
+          {r.error && (touched || !live) ? (
             <div className="msg msg--error msg--inpane" role="alert">
               <I.warn size={16} />
               <span>{r.error}</span>
@@ -80,7 +103,7 @@ export function FormTool({ tool, example }: { tool: ToolDef; example?: ToolExamp
               {example?.input?.values && (
                 <button type="button" className="btn btn--ghost btn--sm" onClick={() => {
                     const v = { ...defaultOptions(tool), ...example.input.values };
-                    setValues(v);
+                    set(v);
                     if (!live) r.run({ values: v }, {}); // live tools run on change; the others need the press
                   }}>
                   <I.spark size={15} /> Try it with an example
@@ -89,6 +112,7 @@ export function FormTool({ tool, example }: { tool: ToolDef; example?: ToolExamp
             </div>
           )}
         </Marks>
+        </div>
       </div>
     </div>
   );

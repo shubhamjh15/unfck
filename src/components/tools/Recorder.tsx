@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import * as A from "@/components/studio/audio/engine";
 import type { ToolDef } from "@/registry/types";
-import { audioCtx, Chip, download, Note, Panel, Row, Stat, Stats, useDevices } from "./kit";
+import { Clock, audioCtx, Chip, download, Note, Panel, Row, Stat, Stats, useDevices } from "./kit";
 import { fmt, useTicker, useTitle } from "./time";
 
 type Mode = "voice" | "screen" | "webcam";
@@ -242,7 +242,7 @@ export default function Recorder({ tool }: { tool?: ToolDef }) {
         )}
         <div className="rc-main">
           <span className="rc-dot" data-state={state} aria-hidden="true" />
-          <b className="rc-time">{fmt(elapsed, false)}</b>
+          <b className="rc-time"><Clock>{fmt(elapsed, false)}</Clock></b>
           <div className="rc-level" aria-hidden="true">
             <i style={{ width: `${Math.min(100, Math.sqrt(level) * 100)}%` }} />
           </div>

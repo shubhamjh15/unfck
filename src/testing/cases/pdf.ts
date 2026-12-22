@@ -42,7 +42,7 @@ export const suite: Suite = {
     run("strong", [pdf3], pagesIs(3), { mode: "strong" }),
     run("lossless", [pdf3], pagesIs(3), { mode: "lossless" }),
     // a tiny PDF already fits 200 KB, so it must come back via the lossless path with every page
-    run("target size fits", [pdf3], async (o) => (o.files![0].blob.size <= 200 * 1024 && (await pagesIs(3)(o)) === undefined ? undefined : "not under target"), { mode: "target", targetKb: 200 }),
+    run("target size fits", [pdf3], async (o) => (o.files![0].blob.size <= 200 * 1000 && (await pagesIs(3)(o)) === undefined ? undefined : "not under target"), { mode: "target", targetKb: 200 }),
     BAD,
   ],
   "rotate-pdf": [run("rotated", [pdf3], async (o) => {

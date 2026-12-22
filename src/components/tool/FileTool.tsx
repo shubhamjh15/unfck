@@ -35,7 +35,7 @@ function dropNoun(tool: ToolDef) {
 }
 
 /** One selected file: real preview, size and the fact that matters (pages, pixels, duration). */
-function FileRow({ f, k, ordered, count, processing, onMove, onRemove, drag }: { f: File; k: number; ordered: boolean; count: number; processing: boolean; onMove: (k: number, d: -1 | 1) => void; onRemove: (k: number) => void; drag: DragProps }) {
+function FileRow({ f, k, ordered, count, processing, onMove, onRemove, drag, toolId }: { toolId: string; f: File; k: number; ordered: boolean; count: number; processing: boolean; onMove: (k: number, d: -1 | 1) => void; onRemove: (k: number) => void; drag: DragProps }) {
   const info = useFileInfo(f);
   return (
     <li className="fileitem" data-dragging={drag.dragging === k || undefined} data-target={drag.target === k || undefined} {...drag.bind(k)}>
@@ -55,7 +55,7 @@ function FileRow({ f, k, ordered, count, processing, onMove, onRemove, drag }: {
           {info.detail ? ` · ${info.detail}` : ""}
           {f.size > LARGE_FILE_WARN ? " · very large: your browser may run out of memory" : ""}
         </span>
-        {info.warn && <span className="fileitem__warn">{info.warn}</span>}
+        {info.warn && toolId !== "unlock-pdf" && !(toolId === "repair-pdf" && !info.detail?.startsWith("Password")) && <span className="fileitem__warn">{info.warn}</span>}
       </span>
       <span className="fileitem__actions">
         {ordered && (
@@ -240,7 +240,14 @@ export function FileTool({ tool }: { tool: ToolDef }) {
       <div className="ws ws--file" data-stage="empty">
         <Marks className="bed" over={over} live {...dropZone}>
           <div className="bed__in">
-            <p className="bed__title">{over ? "Let go to add it." : `Drop ${dropNoun(tool)} here`}</p>
+            <p className="bed__title">{over ? (
+                "Let go to add it."
+              ) : (
+                <>
+                  <span className="only-mouse">Drop {dropNoun(tool)} here</span>
+                  <span className="only-touch">Pick {dropNoun(tool)} from this device</span>
+                </>
+              )}</p>
             <div className="bed__acts">
               <button type="button" className="btn btn--primary btn--lg" onClick={() => inputRef.current?.click()}>
                 <I.upload size={18} /> Choose {multiple ? "files" : "a file"}
@@ -295,7 +302,7 @@ export function FileTool({ tool }: { tool: ToolDef }) {
             <Marks as="section" className="queue" live over={over} aria-label="Selected files" {...dropZone}>
               <ul className="files">
                 {files.map((f, k) => (
-                  <FileRow key={`${f.name}-${f.size}-${f.lastModified}-${k}`} f={f} k={k} ordered={ordered} count={files.length} processing={processing} onMove={move} onRemove={remove} drag={drag} />
+                  <FileRow key={`${f.name}-${f.size}-${f.lastModified}-${k}`} f={f} k={k} ordered={ordered} count={files.length} processing={processing} onMove={move} onRemove={remove} drag={drag} toolId={tool.id} />
                 ))}
               </ul>
               <div className="files__bar">

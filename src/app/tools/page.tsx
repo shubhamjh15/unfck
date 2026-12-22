@@ -62,7 +62,6 @@ export default function ToolsPage() {
                   Edit PDFs, shrink images, cut audio, convert video and clean up code, right here in your browser. No sign-up, no paywall, no daily limit, and your files never leave this device.
                 </p>
               </header>
-              <SponsorStage total={TOOLS.length} />
             </>
           }
           below={<UniversalDrop />}
@@ -148,6 +147,8 @@ export default function ToolsPage() {
           </ul>
         </section>
 
+        {/* after the tools: visitors come for a tool, and an open slot above them reads as an unfinished page */}
+        <SponsorStage total={TOOLS.length} />
         </DashboardSearch>
 
         {/* the full list as plain links, in the static HTML: the search above filters on the client */}

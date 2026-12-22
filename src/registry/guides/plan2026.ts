@@ -12,7 +12,7 @@ export const PLAN_2026_GUIDES: Record<string, Guide> = {
       "Many application forms cap the photo or signature at 20 KB. A phone photo is usually 2 to 4 MB, a hundred times too big, so quality alone can't get there: the image also has to get smaller in pixels.",
       "Drop the image and you get the sharpest version under 20 KB. The tool tries qualities from high to low at full size first, and only if none fits does it shrink the dimensions a quarter at a time and try again.",
     ],
-    steps: ["Drop your photo or signature scan.", "Leave the target at 20 KB (or type a little less, such as 19, for a form that counts 1 KB as 1,000 bytes).", "Keep JPG unless the form says WebP is accepted.", "Download and check the file size before you upload."],
+    steps: ["Drop your photo or signature scan.", "Leave the target at 20 KB. The result stays under 20,000 bytes, so it also fits forms that count 1 KB as 1,000 bytes.", "Keep JPG unless the form says WebP is accepted.", "Download and check the file size before you upload."],
     sections: [
       {
         h: "Get a better result at 20 KB",
@@ -47,7 +47,7 @@ export const PLAN_2026_GUIDES: Record<string, Guide> = {
     faq: [
       { q: "How do I reduce a photo to 20 KB on my phone?", a: "Open this page in your phone's browser, choose the photo, and download the result. It runs in the browser, so there's no app to install and the photo isn't uploaded." },
       { q: "Why does my 20 KB photo look blurry?", a: "The original was large, so it had to be shrunk a lot. Crop to the face first, or resize to the form's pixel size, and the 20 KB will go much further." },
-      { q: "The form says the file is still too big. Why?", a: "Some forms count 1 KB as 1,000 bytes, so 20 KB means 20,000 bytes, not 20,480. Set the target to 19 KB to be safe." },
+      { q: "The form says the file is still too big. Why?", a: "The result here is always under 20,000 bytes, so size is rarely the reason. Check that the form accepts JPG, that the pixel size matches what it asks for, and that you uploaded the downloaded file and not the original." },
       { q: "Can I compress to 10 KB or 50 KB instead?", a: "Yes: change the target here, or use Compress Image to Exact Size, which takes any target." },
     ],
   },

@@ -82,3 +82,13 @@ export const suite: Suite = {
   "password-strength-checker": [stat("password123", "Strength", "Very weak"), stat("c0rrect-H0rse-battery-staple-9!", "Strength", "Very strong")],
 };
 
+// real-world input that used to lose data; kept after the plain cases, which the tool pages show as examples
+const careful: Suite = {
+  "morse-code-translator": [
+    eq("caf\u00e9 \u00f1", "-.-. .- ..-. ..-.. / --.--"),
+    eq("na\u00efve", "-. .- .. ...- ."),
+    fn("skipped characters", { text: "a % \u20b9" }, (o) => (o.text === ".-" && /% \u20b9/.test(o.warnings?.[0] ?? "") ? undefined : JSON.stringify(o))),
+    eq("\u2022\u2022\u2022 \u2013\u2013\u2013 \u2022\u2022\u2022", "SOS"),
+  ],
+};
+for (const [id, cases] of Object.entries(careful)) suite[id].push(...cases);

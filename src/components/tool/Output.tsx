@@ -48,30 +48,6 @@ function useObjectUrls(blobs: Blob[]) {
   return urls;
 }
 
-const reduced = () => typeof matchMedia !== "undefined" && matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-/** Counts a number from `from` to `to` in 600 ms (DESIGN-PLAN §8.3). Shows the final value at once under reduced motion. */
-export function useCount(to: number, from = 0, ms = 600) {
-  const [v, setV] = useState(to);
-  const raf = useRef(0);
-  useEffect(() => {
-    if (reduced() || from === to) {
-      setV(to);
-      return;
-    }
-    const t0 = performance.now();
-    const tick = (t: number) => {
-      const k = Math.min(1, (t - t0) / ms);
-      const e = 1 - Math.pow(1 - k, 3);
-      setV(from + (to - from) * e);
-      if (k < 1) raf.current = requestAnimationFrame(tick);
-    };
-    raf.current = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf.current);
-  }, [to, from, ms]);
-  return v;
-}
-
 /** yes/no style verdicts get a state colour; everything else stays neutral */
 const tone = (v: string) => {
   const s = v.trim();
@@ -190,14 +166,7 @@ function Previews({ blobs }: { blobs: Blob[] }) {
 
 /** The single-file moment of value: before → after in big numerals, then the delta (DESIGN-PLAN §8.3). */
 function SizeReadout({ before, after }: { before: number; after: number }) {
-  const v = useCount(after, before);
   const delta = after / before - 1;
-  const [showDelta, setShowDelta] = useState(reduced());
-  useEffect(() => {
-    if (reduced()) return;
-    const t = setTimeout(() => setShowDelta(true), 600);
-    return () => clearTimeout(t);
-  }, []);
   // never claim 100%: a 99.7% saving shows as 99.7, not a rounded "100%" that reads like a broken file
   const raw = Math.abs(delta) * 100;
   const pct = raw >= 99.5 && raw < 100 ? Math.min(99.9, Math.floor(raw * 10) / 10) : Math.round(raw);
@@ -211,11 +180,11 @@ function SizeReadout({ before, after }: { before: number; after: number }) {
       <div className="sizeread__col">
         <span className="label">After</span>
         <span className="sizeread__num num" aria-hidden="true">
-          {bytes(Math.round(v))}
+          {bytes(after)}
         </span>
       </div>
       {Math.abs(delta) >= 0.005 && (
-        <span className="sizeread__delta num" data-dir={delta < 0 ? "down" : "up"} data-show={showDelta || undefined}>
+        <span className="sizeread__delta num" data-dir={delta < 0 ? "down" : "up"} data-show>
           {delta < 0 ? "−" : "+"}
           {pct}%
         </span>

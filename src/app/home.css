@@ -250,6 +250,17 @@
   flex: 0 0 auto;
   width: auto;
 }
+/* the typed word is exactly as wide as its letters, so the caret sits right behind it */
+@supports (field-sizing: content) {
+  .h-bar input.is-auto {
+    field-sizing: content;
+    min-width: 1px;
+    padding-inline: 0;
+  }
+  .h-bar input.is-auto + .h-bar__caret {
+    margin-left: -8px;
+  }
+}
 .h-bar input::placeholder {
   color: #a3958f;
 }

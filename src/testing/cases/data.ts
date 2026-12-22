@@ -69,3 +69,28 @@ export const suite: Suite = {
   "spreadsheet-formula-viewer": [xl("no formulas", (o) => (o.stats?.[0].value === "0" ? undefined : JSON.stringify(o.stats)))],
   "spreadsheet-duplicate-finder": [fn("finds", () => ({ files: [textFile(csv, "d.csv")] }), (o) => (o.stats?.[0].value === "1" ? undefined : JSON.stringify(o.stats)))],
 };
+
+// real-world input that used to lose data; kept after the plain cases, which the tool pages show as examples
+const careful: Suite = {
+  "csv-to-json": [
+    fn("extra cells kept", { text: "a,b\n1,2,3" }, (o) => (o.text?.includes('"column_3": 3') && o.warnings?.[0]?.startsWith("Row 2") ? undefined : JSON.stringify(o))),
+    has("a,a\n1,2", '"a": 1,\n    "a_2": 2', undefined, "repeated names"),
+    eq("a,b,,\n1,2,,", '[\n  {\n    "a": 1,\n    "b": 2\n  }\n]'),
+    has("a\n1,2", '"Column 2": 2', { header: false }, "no header, uneven rows"),
+  ],
+  "json-to-csv": [
+    eq('[{"id":12345678901234567890,"t":[12345678901234567891]}]', "id,t\n12345678901234567890,12345678901234567891"),
+  ],
+  "csv-to-sql": [
+    has("zip,n,big,mix\n00501,1,3000000000,5\n10001,2,1,x", /"zip" TEXT,\n {2}"n" INTEGER,\n {2}"big" BIGINT,\n {2}"mix" TEXT[\s\S]*\('00501', 1, 3000000000, '5'\)/, undefined, "codes stay text"),
+    has("p\nC:\\new", "('C:\\\\new')", { dialect: "mysql" }, "mysql backslash"),
+    has("ok,price\nyes,1.10\nno,2", "(TRUE, 1.10)", undefined, "booleans and decimals as written"),
+  ],
+  "json-array-flattener": [
+    has('{"a":{"id":12345678901234567890}}', '"a.id": 12345678901234567890'),
+  ],
+  "json-key-remover": [
+    has('{"id":12345678901234567890,"x":1}', '"id": 12345678901234567890', { keys: "x" }),
+  ],
+};
+for (const [id, cases] of Object.entries(careful)) suite[id].push(...cases);

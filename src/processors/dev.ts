@@ -1,4 +1,5 @@
 import { ToolError, type EngineModule, type ToolInput, type ToolOutput } from "@/registry/types";
+import { duplicateKeys, formatJson, inferValue, isExact, isMarked, markInexact, markNumber, stringifyKeep, unmark } from "@/runtime/json";
 import { b64ToBytes, bytesToB64 } from "./encode";
 
 const T = (i: ToolInput) => i.text ?? "";
@@ -26,17 +27,28 @@ export function parseJSON(s: string): unknown {
     throw new ToolError(`Invalid JSON${where}: ${msg.replace(/^JSON\.parse: /, "")}`);
   }
 }
-const indentOf = (o: Record<string, any>) => (o.indent === "tab" ? "\t" : Number(o.indent ?? 2));
-export function sortKeysDeep(v: unknown): unknown {
-  if (Array.isArray(v)) return v.map(sortKeysDeep);
-  if (v && typeof v === "object") return Object.fromEntries(Object.keys(v as object).sort().map((k) => [k, sortKeysDeep((v as any)[k])]));
-  return v;
+/** Like parseJSON, but numbers JavaScript would round (long ids, 1e400) stay as marked text. Print with stringifyKeep or unmark. */
+export function parseKeep(s: string): unknown {
+  const v = parseJSON(s);
+  const kept = markInexact(s);
+  return kept === s ? v : JSON.parse(kept);
 }
+const quoted = (keys: string[]) => keys.slice(0, 5).map((k) => `\u201c${k}\u201d`).join(", ") + (keys.length > 5 ? ` and ${keys.length - 5} more` : "");
+/** For tools that rebuild the data: a repeated key can only keep one value there. */
+export function repeatedKeyWarning(...srcs: string[]): string[] {
+  const d = [...new Set(srcs.flatMap(duplicateKeys))];
+  return d.length ? [`${quoted(d)} ${d.length > 1 ? "appear" : "appears"} more than once in the same object. Only the last value is used here.`] : [];
+}
+const repeatedKeyKept = (src: string): string[] => {
+  const d = duplicateKeys(src);
+  return d.length ? [`${quoted(d)} ${d.length > 1 ? "appear" : "appears"} more than once in the same object. Everything is kept here, but most programs read only the last value.`] : [];
+};
+const indentOf = (o: Record<string, any>) => (o.indent === "tab" ? "\t" : Number(o.indent ?? 2));
 function jsonPaths(v: unknown, base = "$", out: { path: string; type: string; value: string }[] = []) {
-  const type = Array.isArray(v) ? "array" : v === null ? "null" : typeof v;
+  const type = Array.isArray(v) ? "array" : v === null ? "null" : isMarked(v) ? "number" : typeof v;
   if (type === "object") for (const [k, x] of Object.entries(v as object)) jsonPaths(x, /^[A-Za-z_$][\w$]*$/.test(k) ? `${base}.${k}` : `${base}[${JSON.stringify(k)}]`, out);
   else if (type === "array") (v as unknown[]).forEach((x, i) => jsonPaths(x, `${base}[${i}]`, out));
-  else out.push({ path: base, type, value: JSON.stringify(v) });
+  else out.push({ path: base, type, value: stringifyKeep(v) });
   return out;
 }
 
@@ -72,7 +84,14 @@ async function xmlParse(s: string, o: Record<string, any> = {}) {
   need(s, "Paste XML to work with.");
   const v = XMLValidator.validate(s);
   if (v !== true) throw new ToolError(`Invalid XML at line ${v.err.line}, column ${v.err.col}: ${v.err.msg}`);
-  return new XMLParser({ ignoreAttributes: false, attributeNamePrefix: o.attrPrefix ?? "@_", parseTagValue: o.parseValues !== false, textNodeName: "#text" }).parse(s);
+  return new XMLParser({
+    ignoreAttributes: false,
+    attributeNamePrefix: o.attrPrefix ?? "@_",
+    parseTagValue: false,
+    // 5 and true get their type; 00501, +49... and 16-digit ids stay text
+    tagValueProcessor: (_tag: string, v: string) => (o.parseValues === false ? v : inferValue(v)) as string,
+    textNodeName: "#text",
+  }).parse(s);
 }
 function xmlFormat(xml: string, indent: string) {
   const tokens = xml.replace(/>\s+</g, "><").trim().match(/<!\[CDATA\[[\s\S]*?\]\]>|<!--[\s\S]*?-->|<[^>]+>|[^<]+/g) ?? [];
@@ -102,7 +121,7 @@ function xmlFormat(xml: string, indent: string) {
 /* ---------- JWT ---------- */
 const b64urlJson = (part: string, what: string) => {
   try {
-    return JSON.parse(new TextDecoder().decode(b64ToBytes(part)));
+    return JSON.parse(markInexact(new TextDecoder().decode(b64ToBytes(part))));
   } catch {
     throw new ToolError(`The JWT ${what} isn't valid Base64URL-encoded JSON.`);
   }
@@ -245,22 +264,26 @@ function htmlToJsx(html: string) {
 /* ---------- processors ---------- */
 export const processors: EngineModule = {
   "json-formatter": (i, o) => {
-    let v = parseJSON(T(i));
-    if (o.sortKeys) v = sortKeysDeep(v);
-    return { text: JSON.stringify(v, null, indentOf(o)), lang: "json" };
+    const s = T(i);
+    parseJSON(s);
+    return { text: formatJson(s, { indent: indentOf(o), sort: !!o.sortKeys }), lang: "json", warnings: repeatedKeyKept(s) };
   },
   "json-validator": (i) => {
     const v = parseJSON(T(i));
     const type = Array.isArray(v) ? `array of ${v.length}` : v === null ? "null" : typeof v === "object" ? `object with ${Object.keys(v as object).length} keys` : typeof v;
-    return { stats: [{ label: "Valid JSON", value: "Yes \u2713" }, { label: "Top level", value: type }, { label: "Values (leaves)", value: String(jsonPaths(v).length) }] };
+    return { stats: [{ label: "Valid JSON", value: "Yes \u2713" }, { label: "Top level", value: type }, { label: "Values (leaves)", value: String(jsonPaths(v).length) }], warnings: repeatedKeyKept(T(i)).map((w) => w.replace("Everything is kept here, but most programs read", "That is allowed, but most programs read")) };
   },
   "json-minifier": (i) => {
-    const s = JSON.stringify(parseJSON(T(i)));
+    parseJSON(T(i));
+    const s = formatJson(T(i), { indent: 0 });
     return { text: s, lang: "json", stats: [{ label: "Saved", value: `${Math.max(0, T(i).length - s.length).toLocaleString("en-US")} characters` }] };
   },
-  "json-sorter": (i, o) => ({ text: JSON.stringify(sortKeysDeep(parseJSON(T(i))), null, indentOf(o)), lang: "json" }),
+  "json-sorter": (i, o) => {
+    parseJSON(T(i));
+    return { text: formatJson(T(i), { indent: indentOf(o), sort: true }), lang: "json", warnings: repeatedKeyKept(T(i)) };
+  },
   "json-array-sorter": (i, o) => {
-    const v = parseJSON(T(i));
+    const v = parseKeep(T(i));
     if (!Array.isArray(v)) throw new ToolError("The top level must be an array, like [ {\u2026}, {\u2026} ].");
     const key = String(o.key ?? "");
     const get = (x: any) => (key ? key.split(".").reduce((a, k) => (a == null ? a : a[k]), x) : x);
@@ -270,18 +293,18 @@ export const processors: EngineModule = {
       const x = get(a), y = get(b);
       if (x == null) return y == null ? 0 : 1;
       if (y == null) return -1;
-      return dir * (typeof x === "number" && typeof y === "number" ? x - y : String(x).localeCompare(String(y), undefined, { numeric: true }));
+      return dir * (typeof x === "number" && typeof y === "number" ? x - y : unmark(String(x)).localeCompare(unmark(String(y)), undefined, { numeric: true }));
     });
-    return { text: JSON.stringify(r, null, 2), lang: "json" };
+    return { text: stringifyKeep(r, 2), lang: "json", warnings: repeatedKeyWarning(T(i)) };
   },
   "json-key-extractor": (i) => {
-    const p = jsonPaths(parseJSON(T(i)));
+    const p = jsonPaths(parseKeep(T(i)));
     return { table: { columns: ["Path", "Type", "Value"], rows: p.slice(0, 5000).map((x) => [x.path, x.type, x.value.length > 120 ? x.value.slice(0, 117) + "\u2026" : x.value]) }, text: p.map((x) => x.path).join("\n") };
   },
   "json-value-search": (i, o) => {
     const q = String(o.query ?? "").toLowerCase();
     if (!q) throw new ToolError("Type a value or key to search for.");
-    const p = jsonPaths(parseJSON(T(i))).filter((x) => x.path.toLowerCase().includes(q) || x.value.toLowerCase().includes(q));
+    const p = jsonPaths(parseKeep(T(i))).filter((x) => x.path.toLowerCase().includes(q) || x.value.toLowerCase().includes(q));
     return { table: { columns: ["Path", "Value"], rows: p.map((x) => [x.path, x.value]) }, stats: [{ label: "Matches", value: String(p.length) }] };
   },
   "json-duplicate-key-detector": (i) => {
@@ -320,14 +343,33 @@ export const processors: EngineModule = {
   },
   "json-to-yaml": async (i, o) => {
     const yaml = await import("js-yaml");
-    return { text: yaml.dump(parseJSON(T(i)), { indent: Number(o.indent ?? 2), lineWidth: -1, noRefs: true }), lang: "yaml" };
+    return { text: unmark(yaml.dump(parseKeep(T(i)), { indent: Number(o.indent ?? 2), lineWidth: -1, noRefs: true })), lang: "yaml", warnings: repeatedKeyWarning(T(i)) };
   },
   "yaml-to-json": async (i, o) => {
     const yaml = await import("js-yaml");
     need(T(i), "Paste YAML to convert.");
     try {
-      const docs = yaml.loadAll(T(i));
-      return { text: JSON.stringify(docs.length === 1 ? docs[0] : docs, null, indentOf(o)), lang: "json" };
+      let zeros = "", special = "";
+      const int = yaml.defineScalarTag("tag:yaml.org,2002:int", {
+        ...yaml.intCoreTag,
+        resolve: (src: string, explicit: boolean, tag: string) => {
+          if (/^0\d+$/.test(src)) zeros ||= src;
+          const plain = src.replace(/^\+/, "").replace(/^(-?)0+(?=\d)/, "$1");
+          return /^-?\d+$/.test(plain) && !isExact(plain) ? markNumber(plain) : yaml.intCoreTag.resolve(src, explicit, tag);
+        },
+      } as never);
+      const float = yaml.defineScalarTag("tag:yaml.org,2002:float", {
+        ...yaml.floatCoreTag,
+        resolve: (src: string, explicit: boolean, tag: string) => {
+          if (/^[-+]?\.(inf|nan)$/i.test(src)) special ||= src;
+          return /^-?(0|[1-9]\d*)(\.\d+)?([eE][-+]?\d+)?$/.test(src) && !isExact(src) ? markNumber(src) : yaml.floatCoreTag.resolve(src, explicit, tag);
+        },
+      } as never);
+      const docs = yaml.loadAll(T(i), { schema: yaml.CORE_SCHEMA.withTags(int, float) });
+      const warnings: string[] = [];
+      if (zeros) warnings.push(`YAML reads ${zeros} without quotes as the number ${Number(zeros)}. If it's a code, put it in quotes in your YAML to keep the zeros.`);
+      if (special) warnings.push(`JSON has no way to write ${special}, so it became null.`);
+      return { text: stringifyKeep(docs.length === 1 ? docs[0] : docs, indentOf(o)), lang: "json", warnings };
     } catch (e) {
       throw new ToolError(`Invalid YAML: ${(e as Error).message.split("\n")[0]}`);
     }
@@ -344,11 +386,19 @@ export const processors: EngineModule = {
     }
   },
   "json-to-toml": async (i) => {
-    const v = parseJSON(T(i));
+    const v = parseKeep(T(i));
     if (!v || typeof v !== "object" || Array.isArray(v)) throw new ToolError("TOML needs an object at the top level, like { \"key\": \"value\" }.");
     const { stringify } = await import("smol-toml");
     try {
-      return { text: stringify(v as Record<string, unknown>), lang: "toml" };
+      // TOML integers go up to 64 bits; anything longer stays text so no digit is lost
+      const fits = (n: string) => /^-?\d+$/.test(n) && BigInt(n) <= 9223372036854775807n && BigInt(n) >= -9223372036854775808n;
+      let long = false;
+      const text = stringify(v as Record<string, unknown>).replace(/"\ue0f1([^\ue0f1"]*)\ue0f1"/g, (_m, n: string) => (fits(n) ? n : ((long = true), `"${n}"`)));
+      const nulls = jsonPaths(v).filter((p) => p.type === "null").map((p) => p.path);
+      const warnings = repeatedKeyWarning(T(i));
+      if (nulls.length) warnings.push(`TOML has no null, so ${nulls.slice(0, 5).join(", ")}${nulls.length > 5 ? ` and ${nulls.length - 5} more` : ""} ${nulls.length > 1 ? "were" : "was"} left out.`);
+      if (long) warnings.push("Numbers too long for TOML are written as text, so every digit is kept.");
+      return { text, lang: "toml", warnings };
     } catch (e) {
       throw new ToolError(`Can't express this in TOML: ${(e as Error).message}`);
     }
@@ -372,11 +422,11 @@ export const processors: EngineModule = {
     }
   },
   "json-to-xml": async (i, o) => {
-    let v = parseJSON(T(i)) as any;
+    let v = parseKeep(T(i)) as any;
     const { XMLBuilder } = await import("fast-xml-parser");
     if (Array.isArray(v) || typeof v !== "object" || v === null || Object.keys(v).length !== 1) v = { [String(o.root || "root")]: Array.isArray(v) ? { item: v } : v };
     const xml = new XMLBuilder({ ignoreAttributes: false, attributeNamePrefix: "@_", format: true, indentBy: "  ", suppressEmptyNode: true }).build(v);
-    return { text: `<?xml version="1.0" encoding="UTF-8"?>\n${xml}`.trim(), lang: "xml" };
+    return { text: unmark(`<?xml version="1.0" encoding="UTF-8"?>\n${xml}`.trim()), lang: "xml", warnings: repeatedKeyWarning(T(i)) };
   },
   "xml-to-json": async (i, o) => ({ text: JSON.stringify(await xmlParse(T(i), o), null, 2), lang: "json" }),
   "xml-formatter": async (i, o) => {
@@ -546,21 +596,21 @@ export const processors: EngineModule = {
       stats.push({ label: "Expires (exp)", value: `${when(payload.exp)} (${left < 0 ? `expired ${human} ago` : `in ${human}`})` });
     }
     return {
-      text: `// Header\n${JSON.stringify(header, null, 2)}\n\n// Payload\n${JSON.stringify(payload, null, 2)}`,
+      text: `// Header\n${stringifyKeep(header, 2)}\n\n// Payload\n${stringifyKeep(payload, 2)}`,
       lang: "json",
       stats,
       warnings: ["Decoded, not verified. Anyone can read a JWT; only the signing key can prove it wasn't forged."],
     };
   },
   "jwt-encoder": async (i, o) => {
-    const payload = parseJSON(T(i));
+    const payload = parseKeep(T(i));
     const secret = String(o.secret ?? "");
     if (!secret) throw new ToolError("Enter a secret to sign with (HS256/384/512).");
     const alg = String(o.alg || "HS256");
     const hash = { HS256: "SHA-256", HS384: "SHA-384", HS512: "SHA-512" }[alg]!;
     const enc = new TextEncoder();
     const head = b64url(enc.encode(JSON.stringify({ alg, typ: "JWT" })));
-    const body = b64url(enc.encode(JSON.stringify(payload)));
+    const body = b64url(enc.encode(stringifyKeep(payload)));
     const key = await crypto.subtle.importKey("raw", enc.encode(secret), { name: "HMAC", hash }, false, ["sign"]);
     const sig = new Uint8Array(await crypto.subtle.sign("HMAC", key, enc.encode(`${head}.${body}`)));
     return { text: `${head}.${body}.${b64url(sig)}`, notes: ["For testing. Never paste production signing secrets into any website, including this one."] };
@@ -607,12 +657,12 @@ export const processors: EngineModule = {
     return { text: JSON.stringify(obj, null, 2), lang: "json", table: { columns: ["Key", "Value"], rows: [...params].map(([k, v]) => [k, v]) } };
   },
   "query-string-builder": (i, o) => {
-    const v = parseJSON(T(i));
+    const v = parseKeep(T(i));
     if (!v || typeof v !== "object" || Array.isArray(v)) throw new ToolError("Enter a JSON object of keys and values, like {\"q\": \"cats\", \"page\": 2}.");
     const p = new URLSearchParams();
     for (const [k, val] of Object.entries(v)) {
-      if (Array.isArray(val)) val.forEach((x) => p.append(k, String(x)));
-      else if (val !== null && val !== undefined) p.append(k, typeof val === "object" ? JSON.stringify(val) : String(val));
+      if (Array.isArray(val)) val.forEach((x) => p.append(k, x && typeof x === "object" ? stringifyKeep(x) : unmark(String(x))));
+      else if (val !== null && val !== undefined) p.append(k, typeof val === "object" ? stringifyKeep(val) : unmark(String(val)));
     }
     const base = String(o.base ?? "").trim();
     return { text: base ? `${base}${base.includes("?") ? "&" : "?"}${p}` : p.toString() };
@@ -640,32 +690,32 @@ export const processors: EngineModule = {
     };
   },
   "json-diff": (i) => {
-    const a = parseJSON(T(i));
-    const b = parseJSON(i.text2 ?? "");
+    const a = parseKeep(T(i));
+    const b = parseKeep(i.text2 ?? "");
     const rows: string[][] = [];
     const walk = (x: any, y: any, path: string) => {
-      if (JSON.stringify(x) === JSON.stringify(y)) return;
+      if (stringifyKeep(x) === stringifyKeep(y)) return;
       const tx = Array.isArray(x) ? "array" : x === null ? "null" : typeof x;
       const ty = Array.isArray(y) ? "array" : y === null ? "null" : typeof y;
       if (tx === "object" && ty === "object") {
         for (const k of new Set([...Object.keys(x), ...Object.keys(y)])) {
           const p = `${path}.${k}`;
-          if (!(k in y)) rows.push(["Removed", p, JSON.stringify(x[k]), ""]);
-          else if (!(k in x)) rows.push(["Added", p, "", JSON.stringify(y[k])]);
+          if (!(k in y)) rows.push(["Removed", p, stringifyKeep(x[k]), ""]);
+          else if (!(k in x)) rows.push(["Added", p, "", stringifyKeep(y[k])]);
           else walk(x[k], y[k], p);
         }
       } else if (tx === "array" && ty === "array") {
         const n = Math.max(x.length, y.length);
         for (let k = 0; k < n; k++) {
           const p = `${path}[${k}]`;
-          if (k >= y.length) rows.push(["Removed", p, JSON.stringify(x[k]), ""]);
-          else if (k >= x.length) rows.push(["Added", p, "", JSON.stringify(y[k])]);
+          if (k >= y.length) rows.push(["Removed", p, stringifyKeep(x[k]), ""]);
+          else if (k >= x.length) rows.push(["Added", p, "", stringifyKeep(y[k])]);
           else walk(x[k], y[k], p);
         }
-      } else rows.push(["Changed", path, JSON.stringify(x), JSON.stringify(y)]);
+      } else rows.push(["Changed", path, stringifyKeep(x), stringifyKeep(y)]);
     };
     walk(a, b, "$");
-    return { stats: [{ label: "Differences", value: String(rows.length) }], table: { columns: ["Change", "Path", "Left", "Right"], rows } };
+    return { stats: [{ label: "Differences", value: String(rows.length) }], table: { columns: ["Change", "Path", "Left", "Right"], rows }, warnings: repeatedKeyWarning(T(i), i.text2 ?? "") };
   },
   "diff-checker": async (i, o) => {
     const Diff = await import("diff");
@@ -683,8 +733,14 @@ export const processors: EngineModule = {
     const path = String(o.path ?? "$");
     const { JSONPath } = await import("jsonpath-plus");
     try {
-      const r = JSONPath({ path, json: data as any, eval: false } as any);
-      return { text: JSON.stringify(r, null, 2), lang: "json", stats: [{ label: "Results", value: String((r as unknown[]).length) }] };
+      let r = JSONPath({ path, json: data as any, eval: false } as any);
+      const kept = parseKeep(T(i));
+      if (stringifyKeep(kept) !== JSON.stringify(data)) {
+        // the filters need real numbers, the answer needs every digit: look the matches up again in the untouched copy
+        const paths = JSONPath({ path, json: data as any, eval: false, resultType: "path" } as any) as string[];
+        r = paths.map((p) => (JSONPath as any).toPathArray(p).slice(1).reduce((x: any, k: string) => x?.[k], kept));
+      }
+      return { text: stringifyKeep(r, 2), lang: "json", stats: [{ label: "Results", value: String((r as unknown[]).length) }] };
     } catch (e) {
       throw new ToolError(`Invalid JSONPath: ${(e as Error).message}`);
     }

@@ -1,5 +1,6 @@
 import { ToolError, type EngineModule, type OutFile, type ProcessingContext, type ToolInput, type ToolOutput } from "@/registry/types";
 import { baseName } from "@/runtime/download";
+import { bytes } from "@/runtime/format";
 import { sniff } from "@/runtime/sniff";
 import { IMAGE_2026 } from "./files2026";
 
@@ -498,7 +499,7 @@ export const processors: EngineModule = {
     const out = await eachFile(i, ctx, async (f) => {
       const d = await decode(f, f.name);
       const keep = String(o.format ?? ctx.params.format ?? "same");
-      let mime = keep === "same" ? (["image/jpeg", "image/webp", "image/png", "image/avif"].includes(d.type) ? d.type : "image/jpeg") : MIME[keep];
+      const mime = keep === "same" ? (["image/jpeg", "image/webp", "image/png", "image/avif"].includes(d.type) ? d.type : "image/jpeg") : MIME[keep];
       const maxW = Number(o.maxWidth ?? 0);
       const scale = maxW > 0 && d.w > maxW ? maxW / d.w : 1;
       const c = makeCanvas(Math.round(d.w * scale), Math.round(d.h * scale));
@@ -515,17 +516,16 @@ export const processors: EngineModule = {
         blob = new Blob([buf], { type: "image/png" });
       } else blob = await finish(c, mime, q(o, 0.75));
       before += f.size;
+      // never hand back a bigger file: an already well compressed image comes back untouched
+      if (blob.size >= f.size && scale === 1 && blob.type === d.type) blob = new Blob([f], { type: d.type });
       saved += f.size - blob.size;
-      if (blob.size >= f.size && scale === 1 && keep === "same") {
-        mime = d.type;
-      }
       return { name: named(f.name, blob.type, "-min"), blob };
     });
     const pct = before ? (saved / before) * 100 : 0;
     return {
       files: out,
-      stats: [{ label: "Total saved", value: saved > 0 ? `${(saved / 1024).toFixed(saved > 1e6 ? 0 : 1)} KB (${pct.toFixed(1)}%)` : "0 KB" }],
-      warnings: saved <= 0 ? ["These images were already well compressed: the new versions aren't smaller. Lower the quality, reduce the size, or keep your originals."] : out.some((x, k) => x.blob.size >= (i.files![k]?.size ?? Infinity)) ? ["Some images didn't get smaller at this quality. Keep the originals for those."] : [],
+      stats: [{ label: "Total saved", value: saved > 0 ? `${bytes(saved)} (${pct.toFixed(1)}%)` : "0 KB" }],
+      warnings: saved <= 0 ? ["Already well compressed: re-saving would make it bigger, so you get the original back unchanged. Lower the quality or set a maximum width to go smaller."] : out.some((x, k) => x.blob.size >= (i.files![k]?.size ?? Infinity)) ? ["Some images were already well compressed. Those come back unchanged, because re-saving would make them bigger."] : [],
     };
   },
   "remove-background": async (i, o, ctx) => {
@@ -608,7 +608,7 @@ export const processors: EngineModule = {
   "signature-resize": async (i, o, ctx) => {
     const W = Math.round(Number(o.width) || 0), H = Math.round(Number(o.height) || 0);
     if (W < 20 || H < 10 || W > 4000 || H > 4000) throw new ToolError("Enter a width and height in pixels, for example 300 × 100.");
-    const target = Number(o.targetKb ?? 20) * 1024;
+    const target = Number(o.targetKb ?? 20) * 1000; // some forms count 1 KB as 1,000 bytes: fit those too
     if (!(target > 0)) throw new ToolError("Enter a size limit in KB.");
     const files: OutFile[] = await eachFile(i, ctx, async (f) => {
       const d = await decode(f, f.name);
@@ -650,13 +650,13 @@ export const processors: EngineModule = {
         const b = await encode(c, "image/jpeg", mid);
         if (b.size <= target) { best = b; lo = mid; } else hi = mid;
       }
-      if (!best) throw new ToolError(`A ${W} × ${H} px image can't get under ${Math.round(target / 1024)} KB. Use a smaller size or a bigger limit.`);
+      if (!best) throw new ToolError(`A ${W} × ${H} px image can't get under ${Math.round(target / 1000)} KB. Use a smaller size or a bigger limit.`);
       return { name: named(f.name, "image/jpeg", `-${W}x${H}`), blob: best };
     });
     return { files, notes: ["Empty paper around the signature is trimmed, then it's centred in the exact size on white and saved as the sharpest JPG under your limit."] };
   },
   "target-size": async (i, o, ctx) => {
-    const target = Number(o.targetKb ?? 100) * 1024;
+    const target = Number(o.targetKb ?? 100) * 1000; // see above
     if (!(target > 0)) throw new ToolError("Enter a target size in KB.");
     return {
       files: await eachFile(i, ctx, async (f) => {
@@ -680,8 +680,8 @@ export const processors: EngineModule = {
           if (found) best = found;
           else scale *= 0.75;
         }
-        if (!best) throw new ToolError(`Couldn't get \u201c${f.name}\u201d under ${Math.round(target / 1024)} KB even at very low quality. Try a larger target.`);
-        return { name: named(f.name, mime, `-${Math.round(target / 1024)}kb`), blob: best };
+        if (!best) throw new ToolError(`Couldn't get \u201c${f.name}\u201d under ${Math.round(target / 1000)} KB even at very low quality. Try a larger target.`);
+        return { name: named(f.name, mime, `-${Math.round(target / 1000)}kb`), blob: best };
       }),
       notes: ["Finds the highest quality that fits your target, shrinking the dimensions only if quality alone isn't enough."],
     };

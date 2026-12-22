@@ -19,9 +19,15 @@ const pair: Record<string, [number, string]> = {
 
 const pairCases: Suite = Object.fromEntries(
   Object.entries(pair).map(([id, [val, exp]]): [string, Case[]] => {
-    const label = (o: { stats?: { label: string; value: string }[] }) => o.stats?.[0];
     return [id, [
-      { name: `converts ${val}`, input: { values: { value: val } }, check: (o) => (label(o)?.value === exp ? undefined : `got ${label(o)?.value}, expected ${exp}`) },
+      { name: `converts ${val}`, input: { values: { value: val } }, check: (o) => {
+        // the headline is rounded to 6 figures; the full precision sits in "More decimals" when it differs
+        const full = o.stats?.find((s) => s.label === "More decimals")?.value ?? o.stats?.[0].value;
+        const head = o.stats?.[0].value ?? "";
+        const num = (s: string) => Number(s.split(" ")[0].replace(/,/g, ""));
+        if (full !== exp) return `got ${full}, expected ${exp}`;
+        return Math.abs(num(head) - num(exp)) <= Math.abs(num(exp)) * 5e-6 ? undefined : `headline ${head} is not ${exp} rounded`;
+      } },
       err({ values: { value: "abc" } }),
     ]];
   }),
@@ -36,7 +42,7 @@ export const suite: Suite = {
   "volume-converter": [V({ value: 1, from: "gal_uk", to: "l" }, "1 UK gal =", "4.54609 L")],
   "speed-converter": [V({ value: 36, from: "kmh", to: "ms" }, "36 km/h =", "10 m/s")],
   "time-converter": [V({ value: 1, from: "d", to: "min" }, "1 d =", "1,440 min")],
-  "data-storage-converter": [V({ value: 1, from: "TB", to: "GiB" }, "1 TB =", "931.3225746 GiB")],
+  "data-storage-converter": [V({ value: 1, from: "TB", to: "GiB" }, "1 TB =", "931.323 GiB")],
   "pressure-converter": [V({ value: 1, from: "atm", to: "kPa" }, "1 atm =", "101.325 kPa")],
   "energy-converter": [V({ value: 1, from: "kWh", to: "J" }, "1 kWh =", "3,600,000 J")],
   "power-converter": [V({ value: 1, from: "kW", to: "W" }, "1 kW =", "1,000 W")],
@@ -45,3 +51,9 @@ export const suite: Suite = {
   "fuel-efficiency-converter": [V({ value: 10, from: "l100", to: "kml" }, "10 L/100 km =", "10 km/L")],
   "cooking-measurement-converter": [V({ value: 1, from: "tbsp", to: "tsp" }, "1 tbsp =", "3 tsp")],
 };
+
+// how people read the answer: feet and inches, stones, and no digits cut off big numbers
+const has = (label: string, value: string): Case["check"] => (o) => (o.stats?.some((s) => s.label === label && s.value === value) ? undefined : JSON.stringify(o.stats));
+suite["cm-to-inches"].push({ name: "height", input: { values: { value: 180 } }, check: has("Feet and inches", "5 ft 10.87 in") }, { name: "rounds up to a whole foot", input: { values: { value: 182.879 } }, check: has("Feet and inches", "6 ft 0 in") });
+suite["kg-to-lbs"].push({ name: "stones", input: { values: { value: 72 } }, check: has("Stones and pounds", "11 st 4.73 lb") }, { name: "ounces", input: { values: { value: 3.5 } }, check: has("Pounds and ounces", "7 lb 11.46 oz") });
+suite["km-to-miles"].push({ name: "big numbers keep their digits", input: { values: { value: 1987654.321 } }, check: has("1,987,654.321 km =", "1,235,071.14 mi") });

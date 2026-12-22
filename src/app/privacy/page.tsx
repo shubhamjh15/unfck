@@ -20,6 +20,16 @@ export default function Privacy() {
       <p>Files are opened by your browser and processed inside the page. Nothing you drop, paste or type is uploaded, stored or logged by UNFCK. Results are created in memory and handed to you as downloads; closing the tab discards everything.</p>
       <h2>Network requests</h2>
       <p>Tools load their own code when you first open them. Video tools also download the FFmpeg engine (about 31 MB) from the jsDelivr CDN the first time; it&apos;s a program download and none of your data is sent with it.</p>
+      <h2 id="check">Check it yourself</h2>
+      <p>You don&apos;t have to take our word for it. Two ways to see that a file stays with you:</p>
+      <ol>
+        <li>
+          <strong>Watch the traffic.</strong> On a computer, press F12, open the Network tab, then run a tool on a file. You&apos;ll see the page and its code load. You won&apos;t see a request that carries your file.
+        </li>
+        <li>
+          <strong>Go offline.</strong> Open a tool such as <a href="/tools/image-compressor">Compress Image</a> or <a href="/tools/merge-pdf">Merge PDF</a>, wait a few seconds, turn off your Wi-Fi, then use it. It still works, because the work happens in your browser.
+        </li>
+      </ol>
       <h2>Microphone, camera and screen</h2>
       <p>Device tests and recorders ask only after you press start, through your browser&apos;s permission prompt. Audio and video stay in the page and stop when you stop or leave. Recordings exist only in memory until you download them.</p>
       <h2>What&apos;s stored on your device</h2>

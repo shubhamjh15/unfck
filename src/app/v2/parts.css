@@ -484,3 +484,17 @@
     flex: 1;
   }
 }
+
+/* no keyboard, no shortcut hint */
+.only-touch {
+  display: none;
+}
+@media (hover: none) and (pointer: coarse) {
+  .pal-trigger__kbd,
+  .only-mouse.only-mouse {
+    display: none !important;
+  }
+  .only-touch {
+    display: revert;
+  }
+}

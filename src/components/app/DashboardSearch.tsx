@@ -70,7 +70,7 @@ function Inner({ children, category, placeholder, categories, lead, below }: Pro
             <I.close size={16} />
           </button>
         ) : (
-          <kbd aria-hidden="true">/</kbd>
+          <kbd className="only-mouse" aria-hidden="true">/</kbd>
         )}
       </label>
     </div>
@@ -138,7 +138,7 @@ function Fallback({ children, placeholder, lead, below }: Props) {
         <I.search size={20} />
         <span className="sr-only">Search tools</span>
         <input placeholder={placeholder} autoComplete="off" spellCheck={false} enterKeyHint="search" readOnly />
-        <kbd aria-hidden="true">/</kbd>
+        <kbd className="only-mouse" aria-hidden="true">/</kbd>
       </label>
     </div>
   );

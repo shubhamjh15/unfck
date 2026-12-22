@@ -89,7 +89,7 @@ export function UniversalDrop() {
             <button type="button" className="btn btn--primary" onClick={() => input.current?.click()}>
               Choose a file
             </button>
-            <span className="ud__hint">
+            <span className="ud__hint only-mouse">
               or paste <kbd>Ctrl</kbd> <kbd>V</kbd>
             </span>
           </div>

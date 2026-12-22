@@ -19,7 +19,12 @@ export function ToolHeader({ id, name, description, meta }: { id: string; name: 
         <p className="thead__desc">{description}</p>
         <p className="thead__meta">
           <I.shield size={14} aria-hidden="true" />
-          {meta}
+          <span>
+            {meta}{" "}
+            <a className="thead__check" href="/privacy#check">
+              How to check
+            </a>
+          </span>
         </p>
       </div>
       <button type="button" className="save" aria-pressed={on} onClick={() => toggle(id)} aria-label={on ? "Saved to your tools" : "Save to your tools"}>

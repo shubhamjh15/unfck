@@ -20,7 +20,8 @@ export default function ToolRunner({ tool, example }: { tool: ToolDef; example?:
     missingCapabilities(tool.capabilities).then(setMissing);
   }, [tool]);
 
-  const Custom = tool.kind === "custom" && tool.component ? CUSTOM[tool.component] : null;
+  // a tool with its own component uses it, even when a plain engine sits behind it (coin, dice)
+  const Custom = tool.component ? CUSTOM[tool.component] : null;
   return (
     <>
       {missing.length > 0 && (
@@ -31,7 +32,9 @@ export default function ToolRunner({ tool, example }: { tool: ToolDef; example?:
           </span>
         </div>
       )}
-      {tool.kind === "text" || tool.kind === "text2" ? (
+      {Custom ? (
+        <Custom tool={tool} />
+      ) : tool.kind === "text" || tool.kind === "text2" ? (
         <TextTool tool={tool} example={example} />
       ) : tool.kind === "file" ? (
         <FileTool tool={tool} />
@@ -39,8 +42,6 @@ export default function ToolRunner({ tool, example }: { tool: ToolDef; example?:
         <FormTool tool={tool} example={example} />
       ) : tool.kind === "generate" ? (
         <GenerateTool tool={tool} />
-      ) : Custom ? (
-        <Custom tool={tool} />
       ) : (
         <p className="msg msg--error">This tool's interface failed to load. Reload the page to try again.</p>
       )}

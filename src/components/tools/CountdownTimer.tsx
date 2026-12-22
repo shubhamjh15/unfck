@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Note, Panel, Row } from "./kit";
+import { Clock, Note, Panel, Row } from "./kit";
 import { alarm, fmt, notify, useTicker, useTitle } from "./time";
 
 const PRESETS = [1, 3, 5, 10, 15, 25, 30, 45, 60, 90];
@@ -83,7 +83,7 @@ export default function CountdownTimer() {
             <circle cx={100} cy={100} r={90} className="ct-bar" style={{ strokeDasharray: 565.5, strokeDashoffset: 565.5 * (1 - (idle ? 0 : progress)) }} />
           </svg>
           <div>
-            <b className="ct-time">{fmt(left, false)}</b>
+            <b className="ct-time"><Clock>{fmt(left, false)}</Clock></b>
             <span>{ringing ? "Time's up!" : label || (idle ? "Set a time" : pausedLeft !== null ? "Paused" : "Running")}</span>
           </div>
         </div>

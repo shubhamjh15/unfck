@@ -57,6 +57,7 @@ export async function runTool(tool: ToolDef, input: ToolInput, opts: Record<stri
     console.error(`[${tool.id}]`, e);
     const msg = (e as Error)?.message ?? String(e);
     if (/memory|allocation|Array buffer allocation failed|out of memory/i.test(msg)) throw new ToolError("Your device ran out of memory for this file. Try a smaller file, close other tabs, or use a desktop browser.");
+    if (/Loading (CSS )?chunk|dynamically imported module|Importing a module script failed|Failed to fetch/i.test(msg)) throw new ToolError(navigator.onLine === false ? "You're offline and this tool still has to load one part of itself. Connect for a moment, then try again." : "Part of this tool didn't load. Check your connection, reload the page and try again.");
     throw new ToolError(`Something went wrong while processing: ${msg}`);
   }
 }

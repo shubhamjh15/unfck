@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Chip, Note, Panel, Range, Row, Stat, Stats, useStored } from "./kit";
+import { Clock, Chip, Note, Panel, Range, Row, Stat, Stats, useStored } from "./kit";
 import { alarm, fmt, notify, useTicker, useTitle } from "./time";
 
 type Phase = "focus" | "short" | "long";
@@ -68,7 +68,7 @@ export default function Pomodoro() {
             <circle cx={100} cy={100} r={90} className="ct-bar" style={{ strokeDasharray: 565.5, strokeDashoffset: 565.5 * (1 - pct) }} />
           </svg>
           <div>
-            <b className="ct-time">{fmt(remaining, false)}</b>
+            <b className="ct-time"><Clock>{fmt(remaining, false)}</Clock></b>
             <span>{NAME[phase]}{task && phase === "focus" ? ` · ${task}` : ""}</span>
           </div>
         </div>

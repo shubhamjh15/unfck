@@ -5414,6 +5414,10 @@
   "stats": [
    {
     "label": "1 TB =",
+    "value": "931.323 GiB"
+   },
+   {
+    "label": "More decimals",
     "value": "931.3225746 GiB"
    }
   ],
@@ -6009,6 +6013,10 @@
   "stats": [
    {
     "label": "1 mi =",
+    "value": "1.60934 km"
+   },
+   {
+    "label": "More decimals",
     "value": "1.609344 km"
    },
    {
@@ -6352,6 +6360,10 @@
   "stats": [
    {
     "label": "1 lb =",
+    "value": "0.453592 kg"
+   },
+   {
+    "label": "More decimals",
     "value": "0.45359237 kg"
    },
    {
@@ -6450,6 +6462,10 @@
   "stats": [
    {
     "label": "1 oz =",
+    "value": "28.3495 g"
+   },
+   {
+    "label": "More decimals",
     "value": "28.34952313 g"
    },
    {
@@ -6499,6 +6515,10 @@
   "stats": [
    {
     "label": "1 st =",
+    "value": "6.35029 kg"
+   },
+   {
+    "label": "More decimals",
     "value": "6.35029318 kg"
    },
    {
@@ -6891,6 +6911,10 @@
   "stats": [
    {
     "label": "1 gal =",
+    "value": "3.78541 L"
+   },
+   {
+    "label": "More decimals",
     "value": "3.785411784 L"
    },
    {
@@ -6989,6 +7013,10 @@
   "stats": [
    {
     "label": "1 fl oz =",
+    "value": "29.5735 mL"
+   },
+   {
+    "label": "More decimals",
     "value": "29.57352956 mL"
    },
    {
@@ -7087,6 +7115,10 @@
   "stats": [
    {
     "label": "1 m³ =",
+    "value": "35.3147 ft³"
+   },
+   {
+    "label": "More decimals",
     "value": "35.31466672 ft³"
    },
    {
@@ -7136,6 +7168,10 @@
   "stats": [
    {
     "label": "1 m² =",
+    "value": "10.7639 ft²"
+   },
+   {
+    "label": "More decimals",
     "value": "10.76391042 ft²"
    },
    {
@@ -7185,6 +7221,10 @@
   "stats": [
    {
     "label": "1 ft² =",
+    "value": "0.092903 m²"
+   },
+   {
+    "label": "More decimals",
     "value": "0.09290304 m²"
    },
    {
@@ -7234,6 +7274,10 @@
   "stats": [
    {
     "label": "1 ac =",
+    "value": "0.404686 ha"
+   },
+   {
+    "label": "More decimals",
     "value": "0.4046856422 ha"
    },
    {
@@ -7283,6 +7327,10 @@
   "stats": [
    {
     "label": "1 ha =",
+    "value": "2.47105 ac"
+   },
+   {
+    "label": "More decimals",
     "value": "2.471053815 ac"
    },
    {
@@ -7479,6 +7527,10 @@
   "stats": [
    {
     "label": "1 mph =",
+    "value": "1.60934 km/h"
+   },
+   {
+    "label": "More decimals",
     "value": "1.609344 km/h"
    },
    {
@@ -7724,6 +7776,10 @@
   "stats": [
    {
     "label": "1 GB =",
+    "value": "0.931323 GiB"
+   },
+   {
+    "label": "More decimals",
     "value": "0.9313225746 GiB"
    },
    {
@@ -7871,6 +7927,10 @@
   "stats": [
    {
     "label": "1 bar =",
+    "value": "14.5038 psi"
+   },
+   {
+    "label": "More decimals",
     "value": "14.50377377 psi"
    },
    {
@@ -8018,6 +8078,10 @@
   "stats": [
    {
     "label": "1 hp =",
+    "value": "0.7457 kW"
+   },
+   {
+    "label": "More decimals",
     "value": "0.7456998716 kW"
    },
    {
@@ -8067,6 +8131,10 @@
   "stats": [
    {
     "label": "1 kW =",
+    "value": "1.34102 hp"
+   },
+   {
+    "label": "More decimals",
     "value": "1.34102209 hp"
    },
    {
@@ -8116,6 +8184,10 @@
   "stats": [
    {
     "label": "180 ° =",
+    "value": "3.14159 rad"
+   },
+   {
+    "label": "More decimals",
     "value": "3.141592654 rad"
    },
    {
@@ -8263,6 +8335,10 @@
   "stats": [
    {
     "label": "1 tbsp =",
+    "value": "14.7868 mL"
+   },
+   {
+    "label": "More decimals",
     "value": "14.78676478 mL"
    },
    {

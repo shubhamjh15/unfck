@@ -14,7 +14,7 @@ const IN_NODE = SDK.filter((t) => (nodeTools.tools as string[]).includes(t.id)).
 const INTERACTIVE = TOOLS.filter((t) => t.kind === "custom" && !SDK_ADAPTERS[t.id]).length;
 const README = `${SITE.repoUrl}/tree/main/packages/sdk#readme`;
 
-const DESC = `Use ${SDK.length} UNFCK tools from Node, the terminal or a local HTTP API with the free unfck-tools npm package. Files stay on your machine: no API key, no upload, no limits.`;
+const DESC = `Use ${SDK.length} UNFCK tools from Node, the terminal or a local HTTP API with the free unfck-tools npm package. Files stay on your machine: no API key, no limits.`;
 export const metadata: Metadata = pageMeta({ title: "UNFCK for developers: npm package, CLI and local API", description: DESC, path: "/developers" });
 
 export default function Developers() {

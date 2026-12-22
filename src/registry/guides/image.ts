@@ -259,7 +259,7 @@ export const IMAGE_GUIDES: Record<string, Guide> = {
             list: [
               "Check the pixel size the form asks for (for example 200 × 230 px) and resize to it first with Image Resizer. A smaller image fits the KB limit at higher quality.",
               "Crop to just the face or signature before compressing. Less background means more quality for what matters.",
-              "Set the target slightly under the limit, such as 48 KB for a 50 KB limit. Some forms count 1 KB as 1,000 bytes rather than 1,024.",
+              "Type the limit the form gives you. Some forms count 1 KB as 1,000 bytes rather than 1,024, so this tool always stays under the smaller figure: 50 KB means at most 50,000 bytes.",
               "Signatures look best scanned in black ink on white paper; very small targets (10–20 KB) keep them sharp because there's little detail to store.",
             ],
           },

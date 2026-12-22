@@ -7,7 +7,7 @@ const DM = { href: SITE.sponsorLinkedIn, target: "_blank", rel: "noopener" } as 
 import { SPONSOR_SLOTS, STANDARD_SLOTS } from "@/config/sponsors";
 
 /**
- * The sponsor wall at the top of the dashboard: a tip-jar coffee card and a
+ * The sponsor wall under the tools on the dashboard: a tip-jar coffee card and a
  * row of street flyers. Open slots are "sponsor wanted" posters with tear-off
  * tabs; real sponsors get the same poster with their name. Links only: no
  * tracking, no scripts, never between a user and their tool.
@@ -121,12 +121,12 @@ export function Sponsors({ total }: { total: number }) {
 }
 
 /**
- * The first fold of the dashboard: three premium sponsor posters and the
+ * Under the tool shelves on the dashboard: three premium sponsor posters and the
  * tip jar. Clearly labelled, plain links, no tracking, never inside a tool.
  */
 const PITCH = [
-  ["Your brand, first thing on the page.", (n: number) => `Above all ${n} tools. One logo, one line, one link.`],
-  ["Sit above every PDF, image and video tool.", () => "Shown on the dashboard people start from. Clearly labelled, never in the way."],
+  ["Your brand, beside the whole toolbox.", (n: number) => `On the page that lists all ${n} tools. One logo, one line, one link.`],
+  ["Next to every PDF, image and video tool.", () => "Shown on the dashboard people start from. Clearly labelled, never in the way."],
   ["One logo. One line. No tracking.", () => "A plain link: no scripts, no cookies, no pixels. Your brand next to a tool people trust."],
 ] as const;
 

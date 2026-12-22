@@ -8,6 +8,8 @@ import { baseName } from "@/runtime/download";
 
 type PdfLib = typeof import("pdf-lib");
 const lib = (): Promise<PdfLib> => import("pdf-lib");
+// fetched with the engine while the page is idle, so a run still works if the connection drops afterwards
+if (typeof window !== "undefined") void lib().catch(() => {});
 
 async function pdfjs() {
   const p = await import("pdfjs-dist");
@@ -25,6 +27,16 @@ const check = (ctx: ProcessingContext) => {
   if (ctx.signal.aborted) throw new DOMException("Cancelled", "AbortError");
 };
 
+/** True when an encrypted PDF opens with an empty password (it only carries editing restrictions). */
+async function loadOwnerOnly(bytes: Uint8Array) {
+  try {
+    const C = await import("@cantoo/pdf-lib");
+    await C.PDFDocument.load(bytes, { password: "", ignoreEncryption: false } as never);
+    return true;
+  } catch {
+    return false;
+  }
+}
 /** Loads with pdf-lib, mapping common failures to clear messages. */
 async function load(f: File | Blob, name = "file.pdf") {
   const { PDFDocument } = await lib();
@@ -33,7 +45,12 @@ async function load(f: File | Blob, name = "file.pdf") {
     return await PDFDocument.load(bytes, { updateMetadata: false });
   } catch (e) {
     const m = String((e as Error).message);
-    if (/encrypt/i.test(m)) throw new ToolError(`\u201c${name}\u201d is password-protected. Unlock it first with \u201cUnlock PDF\u201d (you need the password).`);
+    if (/encrypt/i.test(m)) {
+      // many "protected" PDFs open for anyone and only restrict editing: say so instead of asking for a password nobody has
+      const open = await loadOwnerOnly(bytes);
+      if (open) throw new ToolError(`\u201c${name}\u201d opens without a password, but its author restricted editing. If you're allowed to change it, run it through \u201cUnlock PDF\u201d first and leave the password empty.`);
+      throw new ToolError(`\u201c${name}\u201d is password-protected. Unlock it first with \u201cUnlock PDF\u201d (you need the password).`);
+    }
     throw new ToolError(`\u201c${name}\u201d isn't a readable PDF (${m.split("\n")[0]}). If it opens elsewhere, try \u201cRepair PDF\u201d.`);
   }
 }
@@ -443,8 +460,8 @@ export const processors: EngineModule = {
       return out.save({ useObjectStreams: true });
     };
     if (mode === "target") {
-      const target = Math.max(10, Number(o.targetKb ?? 200)) * 1024;
-      const want = `${Math.round(target / 1024)} KB`;
+      const target = Math.max(10, Number(o.targetKb ?? 200)) * 1000; // some forms count 1 KB as 1,000 bytes: fit those too
+      const want = `${Math.round(target / 1000)} KB`;
       // 1) lossless first: if repacking alone fits, text stays selectable
       ctx.progress(null, "Trying lossless first");
       const packed = await src.save({ useObjectStreams: true });
@@ -958,14 +975,17 @@ export const processors: EngineModule = {
     const pw = String(o.password ?? "");
     const C = await import("@cantoo/pdf-lib");
     let doc;
+    const bytes = new Uint8Array(await f.arrayBuffer());
+    // the loaded document no longer says it was encrypted, so look for the /Encrypt entry in the file itself
+    const encrypted = new TextDecoder("latin1").decode(bytes).includes("/Encrypt");
     try {
-      doc = await C.PDFDocument.load(new Uint8Array(await f.arrayBuffer()), { password: pw, ignoreEncryption: false } as never);
+      doc = await C.PDFDocument.load(bytes, { password: pw, ignoreEncryption: false } as never);
     } catch (e) {
       const m = String((e as Error).message);
-      if (/password/i.test(m)) throw new ToolError("That password is wrong. Only the document's owner can unlock it.");
+      if (/password/i.test(m)) throw new ToolError(pw ? "That password is wrong. Check capital letters and spaces, then try again." : "This PDF needs its password. Type it in the settings, then run again.");
       throw new ToolError(`Couldn't open this PDF: ${m.split("\n")[0]}`);
     }
-    if (!doc.isEncrypted && !pw) throw new ToolError("This PDF isn't password-protected.");
+    if (!encrypted) throw new ToolError("This PDF isn't password-protected.");
     const out = await C.PDFDocument.create();
     (await out.copyPages(doc, doc.getPageIndices())).forEach((p) => out.addPage(p));
     return { files: [{ name: `${baseName(f.name)}-unlocked.pdf`, blob: pdfBlob(await out.save()) }], notes: ["Only use this on documents you're entitled to open. The password never leaves this page."] };
