@@ -75,8 +75,8 @@ export const EVERYDAY_GUIDES: Record<string, Guide> = {
     title: "Color Contrast Checker: WCAG AA/AAA & APCA",
     description: "Check text and background colours against WCAG 2 AA and AAA, see the APCA score, and get the closest text colour that passes when a pair fails.",
     intro: [
-      "Enter a text colour and a background colour to get the WCAG 2 contrast ratio and a pass or fail for normal text, large text and interface components at AA and AAA. When a pair fails AA, the checker suggests the nearest text colour that passes: same hue and chroma, with only the lightness adjusted, so your palette keeps its character.",
-      "It also reports APCA lightness contrast (Lc), the newer method proposed for WCAG 3, which handles dark mode and thin fonts more realistically. Any CSS colour works: HEX, rgb(), hsl(), oklch() or a name like slategray.",
+      "Test two colours before using them for a label, a text link or an icon. Check the actual background behind the content. For a gradient or photograph, test the lightest and darkest patches the text crosses.",
+      "A single pair cannot establish page accessibility. Check hover, focus, error and selected states separately, and make sure a person can identify each state without colour alone.",
     ],
     steps: [
       "Enter the text colour and the background colour.",
@@ -92,13 +92,20 @@ export const EVERYDAY_GUIDES: Record<string, Guide> = {
               columns: ["Content", "AA", "AAA"],
               rows: [
                 ["Normal text", "4.5:1", "7:1"],
-                ["Large text (24 px, or 18.66 px bold)", "3:1", "4.5:1"],
+                ["Large text (24 px, or about 18.67 px bold)", "3:1", "4.5:1"],
                 ["Icons, input borders, focus rings, chart lines", "3:1", "3:1"],
                 ["Logos, disabled controls, decoration", "No requirement", "No requirement"],
               ],
             },
           },
-          "AA is the level that laws and procurement rules point to: the ADA in the US (via court practice and the DOJ's 2024 rule for public bodies), Section 508, and the European Accessibility Act through EN 301 549. AAA is a stretch goal, not usually required for a whole site.",
+          "For text, WCAG 2.2 covers minimum contrast in 1.4.3 and enhanced contrast in 1.4.6. Criterion 1.4.11 covers the contrast of visual information needed to identify interface components, states and meaningful graphics against adjacent colours.",
+        ],
+      },
+      {
+        h: "Why a grey that looks like 3.00 can fail",
+        body: [
+          "On white, #949494 gives 3.03:1. Change it to #959595 and the ratio falls to about 2.9953:1. A two-decimal display would hide that difference at the cutoff. The checker compares the full value before formatting the result.",
+          "For a thin chart line, try a darker colour and add a visible label or a different line pattern. Check again against the actual plot background.",
         ],
       },
       {
@@ -123,16 +130,16 @@ export const EVERYDAY_GUIDES: Record<string, Guide> = {
       {
         h: "WCAG 2 or APCA?",
         body: [
-          "WCAG 2's ratio is the legal standard today, so meet it first. Its known weakness is dark mode: it rates some light-on-dark pairs higher than they read, and some dark-on-light pairs lower. APCA models perception better and accounts for font weight. As a guide, an Lc of 75 or more suits body text, 60 large text and 45 headings. APCA is still a draft, so treat it as a second opinion, not a compliance test.",
+          "Use the ratio for WCAG 2 checks. APCA gives a signed lightness contrast estimate. Switching the foreground and background changes its sign and can change its magnitude. An APCA score cannot replace a WCAG 2 pass or fail.",
         ],
       },
     ],
     faq: [
-      { q: "What contrast ratio do I need?", a: "At least 4.5:1 for normal body text and 3:1 for large text and interface elements to meet WCAG AA, which is the level most accessibility laws refer to." },
+      { q: "What contrast ratio do I need?", a: "At least 4.5:1 for normal body text and 3:1 for large text and interface elements to meet WCAG AA, with exceptions for content such as logos and inactive controls." },
       { q: "What is the lightest grey I can use on white?", a: "#767676, at 4.54:1. One step lighter, #777777, is 4.48:1 and fails AA for normal text." },
       { q: "Does placeholder text need to pass contrast?", a: "Yes. WCAG treats placeholder text like any other text, so it needs 4.5:1. Light-grey placeholders are one of the most common accessibility failures." },
       { q: "How do I fix a pair that fails without changing my brand colour?", a: "Use the suggested colour: it keeps the hue and chroma and only changes lightness. Or keep the brand colour for large headings and buttons (3:1) and use a darker shade for body text. The Tailwind Color Scale Generator builds a full range of shades from one colour." },
-      { q: "Can I check how my colours look to colour-blind users?", a: "Contrast is about lightness, so a passing pair stays readable for colour-blind users. To check that information isn't conveyed by colour alone, preview your design in the Color Blindness Simulator." },
+      { q: "Can I check how my colours look to colour-blind users?", a: "A passing ratio does not guarantee that two colours are distinguishable. Use labels, shapes or patterns as well. To check that information isn't conveyed by colour alone, preview your design in the Color Blindness Simulator." },
     ],
   },
 

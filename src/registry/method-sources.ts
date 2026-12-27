@@ -11,6 +11,7 @@ cite("date-calculator", "US Naval Observatory rules for Gregorian leap years", "
 cite("date-calculator week-number-calculator", "ISO 8601 calendar dates and week numbers", "https://www.iso.org/iso-8601-date-and-time-format.html");
 cite("mb-to-gb gb-to-mb gb-to-gib data-storage-converter", "NIST definitions of decimal and binary prefixes", "https://pml.nist.gov/cuu/Units/binary.html");
 cite("word-counter character-counter character-counter-no-spaces text-statistics", "Unicode text boundaries for words and grapheme clusters", "https://www.unicode.org/reports/tr29/");
+cite("color-contrast-checker", "W3C guidance on non-text contrast in WCAG 2.2", "https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast");
 cite("color-contrast-checker color-studio", "W3C guidance on minimum contrast in WCAG 2.2", "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum");
 cite("qr-code-generator url-qr-code-generator qr-code-reader", "DENSO WAVE guide to the blank margin around a QR code", "https://www.qrcode.com/en/howto/code.html");
 cite("sitemap-xml-generator sitemap-xml-validator", "Google Search Central on sitemap formats and modification dates", "https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap");

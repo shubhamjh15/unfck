@@ -14,6 +14,11 @@ const units = (label: string, value: number, expected: string, why: string) => f
 const cats = "Cat cat CAT category";
 const week = { date: "2025-01-31", op: "add", years: 0, weeks: 0, months: 1, days: 0, business: false };
 export const WORKED_CASES: Record<string, WorkedCase[]> = {
+  "color-contrast-checker": [
+    form("Body text", {foreground:"#767676",background:"#ffffff"}, "4.54:1", "This grey just clears 4.5 on white. Compare it with the next lighter shade."),
+    form("One step lighter", {foreground:"#777777",background:"#ffffff"}, "4.48:1", "One step up in each channel drops normal text below AA. Large text still clears 3."),
+    form("Rounding trap", {foreground:"#959595",background:"#ffffff"}, "2.9953:1", "A two-decimal display would show 3.00. The actual ratio is below 3, so this pair fails even for large text."),
+  ],
   "prime-checker": [
     form("1", {n:"1"}, "No", "One has just one positive divisor. It belongs to neither group."),
     form("2", {n:"2"}, "Yes ✓", "Two is the only even prime. Every larger even number also has 2 as a divisor."),

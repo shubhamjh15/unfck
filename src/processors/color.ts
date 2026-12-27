@@ -10,6 +10,12 @@ const need = (s: unknown, label = "colour"): C.RGBA => {
   return c;
 };
 const hex = (c: C.RGBA) => C.toHex(c);
+// Rounding a failing 2.9953 to 3.00 would contradict the verdict.
+function displayRatio(value: number): string {
+  const rounded = value.toFixed(2);
+  if (![3, 4.5, 7].some(t => value < t && Number(rounded) >= t)) return rounded;
+  return Number(value.toFixed(4)) < Number(rounded) ? value.toFixed(4) : String(value);
+}
 const yes = (b: boolean) => (b ? "Pass \u2713" : "Fail \u2717");
 
 
@@ -33,7 +39,7 @@ function colorStudio(i: ToolInput, o: Record<string, unknown>): ToolOutput {
     text: f.hex,
     table: { columns: ["Group", "Name", "Value"], rows },
     stats: [
-      { label: "Contrast vs background", value: `${ratio.toFixed(2)}:1` },
+      { label: "Contrast vs background", value: `${displayRatio(ratio)}:1` },
       { label: "WCAG AA body text", value: ratio >= 4.5 ? "Pass" : "Fail" },
       { label: "APCA Lc", value: String(Math.round(C.apca(shown, bg))) },
       ...(fix ? [{ label: "Nearest AA colour", value: C.toHex(fix) }] : []),
@@ -90,7 +96,7 @@ export const processors: EngineModule = {
     const fix = r < 4.5 ? C.fixContrast(fg, bg, 4.5) : null;
     return {
       stats: [
-        { label: "Contrast ratio", value: `${r.toFixed(2)}:1` },
+        { label: "Contrast ratio", value: `${displayRatio(r)}:1` },
         { label: "AA normal text (4.5:1)", value: yes(r >= 4.5) },
         { label: "AA large text (3:1)", value: yes(r >= 3) },
         { label: "AAA normal text (7:1)", value: yes(r >= 7) },
@@ -100,9 +106,9 @@ export const processors: EngineModule = {
         ...(fix ? [{ label: "Closest passing text colour (AA)", value: hex(fix) }] : []),
       ],
       notes: [
-        "Large text means at least 24 px regular or 18.66 px bold.",
+        "For Latin text, use 18 pt regular (24 px) or 14 pt bold (about 18.67 px) as the large-text cutoffs. Results use the unrounded ratio.",
         ...(fg.a < 1 ? ["The text colour is translucent: it's blended over the background before measuring."] : []),
-        "APCA is the proposed WCAG 3 method; |Lc| 75+ suits body text, 60+ large text, 45+ headings.",
+        "APCA is an additional estimate. The WCAG 2 results use the contrast ratio only.",
       ],
     };
   },

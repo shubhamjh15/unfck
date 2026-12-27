@@ -33,6 +33,8 @@ export const suite: Suite = {
   "hex-to-lab": [eq("#000000", "lab(0% 0 0)")],
   "color-name-finder": [eq("#ff7f50", "coral"), eq("#ff7e51", "coral", undefined, "near match")],
   "color-contrast-checker": [
+    stat({ foreground: "#959595", background: "#ffffff" }, "Contrast ratio", /^2[.]9953:1$/, "do not round failures up to the cutoff"),
+    stat({ foreground: "#959595", background: "#ffffff" }, "AA large text (3:1)", /Fail/, "unrounded ratio decides"),
     stat({ foreground: "#000000", background: "#ffffff" }, "Contrast ratio", /^21\.00:1$/, "black on white = 21:1"),
     stat({ foreground: "#777777", background: "#ffffff" }, "AA normal text (4.5:1)", /Fail/, "#777 fails AA"),
     stat({ foreground: "#767676", background: "#ffffff" }, "AA normal text (4.5:1)", /Pass/, "#767676 passes AA"),
