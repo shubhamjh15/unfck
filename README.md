@@ -25,6 +25,10 @@
 
 <br>
 
+## Check a conversion before using your own files
+
+[Four reproducible file checks](docs/file-conversion-checks.md) cover lost leading zeros, duplicate spreadsheet rows, mixed PDF sizes and a ZIP larger than its inputs. The sample files, expected results and a small Python verification script are included.
+
 ## The shelves
 
 <div align="center">
