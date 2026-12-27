@@ -201,26 +201,18 @@ export const TOP_GUIDES_8: Record<string, Guide> = {
     description: "Convert MB to GB: 1,000 MB = 1 GB (decimal), and 1,024 MiB = 1 GiB (binary). Why your drive shows less space than advertised, with a chart.",
     intro: [
       "Enter megabytes and get gigabytes. This converter uses decimal (SI) units, as storage makers, mobile carriers and macOS do: 1 GB = 1,000 MB, so 2,500 MB is 2.5 GB.",
-      "Windows and many apps count in binary units, 1,024 MB per GB (properly called MiB and GiB), which is why the same file or drive can show two different sizes. The table below shows both.",
+      "A 1,024 MB file takes up 1.024 GB or about 0.9537 GiB. Dividing by 1,024 works only when the starting unit is MiB. Check the size in bytes if an app labels both values MB.",
     ],
-    steps: ["Enter the size in MB.", "Read the size in GB (decimal).", "Divide by 1,024 instead if you need Windows-style GiB."],
+    steps: ["Enter the size in MB.", "Read the size in GB (decimal).", "For GiB, use the second result. It divides the same byte count by 1,073,741,824."],
     sections: [
       {
         h: "Decimal vs binary",
         body: [
           {
             table: {
-              columns: ["MB", "GB (÷ 1,000)", "GiB (÷ 1,024, binary)"],
-              rows: [
-                [100, "0.1", "0.098"],
-                [500, "0.5", "0.488"],
-                [700, "0.7", "0.684"],
-                [1000, "1", "0.977"],
-                [1024, "1.024", "1"],
-                [2048, "2.048", "2"],
-                [4700, "4.7 (a DVD)", "4.59"],
-                [8192, "8.192", "8"],
-              ],
+              caption: "One file in three units. GiB values are rounded to four decimal places.",
+              columns: ["MB", "GB", "GiB"],
+              rows: [100, 500, 700, 1000, 1024, 2048, 4700, 8192].map(mb => [mb, String(mb / 1000), (mb * 1000000 / 1073741824).toFixed(4)]),
             },
           },
           "A \"1 TB\" drive holds 1,000,000,000,000 bytes, which Windows displays as 931 GB because it divides by 1,024 three times. Nothing is missing. The GB to GiB tool converts between the two systems, and the Data Storage Converter handles every unit from bits to petabytes.",
@@ -234,7 +226,7 @@ export const TOP_GUIDES_8: Record<string, Guide> = {
       },
     ],
     faq: [
-      { q: "How many MB are in 1 GB?", a: "1,000 MB in decimal units (used by storage makers and carriers), or 1,024 MiB in binary units (used by Windows)." },
+      { q: "How many MB are in 1 GB?", a: "One GB equals 1,000 MB. The binary comparison is 1 GiB equals 1,024 MiB. Those units describe different numbers of bytes." },
       { q: "Is 500 MB half a gigabyte?", a: "Yes in decimal units: 500 MB = 0.5 GB." },
       { q: "Why does my 64 GB phone show less space?", a: "Part is the binary display (64 GB ≈ 59.6 GiB) and part is the operating system and preinstalled apps." },
       { q: "What is bigger, MB or GB?", a: "GB. A gigabyte is a thousand megabytes." },

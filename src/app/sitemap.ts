@@ -14,11 +14,11 @@ export const dynamic = "force-static";
  * Bump PAGES_UPDATED by hand only when that page's content changes.
  */
 const PAGES_UPDATED: Record<string, string> = {
-  "/about": "2026-12-12",
-  "/privacy": "2026-12-12",
+  "/about": "2026-12-27",
+  "/privacy": "2026-12-27",
   "/terms": "2026-12-12",
   "/contact": "2026-12-12",
-  "/support": "2026-12-12",
+  "/support": "2026-12-27",
   "/sponsor": "2026-12-12",
   "/developers": "2026-12-17",
 };

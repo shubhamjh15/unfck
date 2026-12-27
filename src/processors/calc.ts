@@ -419,16 +419,20 @@ export const processors: EngineModule = {
     if (m <= 0.3) throw new ToolError("Enter your height.");
     const bmi = kg / (m * m);
     const cat = bmi < 18.5 ? "Underweight" : bmi < 25 ? "Healthy weight" : bmi < 30 ? "Overweight" : "Obesity";
-    return out([S("BMI", f(bmi, 1)), S("Category (WHO)", cat), S("Healthy range", metric ? `${f(18.5 * m * m, 1)}\u2013${f(24.9 * m * m, 1)} kg` : `${f((18.5 * m * m) / 0.45359237, 0)}\u2013${f((24.9 * m * m) / 0.45359237, 0)} lb`)], ["BMI is a population screening measure for adults. It doesn't account for muscle, age, sex or ethnicity, and isn't a diagnosis. Talk to a clinician about your health."]);
+    return out([S("BMI", f(bmi, 1)), S("Adult BMI category", cat), S("Weight at BMI 18.5 to 24.9", metric ? `${f(18.5 * m * m, 1)}\u2013${f(24.9 * m * m, 1)} kg` : `${f((18.5 * m * m) / 0.45359237, 0)}\u2013${f((24.9 * m * m) / 0.45359237, 0)} lb`)], ["The category uses the unrounded BMI and adult thresholds for ages 20 and older. BMI is a screening measure. A clinician can interpret it with other health information."]);
   },
   "bmr-calculator": ({ values: v = {} }) => {
     const kg = num(v, "weight", "Weight (kg)", { min: 1 });
     const cm = num(v, "height", "Height (cm)", { min: 30 });
-    const age = num(v, "age", "Age", { min: 1 });
+    const age = num(v, "age", "Age", { min: 19 });
     const bmr = 10 * kg + 6.25 * cm - 5 * age + (v.sex === "female" ? -161 : 5);
     const act = Number(v.activity ?? 1.2);
     const tdee = bmr * act;
-    return out([S("BMR (at rest)", `${f(bmr, 0)} kcal/day`), S("Maintenance (with activity)", `${f(tdee, 0)} kcal/day`), S("Mild weight loss (\u22120.25 kg/wk)", `${f(tdee - 275, 0)} kcal/day`), S("Weight loss (\u22120.5 kg/wk)", `${f(tdee - 550, 0)} kcal/day`)], ["Mifflin\u2013St Jeor equation. Individual needs vary by \u00b110% or more. Not medical advice; very low intakes should be supervised."]);
+    if (!Number.isFinite(tdee) || bmr <= 0 || act <= 0) throw new ToolError("Check your age, height, weight and activity setting.");
+    return out([S("BMR (at rest)", `${f(bmr, 0)} kcal/day`), S("Maintenance (with activity)", `${f(tdee, 0)} kcal/day`), S("Activity multiplier", `×${f(act, 3)}`)], [
+      "The Mifflin–St Jeor equation estimates resting energy expenditure. Multiplying by the activity factor gives a rough daily estimate. Neither figure prescribes an intake.",
+      ...(age > 78 ? ["This age is outside the 19–78 range of the original study. Interpret the estimate with particular caution."] : []),
+    ]);
   },
   "body-fat-calculator": ({ values: v = {} }) => {
     const h = num(v, "height", "Height (cm)", { min: 30 });
@@ -437,12 +441,14 @@ export const processors: EngineModule = {
     let bf: number;
     if (v.sex === "female") {
       const hip = num(v, "hip", "Hip (cm)", { min: 1 });
+      if (waist + hip <= neck) throw new ToolError("Check the neck, waist and hip measurements in centimetres.");
       bf = 495 / (1.29579 - 0.35004 * Math.log10(waist + hip - neck) + 0.221 * Math.log10(h)) - 450;
     } else {
       if (waist <= neck) throw new ToolError("Waist must be larger than neck for this formula.");
       bf = 495 / (1.0324 - 0.19077 * Math.log10(waist - neck) + 0.15456 * Math.log10(h)) - 450;
     }
-    return out([S("Body fat (US Navy method)", pct(bf, 1))], ["Tape-measure estimate, typically within 3\u20134 percentage points of lab methods. Not a medical measurement."]);
+    if (!Number.isFinite(bf) || bf <= 0 || bf >= 100) throw new ToolError("These values give a result outside the formula’s range. Check the measurements in centimetres.");
+    return out([S("Body fat (US Navy method)", pct(bf, 1))], ["This estimate depends on where and how the tape measurements were taken. It cannot diagnose a health condition."]);
   },
   "body-surface-area-calculator": ({ values: v = {} }) => {
     const kg = num(v, "weight", "Weight (kg)", { min: 0.5 });
@@ -455,13 +461,16 @@ export const processors: EngineModule = {
     const lmp = String(v.lmp ?? "");
     if (!/^\d{4}-\d{2}-\d{2}$/.test(lmp)) throw new ToolError("Pick the first day of your last period.");
     const cycle = num(v, "cycle", "Cycle length (days)", { min: 20 });
+    if (!Number.isInteger(cycle) || cycle > 45) throw new ToolError("Enter a whole cycle length from 20 to 45 days for this estimate.");
+    const start = new Date(lmp + "T00:00:00Z");
+    if (!Number.isFinite(start.getTime()) || start.toISOString().slice(0, 10) !== lmp) throw new ToolError("Choose a valid calendar date.");
     const due = addDaysISO(lmp, 280 + (cycle - 28));
     const today = new Date();
     const days = Math.floor((Date.UTC(today.getFullYear(), today.getMonth(), today.getDate()) - new Date(lmp + "T00:00:00Z").getTime()) / 86400000);
     const conception = addDaysISO(lmp, 14 + (cycle - 28));
     const stats = [S("Estimated due date", fmtDate(due)), S("Estimated conception", fmtDate(conception))];
     if (days >= 0 && days < 300) stats.push(S("Gestational age today", `${Math.floor(days / 7)} weeks ${days % 7} days`));
-    return out(stats, ["Naegele's rule (LMP + 280 days, adjusted for cycle length). Only about 4% of babies arrive on their due date. An ultrasound dating scan is more accurate; follow your clinician's advice."]);
+    return out(stats, ["Naegele's rule (LMP + 280 days, adjusted for cycle length). The estimated conception date assumes the same cycle adjustment. Your maternity team can review dates with a dating scan."]);
   },
   "gpa-calculator": ({ values: v = {} }) => {
     const lines = String(v.courses ?? "").split(/\n/).map((l) => l.trim()).filter(Boolean);

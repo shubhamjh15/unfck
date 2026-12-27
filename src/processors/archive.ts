@@ -140,6 +140,11 @@ async function readZip(f: File, password?: unknown) {
   return { out, meta, total, packed: d.length };
 }
 
+function sizeChange(before: number, after: number) {
+  if (after > before) return { label: "Added", value: MB(after - before) };
+  return { label: "Saved", value: before ? `${Math.round((1 - after / before) * 100)}%` : "0%" };
+}
+
 export const processors: EngineModule = {
   async zip(i, o, ctx) {
     const fs = files(i);
@@ -166,7 +171,8 @@ export const processors: EngineModule = {
     ctx.progress(null, "Compressing");
     const out = await new Promise<Uint8Array>((res, rej) => zip(map, { level }, (e, d) => (e ? rej(e) : res(d))));
     const b = blob(out, "application/zip");
-    return { files: [{ name: `${folder || (fs.length === 1 ? baseName(fs[0].name) : "archive")}.zip`, blob: b }], stats: [{ label: "Files", value: String(fs.length) }, { label: "Original", value: MB(raw) }, { label: "ZIP", value: MB(b.size) }, { label: "Saved", value: raw ? `${Math.max(0, Math.round((1 - b.size / raw) * 100))}%` : "0%" }] };
+    return { files: [{ name: `${folder || (fs.length === 1 ? baseName(fs[0].name) : "archive")}.zip`, blob: b }], stats: [{ label: "Files", value: String(fs.length) }, { label: "Original", value: MB(raw) }, { label: "ZIP", value: MB(b.size) }, sizeChange(raw, b.size)],
+      ...(b.size > raw ? { notes: ["This ZIP is larger than the originals. The archive includes file names and a directory. Small or already compressed files may take less space separately."] } : {}) };
   },
   async unzip(i, _o, ctx) {
     const f = files(i)[0];
@@ -205,7 +211,7 @@ export const processors: EngineModule = {
       const d = await bytes(f);
       out.push({ name: `${f.name}.gz`, blob: blob(gzipSync(d, { level: Number(o.level ?? 9) as 9, filename: f.name, mtime: f.lastModified }), "application/gzip") });
     }
-    return { files: out, stats: fs.length === 1 ? [{ label: "Original", value: MB(fs[0].size) }, { label: "Gzipped", value: MB(out[0].blob.size) }, { label: "Saved", value: `${Math.max(0, Math.round((1 - out[0].blob.size / Math.max(1, fs[0].size)) * 100))}%` }] : [{ label: "Files", value: String(out.length) }] };
+    return { files: out, stats: fs.length === 1 ? [{ label: "Original", value: MB(fs[0].size) }, { label: "Gzipped", value: MB(out[0].blob.size) }, sizeChange(fs[0].size, out[0].blob.size)] : [{ label: "Files", value: String(out.length) }] };
   },
   async gunzip(i) {
     const fs = files(i);

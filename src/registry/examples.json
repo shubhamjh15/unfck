@@ -225,7 +225,41 @@
     "label": "Occurrences of “cat”",
     "value": "4"
    }
-  ]
+  ],
+  "table": {
+   "columns": [
+    "#",
+    "Before",
+    "Match",
+    "After"
+   ],
+   "rows": [
+    [
+     "1",
+     "",
+     "Cat",
+     " cat CAT category"
+    ],
+    [
+     "2",
+     "Cat ",
+     "cat",
+     " CAT category"
+    ],
+    [
+     "3",
+     "Cat cat ",
+     "CAT",
+     " category"
+    ],
+    [
+     "4",
+     "Cat cat CAT ",
+     "cat",
+     "egory"
+    ]
+   ]
+  }
  },
  "case-converter": {
   "input": {
@@ -2593,7 +2627,8 @@
    "values": {
     "date": "2024-01-31",
     "op": "add",
-    "months": 1
+    "months": 1,
+    "days": 0
    }
   },
   "text": "2024-02-29",
@@ -4885,11 +4920,11 @@
     "value": "22.9"
    },
    {
-    "label": "Category (WHO)",
+    "label": "Adult BMI category",
     "value": "Healthy weight"
    },
    {
-    "label": "Healthy range",
+    "label": "Weight at BMI 18.5 to 24.9",
     "value": "56.7–76.3 kg"
    }
   ]
@@ -4914,12 +4949,8 @@
     "value": "1,979 kcal/day"
    },
    {
-    "label": "Mild weight loss (−0.25 kg/wk)",
-    "value": "1,704 kcal/day"
-   },
-   {
-    "label": "Weight loss (−0.5 kg/wk)",
-    "value": "1,429 kcal/day"
+    "label": "Activity multiplier",
+    "value": "×1.2"
    }
   ]
  },
@@ -6571,6 +6602,10 @@
     "value": "1 st"
    },
    {
+    "label": "Stones and pounds",
+    "value": "1 st 0 lb"
+   },
+   {
     "label": "Reverse",
     "value": "6.35029318 st = 40.3262 kg"
    }
@@ -7681,6 +7716,14 @@
     "value": "1 GB"
    },
    {
+    "label": "Same size in binary units",
+    "value": "0.9313225746 GiB"
+   },
+   {
+    "label": "Bytes",
+    "value": "1,000,000,000 B"
+   },
+   {
     "label": "Reverse",
     "value": "1,000 GB = 1,000,000 MB"
    }
@@ -7728,6 +7771,14 @@
    {
     "label": "1 GB =",
     "value": "1,000 MB"
+   },
+   {
+    "label": "Same size in binary units",
+    "value": "953.6743164 MiB"
+   },
+   {
+    "label": "Bytes",
+    "value": "1,000,000,000 B"
    },
    {
     "label": "Reverse",
@@ -7781,6 +7832,14 @@
    {
     "label": "More decimals",
     "value": "0.9313225746 GiB"
+   },
+   {
+    "label": "Same size in binary units",
+    "value": "953.6743164 MiB"
+   },
+   {
+    "label": "Bytes",
+    "value": "1,000,000,000 B"
    },
    {
     "label": "Reverse",
@@ -9726,7 +9785,7 @@
     "value": "39.7%"
    },
    {
-    "label": "ROI on product cost",
+    "label": "ROI on product and inbound cost",
     "value": "152.5%"
    },
    {

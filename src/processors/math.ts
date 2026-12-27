@@ -7,13 +7,41 @@ const S = (label: string, value: string) => ({ label, value });
 const T = (i: ToolInput) => i.text ?? "";
 
 /* ---------- number lists ---------- */
-export function numbers(s: string): number[] {
+function numberTokens(s: string): string[] {
   // "1,5; 2,5; 3": with semicolons between the values, a comma is a decimal mark
   const parts = (/;/.test(s) ? s.split(/[;\n]+/).map((x) => normalizeNumber(x) ?? x) : s.split(/[\s,]+/)).map((x) => x.trim()).filter(Boolean);
   const bad = parts.find((p) => !Number.isFinite(Number(p)));
   if (bad) throw new ToolError(`\u201c${bad}\u201d isn't a number. Separate numbers with spaces, commas or new lines.`);
   if (!parts.length) throw new ToolError("Enter some numbers, separated by spaces, commas or new lines.");
-  return parts.map(Number);
+  return parts;
+}
+export function numbers(s: string): number[] {
+  return numberTokens(s).map(Number);
+}
+
+// Pasted amounts often differ by several orders of magnitude. Align ordinary
+// decimal places before adding so a small adjustment survives cancellation.
+function listTotal(parts: string[]): string {
+  let places = 0;
+  for (const p of parts) {
+    if (!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(p)) {
+      const n = parts.reduce((total, token) => total + Number(token), 0);
+      if (!Number.isFinite(n)) throw new ToolError("The total is outside the numeric range.");
+      return n.toLocaleString("en-US", { maximumSignificantDigits: 15 });
+    }
+    const point = p.indexOf(".");
+    if (point >= 0) places = Math.max(places, p.length - point - 1);
+  }
+  if (places > 100) throw new ToolError("Use at most 100 decimal places per entry.");
+  let total = 0n;
+  for (const p of parts) {
+    const [whole, fraction = ""] = p.split(".");
+    total += BigInt(whole + fraction.padEnd(places, "0"));
+  }
+  const digits = (total < 0n ? -total : total).toString().padStart(places + 1, "0");
+  const integer = places ? digits.slice(0, -places) : digits;
+  const fraction = places ? digits.slice(-places).replace(/0+$/, "") : "";
+  return (total < 0n ? "-" : "") + BigInt(integer).toLocaleString("en-US") + (fraction ? "." + fraction : "");
 }
 const sorted = (a: number[]) => a.slice().sort((x, y) => x - y);
 const mean = (a: number[]) => a.reduce((s, x) => s + x, 0) / a.length;
@@ -558,8 +586,13 @@ export const processors: EngineModule = {
     return { stats: [S("Weighted average", g(swx / sw)), S("Total weight", g(sw))] };
   },
   "sum-calculator": (i) => {
-    const a = numbers(T(i));
-    return { stats: [S("Sum", g(a.reduce((x, y) => x + y, 0))), S("Count", String(a.length))] };
+    const raw = T(i);
+    const parts = numberTokens(raw);
+    const grouped = !raw.includes(";") && /\b\d{1,3},\d{3}\b/.test(raw);
+    return {
+      stats: [S("Sum", listTotal(parts)), S("Count", String(parts.length))],
+      ...(grouped ? { warnings: ["Commas separate values here. If you meant a thousands separator, remove it and check the count."] } : {}),
+    };
   },
   "z-score-calculator": ({ values: v = {} }) => {
     const x = num(v, "x", "Value"), m = num(v, "mean", "Mean"), sd = num(v, "sd", "Standard deviation", { allowZero: false });

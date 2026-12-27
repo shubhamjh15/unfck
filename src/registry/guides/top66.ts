@@ -30,19 +30,19 @@ export const TOP_GUIDES_66: Record<string, Guide> = {
                 ["Paragraphs", "2", "Blocks separated by a blank line"],
                 ["Lines", "3", "Line breaks + 1 (the blank line is part of the paragraph gap)"],
                 ["Average word length", "3.25", "Letters per word, averaged"],
-                ["Lexical density", "75.0%", "Unique words ÷ total words (9 ÷ 12)"],
+                ["Type-token ratio", "75.0%", "Unique words ÷ total words (9 ÷ 12)"],
               ],
             },
           },
         ],
       },
       {
-        h: "What “lexical density” means here",
+        h: "How to compare two drafts of different lengths",
         body: [
-          "The percentage shown is the share of words that are unique: unique words divided by total words. Linguists call this the type-token ratio (TTR). It's a rough measure of vocabulary variety: higher means fewer repeats. In linguistics, “lexical density” more strictly means the share of content words (nouns, verbs, adjectives, adverbs) versus function words such as the, of and is. The figure here is the simpler unique-word ratio.",
+          "With nine different words in a twelve-word passage, the type-token ratio is 9 ÷ 12, or 75%. Paste that paragraph twice and you have the same nine different words in 24 positions. The ratio drops to 37.5% even though the vocabulary has not changed.",
           {
             list: [
-              "**It falls as texts get longer.** Common words like the, and and of repeat inevitably, so a 100-word paragraph might score 70% while a 5,000-word essay scores 30%. Compare texts of similar length.",
+              "**Choose equal samples.** Compare introductions of similar length. Exclude headings and captions in both samples if you only need the body text.",
               "**Use it to spot repetition.** If one draft scores clearly lower than another of the same length, look for repeated words with the Word Frequency Counter.",
               "**It isn't a quality score.** Technical writing repeats key terms on purpose, and that's good for clarity.",
             ],
@@ -54,9 +54,9 @@ export const TOP_GUIDES_66: Record<string, Guide> = {
         body: [
           {
             list: [
-              "**Average word length:** everyday English averages about 4.5–5 letters per word. Academic and legal text often runs above 5.5. A high figure can mean jargon.",
-              "**Words per sentence:** divide words by sentences. 15–20 is comfortable for most readers, and over 25 starts to feel heavy.",
-              "**Paragraph length:** words ÷ paragraphs. On screens, paragraphs of 40–80 words are easier to scan.",
+              "In the example, 39 letters divided by 12 words gives 3.25 letters per word.",
+              "For the average sentence length, divide 12 words by 3 sentences. Here the average is four words.",
+              "The two paragraphs have ten words and two words. The six-word average hides that difference.",
             ],
           },
           "For reading time and limits for tweets and meta descriptions, use the Word Counter. For characters with and without spaces, use the Character Counter. To see how often a particular keyword appears, use the Keyword Density Checker. For sentences alone, use the Sentence Counter.",
@@ -65,8 +65,8 @@ export const TOP_GUIDES_66: Record<string, Guide> = {
     ],
     faq: [
       { q: "How do I analyse text online?", a: "Paste the text into this tool. It counts words, unique words, characters, sentences, paragraphs and lines, and works out the average word length and the share of unique words, all live and without uploading anything." },
-      { q: "What is lexical density?", a: "In this tool it's unique words divided by total words, a measure of vocabulary variety also called the type-token ratio. Linguists more strictly use the term for the share of content words (nouns, verbs, adjectives, adverbs) in a text." },
-      { q: "What is a good type-token ratio?", a: "It depends heavily on length, so there's no single target. Short passages of 100 words often score 60–80%, while long texts fall to 30–50% as common words repeat. Compare drafts of the same length rather than chasing a number." },
+      { q: "Is the type-token ratio the same as lexical density?", a: "They measure different properties. The type-token ratio counts distinct words divided by all words. Measuring lexical density requires classifying words by their role in a sentence." },
+      { q: "What is a good type-token ratio?", a: "Length changes this ratio, so there is no target for every text. Compare the first 200 words of two drafts, for example, then look at the repeated words in context." },
       { q: "What is the average word length in English?", a: "Around 4.5–5 letters for general writing. Simple text such as children's books is lower, around 4. Academic, legal and technical writing is often 5.5 or more because of longer specialist words." },
       { q: "How are sentences counted?", a: "The text is split at full stops, question marks and exclamation marks followed by a space or the end of the text. Abbreviations like “e.g.” or “Dr.” can be counted as sentence ends, so treat the count as close rather than exact." },
       { q: "Is my text stored or uploaded?", a: "No. All the counting happens in your browser as you type. Nothing is sent anywhere." },

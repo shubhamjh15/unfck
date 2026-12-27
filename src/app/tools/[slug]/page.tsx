@@ -4,18 +4,22 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { I } from "@/components/icons";
 import { JsonLd } from "@/components/JsonLd";
+import { PrimeTiles } from "@/components/tool/PrimeTiles";
 import { GuideBlocks } from "@/components/tool/GuideBlocks";
 import { makeLinkify } from "@/components/tool/linkify";
 import { mentionedTools, plainText } from "@/registry/linker";
 import { AppShell } from "@/components/shell/AppShell";
 import { ToolHeader } from "@/components/shell/ToolHeader";
+import { WORKED_CASES } from "@/registry/worked-cases";
 import ToolRunner from "@/components/tool/ToolRunner";
 import { ContinueWith } from "@/components/tool/ContinueWith";
 import { Toc } from "@/components/tool/Toc";
+import { SAMPLE_EXERCISES } from "@/registry/sample-exercises";
+import { methodSources } from "@/registry/method-sources";
 import { howToForTool } from "@/registry/howto";
 import { SponsorNote } from "@/components/v2/SponsorWall";
 import { LinkThis } from "@/components/tool/LinkThis";
-import { ORG_ID, WEBSITE_ID, founderPerson } from "@/config/schema";
+import { ORG_ID, WEBSITE_ID } from "@/config/schema";
 import { SITE } from "@/config/site";
 import { CATEGORY_MAP, TOOLS, TOOL_MAP, continueWith, relatedTools } from "@/registry";
 import type { ToolDef } from "@/registry/types";
@@ -36,9 +40,9 @@ function metaLine(t: ToolDef) {
     const io = !t.outputFormats.length ? `${f(t.inputFormats)} in, same format out` : !outs.length ? `${f(t.inputFormats)} → Report` : `${f(t.inputFormats)} → ${f(outs)}`;
     return `${io} · runs in this tab, nothing uploaded`;
   }
-  if (t.kind === "form") return "Answers as you type · nothing leaves this tab";
-  if (t.kind === "generate") return "Made in this tab · nothing leaves it";
-  if (t.kind === "text" || t.kind === "text2") return `${t.live ? "Live as you type" : "Run with Ctrl + Enter"} · nothing leaves this tab`;
+  if (t.kind === "form") return t.live === false ? "Press Calculate · runs in this tab" : "Answers as you type · runs in this tab";
+  if (t.kind === "generate") return "Generated in this tab";
+  if (t.kind === "text" || t.kind === "text2") return `${t.live ? "Live as you type" : "Run with Ctrl + Enter"} · runs in this tab`;
   return "Runs in this tab · nothing uploaded";
 }
 export function generateStaticParams() {
@@ -65,12 +69,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     seo?.description ??
     g?.description ??
     fitDescription(t.kind === "file" ? `${t.description} Free, no sign-up, and it runs in your browser so your files never leave your device.` : `${t.description} Free and instant, no sign-up. Works in any browser, and what you type never leaves your device.`);
-  const meta = pageMeta({ title, description, path: `/tools/${t.id}`, image: `/og/t/${t.id}.jpg`, imageAlt: `${t.name} on UNFCK` });
-  return {
-    ...meta,
-    // plain-Markdown twin for AI assistants and agents (built by src/app/md)
-    alternates: { ...meta.alternates, types: { "text/markdown": `/tools/${t.id}.md` } },
-  };
+  // The agent map in llms.txt documents the Markdown endpoint. Keep search
+  // links on the usable HTML page instead of advertising a noindex twin.
+  return pageMeta({ title, description, path: `/tools/${t.id}`, image: `/og/t/${t.id}.jpg`, imageAlt: `${t.name} on UNFCK` });
 }
 
 export default async function ToolPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -101,8 +102,8 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
       "@type": "Service",
       "@id": `${SITE.url}/tools/${t.id}#tool`,
       additionalType: "https://schema.org/SoftwareApplication",
-      name: t.name,
-      description: t.description,
+      name: h1,
+      description: lead,
       url: `${SITE.url}/tools/${t.id}`,
       serviceType: t.name,
       category: cat.name,
@@ -118,13 +119,13 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
       "@type": "WebPage",
       "@id": `${SITE.url}/tools/${t.id}#page`,
       url: `${SITE.url}/tools/${t.id}`,
-      name: t.name,
-      description: t.description,
+      name: h1,
+      description: lead,
       inLanguage: "en",
       isPartOf: { "@id": WEBSITE_ID },
       about: { "@id": `${SITE.url}/tools/${t.id}#tool` },
       primaryImageOfPage: `${SITE.url}/og/t/${t.id}.jpg`,
-      ...(guide ? { author: founderPerson(), dateModified: toolUpdated(t.id) } : {}),
+      author: { "@id": ORG_ID }, dateModified: toolUpdated(t.id),
     },
     {
       "@context": "https://schema.org",
@@ -149,6 +150,7 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
     ) : (
       <>{children}</>
     );
+  const sources = methodSources(t.id);
   const toc: [string, string][] = [
     ["about", "About this tool"],
     ...(c.uses.length ? [["uses", "When you’d use it"] as [string, string]] : []),
@@ -158,6 +160,7 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
     ...(c.tips.length ? [["tips", "Tips and common mistakes"] as [string, string]] : []),
     ["facts", "At a glance"],
     ...(c.limitations.length ? [["limits", "Limitations"] as [string, string]] : []),
+    ...(sources.length ? [["sources", "Sources"] as [string,string]] : []),
     ["privacy", "Privacy"],
     ["faq", "Questions"],
     ...(rel.length ? [["related", "Related tools"] as [string, string]] : []),
@@ -191,7 +194,7 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
         {!studio && (
           <div className="tp__work">
             <ToolHeader id={t.id} name={h1} description={lead} meta={metaLine(t)} />
-            <ToolRunner tool={t} example={c.example ? { input: c.example.input, opts: c.example.opts } : undefined} />
+            <ToolRunner tool={t} cases={WORKED_CASES[t.id]} example={c.example ? { input: c.example.input, opts: c.example.opts } : undefined} />
           </div>
         )}
         {!studio && next.length > 0 && (
@@ -204,22 +207,17 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
           <article className="guide__body">
             <section aria-labelledby="about">
               <h2 id="about">About this tool</h2>
-              {guide && (
-                <p className="byline">
-                  By{" "}
-                  <Link href="/about#founder" rel="author">
-                    {SITE.founder.name}
-                  </Link>
-                  , founder of {SITE.name}
-                  {" "}
-                  · Updated <time dateTime={toolUpdated(t.id)}>{new Date(`${toolUpdated(t.id)}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}</time>
-                </p>
-              )}
+              <p className="byline">
+                <Link href="/about" rel="author">{SITE.name}</Link>
+                {" · Updated "}<time dateTime={toolUpdated(t.id)}>{new Date(`${toolUpdated(t.id)}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}</time>
+              </p>
+              {studio && <p className="lede">{lead}</p>}
               {c.about.map((p, k) => (
-                <p key={k} className={k === 0 ? "lede" : undefined}>
+                <p key={k} className={!studio && k === 0 ? "lede" : undefined}>
                   {lk(p)}
                 </p>
               ))}
+              {t.id === "prime-checker" && <PrimeTiles />}
               {howToForTool(t.id).slice(0, 2).map((h) => (
                 <p key={h.slug} className="aka">
                   <span className="label">Step-by-step guide</span>{" "}
@@ -242,7 +240,7 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
             {c.example && (
               <section aria-labelledby="example">
                 <h2 id="example">Example</h2>
-                <p className="ex__note">A real run of this tool, recorded when the page was built.</p>
+                <p className="ex__note">Sample input and output checked against the tool. Long results are shortened.</p>
                 <div className="ex">
                   <div className="ex__side">
                     <span className="label">Input</span>
@@ -300,6 +298,7 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
             )}
             {c.sections.map((sec, k) => (
               <section key={sec.h} aria-labelledby={`g${k}`}>
+                {k === 0 && SAMPLE_EXERCISES[t.id] && <p className="label">Try the sample</p>}
                 <h2 id={`g${k}`}>{sec.h}</h2>
                 {GuideBlocks({ body: sec.body, lk })}
               </section>
@@ -340,6 +339,14 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
                   {c.limitations.map((l) => (
                     <li key={l}>{lk(l)}</li>
                   ))}
+                </ul>
+              </section>
+            )}
+            {sources.length > 0 && (
+              <section aria-labelledby="sources">
+                <h2 id="sources">Sources</h2>
+                <ul>
+                  {sources.map(s => <li key={s.url}><a className="ulink" href={s.url}>{s.name}</a></li>)}
                 </ul>
               </section>
             )}

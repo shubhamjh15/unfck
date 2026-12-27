@@ -1,3 +1,5 @@
 * text=auto eol=lf
 *.png binary
 *.woff2 binary
+# Byte-exact samples, including CSV line endings used in archive exercises.
+public/samples/** binary

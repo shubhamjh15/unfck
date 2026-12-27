@@ -57,117 +57,80 @@ export const TOP_GUIDES_7: Record<string, Guide> = {
   },
 
   "body-fat-calculator": {
-    title: "Body Fat Calculator: US Navy Tape Method",
-    description: "Estimate your body fat percentage from height, neck, waist and hip measurements using the US Navy formula. How to measure, and body fat ranges by sex.",
+    title: "Body Fat Estimate from Tape Measurements",
+    description: "Explore the circumference formula with example measurements in centimetres. Check measurement units and understand why small tape changes can shift the result.",
     intro: [
-      "Enter your height and a few tape-measure readings, neck and waist (and hips for women), and get an estimate of your body fat percentage using the US Navy circumference method. No calipers or scale needed.",
-      "The Navy method is typically within 3–4 percentage points of lab measurements, which makes it good for tracking change over time with the same tape and technique. Measurements are calculated in your browser and never stored.",
+      "This calculator uses a circumference equation often called the US Navy method. It estimates a percentage from measurements and a model. It cannot measure body composition directly or establish eligibility under any current military standard.",
+      "The input fields change with the equation. Height, neck and waist appear for both versions. The second equation also uses a hip measurement. All lengths here are in centimetres.",
     ],
     steps: [
-      "Choose sex and enter your height in centimetres.",
-      "Measure your neck and waist (and hips for women) as described below, in centimetres.",
-      "Read your estimated body fat percentage.",
+      "Choose the version of the equation and use the same units for all lengths.",
+      "Enter height, neck and waist, plus the hip measurement when shown. Repeat a measurement if its position or tension changed.",
+      "Compare the result with a second calculation using a slightly different measurement to see the effect of normal variation.",
     ],
     sections: [
       {
-        h: "How to measure",
+        h: "Why the measurement site matters",
         body: [
-          {
-            list: [
-              "Neck: just below the larynx (Adam's apple), tape sloping slightly down to the front.",
-              "Waist, men: horizontally at the navel.",
-              "Waist, women: at the narrowest point, usually just above the navel.",
-              "Hips, women: around the widest part of the buttocks.",
-              "Stand relaxed, don't hold your breath in, keep the tape snug but not compressing the skin. Measure twice and use the average.",
-            ],
-          },
-          "Inches to centimetres: multiply by 2.54.",
+          "The first equation uses abdominal circumference at the navel. The second uses waist circumference at the narrowest point and hip circumference at the widest point. A tape pulled tighter or placed differently can change the result.",
+          "If the tape shows inches, convert the entire set first with the Length Converter. Use the Average Calculator if you took several readings at the same site.",
         ],
       },
       {
-        h: "The US Navy formula",
+        h: "Reproduce the two examples",
         body: [
+          {table:{columns:["Height", "Neck", "Waist", "Hip", "Calculated estimate"], rows:[
+            ["178 cm", "38 cm", "85 cm", "Not used", "16.4%"],
+            ["165 cm", "33 cm", "76 cm", "100 cm", "29.9%"],
+          ]}},
           { code: "Men:   %BF = 495 ÷ (1.0324 − 0.19077 × log10(waist − neck) + 0.15456 × log10(height)) − 450\nWomen: %BF = 495 ÷ (1.29579 − 0.35004 × log10(waist + hip − neck) + 0.221 × log10(height)) − 450" },
-          "Example: a man 178 cm tall with a 38 cm neck and 85 cm waist comes out at about 16.4%. A woman 165 cm tall with a 33 cm neck, 76 cm waist and 100 cm hips comes out at about 29.9%.",
-        ],
-      },
-      {
-        h: "Body fat ranges",
-        body: [
-          {
-            table: {
-              caption: "American Council on Exercise categories",
-              columns: ["Category", "Women", "Men"],
-              rows: [
-                ["Essential fat", "10–13%", "2–5%"],
-                ["Athletes", "14–20%", "6–13%"],
-                ["Fitness", "21–24%", "14–17%"],
-                ["Average", "25–31%", "18–24%"],
-                ["Obese", "32% and over", "25% and over"],
-              ],
-            },
-          },
-          "Body fat says more about health than weight alone; the BMI Calculator can't tell muscle from fat. To work out the calories for a change, use the Calorie & BMR Calculator.",
+          "The first row uses a difference of 47 cm. Increasing waist by 1 cm changes the input to the logarithm to 48. The model has no separate input that can tell whether the difference came from the tape or the body.",
         ],
       },
     ],
     faq: [
-      { q: "How accurate is the Navy body fat method?", a: "Usually within 3–4 percentage points of DEXA or hydrostatic weighing for most people. It's less accurate for very muscular or very lean people." },
-      { q: "Is body fat percentage better than BMI?", a: "It measures what BMI only guesses at. Two people with the same BMI can have very different body fat." },
-      { q: "How often should I measure?", a: "Every 2–4 weeks, at the same time of day, with the same tape and technique." },
-      { q: "Can I use inches?", a: "Enter centimetres; multiply inches by 2.54 first." },
-      { q: "Is this medical advice?", a: "No. It's an estimate for general information." },
+      { q: "Why does the calculator ask me to check the measurements?", a: "The value inside each logarithm has to be positive. A mixed unit or a swapped measurement can also push the estimate outside the possible percentage range." },
+      { q: "Is this the same as BMI?", a: "No. The BMI Calculator uses height and weight. The circumference model uses a different set of inputs and produces an estimated percentage." },
+      { q: "Can I use this as an official assessment?", a: "No. For an official assessment, follow the relevant organization’s current procedure. For individual health questions, speak with a clinician." },
     ],
   },
 
   "pregnancy-due-date-calculator": {
-    title: "Pregnancy Due Date Calculator: Due Date by LMP",
-    description: "Estimate your due date, conception date and how many weeks pregnant you are from your last period, adjusted for your cycle length. With a trimester guide.",
+    title: "Pregnancy Due Date Estimate from the Last Period",
+    description: "Estimate a due date from the first day of the last period and usual cycle length. Compare date examples and see what an ultrasound review can change.",
     intro: [
-      "Pick the first day of your last menstrual period (LMP) and your average cycle length, and see your estimated due date, the likely date of conception and, if you're pregnant now, how many weeks and days along you are.",
-      "It uses Naegele's rule, the method most clinicians start with: LMP plus 280 days (40 weeks), adjusted when your cycle is longer or shorter than 28 days. Nothing you enter is stored or sent anywhere.",
+      "The calculator counts from the first day of the last menstrual period. It starts with 280 days for a 28-day cycle and applies the difference between that and the cycle length entered. The dates are estimates.",
+      "The calculation assumes a regular pattern. If the last period is uncertain or cycles vary, a midwife or clinician can help review the dates. A dating scan may provide a more accurate estimate.",
     ],
     steps: [
-      "Pick the first day of your last period.",
-      "Enter your usual cycle length in days (28 if you're not sure).",
-      "Read your due date, estimated conception date and gestational age today.",
+      "Select the first day of the last period.",
+      "Enter the usual cycle length in whole days. The form accepts 20 to 45 days.",
+      "Read the estimated dates. The age in weeks and days, when shown, counts from the entered period date.",
     ],
     sections: [
       {
-        h: "How the due date is calculated",
+        h: "What changes when the cycle length changes?",
         body: [
-          { code: "Due date = first day of last period + 280 days + (cycle length − 28)\nConception ≈ first day of last period + 14 days + (cycle length − 28)" },
-          "Example: a last period starting 1 March 2026 with a 28-day cycle gives a due date of 6 December 2026. With a 32-day cycle, ovulation and the due date are both about 4 days later.",
-          "Pregnancy is counted from the last period, not from conception, so at conception you're already counted as about 2 weeks pregnant.",
+          "Use 1 March 2026 as a sample first day and hold it fixed. Changing the length moves the date estimate by the same number of days.",
+          { table: { columns: ["Cycle", "Days added", "Estimated date"], rows: [
+            ["26 days", "278", "4 December 2026"],
+            ["28 days", "280", "6 December 2026"],
+            ["32 days", "284", "10 December 2026"],
+          ] } },
+          "This arithmetic cannot identify an exact day of conception or predict the day of delivery. For a specific pregnancy, use the date your maternity team gives you.",
         ],
       },
       {
-        h: "Trimesters and milestones",
+        h: "Reading weeks and days",
         body: [
-          {
-            table: {
-              columns: ["Weeks", "Stage"],
-              rows: [
-                ["4–6", "Positive home test; first prenatal appointment is usually booked"],
-                ["8–14", "Dating ultrasound, which can adjust your due date"],
-                ["Up to 13+6", "First trimester"],
-                ["18–22", "Anatomy (anomaly) scan"],
-                ["14–27", "Second trimester"],
-                ["28–40", "Third trimester"],
-                ["37–42", "Term: most babies are born in this window"],
-              ],
-            },
-          },
-          "To count days between any two dates, such as until a scan, use the Date Difference Calculator; to see which calendar week a date falls in for work leave planning, the Week Number Calculator.",
+          "A count of 58 elapsed days equals eight complete weeks and two days. The Date Difference Calculator can check the elapsed days between two dates. The Week Number Calculator answers a different question about the week of the calendar year.",
         ],
       },
     ],
     faq: [
-      { q: "How accurate is a due date?", a: "It's an estimate. Only about 4% of babies arrive on the exact day; most come within two weeks either side. An early ultrasound is more accurate and your clinician may change your date after it." },
-      { q: "How many weeks pregnant am I?", a: "Enter your LMP and the calculator shows your gestational age today in weeks and days." },
-      { q: "What if my cycles are irregular?", a: "LMP-based dates are less reliable then. A dating scan gives a better estimate." },
-      { q: "What if I know my conception date?", a: "Add 266 days (38 weeks) to the conception date. For IVF, your clinic gives the date from the transfer day." },
-      { q: "Is this medical advice?", a: "No. It's for general information; follow your midwife's or doctor's advice." },
+      {q:"Does the first day count as day zero?",a:"Yes. On the selected date no full days have elapsed yet. Seven days later the elapsed count is one full week."},
+      {q:"Why is there no week count for an old example?",a:"This page only displays the current count for dates from zero to 299 days ago. You can still check a past date calculation."},
+      {q:"Can these dates confirm pregnancy?",a:"No. They are calendar estimates based on entries in the form. Contact a healthcare professional for questions about a pregnancy."},
     ],
   },
 

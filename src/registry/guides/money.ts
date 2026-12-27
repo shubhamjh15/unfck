@@ -543,57 +543,40 @@ export const MONEY_GUIDES: Record<string, Guide> = {
   },
 
   "bmi-calculator": {
-    title: "BMI Calculator: Body Mass Index, Metric or Imperial",
-    description: "Calculate your BMI from height and weight in kg/cm or lb/ft-in, see your WHO category and healthy weight range, and learn where BMI falls short.",
+    title: "Adult BMI Calculator in Metric or Imperial Units",
+    description: "Calculate body mass index for adults aged 20 and over, check metric and imperial conversions, and see how rounding affects category boundaries.",
     intro: [
-      "Enter your weight and height, in metric or imperial, to get your body mass index, the WHO category and the healthy weight range for your height. BMI is weight in kilograms divided by height in metres squared.",
-      "It's a quick screening number, not a diagnosis. It can't tell muscle from fat, so athletes often read as overweight, and it doesn't show where fat sits, which matters more for health.",
+      "This calculator uses the adult screening categories published by the US Centers for Disease Control and Prevention for ages 20 and older. BMI relates weight to height. The result alone cannot distinguish muscle from fat or determine a personal goal.",
+      "Select the measurement system you used. The metric form takes centimetres. The imperial form separates feet and inches, so a height of five feet nine inches goes in two boxes.",
     ],
-    steps: ["Choose metric or imperial.", "Enter your weight.", "Enter your height (cm, or feet and inches).", "Read your BMI, category and healthy range."],
+    steps: [
+      "Select metric for kilograms and centimetres, or imperial for pounds and feet plus inches.",
+      "Enter weight and height in those units. A height of 1.75 metres goes in as 175 centimetres.",
+      "Read the rounded result and the classification based on the unrounded number. Discuss individual health questions with a qualified clinician.",
+    ],
     sections: [
       {
-        h: "WHO categories (adults)",
+        h: "Check the arithmetic with an example",
         body: [
-          {
-            table: {
-              columns: ["BMI", "Category"],
-              rows: [
-                ["Below 18.5", "Underweight"],
-                ["18.5 to 24.9", "Healthy weight"],
-                ["25 to 29.9", "Overweight"],
-                ["30 and above", "Obesity"],
-              ],
-            },
-          },
-          "Example: 70 kg at 175 cm is a BMI of 22.9, and the healthy range for that height is 56.7 to 76.3 kg.",
+          "At 175 cm and 70 kg, change the height to metres first. Square 1.75 to get 3.0625, then divide 70 by 3.0625. The result is 22.857… and the display rounds it to 22.9.",
+          "If your inputs mix units, use the Weight Converter for pounds and kilograms or the Length Converter for inches and centimetres. A rounded conversion can change the last digit.",
         ],
       },
       {
-        h: "Lower cut-offs for South Asian adults",
+        h: "Adult categories used on this page",
         body: [
-          "Research shows people of South Asian descent face higher diabetes and heart risk at lower BMIs. A WHO expert consultation suggested extra action points for Asian populations, and Indian clinical guidelines treat 23 and above as overweight and 25 and above as obese. This calculator shows the standard WHO categories; if you're South Asian, read a BMI of 23 to 25 as a signal to check waist size and blood markers.",
-        ],
-      },
-      {
-        h: "Where BMI misleads",
-        body: [
-          {
-            list: [
-              "Muscular people: high BMI, low body fat.",
-              "Older adults: normal BMI can hide muscle loss.",
-              "Children and teens: need age-and-sex percentile charts, not adult categories.",
-              "Pregnancy: BMI doesn't apply.",
-            ],
-          },
-          "For a fuller picture, add the Body Fat Calculator (waist and neck measurements) and the Calorie & BMR Calculator for daily energy needs.",
+          { table: { columns: ["Unrounded BMI", "CDC category"], rows: [
+            ["Below 18.5", "Underweight"], ["18.5 to below 25", "Healthy weight"],
+            ["25 to below 30", "Overweight"], ["30 or above", "Obesity"],
+          ] } },
+          "The weight interval shown with the result illustrates the values at BMI 18.5 and 24.9 for the entered height. It is a calculation from the formula. A clinician considers your circumstances and other measures when assessing health.",
         ],
       },
     ],
     faq: [
-      { q: "What's the BMI formula?", a: "BMI = weight (kg) ÷ height (m)². In pounds and inches: 703 × lb ÷ in²." },
-      { q: "Is a BMI of 25 bad?", a: "It's the WHO boundary between healthy and overweight. It's a screening flag, not a verdict; waist size and fitness matter too." },
-      { q: "Does BMI work for children?", a: "Not with adult categories. Children need BMI-for-age percentiles from a growth chart." },
-      { q: "Why does my weight range look wide?", a: "The healthy BMI band (18.5 to 24.9) spans about 20 kg for an average adult height." },
+      { q: "Why might a displayed 25.0 be below the cutoff?", a: "For example, 24.96 rounds to 25.0 at one decimal place. The classification uses 24.96, which is still below 25." },
+      { q: "Does BMI measure body fat directly?", a: "No. Two people with the same height and weight have the same BMI even if they have different amounts of muscle and fat." },
+      { q: "Can I use the adult table for a child?", a: "No. Children and teens need an age- and sex-specific interpretation. Ask a paediatric professional about growth measurements." },
     ],
   },
 

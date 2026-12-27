@@ -1,9 +1,10 @@
+import { SAMPLE_EXERCISES } from "./sample-exercises";
 import { CATEGORY_MAP } from "./categories";
 import { COPY } from "./copy";
 import { copyV2 } from "./copy-v2";
 import { GUIDES, type Guide } from "./guides";
 import EXAMPLES from "./examples.json";
-import type { EngineId, OptionSpec, ToolDef } from "./types";
+import type { OptionSpec, ToolDef } from "./types";
 
 /** A real run of this tool, recorded from its test suite by scripts/examples (never hand-typed). */
 export interface ToolExample {
@@ -20,28 +21,6 @@ const EX = EXAMPLES as unknown as Record<string, ToolExample>;
  * Every sentence is derived from what this specific tool does: its engine,
  * formats, options and limitations (PRD \u00a712.2: no generic copy across pages).
  */
-
-const ENGINE_HOW: Record<EngineId, string> = {
-  text: "It runs as a few lines of JavaScript in this tab. What you type or paste is processed in memory and never sent to a server.",
-  encode: "Encoding and decoding happen in this tab with the browser's built-in TextEncoder and TextDecoder, so Unicode is handled byte-exactly.",
-  hash: "Hashing uses the Web Crypto API or audited WebAssembly builds (hash-wasm) running in this tab. Your input never leaves the page.",
-  dev: "Parsing and formatting use well-tested libraries (Prettier, js-yaml, fast-xml-parser, Terser and others) loaded into this tab only when you use the tool. Nothing you paste is executed.",
-  data: "Tables are parsed with Papa Parse and spreadsheets with SheetJS, both running in this tab. Your data stays on your device.",
-  calc: "Calculations run instantly in your browser as you type, and the formula is shown with the result so you can check it.",
-  units: "Conversions use exact international definitions and run in your browser as you type.",
-  math: "Calculations run in your browser. Whole-number work uses arbitrary-precision BigInt so large results stay exact.",
-  datetime: "Dates and times are calculated with your browser's built-in Intl and time-zone database.",
-  generate: "Generated values are created in this tab. Anything security-related uses the cryptographically secure Web Crypto random source.",
-  color: "Colour maths runs in your browser using the CSS Color 4 definitions.",
-  web: "Everything is generated or analysed from what you paste. Nothing is fetched from the internet and nothing is sent anywhere.",
-  image: "Your image is decoded by your browser, processed on a canvas in this tab and encoded again. Output size and dimensions are measured from the real file.",
-  pdf: "PDFs are read and written with pdf-lib and rendered with Mozilla's PDF.js, both running in this tab. Your document is never uploaded.",
-  doc: "Documents are parsed locally (Mammoth for Word files, plus small dedicated parsers) inside this tab. Nothing is uploaded.",
-  archive: "Archives are read and written with fflate in memory, with limits that stop zip bombs. Files are listed and offered as downloads, never opened or run.",
-  media: "Audio is decoded by your browser's own decoders, edited in memory and encoded with a WAV writer or the LAME MP3 encoder, all inside this tab. Nothing is uploaded.",
-  video: "Video runs through FFmpeg compiled to WebAssembly in a background worker in this tab. The engine (about 31 MB) is downloaded once from a public CDN and cached; your video itself never leaves your device.",
-  studio: "It runs the studio's own renderer in this tab: canvas, Web Audio and pdf-lib on your device. Nothing is uploaded.",
-};
 
 export interface ToolContent {
   about: string[];
@@ -69,15 +48,17 @@ export function toolContent(t: ToolDef): ToolContent {
   const about: string[] = [];
   const copy = COPY[t.id];
   const guide = GUIDES[t.id];
+  const exercise = SAMPLE_EXERCISES[t.id];
+  const sections = guide?.sections ?? [];
+  const withExercise = exercise ? [{h:exercise[0], body:[exercise[1]]}, ...sections] : sections;
   if (guide) about.push(...guide.intro);
   else about.push(t.about ?? copy?.intro ?? `${t.name}: ${t.description.charAt(0).toLowerCase()}${t.description.slice(1)}`);
   if (!guide && t.about && copy?.intro) about.push(copy.intro);
-  about.push(ENGINE_HOW[t.engine]);
+  // Keep the actual instructions. A blanket engine description can be wrong
+  // for a particular tool (e.g. different audio codecs, mixed numeric types).
   const optLabels = (t.options ?? []).map((o) => o.label.replace(/\s*\(.*\)$/, "").toLowerCase());
   const v2 = copyV2(t.id);
-  // the hand-written About replaces the old opening paragraphs; the engine line stays
-  if (v2?.about) about.splice(0, about.length - 1, v2.about);
-  if (optLabels.length) about.push(`You can adjust ${list(optLabels.slice(0, 5))}${optLabels.length > 5 ? " and more" : ""} before you run it; the defaults suit most cases.`);
+  if (v2?.about) about.splice(0, about.length, v2.about);
 
   const steps: string[] = [];
   if (v2?.steps.length) steps.push(...v2.steps);
@@ -114,20 +95,21 @@ export function toolContent(t: ToolDef): ToolContent {
   if (ins.length) facts.push(["Input", ins.includes("any") ? "Any file" : ins.map(fmt).join(", ")]);
   if (t.outputFormats.length) facts.push(["Output", t.outputFormats.map(fmt).join(", ")]);
   facts.push(["Category", cat.name]);
-  facts.push(["Runs", t.engine === "media" ? "In your browser (FFmpeg WebAssembly)" : "In your browser"]);
-  facts.push(["Account", "Not needed"]);
-  facts.push(["Price", "Free, no limits"]);
+  if (t.kind === "file") facts.push(["Files per run", (t.minFiles ?? 1) > 1 ? "At least " + t.minFiles : t.multiple ? "One or more" : "One"]);
+  if (t.kind === "text" || t.kind === "text2") facts.push(["Run", t.live ? "As you type, or manually for large inputs" : "Run button or Ctrl + Enter"]);
+  if (t.kind === "form" && !t.component) facts.push(["Result", t.live === false ? "Press Calculate" : "Updates as you type"]);
+  facts.push(["Price", "Free without an account"]);
 
-  const privacy =
-    t.kind === "file"
-      ? `Your ${ins.includes("any") ? "file" : ins.slice(0, 2).map(fmt).join("/") + " file"} is opened by your browser and processed in this tab. It is not uploaded to UNFCK or anyone else, it isn't stored, and it disappears when you close the page.`
-      : "What you enter stays in this tab. Nothing is sent to a server, logged or stored, and it's gone when you close the page.";
+  const privacy = t.kind === "file"
+    ? "The browser reads your files on this device. If you download the result, that copy stays in your downloads after you close this tab."
+    : "Processing runs in this browser. The tool link points to a blank workspace or its default example and does not include the values you enter.";
 
   // hand-written questions only, near-duplicates dropped
   const own = [...(v2?.faq ?? []), ...(guide?.faq ?? []), ...(t.faq ?? [])];
   const norm = (q: string) => q.toLowerCase().replace(/[^a-z0-9 ]/g, "").replace(/\b(or|and|the|a|an)\b/g, " ").replace(/\s+/g, " ").trim();
   const faq: { q: string; a: string }[] = [];
   for (const f of own) {
+    if (/^is (?:it|this(?: tool)?) free\??$/i.test(f.q)) continue;
     const n = norm(f.q);
     // drop near-duplicates (one question that only extends another, e.g. "...without spaces, or count words?")
     if (faq.some((x) => { const m = norm(x.q); return m === n || n.startsWith(m) || m.startsWith(n); })) continue;
@@ -162,5 +144,5 @@ export function toolContent(t: ToolDef): ToolContent {
   // never say the same thing twice: a limitation the written tips already make is dropped
   const said = new Set([...tips, ...(v2?.uses ?? [])].map(sameText));
   const limitations = t.limitations.filter((l) => !said.has(sameText(l)));
-  return { about, uses: v2?.uses.length ? v2.uses : copy?.uses ?? [], tips, sections: guide?.sections ?? [], example, exampleInputs, steps, facts, limitations, privacy, faq };
+  return { about, uses: v2?.uses.length ? v2.uses : copy?.uses ?? [], tips, sections: withExercise, example, exampleInputs, steps, facts, limitations, privacy, faq };
 }

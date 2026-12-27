@@ -279,7 +279,7 @@ export const processors: EngineModule = {
         { label: "Images", value: String(stats.images) },
       ],
       warnings: warnings.length ? warnings : undefined,
-      notes: ["Headings, lists, tables, bold, italic and links are rebuilt as real Word formatting. Repeated headers, footers and page numbers are left out."],
+      notes: ["Check reading order, table boundaries and links in Word. Repeated headers, footers and page numbers may be omitted."],
     };
   },
   "pdf-to-xlsx": async (i, o, ctx) => {
@@ -292,11 +292,13 @@ export const processors: EngineModule = {
     if (!sheets.length) throw new ToolError(pages.some((p) => p.scanned) ? "This PDF is a scan (pictures of pages), so there's no text to put in a spreadsheet. It needs OCR first." : "No text was found in this PDF.");
     if (o.oneSheet) sheets = [{ name: "All pages", rows: sheets.flatMap((s, k) => (k ? [[], [s.name], ...s.rows] : [[s.name], ...s.rows])) }];
     const rows = sheets.reduce((n, s) => n + s.rows.length, 0);
+    const preview = sheets[0].rows.slice(0, 30);
+    const width = Math.max(...preview.map((row) => row.length));
     return {
       files: [{ name: `${baseName(f.name)}.xlsx`, blob: await office.sheetsToXlsx(sheets) }],
-      table: { columns: (sheets[0].rows[0] ?? []).map((_c, k) => `Column ${k + 1}`), rows: sheets[0].rows.slice(0, 30).map((r) => r.map(String)) },
+      table: { columns: Array.from({length: width}, (_, k) => `Column ${k + 1}`), rows: preview.map((r) => Array.from({length: width}, (_, k) => String(r[k] ?? ""))) },
       stats: [{ label: "Pages", value: String(pages.length) }, { label: mode === "tables" && tables ? "Tables found" : "Mode", value: mode === "tables" && tables ? String(tables) : "All text" }, { label: "Rows", value: String(rows) }, { label: "Sheets", value: String(sheets.length) }],
-      notes: [mode === "tables" && !tables ? "No aligned tables were found, so every line of text was exported instead." : "Numbers (including 1,234.50, $99 and (120) as negative) are stored as real numbers; codes with leading zeros stay text."],
+      notes: [mode === "tables" && !tables ? "No aligned tables were found, so every line of text was exported instead." : "Recognized amounts become numbers. Codes with leading zeros stay text. Check the first and last entries against the PDF."],
     };
   },
   "merge-pdf": async (i, _o, ctx) => {
@@ -623,7 +625,9 @@ export const processors: EngineModule = {
     const font = await doc.embedFont(StandardFonts.Helvetica);
     const n = doc.getPageCount();
     const start = Number(o.start ?? 1);
-    const skip = Math.max(0, Number(o.skip ?? 0));
+    const skip = Number(o.skip ?? 0);
+    if (!Number.isSafeInteger(skip) || skip < 0 || skip >= n) throw new ToolError(`This PDF has ${n} page${n === 1 ? "" : "s"}. Skip fewer pages to leave at least one to number.`);
+    if (!Number.isSafeInteger(start) || start < 0) throw new ToolError("Choose a non-negative whole starting number.");
     const fmt = String(o.format ?? "n");
     const pos = String(o.position ?? "bottom-center");
     const size = Number(o.size ?? 10);
@@ -837,13 +841,24 @@ export const processors: EngineModule = {
   "form-fields": async (i) => {
     const [f] = files(i);
     const doc = await load(f, f.name);
+    const L = await lib();
     const fields = doc.getForm().getFields();
     const rows = fields.map((fl) => {
-      const type = fl.constructor.name.replace(/^PDF/, "");
+      // constructor.name is minified in the production build. A radio group
+      // returns a string, while lists and dropdowns return an array.
+      const type = fl instanceof L.PDFTextField ? "TextField"
+        : fl instanceof L.PDFCheckBox ? "CheckBox"
+        : fl instanceof L.PDFRadioGroup ? "RadioGroup"
+        : fl instanceof L.PDFDropdown ? "Dropdown"
+        : fl instanceof L.PDFOptionList ? "OptionList"
+        : fl instanceof L.PDFButton ? "Button"
+        : fl instanceof L.PDFSignature ? "Signature" : "Unknown";
       let value = "";
       try {
-        const a = fl as unknown as { getText?: () => string; isChecked?: () => boolean; getSelected?: () => string[] };
-        value = a.getText?.() ?? (a.isChecked ? (a.isChecked() ? "\u2611 checked" : "\u2610 unchecked") : a.getSelected?.().join(", ") ?? "");
+        if (fl instanceof L.PDFTextField) value = fl.getText() ?? "";
+        else if (fl instanceof L.PDFCheckBox) value = fl.isChecked() ? "\u2611 checked" : "\u2610 unchecked";
+        else if (fl instanceof L.PDFRadioGroup) value = fl.getSelected() ?? "";
+        else if (fl instanceof L.PDFDropdown || fl instanceof L.PDFOptionList) value = fl.getSelected().join(", ");
       } catch {
         value = "";
       }

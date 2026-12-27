@@ -6,12 +6,12 @@ import { InfoPage } from "@/components/shell/InfoPage";
 import { SITE, supportExternal, supportHref } from "@/config/site";
 import { TOOLS } from "@/registry";
 
-const DESC = "Keep UNFCK free for everyone: buy a coffee, sponsor the site with a plain footer credit, or tell someone who is paying for basic tools.";
+const DESC = "Help improve UNFCK by reporting a result we can reproduce, suggesting a missing feature, sharing a useful tool or sponsoring the site.";
 export const metadata: Metadata = pageMeta({ title: `Support UNFCK: keep ${TOOLS.length} free tools free`, description: DESC, path: "/support" });
 
 export default function Support() {
   return (
-    <InfoPage schema={{ type: "WebPage", name: "Support UNFCK", path: "/support", description: DESC }} crumb="Support" title="Keep it free." lede="No paywalls, no accounts, no trackers. That works because the people who find it useful chip in.">
+    <InfoPage schema={{ type: "WebPage", name: "Support UNFCK", path: "/support", description: DESC }} crumb="Support" title="Support UNFCK" lede="Share a tool that solved a problem, report a mistake or contribute to the cost of running the site.">
       <h2>Buy me a coffee</h2>
       <p>If a tool saved you a subscription or an afternoon, a coffee covers hosting and the hours that go into building and testing new tools.</p>
       <div className="info__acts">
@@ -25,8 +25,13 @@ export default function Support() {
       </div>
       <h2>Sponsor UNFCK</h2>
       <p>
-        Companies can sponsor the site in return for a plain, labelled credit in the footer of every page. <Link href="/sponsor">How sponsoring works</Link>.
+        Companies can support the site through labelled placements on the dashboard, home page and beside tool guides. <Link href="/sponsor">How sponsoring works</Link>.
       </p>
+      <h2>Report a result we can reproduce</h2>
+      <p>Tell us which tool you opened, which settings you used, what you expected and what happened instead. Include your browser and device if the problem appears only on one screen.</p>
+      <p>Try a sample file first. For example, if <Link href="/tools/pdf-to-excel">PDF to Excel</Link> loses a leading zero, mention the sample order and cell A2. That lets us investigate without seeing a real statement or invoice.</p>
+      <p>For a calculation, include a small invented example. In <Link href="/tools/count-occurrences">Count Occurrences</Link>, the words “cat” and “category” give different totals depending on the whole-word setting. Including that setting makes the difference easy to check.</p>
+      <p>Keep passwords, signatures, financial records and personal documents out of bug reports. Use made-up data or a cropped screenshot with private details removed.</p>
       <h2>Other ways to help</h2>
       <ul>
         <li>Tell a friend who is paying for a PDF or image tool.</li>

@@ -47,7 +47,7 @@ export const textTools: ToolDef[] = [
     related: ["reading-time-calculator", "word-counter"],
   }),
   t("vowel-counter", "Vowel and Consonant Counter", "Count vowels and consonants in English text.", { keywords: ["vowels", "consonants"], limitations: ["Counts a e i o u as vowels; accented letters are counted by their base letter. Y is counted as a consonant."], related: ["character-counter"] }),
-  t("text-statistics", "Text Statistics", "Words, unique words, lexical density, average word length and more in one view.", { keywords: ["text analysis", "lexical density", "unique words"], aliases: ["text analyzer"], related: ["word-counter", "word-frequency-counter"] }),
+  t("text-statistics", "Text Statistics", "Words, unique words, type-token ratio, average word length and more in one view.", { keywords: ["text analysis", "type-token ratio", "unique words"], aliases: ["text analyzer"], related: ["word-counter", "word-frequency-counter"] }),
   t("count-occurrences", "Count Occurrences", "Count how many times a word or phrase appears.", {
     options: [opt.text("find", "Find", "", { placeholder: "word or phrase" }), opt.check("caseSensitive", "Match case"), opt.check("wholeWord", "Whole words only")],
     keywords: ["count word", "how many times", "occurrences"],

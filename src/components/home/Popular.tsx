@@ -29,14 +29,14 @@ export function Popular() {
     <div className="pop">
       <div className="ix__head">
         <h2 id="c0" className="ix__h">
-          Most <em>used.</em>
+          Quick <em>picks.</em>
         </h2>
-        <p className="ix__lede">The jobs people come here for most. Each one opens straight into the tool, with nothing to sign up for.</p>
+        <p className="ix__lede">Open a tool and start with your own file or text. Everything runs in the browser.</p>
       </div>
       <ul className="pop__list">
         {tools.map((t) => (
           <li key={t.id}>
-            <Link href={`/tools/${t.id}`}>
+            <Link href={`/tools/${t.id}`} prefetch={false}>
               <span className="pop__name">{listName(seoFor(t.id)?.h1 ?? t.name, t.name)}</span>
               <span className="pop__arrow" aria-hidden="true">
                 →
@@ -52,7 +52,7 @@ export function Popular() {
           <ul className="pop__list">
             {s.ids.filter((id) => !shown.has(id)).map((id) => TOOL_MAP[id]).filter(Boolean).map((t) => (
               <li key={t.id}>
-                <Link href={`/tools/${t.id}`}>
+                <Link href={`/tools/${t.id}`} prefetch={false}>
                   <span className="pop__name">{listName(seoFor(t.id)?.h1 ?? t.name, t.name)}</span>
                   <span className="pop__arrow" aria-hidden="true">
                     →
@@ -69,6 +69,12 @@ export function Popular() {
 
 /** Two jobs with their own searches: getting files past upload limits, and everyday money sums. */
 const SHELVES = [
+  {
+    id: "check",
+    h: "Check a number, a date or a count",
+    line: "Check whether 91 is prime, see where a deadline lands after a weekend, or total a column of expenses. Each example opens in an editable tool.",
+    ids: ["prime-checker", "date-calculator", "sum-calculator", "count-occurrences", "median-calculator", "mb-to-gb"],
+  },
   {
     id: "forms",
     h: "For exam and job forms",

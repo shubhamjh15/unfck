@@ -8,7 +8,7 @@ import { splitLinks } from "@/registry/linker";
  */
 export function makeLinkify(selfId: string) {
   const seen = new Set<string>();
-  return (text: string): ReactNode => {
+  const inline = (text: string): ReactNode => {
     const parts = splitLinks(text, selfId, seen);
     if (parts.length === 1 && typeof parts[0] === "string") return text;
     return parts.map((p, k) =>
@@ -24,6 +24,15 @@ export function makeLinkify(selfId: string) {
         </Link>
       ),
     );
+  };
+  // Preserve literal asterisks in code and render editorial emphasis without
+  // interpreting user text as HTML. One shared seen set keeps links unique.
+  return (text: string): ReactNode => {
+    if (!text.includes("**")) return inline(text);
+    return text.split(/(\x60[^\x60]+\x60|\*\*[^*\n]+?\*\*)/g).map((part, i) => {
+      if (i % 2 && part.startsWith("**")) return <strong key={i}>{inline(part.slice(2, -2))}</strong>;
+      return inline(part);
+    });
   };
 }
 export type Linkify = ReturnType<typeof makeLinkify>;

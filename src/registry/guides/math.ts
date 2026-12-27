@@ -7,14 +7,14 @@ export const MATH_GUIDES: Record<string, Guide> = {
     title: "Prime Number Checker Online, with Python, JS & C++ Code",
     description: "Check any number up to 10²⁴ instantly: prime or not, its factorization and the nearest primes. Plus tested prime-checking code in Python, JavaScript and C++.",
     intro: [
-      "Type a whole number and the answer appears as you type: prime or not. If it isn't prime you also get its smallest factor and its full prime factorization, so you can see exactly why. For every number you get the nearest prime below and above it.",
+      "Compare 1, 2 and 4. The number 1 has a single positive divisor. The number 2 has two, and 4 has three. Only 2 is prime. For numbers above 2, the two neighboring primes show where your entry falls in the sequence.",
       "It handles numbers up to 10²⁴ (a 1 followed by 24 zeros) exactly. JavaScript's normal numbers lose precision after about 9 × 10¹⁵, so the checker works with BigInt integers and a primality test that is proven correct across that whole range.",
     ],
     steps: [
-      "Type or paste a whole number into the box. Commas, spaces and underscores are ignored, so 1,000,003 works.",
-      "Read the verdict: “Yes ✓” means prime, “No” means composite.",
-      "For a composite number, check the factorization row (for example 360 = 2^3 × 3^2 × 5) to see its building blocks.",
-      "Use the previous and next prime rows to step to the closest primes, or type a new number.",
+      "Type one whole number. For a large number, use plain digits or groups of three like 1,000,003.",
+      "A “Yes” means prime. A “No” means composite only for integers greater than 1. Zero, one and negative integers are neither prime nor composite.",
+      "For a composite number, look for a factor pair in the explanation. For example, 91 equals 7 × 13. The checker can return a verdict even if a full factorization would take too long.",
+      "Compare the neighboring primes, or enter another number. The sequence begins at 2, so there is no previous prime at or below 2.",
     ],
     sections: [
       {

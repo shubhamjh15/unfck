@@ -3,6 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import { I } from "@/components/icons";
 import type { ToolDef } from "@/registry/types";
+import { CaseBar } from "./CaseBar";
+import type { WorkedCase } from "@/registry/worked-cases";
 import type { ToolExample } from "@/registry/content";
 import { downloadText } from "@/runtime/download";
 import { bytes } from "@/runtime/format";
@@ -124,7 +126,7 @@ function InputPane({ id, label, value, onChange, placeholder, accept, onRun, onE
 /** Engines whose input is code or data: keep the monospace editor. Prose tools get the reading face. */
 const CODE_ENGINES = new Set(["dev", "encode", "hash", "data", "web"]);
 
-export function TextTool({ tool, example }: { tool: ToolDef; example?: ToolExample }) {
+export function TextTool({ tool, example, cases }: { tool: ToolDef; example?: ToolExample; cases?: WorkedCase[] }) {
   const [text, setText] = useState("");
   const [text2, setText2] = useState("");
   const [opts, setOpts] = useState<Record<string, unknown>>(() => defaultOptions(tool));
@@ -133,12 +135,12 @@ export function TextTool({ tool, example }: { tool: ToolDef; example?: ToolExamp
   const live = !!tool.live && text.length + text2.length < LIVE_LIMIT;
   const go = () => r.run({ text, text2 }, opts);
   const hasOpts = !!tool.options?.length;
-  const ex = example?.input?.text || example?.input?.text2 ? example : undefined;
+  const ex = !cases && (example?.input?.text || example?.input?.text2) ? example : undefined;
   const loadExample = ex
     ? () => {
         setText(ex.input.text ?? "");
         setText2(ex.input.text2 ?? "");
-        const o = ex.opts ? { ...defaultOptions(tool), ...ex.opts } : opts;
+        const o = { ...defaultOptions(tool), ...ex.opts };
         setOpts(o);
         if (!tool.live) r.run({ text: ex.input.text ?? "", text2: ex.input.text2 ?? "" }, o); // an example shows its result, not just its input
       }
@@ -236,6 +238,15 @@ export function TextTool({ tool, example }: { tool: ToolDef; example?: ToolExamp
 
   return (
     <div className="ws ws--text" data-live={live || undefined} data-code={CODE_ENGINES.has(tool.engine) || undefined}>
+      {cases && <CaseBar items={cases} current={{ text, opts }}
+        same={(a, b) => a.text === b.text && a.opts === b.opts}
+        build={item => ({ text: item.text ?? "", opts: { ...defaultOptions(tool), ...item.opts } })}
+        apply={v => {
+          r.reset();
+          setText(v.text);
+          setOpts(v.opts);
+          if (!tool.live && v.text) r.run({ text: v.text }, v.opts);
+        }} />}
       {(hasOpts || !live) && (
         <div className="instr" role="group" aria-label="Options">
           {hasOpts && <Fields idPrefix={tool.id} specs={tool.options!} values={opts} onChange={(k, v) => setOpts((o) => ({ ...o, [k]: v }))} layout="row" />}
@@ -257,14 +268,14 @@ export function TextTool({ tool, example }: { tool: ToolDef; example?: ToolExamp
       {two ? (
         <>
           <div className="panes">
-            <InputPane id={`${tool.id}-in`} label={tool.inputLabel ?? "Text A"} value={text} onChange={setText} placeholder={tool.placeholder} accept={tool.textAccept} onRun={go} onExample={loadExample} />
+            <InputPane id={`${tool.id}-in`} label={tool.inputLabel ?? "Text A"} value={text} onChange={setText} placeholder={tool.placeholder} accept={tool.textAccept} onRun={go} onExample={text2 ? undefined : loadExample} />
             <InputPane id={`${tool.id}-in2`} label={tool.input2Label ?? "Text B"} value={text2} onChange={setText2} placeholder={tool.placeholder2} accept={tool.textAccept} onRun={go} />
           </div>
           <div className="panes panes--stack">{outputPane}</div>
         </>
       ) : (
         <div className="panes">
-          <InputPane id={`${tool.id}-in`} label={tool.inputLabel ?? "Input"} value={text} onChange={setText} placeholder={tool.placeholder ?? "Paste or type here…"} accept={tool.textAccept} onRun={go} onExample={loadExample} />
+          <InputPane id={`${tool.id}-in`} label={tool.inputLabel ?? "Input"} value={text} onChange={setText} placeholder={tool.placeholder ?? "Paste or type here…"} accept={tool.textAccept} onRun={go} onExample={text2 ? undefined : loadExample} />
           {outputPane}
         </div>
       )}

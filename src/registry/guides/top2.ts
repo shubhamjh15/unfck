@@ -341,57 +341,42 @@ export const TOP_GUIDES_2: Record<string, Guide> = {
   },
 
   "bmr-calculator": {
-    title: "BMR & Calorie Calculator (Mifflin–St Jeor)",
-    description: "Calculate your BMR and daily calorie needs (TDEE) with the Mifflin–St Jeor equation, plus calorie targets for steady weight loss. Free, private.",
+    title: "Adult Resting Energy and BMR Calculator",
+    description: "Estimate resting energy use in adults with the Mifflin–St Jeor equation. Compare two activity settings and see where the additional multiplier comes in.",
     intro: [
-      "Enter your sex, age, weight in kilograms and height in centimetres, and choose your activity level. You get your basal metabolic rate (BMR, the calories your body burns at complete rest), your maintenance calories with activity (often called TDEE), and two targets for losing about 0.25 kg or 0.5 kg a week.",
-      "It uses the Mifflin–St Jeor equation, which studies have found to be the most accurate of the common formulas for most adults. Your details are calculated in your browser and never stored or sent.",
+      "The number labelled BMR here uses the Mifflin–St Jeor equation for resting energy expenditure. It estimates the energy used at rest. A second calculation multiplies that estimate by the activity setting you choose.",
+      "The original research studied adults aged 19 to 78. The activity multiplier is a separate modelling choice. Neither the equation nor the multiplier measures your daily needs directly.",
     ],
     steps: [
-      "Choose sex and enter age, weight (kg) and height (cm).",
-      "Pick the activity level that matches a typical week.",
-      "Read your BMR, maintenance calories and weight-loss targets.",
+      "Choose the equation coefficient and enter adult age, weight in kilograms and height in centimetres.",
+      "Choose an activity setting. Compare the resting estimate with the activity-adjusted figure.",
+      "Change just the activity setting and observe which values change. For individual nutrition goals, ask a qualified clinician or dietitian.",
     ],
     sections: [
       {
-        h: "The Mifflin–St Jeor equation",
+        h: "Separate the equation from the activity setting",
         body: [
-          { code: "Men:   BMR = 10 × weight(kg) + 6.25 × height(cm) − 5 × age + 5\nWomen: BMR = 10 × weight(kg) + 6.25 × height(cm) − 5 × age − 161\n\nMaintenance (TDEE) = BMR × activity factor" },
-          "Example: a 30-year-old man, 70 kg and 175 cm, has a BMR of about 1,649 kcal/day. A 30-year-old woman, 60 kg and 165 cm, has a BMR of about 1,320 kcal/day; moderately active, her maintenance is about 2,046 kcal/day.",
-          "If you know pounds and inches, convert first: kg = lb × 0.4536, cm = inches × 2.54.",
+          { code: "Resting estimate in kcal/day\n10 × weight (kg) + 6.25 × height (cm) − 5 × age (years) + coefficient\nMale coefficient = 5\nFemale coefficient = −161" },
+          "For a sample age of 30, height of 175 cm and weight of 70 kg with the male coefficient, the equation gives 700 + 1,093.75 − 150 + 5 = 1,648.75. The display rounds this to 1,649 kcal/day.",
+          { table: { columns: ["Activity setting", "Calculation using the unrounded estimate", "Rounded result"], rows: [
+            ["Sedentary", "1,648.75 × 1.2", "1,979 kcal/day"],
+            ["Light", "1,648.75 × 1.375", "2,267 kcal/day"],
+            ["Moderate", "1,648.75 × 1.55", "2,556 kcal/day"],
+          ] } },
+          "The first number stays the same in all three runs. The gap between the results shows how sensitive the second estimate is to the activity assumption.",
         ],
       },
       {
-        h: "Activity levels",
+        h: "Which measurements belong here?",
         body: [
-          {
-            table: {
-              columns: ["Level", "Factor", "Typical week"],
-              rows: [
-                ["Sedentary", "1.2", "Desk job, little exercise"],
-                ["Light", "1.375", "Exercise 1–3 days a week"],
-                ["Moderate", "1.55", "Exercise 3–5 days a week"],
-                ["Very active", "1.725", "Hard exercise 6–7 days a week"],
-                ["Athlete / physical job", "1.9", "Training twice a day, or heavy manual work"],
-              ],
-            },
-          },
-          "Most people overestimate their activity. If unsure, pick one level lower.",
-        ],
-      },
-      {
-        h: "Using the numbers",
-        body: [
-          "A deficit of about 550 kcal a day under maintenance loses roughly 0.5 kg (about 1 lb) a week, and 275 kcal about 0.25 kg. Treat the figures as a starting point: weigh yourself over two to three weeks and adjust by 100–200 kcal if the trend doesn't match. The BMI Calculator and Body Fat Calculator give other views of the same picture.",
+          "A height in inches goes through the Length Converter first. For weight in pounds, use the Weight Converter and keep an extra decimal place until the end. An accidental mix of units changes the resting estimate and every value derived from it.",
         ],
       },
     ],
     faq: [
-      { q: "What is the difference between BMR and TDEE?", a: "BMR is what you burn at complete rest. TDEE (total daily energy expenditure) adds everything you do in a day; this calculator shows it as maintenance calories." },
-      { q: "How accurate is a BMR calculator?", a: "Mifflin–St Jeor predicts BMR within about 10% for most adults. Muscle mass, genetics and health conditions shift the real figure." },
-      { q: "How many calories should I eat to lose weight?", a: "Roughly your maintenance minus 300–550 kcal a day. Very low intakes (under about 1,200 kcal for women or 1,500 for men) should be supervised by a professional." },
-      { q: "Does it work for teenagers or pregnancy?", a: "No. The equation is for adults; children, teenagers and pregnant or breastfeeding people have different needs. Ask a doctor or dietitian." },
-      { q: "Is this medical advice?", a: "No. It's a general estimate for information only." },
+      { q: "Does the formula tell me what to eat?", a: "No. It illustrates a population-based estimate of energy use. It cannot set an individual diet, a weight goal or a rate of change." },
+      { q: "Why is my hand calculation slightly different?", a: "The activity factor multiplies the unrounded estimate. Multiplying a displayed integer instead can introduce a small rounding difference." },
+      { q: "Is this a model for everyone?", a: "The original study was in adults. This page is unsuitable for estimating the needs of children, teenagers, pregnancy or breastfeeding. Ask a healthcare professional for individual advice." },
     ],
   },
 

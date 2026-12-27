@@ -13,7 +13,7 @@ export const metadata: Metadata = pageMeta({ title: "About UNFCK: free tools tha
 export default function About() {
   const studios = TOOLS.filter((t) => t.layout === "studio").length;
   return (
-    <InfoPage schema={{ type: "AboutPage", name: "About UNFCK", path: "/about", description: DESC }} crumb="About" title="The internet, unfcked." lede="Basic tools shouldn't need an account, a subscription or your files on someone else's server. UNFCK is the toolbox we wanted.">
+    <InfoPage schema={{ type: "AboutPage", name: "About UNFCK", path: "/about", description: DESC }} crumb="About" title="About UNFCK" lede="Basic tools shouldn't need an account, a subscription or your files on someone else's server. UNFCK is the toolbox we wanted.">
       <JsonLd data={{ "@context": "https://schema.org", ...founderPerson() }} />
       <h2>What it is</h2>
       <p>
@@ -25,22 +25,25 @@ export default function About() {
         <li>A new workspace for every kind of tool: file tools show the real before and after sizes, text tools show live counts, and calculators give the answer in large figures.</li>
         <li>&ldquo;Continue with&rdquo;: after a result, open the next tool and your file goes with it, still on your device.</li>
         <li>Search everything with <kbd>Ctrl</kbd> <kbd>K</kbd> from any page, and a single list of all {TOOLS.length} tools.</li>
-        <li>No sponsor slots in your way. Sponsors get a plain credit in the footer.</li>
+        <li>Labelled sponsor placements help fund the tools. <Link href="/sponsor">See where they appear</Link>.</li>
       </ul>
       <h2>How it works</h2>
       <p>
-        When you drop a file, your browser opens it and the tool processes it on your device with JavaScript and WebAssembly: pdf-lib and Mozilla&apos;s PDF.js for PDFs, the canvas for images, Web Audio and the LAME encoder for sound, FFmpeg compiled to WebAssembly for video. There is no upload endpoint at all, so there&apos;s nothing to leak, log or sell.
+        Your browser runs the code that reads and changes the file. We use PDF.js and pdf-lib for PDFs, the browser canvas for images, Web Audio for sound and FFmpeg compiled to WebAssembly for video. The browser downloads the code it needs. Some tools also download a model or an example file.
       </p>
-      <p>You can check this yourself: open your browser&apos;s developer tools, go to the Network tab and run any tool. Your file never appears in a request.</p>
-      <h2>How it&apos;s tested</h2>
-      <p>Every tool is run against real files in a real browser before it goes live, with checks on the actual output (file signatures, page counts, durations, extracted text). Broken tools are pulled, not left up.</p>
+      <p>See <Link href="/privacy">how to check network activity</Link> and which tools can keep drafts on this device. A download stays on your device after you close the tab.</p>
+      <h2>Try a job from start to finish</h2>
+      <p>Open <Link href="/tools/pdf-to-excel">PDF to Excel</Link> and select Try a sample file. The example is a four-page print order with a table, an illustration and a refund. With the default settings you should get one worksheet containing four items. The first code is 0012. The last amount is −5. Adding the four amounts gives 85.</p>
+      <p>Open the same example in <Link href="/tools/pdf-page-size-checker">PDF Page Size Checker</Link> to see two different paper sizes. This time all four pages matter. The difference is a useful check on whether the tool answered the question you meant to ask.</p>
+      <h2>How we test results</h2>
+      <p>Browser tests check results such as file formats, page counts, durations and extracted text. Worked examples also let you repeat a test. In the <Link href="/tools/date-calculator">Date Calculator</Link>, compare adding one month to January 31 with adding 30 days. In the <Link href="/tools/sum-calculator">Sum Calculator</Link>, check how a comma changes the number of entries.</p>
       <h2>How it stays free</h2>
       <p>
-        Static pages are cheap to host because your device does the work. What&apos;s left is covered by people who chip in and a few clearly labelled sponsors, who never see anything about you. <Link href="/support">Here&apos;s how to help.</Link>
+        Processing on your device keeps hosting costs down. Voluntary contributions and labelled sponsorship placements help fund the site. <Link href="/support">Here are ways to help.</Link>
       </p>
       <h2 id="founder">Who makes it</h2>
       <p>
-        UNFCK is built and run by {SITE.founder.name}, its founder. {SITE.founder.name} writes the guides on the tool pages and checks every claim in them against the tool&apos;s own code and tests before they go live: if a guide says a tool does something, the tool does it.
+        {SITE.founder.name} founded and runs UNFCK. The guides are published by UNFCK and include AI-assisted writing, examples checked against the tools and links to original references where a method or rate matters.
       </p>
       <p>
         Spotted a mistake, or want a tool that isn&apos;t here? <Link href="/contact">Get in touch</Link>, or find {SITE.founder.name} on{" "}

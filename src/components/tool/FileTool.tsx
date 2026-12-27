@@ -11,6 +11,7 @@ import { defaultOptions, LARGE_FILE_WARN } from "@/runtime/run";
 import { Fields } from "./Fields";
 import { FileThumb, useFileInfo } from "./FilePreview";
 import { OutputExtras } from "./Output";
+import { samplesFor, sampleType } from "@/registry/file-samples";
 import { useRun } from "./useRun";
 
 function acceptLabel(accept?: string) {
@@ -92,6 +93,10 @@ export function FileTool({ tool }: { tool: ToolDef }) {
   const [over, setOver] = useState(false);
   const [opts, setOpts] = useState<Record<string, unknown>>(() => defaultOptions(tool));
   const inputRef = useRef<HTMLInputElement>(null);
+  const samples = samplesFor(tool);
+  const pending = useRef<AbortController | null>(null);
+  const [sampleState, setSampleState] = useState<"idle" | "loading" | "error">("idle");
+  useEffect(() => () => pending.current?.abort(), []);
   const r = useRun(tool);
   const multiple = !!tool.multiple;
   const ordered = multiple && /merge|join|combine|sequence|collage|to-pdf|to-gif|to-video|stack|concat/.test(tool.id);
@@ -101,12 +106,32 @@ export function FileTool({ tool }: { tool: ToolDef }) {
     (list: FileList | File[]) => {
       const arr = Array.from(list);
       if (!arr.length) return;
+      pending.current?.abort();
+      setSampleState("idle");
       track("file_selected", { tool: tool.id, count: arr.length });
       r.reset();
       setFiles((prev) => (multiple ? [...prev, ...arr] : arr.slice(0, 1)));
     },
     [multiple, r, tool.id],
   );
+
+  // Never let a delayed sample overwrite a real file selected in the meantime.
+  async function trySample() {
+    pending.current?.abort();
+    const controller = new AbortController();
+    pending.current = controller;
+    setSampleState("loading");
+    try {
+      const examples = await Promise.all(samples.map(async name => {
+        const res = await fetch("/samples/v1/" + name, {signal:controller.signal});
+        if (!res.ok || res.headers.get("content-type")?.includes("text/html")) throw new Error("Sample unavailable");
+        return new File([await res.blob()], name, {type:sampleType(name)});
+      }));
+      if (!controller.signal.aborted) add(examples);
+    } catch {
+      if (!controller.signal.aborted) setSampleState("error");
+    }
+  }
 
   // a file dropped on the catalogue or home arrives here pre-loaded
   useEffect(() => {
@@ -257,6 +282,12 @@ export function FileTool({ tool }: { tool: ToolDef }) {
                 <kbd>V</kbd>
               </span>
             </div>
+            {samples.length > 0 && (
+              <button type="button" className="btn btn--ghost btn--sm" onClick={trySample} disabled={sampleState === "loading"}>
+                <I.spark size={15} /> {sampleState === "loading" ? "Loading sample…" : samples.length > 1 ? "Try sample files" : "Try a sample file"}
+              </button>
+            )}
+            {sampleState === "error" && <p role="alert">Couldn’t load the sample. Check your connection or choose a local file.</p>}
             <p className="bed__formats label">
               {acceptLabel(tool.accept)}
               {multiple ? " · several at once" : ""}

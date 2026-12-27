@@ -65,7 +65,7 @@ function linkProse(text: string, selfId: string, seen: Set<string>): Piece[] {
 }
 
 /** Plain text with backticks removed, for JSON-LD and meta where markup can't go. */
-export const plainText = (s: string) => s.replace(/`([^`]+)`/g, "$1");
+export const plainText = (s: string) => s.replace(/\*\*([^*\n]+?)\*\*/g, "$1").replace(/`([^`]+)`/g, "$1");
 
 const blockText = (b: Block): string[] =>
   typeof b === "string" ? [b] : "list" in b ? b.list : "code" in b ? [] : b.table.rows.flat().map(String);

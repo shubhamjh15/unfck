@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { I } from "@/components/icons";
 import type { ToolDef } from "@/registry/types";
+import type { WorkedCase } from "@/registry/worked-cases";
 import type { ToolExample } from "@/registry/content";
 import { track } from "@/runtime/analytics";
 import { missingCapabilities } from "@/runtime/capabilities";
@@ -13,7 +14,7 @@ import { FormTool } from "./FormTool";
 import { GenerateTool } from "./GenerateTool";
 import { TextTool } from "./TextTool";
 
-export default function ToolRunner({ tool, example }: { tool: ToolDef; example?: ToolExample }) {
+export default function ToolRunner({ tool, example, cases }: { tool: ToolDef; example?: ToolExample; cases?: WorkedCase[] }) {
   const [missing, setMissing] = useState<string[]>([]);
   useEffect(() => {
     track("tool_viewed", { tool: tool.id });
@@ -35,11 +36,11 @@ export default function ToolRunner({ tool, example }: { tool: ToolDef; example?:
       {Custom ? (
         <Custom tool={tool} />
       ) : tool.kind === "text" || tool.kind === "text2" ? (
-        <TextTool tool={tool} example={example} />
+        <TextTool tool={tool} example={example} cases={cases} />
       ) : tool.kind === "file" ? (
         <FileTool tool={tool} />
       ) : tool.kind === "form" ? (
-        <FormTool tool={tool} example={example} />
+        <FormTool tool={tool} example={example} cases={cases} />
       ) : tool.kind === "generate" ? (
         <GenerateTool tool={tool} />
       ) : (

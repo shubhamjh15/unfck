@@ -135,13 +135,25 @@ export const TOP_GUIDES_24: Record<string, Guide> = {
     steps: ["Paste or type the numbers.", "Read the sum and the count.", "Fix any item it flags as not a number."],
     sections: [
       {
+        h: "Reconcile a receipt before you split it",
+        body: [
+          "Three items cost 12.50, 8.75 and 3.25. The receipt also shows a 2.00 discount and a printed total of 22.50. Paste the three charges and the discount as a negative number. Leave out the printed total.",
+          { table: { columns: ["Paste", "Count", "Sum", "What it tells you"], rows: [
+            ["12.50 8.75 3.25", 3, "24.50", "Subtotal before the discount"],
+            ["12.50 8.75 3.25 -2", 4, "22.50", "Matches the receipt"],
+            ["12.50 8.75 3.25 -2 22.50", 5, "45.00", "The total was counted twice"],
+          ] } },
+          "Ordinary decimals are aligned by place value before addition. Scientific notation uses floating-point arithmetic, so very small adjustments can disappear next to large numbers.",
+        ],
+      },
+      {
         h: "Tips for pasting",
         body: [
           {
             list: [
               "Remove currency symbols and units ($, €, kg) first; the Number Extractor can pull just the numbers out of messy text.",
-              "Don't use thousands separators: commas split numbers, so 1,200 reads as 1 and 200. Write 1200.",
-              "Use a dot for decimals (12.50).",
+              "A comma normally separates values. Write 1200 for twelve hundred. Check the Count alongside the total to catch accidental splits.",
+              "For decimal commas, separate the entries with semicolons. For example, 12,50; 4,25 adds two amounts and gives 16.75.",
               "Negative numbers (refunds, losses) are subtracted automatically: 100, -30, 20 sums to 90. Type the minus as an ordinary hyphen.",
             ],
           },
@@ -150,7 +162,7 @@ export const TOP_GUIDES_24: Record<string, Guide> = {
       {
         h: "More than a total",
         body: [
-          "For the average as well, use the Average Calculator; for median, range and standard deviation too, the Statistics Calculator. To add hours and minutes rather than plain numbers, the Time Duration Calculator.",
+          "Use the Average Calculator to split a total evenly. The Statistics Calculator also gives you the median, range and standard deviation. For times such as 1:45 and 0:35, open the Time Duration Calculator.",
           { code: "Excel / Sheets: =SUM(A1:A100)\nPython: sum([4, 8, 15, 16, 23, 42])  → 108" },
         ],
       },
@@ -159,7 +171,7 @@ export const TOP_GUIDES_24: Record<string, Guide> = {
       { q: "How do I add up a column of numbers?", a: "Copy the column and paste it here. The total and count appear instantly." },
       { q: "Why does it say something isn't a number?", a: "There's a letter, symbol or currency sign in the list. The message shows which item to fix." },
       { q: "Can I add negative numbers and decimals?", a: "Yes, both work." },
-      { q: "Is there a limit to how many numbers?", a: "No practical limit: thousands of numbers add up instantly." },
+      { q: "Is there a limit to how many numbers?", a: "Beyond 2 MiB of text the editor switches to a Run button. Large lists also use more memory, so check the count against the rows you pasted." },
       { q: "Is my data sent anywhere?", a: "No, the sum is calculated in your browser." },
     ],
   },

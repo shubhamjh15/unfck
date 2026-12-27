@@ -2047,3 +2047,62 @@
   color: var(--text);
   text-decoration-color: currentColor;
 }
+
+/* Short, reversible exercises next to the controls. */
+.casebar {
+  margin: 0 0 var(--s-5);
+  max-width: 100%;
+}
+.casebar__items {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.casebar__items .label { margin-right: 4px; color: var(--text-3); }
+.casebar__pick, .casebar__undo {
+  font: 600 .875rem/1.35 var(--f-text);
+  color: var(--text);
+  cursor: pointer;
+  min-height: 36px;
+  padding: 7px 13px;
+  border: 1px solid var(--line-2);
+  border-radius: 99px;
+  background: var(--ink-1);
+}
+.casebar__pick:hover { border-color: var(--text); }
+.casebar__pick[aria-pressed="true"] { background: var(--text); color: var(--ink-1); }
+.casebar__undo { background: transparent; border-color: transparent; text-decoration: underline; text-underline-offset: 3px; }
+.casebar p { margin: 12px 0 0; max-width: 68ch; font-size: .94rem; line-height: 1.55; color: var(--text-2); }
+@media (pointer: coarse) { .casebar__pick, .casebar__undo { min-height: 44px; } }
+
+.tiles {
+  border: 1px solid var(--line-2);
+  border-radius: 14px;
+  padding: clamp(14px, 4vw, 24px);
+  margin: var(--s-6) 0;
+  background: var(--ink-1);
+}
+.guide__body .tiles h3 { margin: 0; font-size: 1.15rem; }
+.guide__body .tiles p { margin: 12px 0 0; font-size: .975rem; line-height: 1.55; }
+.tiles__choices {
+  margin: 16px 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(64px, 1fr));
+  gap: 6px;
+}
+.tiles__choices button {
+  border: 1px solid var(--line-2);
+  border-radius: 8px;
+  background: transparent;
+  cursor: pointer;
+  min-height: 44px;
+  font: 600 .875rem/1 var(--f-text);
+  color: var(--text);
+}
+.tiles__choices button:hover { border-color: var(--text); }
+.tiles__choices button[aria-pressed=true] { background: var(--text); color: var(--ink-1); }
+.tiles [role=status] { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 24px; margin: 20px 0; }
+.tiles__row { display: grid; align-content: space-between; gap: 8px; font-size: .94rem; color: var(--text); }
+.tiles__row svg { width: 100%; height: auto; color: var(--text); }
+.tiles__row span { font-size: .875rem; color: var(--text-2); font-variant-numeric: tabular-nums; }

@@ -10,16 +10,17 @@ const STORED: [string, string][] = [
   ["Saved and recently used tools", "Tool names only, so the search palette and the tools list can show them."],
   ["Ruler calibration and Pomodoro settings", "Only after you save or change them."],
   ["Invoice drafts and your business details", "Only if you turn on autosave or press \u201cRemember my details\u201d."],
-  ["Saved signatures, colour palettes, whiteboard", "Only when you choose to keep them (each has its own switch)."],
+  ["Signatures and colour palettes", "The PDF editor can remember signatures when you turn that option on. Colour Studio saves swatches you choose to keep."],
+  ["Whiteboard", "Autosave starts on. Your board can still be here when you return in the same browser. Use the Autosave in this browser switch in the whiteboard to turn it off."],
 ];
 
 export default function Privacy() {
   return (
-    <InfoPage schema={{ type: "WebPage", name: "Privacy policy", path: "/privacy", description: DESC }} crumb="Privacy" title="Privacy" lede="Short version: your files and everything you type stay on your device. There is no server that could receive them.">
+    <InfoPage schema={{ type: "WebPage", name: "Privacy policy", path: "/privacy", description: DESC }} crumb="Privacy" title="Privacy" lede="UNFCK processes files in your browser. Some editors can keep drafts on this device. You can review those settings and clear saved data below.">
       <h2>Your files</h2>
-      <p>Files are opened by your browser and processed inside the page. Nothing you drop, paste or type is uploaded, stored or logged by UNFCK. Results are created in memory and handed to you as downloads; closing the tab discards everything.</p>
+      <p>The browser reads your input for local processing. UNFCK does not upload your input files for conversion. Closing the page releases its working memory. Downloads, items on the clipboard and locally saved drafts can remain after the tab closes.</p>
       <h2>Network requests</h2>
-      <p>Tools load their own code when you first open them. Video tools also download the FFmpeg engine (about 31 MB) from the jsDelivr CDN the first time; it&apos;s a program download and none of your data is sent with it.</p>
+      <p>Tools download code and assets when needed. For example, video tools can fetch FFmpeg from jsDelivr and the portrait background remover can fetch model files from Hugging Face. Choosing a sample loads a file from this site. A download request exposes ordinary connection information such as the network address to the provider. The selected document or picture is processed locally.</p>
       <h2 id="check">Check it yourself</h2>
       <p>You don&apos;t have to take our word for it. Two ways to see that a file stays with you:</p>
       <ol>
@@ -27,13 +28,13 @@ export default function Privacy() {
           <strong>Watch the traffic.</strong> On a computer, press F12, open the Network tab, then run a tool on a file. You&apos;ll see the page and its code load. You won&apos;t see a request that carries your file.
         </li>
         <li>
-          <strong>Go offline.</strong> Open a tool such as <a href="/tools/image-compressor">Compress Image</a> or <a href="/tools/merge-pdf">Merge PDF</a>, wait a few seconds, turn off your Wi-Fi, then use it. It still works, because the work happens in your browser.
+          <strong>Repeat a conversion offline.</strong> Run the sample in <a href="/tools/image-compressor">Image Compressor</a> to load the components. Stay on the page, disconnect and run it again with a local test file. A new format or setting may still need an additional download.
         </li>
       </ol>
       <h2>Microphone, camera and screen</h2>
       <p>Device tests and recorders ask only after you press start, through your browser&apos;s permission prompt. Audio and video stay in the page and stop when you stop or leave. Recordings exist only in memory until you download them.</p>
       <h2>What&apos;s stored on your device</h2>
-      <p>Only small preferences, in your browser&apos;s local storage, never sent anywhere:</p>
+      <p>The site can keep these preferences and drafts in this browser. On a shared device, check the settings before you begin. Close other UNFCK tabs before clearing saved data so an open editor cannot save the draft again.</p>
       <dl className="info__dl">
         {STORED.map(([k, v]) => (
           <div key={k}>
@@ -44,10 +45,10 @@ export default function Privacy() {
       </dl>
       <ClearData />
       <h2>Tracking and ads</h2>
-      <p>No advertising trackers, no fingerprinting, no cross-site cookies. Sponsors are plain links and never receive information about you or your files.</p>
+      <p>No advertising trackers, no fingerprinting, no cross-site cookies. Sponsorship links take you to a different site when you select them. The destination handles that visit under its own privacy policy.</p>
       <h2>Visitor statistics</h2>
       <p>
-        To know which tools people use, we count page views with Cloudflare Web Analytics. It sets no cookies, stores no personal data and doesn&apos;t follow you across sites: we see totals like &ldquo;Merge PDF was opened 1,200 times this week&rdquo;, the country and the site that sent the visit. Each page load sends a small timing report (about 1&nbsp;KB) to Cloudflare. It never contains your files or anything you type into a tool.
+        Cloudflare Web Analytics provides aggregate traffic and performance information, such as page views and load times. Its browser script sends a timing report. The analytics code does not need the contents of files selected in a tool. See <a href="https://developers.cloudflare.com/web-analytics/about/">Cloudflare’s Web Analytics documentation</a> for details.
       </p>
       <h2>Browser extension</h2>
       <p>

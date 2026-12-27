@@ -113,6 +113,9 @@ function mixed(dim: string, r: number, to: string): { label: string; value: stri
     const ft = to === "ft" ? r : r / 12;
     if (ft >= 1 && ft < 10000 && (to === "in" || !Number.isInteger(ft))) return [{ label: "Feet and inches", value: split(ft, 12, "ft", "in") }];
   }
+  if (dim === "weight" && to === "st" && r >= 0 && r < 10000) {
+    return [{ label: "Stones and pounds", value: split(r, 14, "st", "lb") }];
+  }
   if (dim === "weight" && to === "lb") {
     const out: { label: string; value: string }[] = [];
     if (r >= 1 && r < 10000 && !Number.isInteger(r)) out.push({ label: "Pounds and ounces", value: split(r, 16, "lb", "oz") });
@@ -176,6 +179,10 @@ export const processors: EngineModule = {
         { label: `${fmtSig(val)} ${unitName(dim, from)} =`, value: `${fmtShort(r)} ${unitName(dim, to)}` },
         ...mixed(dim, r, to),
         ...(fmtSig(r) !== fmtShort(r) ? [{ label: "More decimals", value: `${fmtSig(r)} ${unitName(dim, to)}` }] : []),
+        ...(dim === "data" && (from === "GB" || from === "MB") ? [
+          { label: "Same size in binary units", value: `${fmtSig(convert(dim, val, from, from === "MB" ? "GiB" : "MiB"))} ${from === "MB" ? "GiB" : "MiB"}` },
+          { label: "Bytes", value: `${fmtSig(convert(dim, val, from, "B"), 15)} B` },
+        ] : []),
         { label: "Reverse", value: `${fmtSig(val)} ${unitName(dim, to)} = ${fmtSig(convert(dim, val, to, from), 6)} ${unitName(dim, from)}` },
       ],
       notes: factor ? [`1 ${unitName(dim, from)} = ${fmtSig(factor)} ${unitName(dim, to)}`] : dim === "temperature" ? [from === "C" && to === "F" ? "\u00b0F = \u00b0C \u00d7 9/5 + 32" : from === "F" && to === "C" ? "\u00b0C = (\u00b0F \u2212 32) \u00d7 5/9" : "Converted through kelvin."] : [],

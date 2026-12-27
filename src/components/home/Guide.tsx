@@ -8,7 +8,7 @@ import Link from "next/link";
 const TASKS: { h: string; p: string; tools: [string, string][] }[] = [
   {
     h: "Get a file under a size limit",
-    p: "Job portals, exam forms and email all cap uploads, and the cap is usually smaller than your file. Set the target in kilobytes and the tool works toward it. Compressing a PDF re-renders each page as an image, so text in the result stops being selectable. If you need to keep the text, split the PDF instead of compressing it.",
+    p: "Start with the file type and size limit on your form. For a photo, choose a target in kilobytes and check the final pixel dimensions too. For a PDF, compare the result with the original. If a compressed copy has been rendered as images, test whether you can still select text before you submit it.",
     tools: [
       ["compress-image-to-20kb", "Compress image to 20 KB"],
       ["compress-image-to-size", "Compress image to any size"],
@@ -144,6 +144,12 @@ export function Guide({ total, shelves }: { total: number; shelves: number }) {
         </div>
       </div>
 
+      <div className="gd__how">
+        <h2 className="gd__h2">Find the right way to do a job</h2>
+        <p className="gd__dev">
+          Start with the <Link href="/how-to">step-by-step guides</Link> for instructions by device. To choose between file tools, <Link href="/compare">compare supported formats, limits and where the work runs</Link>. You can also try the same print order in <Link href="/tools/pdf-to-word">Word</Link> and <Link href="/tools/pdf-to-excel">Excel</Link> to see which parts you can edit.
+        </p>
+      </div>
       <div className="gd__how">
         <h2 className="gd__h2">Use the tools from code</h2>
         <p className="gd__dev">

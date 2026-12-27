@@ -1,6 +1,9 @@
 import { SITE } from "@/config/site";
 import { CATEGORY_MAP, relatedTools } from "@/registry";
 import { toolContent } from "@/registry/content";
+import { methodSources } from "@/registry/method-sources";
+import { toolUpdated } from "@/registry/dates";
+import { copyV2 } from "@/registry/copy-v2";
 import { GUIDES } from "@/registry/guides";
 import { mentionedTools, splitLinks } from "@/registry/linker";
 import type { ToolDef } from "@/registry/types";
@@ -9,7 +12,7 @@ const fence = (s: string) => {
   const ticks = /```/.test(s) ? "````" : "```";
   return `${ticks}\n${s}\n${ticks}`;
 };
-const cell = (v: unknown) => String(v).replace(/\|/g, "\|").replace(/\n/g, " ");
+const cell = (v: unknown) => String(v).replace(/\|/g, "\\|").replace(/\n/g, " ");
 
 /**
  * Plain Markdown version of a tool page for AI assistants and agents
@@ -25,13 +28,13 @@ export function toolMarkdown(t: ToolDef): string {
   const out: string[] = [
     `# ${t.name}`,
     "",
-    `> ${t.description} Free, no sign-up, runs in the browser: ${t.kind === "file" ? "files are" : "input is"} never uploaded.`,
+    `> ${copyV2(t.id)?.lead ?? t.description}`,
     "",
     `- Use it: ${url}`,
     `- Category: [${cat.name}](${SITE.url}/categories/${cat.id})`,
     `- Price: free (no paid tier, no account, no watermark)`,
     "",
-    ...(GUIDES[t.id] ? [`Written by ${SITE.founder.name}, founder of ${SITE.name}${GUIDES[t.id].updated ? `. Updated ${GUIDES[t.id].updated}` : ""}.`, ""] : []),
+    `${SITE.name} · Updated ${toolUpdated(t.id)}`, "",
     "## About this tool",
     "",
     ...c.about.flatMap((p) => [L(p), ""]),
@@ -39,7 +42,7 @@ export function toolMarkdown(t: ToolDef): string {
   if (c.uses.length) out.push("## When you'd use it", "", ...c.uses.map((u) => `- ${L(u)}`), "");
   const ex = c.example;
   if (ex) {
-    out.push("## Example", "", "A real run of this tool, recorded when the page was built.", "", "Input:", "");
+    out.push("## Example", "", "Sample input and output checked against the tool. Long results are shortened.", "", "Input:", "");
     if (ex.input.text !== undefined) out.push(fence(ex.input.text), "");
     if (ex.input.text2 !== undefined) out.push(fence(ex.input.text2), "");
     if (c.exampleInputs.length) out.push(...c.exampleInputs.map(([k, v]) => `- ${k}: ${v}`), "");
@@ -60,8 +63,11 @@ export function toolMarkdown(t: ToolDef): string {
     }
   }
   out.push("## How to use it", "", ...c.steps.map((s, i) => `${i + 1}. ${L(s)}`), "");
+  if (c.tips.length) out.push("## Tips and common mistakes", "", ...c.tips.map((t) => "- " + L(t)), "");
   out.push("## At a glance", "", ...c.facts.map(([k, v]) => `- ${k}: ${v}`), "");
   if (c.limitations.length) out.push("## Limitations", "", ...c.limitations.map((l) => `- ${L(l)}`), "");
+  const sources = methodSources(t.id);
+  if (sources.length) out.push("## Sources", "", ...sources.map(s=>`- [${s.name}](${s.url})`), "");
   out.push("## Privacy", "", c.privacy, "");
   if (c.faq.length) out.push("## Questions", "", ...c.faq.flatMap((f) => [`### ${f.q}`, "", L(f.a), ""]));
   const g = GUIDES[t.id];

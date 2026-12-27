@@ -4,11 +4,12 @@ import { CopyButton } from "./Output";
 
 /** "Link to this tool": a ready-made link for teachers, bloggers and forum answers (growth plan: earn real mentions). */
 export function LinkThis({ url, name }: { url: string; name: string }) {
-  const html = `<a href="${url}">${name}</a> (free, runs in your browser)`;
+  const label = name.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+  const html = `<a href="${url}">${label}</a>`;
   return (
     <section aria-labelledby="link-this" className="linkthis">
       <h2 id="link-this">Link to this tool</h2>
-      <p>Writing a lesson, a blog post or a forum answer? Copy this link. The tool stays free and needs no sign-up, so it works for your readers too.</p>
+      <p>Share {name} without including your input or results.</p>
       <div className="linkthis__row">
         <code className="linkthis__code" tabIndex={0}>
           {html}

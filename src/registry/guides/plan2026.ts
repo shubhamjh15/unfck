@@ -286,7 +286,7 @@ export const PLAN_2026_GUIDES: Record<string, Guide> = {
       "An Amazon FBA sale carries two main fees: a referral fee, which is a percentage of the price set by the product's category (at least $0.30 per item on most categories), and a fulfilment fee for picking, packing and shipping, which depends on the item's size and weight.",
       "Enter your price, your category's referral rate, the FBA fee for your item and your own costs. You get profit per unit, margin, return on what you spent, and the lowest price that still breaks even.",
     ],
-    steps: ["Enter your selling price.", "Enter the referral fee % for your category (15% is the most common).", "Enter the FBA fee from Amazon's revenue calculator for your item's size tier.", "Add your product cost, shipping to Amazon and storage per unit.", "Read profit, margin, ROI and break-even price."],
+    steps: ["Enter your selling price.", "Check the category rate and minimum referral fee. Use zero for the minimum if none applies.", "Enter the FBA fee from Amazon's revenue calculator for your item's size tier.", "Add your product cost, shipping to Amazon and storage per unit.", "Read profit, margin, ROI and break-even price."],
     sections: [
       {
         h: "What the fees are",
@@ -301,9 +301,16 @@ export const PLAN_2026_GUIDES: Record<string, Guide> = {
         ],
       },
       {
-        h: "Reading the result",
+        h: "When the minimum fee makes a difference",
         body: [
-          "Margin is profit as a share of the selling price; ROI is profit as a share of what you paid for the product and inbound shipping. A product can show a thin margin and a healthy ROI if it's cheap to buy. For margin and markup on their own, use the Profit Margin Calculator or the Markup Calculator.",
+          "Start with a sample referral rate of 15% and a minimum fee of $0.30. At a selling price of $2 the two fees meet. Below that, the minimum costs more than 15%. Above it, the percentage sets the fee.",
+          {table:{columns:["All other costs", "Price needed at 15%", "Price needed with $0.30 minimum", "Break-even"],rows:[
+            ["$0.85", "$1.00", "$1.15", "$1.15"],
+            ["$1.70", "$2.00", "$2.00", "$2.00"],
+            ["$8.50", "$10.00", "$8.80", "$10.00"],
+          ]}},
+          "Use the larger amount in each row. The calculator rounds the final price up to the next cent if needed. It assumes one percentage for the full price, so recalculate separately when a change of price also changes the fee tier.",
+          "Margin divides profit by the selling price. ROI here divides profit by product cost plus inbound shipping. For margin and markup on their own, use the Profit Margin Calculator or the Markup Calculator.",
         ],
       },
     ],

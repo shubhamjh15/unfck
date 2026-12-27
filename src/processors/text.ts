@@ -259,7 +259,7 @@ export const processors: EngineModule = {
         { label: "Paragraphs", value: fmt(paragraphs(s).length) },
         { label: "Lines", value: fmt(lines(s).length) },
         { label: "Average word length", value: avgLen.toFixed(2) },
-        { label: "Lexical density", value: w.length ? `${((uniqW.size / w.length) * 100).toFixed(1)}%` : "0%" },
+        { label: "Type-token ratio", value: w.length ? `${((uniqW.size / w.length) * 100).toFixed(1)}%` : "0%" },
       ],
     };
   },
@@ -269,7 +269,20 @@ export const processors: EngineModule = {
     if (!needle) throw new ToolError("Type the word or phrase to count in the \u201cFind\u201d box.");
     const flags = o.caseSensitive ? "g" : "gi";
     const re = o.wholeWord ? new RegExp(`(?<![\\p{L}\\p{N}_])${escapeRe(needle)}(?![\\p{L}\\p{N}_])`, flags + "u") : new RegExp(escapeRe(needle), flags + "u");
-    return { stats: [{ label: `Occurrences of \u201c${needle}\u201d`, value: fmt((s.match(re) ?? []).length) }] };
+    // Count every match, but retain only enough context to check the first few.
+    const rows: string[][] = [];
+    let count = 0;
+    for (const m of s.matchAll(re)) {
+      count++;
+      if (rows.length >= 8) continue;
+      const start = m.index, end = start + m[0].length;
+      rows.push([String(count), (start > 28 ? "…" : "") + s.slice(Math.max(0, start - 28), start),
+        m[0].length > 64 ? m[0].slice(0, 64) + "…" : m[0], s.slice(end, end + 28) + (end + 28 < s.length ? "…" : "")]);
+    }
+    return { stats: [{ label: `Occurrences of \u201c${needle}\u201d`, value: fmt(count) }],
+      ...(count ? { table: { columns: ["#", "Before", "Match", "After"], rows } } : {}),
+      ...(count > rows.length ? { notes: ["Showing the first eight matches. The total includes every non-overlapping match."] } : {}),
+    };
   },
 
   /* case */

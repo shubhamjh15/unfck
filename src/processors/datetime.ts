@@ -23,7 +23,7 @@ function ymd(s: unknown, label = "date"): number {
   }
   const v = Date.UTC(+m[1], +m[2] - 1, +m[3]);
   const back = new Date(v);
-  if (back.getUTCMonth() !== +m[2] - 1) throw new ToolError(`${t} isn't a real calendar date.`);
+  if (back.getUTCMonth() !== +m[2] - 1 || back.getUTCDate() !== +m[3] || back.getUTCFullYear() !== +m[1]) throw new ToolError(`${t} isn't a real calendar date.`);
   return v;
 }
 const iso = (ms: number) => new Date(ms).toISOString().slice(0, 10);
@@ -39,20 +39,15 @@ const plural = (n: number, w: string) => `${n.toLocaleString("en-US")} ${w}${n =
 function ymdDiff(a: number, b: number) {
   const A = new Date(a),
     B = new Date(b);
-  let y = B.getUTCFullYear() - A.getUTCFullYear();
-  let m = B.getUTCMonth() - A.getUTCMonth();
-  let d = B.getUTCDate() - A.getUTCDate();
-  if (d < 0) {
-    m--;
-    const pm = (B.getUTCMonth() + 11) % 12;
-    const py = pm === 11 ? B.getUTCFullYear() - 1 : B.getUTCFullYear();
-    d += dim(py, pm);
-  }
-  if (m < 0) {
-    y--;
-    m += 12;
-  }
-  return { y, m, d };
+  // Count completed month boundaries, then measure the real day gap from
+  // the anchor. Borrowing February's length can yield a negative remainder.
+  const months = (B.getUTCFullYear() - A.getUTCFullYear()) * 12 + B.getUTCMonth() - A.getUTCMonth()
+    - Number(B.getUTCDate() < A.getUTCDate());
+  const index = A.getUTCMonth() + months;
+  const year = A.getUTCFullYear() + Math.floor(index / 12);
+  const month = index % 12;
+  const anchor = Date.UTC(year, month, Math.min(A.getUTCDate(), dim(year, month)));
+  return { y: Math.floor(months / 12), m: months % 12, d: Math.round((b - anchor) / DAY) };
 }
 
 function parseHolidays(s: unknown) {
@@ -386,31 +381,40 @@ export const processors: EngineModule = {
     const v = i.values ?? {};
     const a = ymd(v.date);
     const s = v.op === "subtract" ? -1 : 1;
-    const Y = Math.trunc(Number(v.years || 0)) * s,
-      M = Math.trunc(Number(v.months || 0)) * s,
-      W = Math.trunc(Number(v.weeks || 0)) * s,
-      D = Math.trunc(Number(v.days || 0)) * s;
-    let res: number;
-    if (v.business) {
-      // business days: step day by day skipping weekends
-      let t = a,
-        left = Math.abs(D + W * 5);
-      const dir = Math.sign(D + W * 5) || 1;
+    const amount = (unit: string) => {
+      const n = Number(v[unit] ?? 0);
+      if (!Number.isSafeInteger(n)) throw new ToolError(`Use a whole number of ${unit}.`);
+      return n * s;
+    };
+    const Y = amount("years"), M = amount("months"), W = amount("weeks"), D = amount("days");
+    const rangeError = () => new ToolError("Choose dates between the years 100 and 9999.");
+    // Apply the combined calendar offset once. An end-of-month adjustment must
+    // also happen when the remaining offset is in weekdays.
+    const d = new Date(a);
+    const monthIndex = d.getUTCMonth() + M;
+    const yy = d.getUTCFullYear() + Y + Math.floor(monthIndex / 12);
+    const mm = ((monthIndex % 12) + 12) % 12;
+    if (yy < 100 || yy > 9999) throw rangeError();
+    const anchor = Date.UTC(yy, mm, Math.min(d.getUTCDate(), dim(yy, mm)));
+    const offset = D + W * (v.business ? 5 : 7);
+    if (![D, W, offset].every(n => Math.abs(n) <= 3652500)) throw rangeError();
+    let res = anchor;
+    if (v.business && offset) {
+      const dir = Math.sign(offset);
+      let left = Math.abs(offset);
+      // Count the first weekday explicitly so a Saturday start works in either direction.
+      do { res += dir * DAY; } while ([0, 6].includes(new Date(res).getUTCDay()));
+      left--;
+      res += dir * Math.floor(left / 5) * 7 * DAY;
+      left %= 5;
       while (left > 0) {
-        t += dir * DAY;
-        const wd = new Date(t).getUTCDay();
-        if (wd !== 0 && wd !== 6) left--;
+        res += dir * DAY;
+        if (![0, 6].includes(new Date(res).getUTCDay())) left--;
       }
-      res = t;
     } else {
-      const d = new Date(a);
-      const ty = d.getUTCFullYear() + Y,
-        tm = d.getUTCMonth() + M;
-      const yy = ty + Math.floor(tm / 12),
-        mm = ((tm % 12) + 12) % 12;
-      // clamp the day (Jan 31 + 1 month = Feb 28/29)
-      res = Date.UTC(yy, mm, Math.min(d.getUTCDate(), dim(yy, mm))) + (W * 7 + D) * DAY;
+      res += offset * DAY;
     }
+    if (res < Date.UTC(100, 0, 1) || res >= Date.UTC(10000, 0, 1)) throw rangeError();
     return { text: iso(res), stats: [{ label: "Result", value: longDate(res) }, { label: "ISO", value: iso(res) }, { label: "Days from start", value: Math.round((res - a) / DAY).toLocaleString("en-US") }, { label: "ISO week", value: `W${isoWeek(res).week}` }] };
   },
   business(i) {
@@ -456,7 +460,8 @@ export const processors: EngineModule = {
     const v = i.values ?? {};
     const t = ymd(v.date);
     const d = new Date(t);
-    const now = Date.UTC(new Date().getFullYear(), new Date().getMonth(), new Date().getDate());
+    const local = new Date();
+    const now = Date.UTC(local.getFullYear(), local.getMonth(), local.getDate());
     const n = Math.round((t - now) / DAY);
     return { text: WD[d.getUTCDay()], stats: [{ label: "Day of the week", value: WD[d.getUTCDay()] }, { label: "Date", value: longDate(t) }, { label: "From today", value: n === 0 ? "today" : n > 0 ? `in ${plural(n, "day")}` : `${plural(-n, "day")} ago` }, { label: "Leap year", value: isLeap(d.getUTCFullYear()) ? "Yes" : "No" }] };
   },
@@ -526,7 +531,8 @@ export const processors: EngineModule = {
   until(i) {
     const v = i.values ?? {};
     const t = ymd(v.date);
-    const now = Date.UTC(new Date().getFullYear(), new Date().getMonth(), new Date().getDate());
+    const local = new Date();
+    const now = Date.UTC(local.getFullYear(), local.getMonth(), local.getDate());
     const n = Math.round((t - now) / DAY);
     const [a, b] = n >= 0 ? [now, t] : [t, now];
     const c = ymdDiff(a, b);

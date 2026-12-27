@@ -102,41 +102,37 @@ export const TOP_GUIDES_16: Record<string, Guide> = {
   },
 
   "body-surface-area-calculator": {
-    title: "Body Surface Area Calculator (BSA, m²)",
-    description: "Calculate body surface area (BSA) in m² from height and weight using the Mosteller and Du Bois formulas, with formulas, typical values and uses explained.",
+    title: "Body Surface Area Calculator (Mosteller and Du Bois)",
+    description: "Check the Mosteller and Du Bois calculations in square metres using sample measurements, a step-by-step comparison and common unit conversions.",
     intro: [
-      "Enter weight in kilograms and height in centimetres and get your body surface area in square metres by two standard formulas: Mosteller and Du Bois. A person 175 cm tall weighing 70 kg has a BSA of about 1.84–1.85 m².",
-      "BSA is used in medicine to scale some drug doses (notably chemotherapy), heart output measurements and burn assessments, because it tracks metabolic rate better than weight alone. This is a reference calculation, not a dosing tool.",
+      "The two equations on this page turn a height and a weight into an estimated area. The result is in square metres. The formulas use different exponents, so entering the same measurements can produce slightly different values.",
+      "This is an educational comparison. Clinical calculations and medication decisions belong with a qualified healthcare professional.",
     ],
-    steps: ["Enter weight in kg and height in cm.", "Read BSA by Mosteller and by Du Bois.", "Check any clinical use with a qualified professional."],
+    steps: ["Enter height in centimetres and weight in kilograms.", "Read both estimates in square metres.", "Compare the unrounded calculations below before rounding a result by hand."],
     sections: [
       {
-        h: "Formulas",
+        h: "Run both equations with 175 cm and 70 kg",
         body: [
-          { code: "Mosteller: BSA = √( height(cm) × weight(kg) ÷ 3600 )\nDu Bois:   BSA = 0.007184 × weight^0.425 × height^0.725" },
-          "For 175 cm and 70 kg: Mosteller gives 1.845 m² and Du Bois 1.848 m². The two usually agree within a few percent for adults; Mosteller is the most widely used because it's simple and accurate.",
-          "Pounds and inches? Convert first: kg = lb × 0.4536, cm = in × 2.54.",
+          {code:"Mosteller = √(height × weight ÷ 3600)\nDu Bois = 0.007184 × weight^0.425 × height^0.725"},
+          "For Mosteller, multiply 175 by 70 to get 12,250. Divide by 3,600, then take the square root. Keep the intermediate fraction until the end.",
+          {table:{columns:["Formula","Substitution","Result"],rows:[
+            ["Mosteller","√(12,250 ÷ 3,600)","1.845 m²"],
+            ["Du Bois","0.007184 × 70^0.425 × 175^0.725","1.848 m²"],
+          ]}},
+          "The rounded estimates in this example differ by 0.003 m². The calculator has no measurement of the person’s actual surface area with which to identify the closer answer.",
         ],
       },
       {
-        h: "Typical values",
+        h: "Spot a unit error",
         body: [
-          {
-            table: {
-              columns: ["Person", "Typical BSA"],
-              rows: [["Newborn", "about 0.25 m²"], ["Child, 10 years", "about 1.1 m²"], ["Adult woman", "about 1.6–1.7 m²"], ["Adult man", "about 1.9 m²"]],
-            },
-          },
-          "For weight-for-height screening, use the BMI Calculator; for daily calorie needs, the Calorie & BMR Calculator.",
+          "Entering 1.75 for height where the formula expects 175 reduces the height input by a factor of 100. In the square root formula, this would shrink the result by a factor of 10. Convert with the Length Converter and Weight Converter before substituting values.",
         ],
       },
     ],
     faq: [
-      { q: "What is a normal body surface area?", a: "Around 1.7 m² is often used as an average adult value; most adults fall between about 1.5 and 2.2 m²." },
-      { q: "Which BSA formula is best?", a: "Mosteller is the most common in clinical practice. Du Bois is the oldest (1916) and still widely used. For typical adults they give nearly the same result." },
-      { q: "Why is BSA used for drug dosing?", a: "Some drugs' effects and clearance scale with metabolic rate, which follows body surface area more closely than weight." },
-      { q: "Can I use it for children?", a: "The formulas apply, but paediatric dosing must always be set and checked by a clinician." },
-      { q: "Is this medical advice?", a: "No. It's for reference and education only." },
+      {q:"Does the result measure volume?",a:"No. Volume would use cubic units. The equations here estimate an area, measured in square metres."},
+      {q:"Why does rounding make a difference?",a:"Rounding the division to a single decimal before taking a square root changes the value. Keep the full precision and round only the answer."},
+      {q:"Which formula should I choose?",a:"For a calculation exercise, follow the named method in the question. If you are looking at a medical report, ask the clinician who prepared it which method they used."},
     ],
   },
 

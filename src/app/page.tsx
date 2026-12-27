@@ -23,7 +23,7 @@ import "./home.css";
 
 export const metadata: Metadata = {
   ...pageMeta({
-    title: `Free Online Tools for PDF, Image, Video and Text | ${SITE.name}`,
+    title: `${SITE.name} | Free Online Tools for PDF, Images, Text and Video`,
     absoluteTitle: true,
     description: `${TOOLS.length} free online tools for PDFs, images, video, audio, text, code and data. They run in your browser, so there is no sign-up, no paywall and no upload.`,
     path: "/",

@@ -308,8 +308,8 @@ export const TOP_GUIDES_79: Record<string, Guide> = {
           {
             list: [
               "**Months clamp to the month's end.** 31 January + 1 month is 28 February (29 in a leap year), not 3 March. That matches how contracts, subscriptions and calendar apps count.",
-              "**Order:** years, then months, then weeks and days are applied, as in most date libraries.",
-              "**Business days** skip Saturdays and Sundays only. Public holidays aren't known. The last example lands on 25 December, so add the holidays in your period yourself.",
+              "**Order of operations** matters. Years and months move together first. Weeks and days then count from that date. Set Days to 0 when you only want a month.",
+              "**Business days** count Monday through Friday, including holidays. One workweek is five weekdays. Start on Friday 31 January 2025, add one month and one business day, and the month ends on Friday 28 February. The extra day takes you to Monday 3 March.",
               "**Days from start** counts calendar days, which helps with “within 30 days” style deadlines.",
             ],
           },

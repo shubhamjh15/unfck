@@ -1,3 +1,4 @@
+import { movingDefault } from "@/runtime/moving";
 import { eq, err, fn, has, type Case, type Suite } from "../types";
 
 const stat = (vals: Record<string, unknown>, label: string, re: RegExp | string, name = `${label} = ${re}`): Case =>
@@ -37,7 +38,7 @@ export const suite: Suite = {
     err({ values: { from: "2024-02-30", to: "2024-03-01" } }),
   ],
   "date-calculator": [
-    fn("Jan 31 + 1 month = Feb 29 (leap)", { values: { date: "2024-01-31", op: "add", months: 1 } }, (o) => (o.text === "2024-02-29" ? undefined : o.text)),
+    fn("Jan 31 + 1 month = Feb 29 (leap)", { values: { date: "2024-01-31", op: "add", months: 1, days: 0 } }, (o) => (o.text === "2024-02-29" ? undefined : o.text)),
     fn("+30 days", { values: { date: "2026-12-03", op: "add", days: 30 } }, (o) => (o.text === "2027-01-02" ? undefined : o.text)),
     fn("-1 year", { values: { date: "2024-02-29", op: "subtract", years: 1 } }, (o) => (o.text === "2023-02-28" ? undefined : o.text)),
     fn("5 business days from Friday = next Friday", { values: { date: "2024-06-07", op: "add", days: 5, business: true } }, (o) => (o.text === "2024-06-14" ? undefined : o.text)),
@@ -80,7 +81,7 @@ export const suite: Suite = {
     has("1700000000", "2023-11-14 22:13:20", { timezone: "UTC" }, "unix input -> SQL"),
     err("yesterday-ish"),
   ],
-  "days-until-calculator": [fn("today is 0", { values: { date: new Date(Date.UTC(new Date().getFullYear(), new Date().getMonth(), new Date().getDate())).toISOString().slice(0, 10) } }, (o) => (o.text === "Today" ? undefined : o.text))],
+  "days-until-calculator": [fn("today is 0", () => ({ values: { date: movingDefault("today") } }), (o) => (o.text === "Today" ? undefined : o.text))],
   "excel-date-converter": [eq("45658", "2025-01-01"), eq("2025-01-01", "45658", undefined, "date -> serial"), err("0")],
   "julian-date-converter": [eq("2000-01-01T12:00:00Z", "2451545.000000"), has("2451545", "2000-01-01T12:00:00", undefined, "jd -> date")],
 };

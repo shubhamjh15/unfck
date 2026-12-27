@@ -20,7 +20,8 @@ export const CALC_2026: EngineModule = {
   "etsy-fee-calculator": ({ values: v = {} }) => {
     const price = num(v, "price", "Item price", { min: 0 });
     const ship = num(v, "shipping", "Shipping you charge", { min: 0, optional: true });
-    const qty = Math.max(1, Math.round(num(v, "quantity", "Quantity", { min: 1 })));
+    const qty = num(v, "quantity", "Quantity", { min: 1 });
+    if (!Number.isSafeInteger(qty)) throw new ToolError("Enter a whole number of items.");
     const cost = num(v, "cost", "Your cost per item", { min: 0, optional: true });
     const shipCost = num(v, "shipCost", "Your shipping cost", { min: 0, optional: true });
     const ads = num(v, "offsiteAds", "Offsite Ads fee %", { min: 0, optional: true });
@@ -44,17 +45,24 @@ export const CALC_2026: EngineModule = {
     const cost = num(v, "cost", "Product cost", { min: 0, optional: true });
     const inbound = num(v, "inbound", "Shipping to Amazon per unit", { min: 0, optional: true });
     const storage = num(v, "storage", "Storage per unit", { min: 0, optional: true });
-    const referral = Math.max((price * pct) / 100, 0.3);
+    if (pct >= 100) throw new ToolError("Enter a referral rate below 100% to calculate break-even.");
+    const minimum = num({minimum: v.minimum ?? 0.30}, "minimum", "Minimum referral fee", { min: 0 });
+    const referral = Math.max((price * pct) / 100, minimum);
     const fees = referral + fba + storage;
     const profit = price - fees - cost - inbound;
     const invested = cost + inbound;
+    const fixed = invested + fba + storage;
+    // Cover both the fee floor and the percentage. Round up to a whole cent.
+    const threshold = Math.max(fixed + minimum, fixed / (1 - pct / 100));
+    const breakEven = Math.ceil(Number((threshold * 100).toFixed(8))) / 100;
     return out(
-      [S("Profit per unit", usd(profit)), S("Margin", pc((profit / price) * 100)), S("ROI on product cost", invested ? pc((profit / invested) * 100) : "—"), S("Referral fee", usd(referral)), S("Amazon fees total", usd(fees)), S("Break-even price", usd((invested + fba + storage) / Math.max(0.01, 1 - pct / 100)))],
-      [`Referral fee = ${f(pct, 1)}% of the price, at least $0.30 per item on most categories. Most categories are 8% to 15%; check yours in Amazon's fee schedule. Enter the FBA fee from Amazon's revenue calculator for your size tier, since it changes each year.`],
+      [S("Profit per unit", usd(profit)), S("Margin", pc((profit / price) * 100)), S("ROI on product and inbound cost", invested ? pc((profit / invested) * 100) : "—"), S("Referral fee", usd(referral)), S("Amazon fees total", usd(fees)), S("Break-even price", usd(breakEven))],
+      [`This estimate uses the higher of ${f(pct, 3)}% of the price or ${usd(minimum)} per item. Check the rate, minimum and fulfilment fee for your product. Break-even rounds up to a whole cent.`],
     );
   },
   "twitch-bits-calculator": ({ values: v = {} }) => {
     const bits = num(v, "bits", "Bits", { min: 0 });
+    if (!Number.isSafeInteger(bits)) throw new ToolError("Enter a whole number of Bits.");
     const where = String(v.where ?? "chat");
     const rate = where === "extensions" ? 0.008 : 0.01;
     const earned = bits * rate;

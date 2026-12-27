@@ -9,6 +9,8 @@ import { breadcrumb, collectionPage, graph } from "@/config/schema";
 import { AppShell } from "@/components/shell/AppShell";
 import { ACTIVE_CATEGORIES, CATEGORIES, CATEGORY_MAP, TOOL_MAP, toolsByCategory } from "@/registry";
 import { hubV2 } from "@/registry/copy-v2";
+import { CATEGORY_JOBS } from "@/registry/category-jobs";
+import { HOWTOS } from "@/registry/howto";
 import type { ToolDef } from "@/registry/types";
 import type { CategoryId } from "@/registry/types";
 import "../../v2/catalog.css";
@@ -40,6 +42,8 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
   const list = toolsByCategory(c.id);
   const h = hubV2(c.id);
   const get = (ids: string[]) => ids.map((id) => TOOL_MAP[id]).filter((x): x is ToolDef => !!x);
+  const job = CATEGORY_JOBS[c.id];
+  const guides = HOWTOS.filter(g => TOOL_MAP[g.tool]?.category === c.id);
   const groups = h ? h.groups.map((g) => ({ h: g.h, tools: get(g.tools) })) : [];
   // any tool on the shelf the written groups miss still gets listed
   const grouped = new Set(groups.flatMap((g) => g.tools.map((t) => t.id)));
@@ -98,6 +102,23 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
             <ToolRows tools={list} />
           )}
         </Catalog>
+        {job && (
+          <section className="cpage__sec" aria-labelledby="project">
+            <h2 className="cpage__h2" id="project">{job[0]}</h2>
+            <p className="cpage__lede">{job[1]}</p>
+            <ul className="cpage__rel cpage__job">
+              {get(job.slice(2)).map(t => <li key={t.id}><Link className="ulink" href={`/tools/${t.id}`}>{t.name}</Link></li>)}
+            </ul>
+          </section>
+        )}
+        {guides.length > 0 && (
+          <section className="cpage__sec" aria-labelledby="walkthroughs">
+            <h2 className="cpage__h2" id="walkthroughs">Step-by-step guides</h2>
+            <ul className="cpage__guides">
+              {guides.map(g => <li key={g.slug}><Link className="ulink" href={`/how-to/${g.slug}`}>{g.h1}</Link></li>)}
+            </ul>
+          </section>
+        )}
         {faq.length > 0 && (
           <section className="cpage__sec" aria-labelledby="faq">
             <h2 className="cpage__h2" id="faq">

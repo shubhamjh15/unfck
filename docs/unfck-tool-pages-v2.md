@@ -1,6 +1,6 @@
-# UNFCK tool pages, written by hand
+# UNFCK tool pages and editorial notes
 
-> One row per tool page, 782 in all, in priority order. All 782 are written by hand and checked against what the live tool page really says and does. 20 of them are newer tools that were not in the first plan; they are marked new on site.
+> One row per tool page, 782 in all, in priority order. The lead and description fields are maintained here. Run node scripts/build-copy-v2.mjs after changes. 20 of them are newer tools that were not in the first plan; they are marked new on site.
 > Other sheets: Category hubs (all 19 shelves), Homepage, Site-wide fixes (do these first) and Live page bugs (small errors found on the live pages while writing).
 > Each row adds to the page you already have. It does not replace the tool.
 > Titles and meta descriptions were checked one by one against the site's own tool list (llms-full.txt). 70 of them promised something the tool doesn't do, like old GST slabs, a camera on the QR reader or percentage tools that work the other way round. Those are corrected here, and the 'Why changed' column says what was wrong.
@@ -21,10 +21,10 @@
 ## Prime Number Checker (/tools/prime-checker)
 
 - **Priority:** High · **Category:** Math and statistics
-- **Title:** Prime Number Checker: Is It Prime? (Instant)
-- **Meta description:** Check whether a number up to 10^24 is prime, and see its smallest factor if not. Free online calculator with worked examples and instant results.
-- **Opening line:** A prime number has exactly two factors: 1 and itself. 2, 3, 5, 7 and 11 are prime.
-- **Why the title or meta changed:** Meta promised nearby primes.
+- **Title:** Prime Number Checker with Examples and Nearby Primes
+- **Meta description:** Is 91 prime? Check any whole number up to 10²⁴, see the previous and next primes where available and work through examples for 1, 2, 91 and 97.
+- **Opening line:** Check whether a whole number is prime and see its neighbours. Try 91 and 97. Both are odd, but 91 is 7 × 13.
+- **Why the title or meta changed:** The examples and nearby prime results are available on the page.
 
 **When you'd use it:**
 
@@ -36,10 +36,10 @@
 
 **Tips and common mistakes:**
 
-- 1 is not prime, and 2 is the only even prime, so any even number above 2 is composite at a glance.
-- If a number's digits add up to a multiple of 3, it divides by 3. If it ends in 0 or 5, it divides by 5.
-- You only need to test divisors up to the square root of a number, which is why the smallest factor shown is never bigger than that.
-- For numbers with hundreds of digits, as in cryptography, use a dedicated maths library. This tool is exact up to 10²⁴.
+- Check 1 and 2 first. One has only one positive divisor, while two has exactly two.
+- An odd number can still be composite. Compare 91 and 97 in the examples above.
+- A number ending in 5 is divisible by 5. The exception to calling it composite is 5 itself.
+- The previous and next primes sit strictly below and above your entry. For 11 they are 7 and 13.
 
 **New FAQs:**
 
@@ -54,9 +54,9 @@
 ## Meme Generator & Meme Maker (/tools/meme-generator)
 
 - **Priority:** High · **Category:** Apps, editors and device tests
-- **Title:** Meme Generator & Meme Maker: Make Memes Free
-- **Meta description:** Make memes from your own photos with top and bottom text, caption bars, or 2 and 4 panel layouts. Free, works in your browser, no sign-up.
-- **Opening line:** Use this free tool to make memes from your own photos with top and bottom text, caption bars, or 2 and 4 panel layouts. It works in your browser, with nothing to install.
+- **Title:** Meme Generator with Draggable Captions and Panels
+- **Meta description:** Add movable captions to your own images, place text above and below a photo or build a two- or four-panel meme. Edit and export in your browser.
+- **Opening line:** Make a meme from your own photo or set up two panels for a before-and-after joke. Drag each caption away from the detail that sells the punchline.
 - **Why the title or meta changed:** Meta said 'popular templates'. The tool has no templates; it works on your own images.
 
 **About (replace the current one):** Meme Generator puts top and bottom text, a caption bar, or 2- and 4-panel layouts on your own photos and screenshots, then saves them as JPG, PNG or WebP with no watermark.
@@ -89,9 +89,9 @@
 ## Date Calculator (/tools/date-calculator)
 
 - **Priority:** High · **Category:** Date and time
-- **Title:** Date Calculator: Add or Subtract Days From a Date
-- **Meta description:** Add or subtract days, weeks, months or years from a date. Free online calculator with worked examples and instant results.
-- **Opening line:** Enter your values to add or subtract days, weeks, months or years from a date. The answer appears instantly, with a worked example below.
+- **Title:** Date Calculator to Add or Subtract Days and Months
+- **Meta description:** Add or subtract days, weeks, months and years from a date. Compare calendar days with weekdays and see how month ends and leap days are handled.
+- **Opening line:** Add or subtract days, weeks, months or years. Try January 31 plus one month, or switch to weekdays to see how a weekend moves your deadline.
 
 **When you'd use it:**
 
@@ -121,9 +121,9 @@
 ## Add Page Numbers to PDF Free, No Upload (/tools/add-page-numbers-to-pdf)
 
 - **Priority:** High · **Category:** PDF
-- **Title:** Add Page Numbers to PDF Free, No Upload
-- **Meta description:** Number the pages of a PDF in the style you choose. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to number the pages of a PDF in the style you choose. Everything happens in your browser, so nothing is uploaded.
+- **Title:** Add Page Numbers to a PDF in Your Browser
+- **Meta description:** Number pages in a PDF and choose where the numbers appear. Try a four-page sample with two paper sizes to check placement before printing.
+- **Opening line:** Number the body of a report while leaving the cover blank. Set Skip first pages to 1 and Start at to 1 to begin on the second sheet.
 
 **When you'd use it:**
 
@@ -153,8 +153,8 @@
 
 - **Priority:** High · **Category:** Unit converters
 - **Title:** MB to GB Converter (1,000 MB = 1 GB)
-- **Meta description:** 1 GB = 1,000 MB in decimal units, or 1,024 MB in the binary units Windows uses. Convert megabytes to gigabytes, decimal or binary. Free and instant.
-- **Opening line:** 1 GB = 1,000 MB in decimal units, or 1,024 MB in the binary units Windows uses.
+- **Meta description:** Convert megabytes to gigabytes and compare the size in bytes and GiB. See why 1,024 MB is 1.024 GB while 1,024 MiB is exactly 1 GiB.
+- **Opening line:** Convert MB to GB and see the same file in GiB and bytes. A 1,000 MB download is 1 GB, about 0.9313 GiB.
 
 **When you'd use it:**
 
@@ -166,7 +166,7 @@
 
 **Tips and common mistakes:**
 
-- Phones, drives and data plans count 1 GB as 1,000 MB. Windows counts in GiB (1,024 MB), so the same file can look a little smaller there.
+- One GB contains 1,000 MB. A GiB contains 1,024 MiB. A binary display can therefore show a smaller number for exactly the same file.
 - Watch the letter case. MB is megabytes and Mb is megabits, so a speed in Mbps is 8 times smaller in MB per second.
 - Leave some space spare when you plan storage, because drives need free room to work well.
 
@@ -184,8 +184,8 @@
 
 - **Priority:** High · **Category:** Web and SEO
 - **Title:** On-Page SEO Checker: Free SEO Analyzer
-- **Meta description:** Check a page's title, meta, headings and other on-page SEO. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to check a page's title, meta, headings and other on-page SEO. Results appear as you type.
+- **Meta description:** Inspect a page’s HTML for title, description and canonical tags. Paste the source delivered by the server to check what is present before scripts run.
+- **Opening line:** Inspect a page’s HTML for title, description and canonical tags. Paste the source delivered by the server to check what is present before scripts run.
 
 **About (replace the current one):** On-Page SEO Checker reads the HTML you paste and flags title and description width, missing or extra H1s, images without alt text, noindex, canonical, Open Graph and other on-page issues.
 
@@ -218,9 +218,9 @@
 ## Knots to KM/H Converter (/tools/knots-to-kmh)
 
 - **Priority:** High · **Category:** Unit converters
-- **Title:** Knots to KM/H Converter (1 kn = 1.852 km/h)
-- **Meta description:** 1 knot = 1.852 km/h. Convert knots to kilometers per hour for any value in one step. Free, instant and no sign-up.
-- **Opening line:** 1 knot = 1.852 km/h. 20 knots is 37 km/h.
+- **Title:** Knots to km/h Converter (1 knot = 1.852 km/h)
+- **Meta description:** Convert knots to kilometres per hour using 1 knot = 1.852 km/h. Check wind speeds and boat speeds with an interactive calculator and conversion table.
+- **Opening line:** A knot is one nautical mile per hour, exactly 1.852 km/h. Enter a wind or boat speed in knots. At 20 knots the result is 37.04 km/h.
 
 **When you'd use it:**
 
@@ -249,9 +249,9 @@
 ## Zip Files (/tools/zip-files)
 
 - **Priority:** High · **Category:** Files and archives
-- **Title:** Zip Files Online: Create a ZIP Free, No Upload
-- **Meta description:** Put files into a ZIP without uploading them. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to put files into a ZIP without uploading them. Everything happens in your browser, so nothing is uploaded.
+- **Title:** Create a ZIP File from Files or Folders Online
+- **Meta description:** Create a ZIP from files or a folder in your browser. Choose the compression level, try a two-file sample and compare the archive with the original size.
+- **Opening line:** Bundle files or a folder into one ZIP. Try the two small CSVs to see why a tiny archive can take up more space than the files inside.
 
 **When you'd use it:**
 
@@ -281,9 +281,9 @@
 ## Strikethrough Text Generator (/tools/strikethrough-text-generator)
 
 - **Priority:** High · **Category:** Fancy text and fonts
-- **Title:** Strikethrough Text Generator (S̶t̶r̶i̶k̶e̶) Copy & Paste
-- **Meta description:** Cross out text with a line you can paste into any app. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to cross out text with a line you can paste into any app. Results appear as you type.
+- **Title:** Strikethrough Text Generator for Copy and Paste
+- **Meta description:** Make crossed-out text you can copy into a message or caption. Preview the result and see how the Unicode line works on a word, a price or a phrase.
+- **Opening line:** Cross out a word or old price and copy it into a caption. The line is part of the text, so preview it in the app where you’ll post.
 
 **When you'd use it:**
 
@@ -313,8 +313,8 @@
 
 - **Priority:** High · **Category:** Encoders, decoders and ciphers
 - **Title:** UTF-8 Decoder: Decode UTF-8 to Text Online
-- **Meta description:** Decode UTF-8 hex bytes back to text, with invalid sequences flagged. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to decode UTF-8 hex bytes back to text, with invalid sequences flagged. Results appear as you type.
+- **Meta description:** Decode a run of hexadecimal bytes as UTF-8. Invalid sequences are flagged so you can check the input for missing or misplaced bytes.
+- **Opening line:** Decode a run of hexadecimal bytes as UTF-8. Invalid sequences are flagged so you can check the input for missing or misplaced bytes.
 - **Why the title or meta changed:** Meta said it fixes garbled text; it decodes hex bytes.
 
 **When you'd use it:**
@@ -345,8 +345,8 @@
 
 - **Priority:** High · **Category:** Developer tools
 - **Title:** HTML Formatter: Beautify HTML Online Free
-- **Meta description:** Format and indent HTML code. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to format and indent HTML code. Results appear as you type.
+- **Meta description:** Reindent an HTML fragment or page and set the line width. Use the formatted tree to check where a long section of nested tags ends.
+- **Opening line:** Reindent an HTML fragment or page and set the line width. Use the formatted tree to check where a long section of nested tags ends.
 
 **When you'd use it:**
 
@@ -377,8 +377,8 @@
 
 - **Priority:** High · **Category:** Text and writing
 - **Title:** Sentence Counter: Count Sentences in Text Online
-- **Meta description:** Count sentences in any text and see average sentence length. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to count sentences in any text and see average sentence length. Results appear as you type.
+- **Meta description:** Estimate the number of sentences and words per sentence in a draft. Common titles such as “Dr.” stay with the name that follows.
+- **Opening line:** Estimate the number of sentences and words per sentence in a draft. Common titles such as “Dr.” stay with the name that follows.
 
 **When you'd use it:**
 
@@ -408,8 +408,8 @@
 
 - **Priority:** High · **Category:** Text and writing
 - **Title:** Paragraph Counter: Count Paragraphs Online Free
-- **Meta description:** Count paragraphs in your text, split by blank lines. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to count paragraphs in your text, split by blank lines. Results appear as you type.
+- **Meta description:** Separate paragraphs with a blank line to count them. A single line break inside an address keeps the whole address in one paragraph.
+- **Opening line:** Separate paragraphs with a blank line to count them. A single line break inside an address keeps the whole address in one paragraph.
 - **Why the title or meta changed:** Meta said it also counts sentences and words.
 
 **When you'd use it:**
@@ -446,8 +446,8 @@
 
 - **Priority:** High · **Category:** Fancy text and fonts
 - **Title:** Cursive Text Generator (𝓒𝓾𝓻𝓼𝓲𝓿𝓮) Copy & Paste
-- **Meta description:** Turn text into 𝓬𝓾𝓻𝓼𝓲𝓿𝓮 letters for Instagram, TikTok and Discord. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to turn text into 𝓬𝓾𝓻𝓼𝓲𝓿𝓮 letters for Instagram, TikTok and Discord. Results appear as you type.
+- **Meta description:** Preview a name in flowing script and copy it into a profile or invitation. Check accented letters before using the finished design.
+- **Opening line:** Preview a name in flowing script and copy it into a profile or invitation. Check accented letters before using the finished design.
 
 **When you'd use it:**
 
@@ -477,8 +477,8 @@
 
 - **Priority:** High · **Category:** Unit converters
 - **Title:** HP to KW Converter (1 hp = 0.7457 kW)
-- **Meta description:** 1 horsepower = 0.7457 kW. Convert horsepower to kilowatts for any value in one step. Free, instant and no sign-up.
-- **Opening line:** 1 horsepower = 0.7457 kW. 150 hp is 111.9 kW.
+- **Meta description:** Convert mechanical horsepower to kilowatts. A 100 hp motor is rated at about 74.57 kW. Metric horsepower (PS) uses a different factor.
+- **Opening line:** Convert mechanical horsepower to kilowatts. A 100 hp motor is rated at about 74.57 kW. Metric horsepower (PS) uses a different factor.
 
 **When you'd use it:**
 
@@ -507,9 +507,9 @@
 ## Sum Calculator (/tools/sum-calculator)
 
 - **Priority:** High · **Category:** Math and statistics
-- **Title:** Sum Calculator: Add a List of Numbers Online
-- **Meta description:** Add up a list of numbers you paste in. Free online calculator with worked examples and instant results.
-- **Opening line:** Enter your values to add up a list of numbers you paste in. The answer appears instantly, with a worked example below.
+- **Title:** Sum Calculator for Lists, Decimals and Negative Numbers
+- **Meta description:** Add a column of numbers, decimals or negative amounts. Check the number of entries and try a sample receipt with a refund to verify the total.
+- **Opening line:** Paste a column of numbers to get the sum and the item count. Enter refunds as negative amounts and check the count for extra rows.
 
 **About (replace the current one):** Sum Calculator adds up a list of numbers you paste, and shows the total and how many numbers there were.
 
@@ -540,8 +540,8 @@
 
 - **Priority:** High · **Category:** Apps, editors and device tests
 - **Title:** Free Screen Recorder Online: No Watermark
-- **Meta description:** Record your screen with audio, no install, no watermark. Free, works right in your browser, nothing to install and no sign-up.
-- **Opening line:** Use this free tool to record your screen with audio, no install, no watermark. It works in your browser, with nothing to install.
+- **Meta description:** Capture a tab, window or screen with optional audio. Make a short test first to confirm the browser is sharing the sound you need.
+- **Opening line:** Capture a tab, window or screen with optional audio. Make a short test first to confirm the browser is sharing the sound you need.
 
 **When you'd use it:**
 
@@ -574,8 +574,8 @@
 
 - **Priority:** High · **Category:** Apps, editors and device tests
 - **Title:** Online Stopwatch With Laps: Free & Full Screen
-- **Meta description:** Time anything with laps, full screen and no ads. Free, works right in your browser, nothing to install and no sign-up.
-- **Opening line:** Use this free tool to time anything with laps, full screen and no ads. It works in your browser, with nothing to install.
+- **Meta description:** Time a sequence of laps without resetting the clock. Compare the fastest and slowest splits and save the lap times as a CSV.
+- **Opening line:** Time a sequence of laps without resetting the clock. Compare the fastest and slowest splits and save the lap times as a CSV.
 
 **When you'd use it:**
 
@@ -606,8 +606,8 @@
 
 - **Priority:** High · **Category:** QR codes and barcodes
 - **Title:** Free QR Code Generator: No Expiry, No Sign-up
-- **Meta description:** Make QR codes that never expire in one click. Free, no sign-up, nothing to install, and everything is made right on your device.
-- **Opening line:** Use this free tool to make QR codes that never expire. Nothing is sent to a server.
+- **Meta description:** Turn a short message or link into a QR code. Set the size, colours and blank margin, then test the code at the size you plan to print.
+- **Opening line:** Turn a short message or link into a QR code. Set the size, colours and blank margin, then test the code at the size you plan to print.
 
 **When you'd use it:**
 
@@ -640,8 +640,8 @@
 
 - **Priority:** High · **Category:** Image editing
 - **Title:** Resize Image: Free Image Resizer, No Upload
-- **Meta description:** Resize images by pixels, percentage or longest side, one at a time or in bulk. Runs in your browser, so your files never leave your device. Free, no sign-up.
-- **Opening line:** Drop your file here to resize images by pixels, percentage or longest side, one at a time or in bulk. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Resize an image by pixels, percentage or longest side. Keep the aspect ratio locked when only one dimension needs to change.
+- **Opening line:** Resize an image by pixels, percentage or longest side. Keep the aspect ratio locked when only one dimension needs to change.
 - **Why the title or meta changed:** Meta said 'cm'. The tool has no cm or inch setting.
 
 **When you'd use it:**
@@ -673,8 +673,8 @@
 
 - **Priority:** High · **Category:** Apps, editors and device tests
 - **Title:** Keyboard Tester: Test Every Key Online
-- **Meta description:** Check every key on your keyboard works. Free, works right in your browser, nothing to install and no sign-up.
-- **Opening line:** Use this free tool to check every key on your keyboard works. It works in your browser, with nothing to install.
+- **Meta description:** Press a key once and watch which key lights up. Repeat the test slowly to spot missed presses, unintended repeats and keys that stay down.
+- **Opening line:** Press a key once and watch which key lights up. Repeat the test slowly to spot missed presses, unintended repeats and keys that stay down.
 
 **When you'd use it:**
 
@@ -706,8 +706,8 @@
 
 - **Priority:** High · **Category:** Apps, editors and device tests
 - **Title:** Mic Test: Check Your Microphone Online
-- **Meta description:** Check your microphone works and see its level live. Free, works right in your browser, nothing to install and no sign-up.
-- **Opening line:** Use this free tool to check your microphone works and see its level live. It works in your browser, with nothing to install.
+- **Meta description:** Pick a microphone and speak a short sentence. Check the level meter, waveform and frequency display to see which input is active.
+- **Opening line:** Pick a microphone and speak a short sentence. Check the level meter, waveform and frequency display to see which input is active.
 
 **When you'd use it:**
 
@@ -738,8 +738,8 @@
 
 - **Priority:** High · **Category:** Apps, editors and device tests
 - **Title:** Free PDF Editor Online: Edit PDF Without Upload
-- **Meta description:** Add text, images, shapes and signatures to a PDF. Free, works right in your browser, nothing to install and no sign-up.
-- **Opening line:** Use this free tool to add text, images, shapes and signatures to a PDF. It works in your browser, with nothing to install.
+- **Meta description:** Fill a form, sign a page or annotate a PDF. To hide sensitive text, use the redaction tool and verify the exported copy before sharing.
+- **Opening line:** Fill a form, sign a page or annotate a PDF. To hide sensitive text, use the redaction tool and verify the exported copy before sharing.
 
 **When you'd use it:**
 
@@ -771,8 +771,8 @@
 
 - **Priority:** High · **Category:** Apps, editors and device tests
 - **Title:** Free Online Photo Editor: No Sign-up, No Upload
-- **Meta description:** Crop, adjust, filter and add text to photos without an account. Free, works right in your browser, nothing to install and no sign-up.
-- **Opening line:** Use this free tool to crop, adjust, filter and add text to photos without an account. It works in your browser, with nothing to install.
+- **Meta description:** Adjust light and colour on a full-resolution photo, compare the edit with the original and export a copy. Start with exposure before applying a filter.
+- **Opening line:** Adjust light and colour on a full-resolution photo, compare the edit with the original and export a copy. Start with exposure before applying a filter.
 
 **When you'd use it:**
 
@@ -804,8 +804,8 @@
 
 - **Priority:** High · **Category:** Apps, editors and device tests
 - **Title:** Signature Maker: Create Your Signature Online
-- **Meta description:** Draw or type your signature and download it as a transparent PNG. Free, works right in your browser, nothing to install and no sign-up.
-- **Opening line:** Use this free tool to draw or type your signature and download it as a transparent PNG. It works in your browser, with nothing to install.
+- **Meta description:** Draw, type or import a signature and save it with a transparent background. Check the edges on a coloured page before inserting it into a document.
+- **Opening line:** Draw, type or import a signature and save it with a transparent background. Check the edges on a coloured page before inserting it into a document.
 
 **When you'd use it:**
 
@@ -836,8 +836,8 @@
 
 - **Priority:** High · **Category:** Apps, editors and device tests
 - **Title:** Typing Speed Test: Check Your WPM Free
-- **Meta description:** Measure your typing speed in words per minute. Free, works right in your browser, nothing to install and no sign-up.
-- **Opening line:** Use this free tool to measure your typing speed in words per minute. It works in your browser, with nothing to install.
+- **Meta description:** Measure typing speed in words per minute alongside accuracy. Use the same test length when comparing two keyboards or practice sessions.
+- **Opening line:** Measure typing speed in words per minute alongside accuracy. Use the same test length when comparing two keyboards or practice sessions.
 
 **When you'd use it:**
 
@@ -869,8 +869,8 @@
 
 - **Priority:** High · **Category:** Apps, editors and device tests
 - **Title:** Webcam Test: Check Your Camera Online
-- **Meta description:** Check your webcam works and see its resolution. Free, works right in your browser, nothing to install and no sign-up.
-- **Opening line:** Use this free tool to check your webcam works and see its resolution. It works in your browser, with nothing to install.
+- **Meta description:** Preview the selected camera and see the resolution and frame rate the browser receives. Switch cameras to check framing before a call.
+- **Opening line:** Preview the selected camera and see the resolution and frame rate the browser receives. Switch cameras to check framing before a call.
 
 **When you'd use it:**
 
@@ -901,8 +901,8 @@
 
 - **Priority:** High · **Category:** Audio
 - **Title:** MP4 to MP3 Converter: Free, No Upload, No Limit
-- **Meta description:** Turn an MP4 video into an MP3 file. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to turn an MP4 video into an MP3 file. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Keep the sound from an MP4 as a smaller MP3. Choose a bitrate for the recording and check that the speech is clear after export.
+- **Opening line:** Keep the sound from an MP4 as a smaller MP3. Choose a bitrate for the recording and check that the speech is clear after export.
 
 **When you'd use it:**
 
@@ -932,8 +932,8 @@
 
 - **Priority:** High · **Category:** Date and time
 - **Title:** Age Calculator: Exact Age From Date of Birth
-- **Meta description:** Work out exact age in years, months and days from a birth date. Free online calculator with worked examples and instant results.
-- **Opening line:** Enter your values to work out exact age in years, months and days from a birth date. The answer appears instantly, with a worked example below.
+- **Meta description:** Enter a birth date to see years, months and days of age. Use a reference date to check age on a specific birthday or event.
+- **Opening line:** Enter a birth date to see years, months and days of age. Use a reference date to check age on a specific birthday or event.
 
 **When you'd use it:**
 
@@ -963,8 +963,8 @@
 
 - **Priority:** High · **Category:** Date and time
 - **Title:** Time Zone Converter: IST, EST, PST, GMT & More
-- **Meta description:** Convert times between any two time zones. Free online calculator with worked examples and instant results.
-- **Opening line:** Enter your values to convert times between any two time zones. The answer appears instantly, with a worked example below.
+- **Meta description:** Set the meeting date as well as the time. Cities can switch daylight saving on different weekends, so the gap can change from one week to the next.
+- **Opening line:** Set the meeting date as well as the time. Cities can switch daylight saving on different weekends, so the gap can change from one week to the next.
 
 **When you'd use it:**
 
@@ -995,8 +995,8 @@
 
 - **Priority:** High · **Category:** Developer tools
 - **Title:** JSON Formatter & Validator: Beautify JSON Online
-- **Meta description:** Format, validate and pretty-print JSON. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to format, validate and pretty-print JSON. Results appear as you type.
+- **Meta description:** Expand compact JSON with your preferred indentation. Sort object keys to make two responses easier to compare while keeping array order.
+- **Opening line:** Expand compact JSON with your preferred indentation. Sort object keys to make two responses easier to compare while keeping array order.
 
 **When you'd use it:**
 
@@ -1027,8 +1027,8 @@
 
 - **Priority:** High · **Category:** Documents
 - **Title:** Word to PDF Converter: DOCX to PDF Free, No Upload
-- **Meta description:** Turn a Word document into a PDF without Word installed. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to turn a Word document into a PDF without Word installed. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Make a PDF from a Word document and choose page size and margins. Check tables, images and page breaks before sending the result.
+- **Opening line:** Make a PDF from a Word document and choose page size and margins. Check tables, images and page breaks before sending the result.
 
 **When you'd use it:**
 
@@ -1058,8 +1058,8 @@
 
 - **Priority:** High · **Category:** Generators
 - **Title:** Flip a Coin: Heads or Tails Coin Toss
-- **Meta description:** Flip a fair virtual coin in one click. Free, no sign-up, nothing to install, and everything is made right on your device.
-- **Opening line:** Use this free tool to flip a fair virtual coin. Nothing is sent to a server.
+- **Meta description:** Toss a virtual coin for a single decision or run several flips together to see how the heads and tails counts vary between runs.
+- **Opening line:** Toss a virtual coin for a single decision or run several flips together to see how the heads and tails counts vary between runs.
 
 **When you'd use it:**
 
@@ -1089,8 +1089,8 @@
 
 - **Priority:** High · **Category:** Generators
 - **Title:** Password Generator: Strong Random Passwords
-- **Meta description:** Make strong random passwords on your own device in one click. Free, no sign-up, nothing to install, and everything is made right on your device.
-- **Opening line:** Use this free tool to make strong random passwords on your own device. Nothing is sent to a server.
+- **Meta description:** Choose a length and the character groups accepted by a sign-up form. Exclude visually similar characters if you need to type the result by hand.
+- **Opening line:** Choose a length and the character groups accepted by a sign-up form. Exclude visually similar characters if you need to type the result by hand.
 
 **When you'd use it:**
 
@@ -1121,8 +1121,8 @@
 
 - **Priority:** High · **Category:** Generators
 - **Title:** Random Number Generator: Pick a Number 1 to 100
-- **Meta description:** Pick random numbers in any range in one click. Free, no sign-up, nothing to install, and everything is made right on your device.
-- **Opening line:** Use this free tool to pick random numbers in any range. Nothing is sent to a server.
+- **Meta description:** Choose the lower and upper bounds and how many numbers to pick. Turn on unique results for a draw where each number can appear once.
+- **Opening line:** Choose the lower and upper bounds and how many numbers to pick. Turn on unique results for a draw where each number can appear once.
 
 **When you'd use it:**
 
@@ -1153,8 +1153,8 @@
 
 - **Priority:** High · **Category:** Image converters
 - **Title:** HEIC to JPG Converter: iPhone Photos, No Upload
-- **Meta description:** Convert iPhone HEIC photos to JPG. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to convert iPhone HEIC photos to JPG. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Make JPEG copies of iPhone photos for a site that rejects HEIC. Set the quality once and compare a converted picture with its original.
+- **Opening line:** Make JPEG copies of iPhone photos for a site that rejects HEIC. Set the quality once and compare a converted picture with its original.
 
 **When you'd use it:**
 
@@ -1185,8 +1185,8 @@
 
 - **Priority:** High · **Category:** Image converters
 - **Title:** JPG to PNG Converter: Free, No Upload
-- **Meta description:** Convert JPG images to PNG. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to convert JPG images to PNG. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Save a JPEG as PNG for further edits without another round of JPEG compression. Existing blur and blocky edges stay in the picture.
+- **Opening line:** Save a JPEG as PNG for further edits without another round of JPEG compression. Existing blur and blocky edges stay in the picture.
 
 **When you'd use it:**
 
@@ -1215,8 +1215,8 @@
 
 - **Priority:** High · **Category:** Image converters
 - **Title:** PNG to JPG Converter: Free, No Upload
-- **Meta description:** Convert PNG images to JPG. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to convert PNG images to JPG. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Make a JPEG copy of a PNG photo and adjust its quality. Transparent areas become white, so check the edges of cutouts before downloading.
+- **Opening line:** Make a JPEG copy of a PNG photo and adjust its quality. Transparent areas become white, so check the edges of cutouts before downloading.
 
 **When you'd use it:**
 
@@ -1245,8 +1245,8 @@
 
 - **Priority:** High · **Category:** Image converters
 - **Title:** WebP to JPG Converter: Free, No Upload
-- **Meta description:** Convert WebP images to JPG. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to convert WebP images to JPG. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Make a WebP photo work in a form that only accepts JPEG. Pick a quality level and check the white background wherever the original was transparent.
+- **Opening line:** Make a WebP photo work in a form that only accepts JPEG. Pick a quality level and check the white background wherever the original was transparent.
 
 **When you'd use it:**
 
@@ -1275,8 +1275,8 @@
 
 - **Priority:** High · **Category:** Image editing
 - **Title:** Compress Image to 20KB, 50KB or 100KB Free
-- **Meta description:** Shrink a photo to an exact size like 20 KB, 50 KB or 100 KB for forms. Runs in your browser, so files never leave your device. Free, no sign-up.
-- **Opening line:** Drop your file here to shrink a photo to an exact size like 20 KB, 50 KB or 100 KB for forms. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Set a file size limit in KB and choose an output format. Check the final dimensions as well as the file size if the form enforces both.
+- **Opening line:** Set a file size limit in KB and choose an output format. Check the final dimensions as well as the file size if the form enforces both.
 
 **When you'd use it:**
 
@@ -1306,8 +1306,8 @@
 
 - **Priority:** High · **Category:** Image editing
 - **Title:** Compress Image: Reduce Image Size Free, No Upload
-- **Meta description:** Shrink JPG, PNG, WebP and AVIF images and see the real before and after sizes. Runs in your browser, so your files never leave your device. Free, no sign-up.
-- **Opening line:** Drop your file here to shrink JPG, PNG, WebP and AVIF images and see the real before and after sizes. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Compare the original and compressed images by size and appearance. Set a maximum width if the full camera resolution is more than you need.
+- **Opening line:** Compare the original and compressed images by size and appearance. Set a maximum width if the full camera resolution is more than you need.
 - **Why the title or meta changed:** Meta promised 'without visible loss', which depends on the setting.
 
 **When you'd use it:**
@@ -1339,8 +1339,8 @@
 
 - **Priority:** High · **Category:** Image editing
 - **Title:** Make Background Transparent: Free, No Upload
-- **Meta description:** Remove a plain background and save a transparent PNG. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to remove a plain background and save a transparent PNG. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Remove a solid background colour from a logo or drawing. Adjust tolerance and edge softness to avoid a fringe around the subject.
+- **Opening line:** Remove a solid background colour from a logo or drawing. Adjust tolerance and edge softness to avoid a fringe around the subject.
 
 **When you'd use it:**
 
@@ -1371,8 +1371,8 @@
 
 - **Priority:** High · **Category:** Math and statistics
 - **Title:** Scientific Calculator Online: Sin, Cos, Log & More
-- **Meta description:** Use a full scientific calculator with trig, logs and powers. Free online calculator with worked examples and instant results.
-- **Opening line:** Enter your values to use a full scientific calculator with trig, logs and powers. The answer appears instantly, with a worked example below.
+- **Meta description:** Type one expression per line to compare results. Check the angle setting before using sine or cosine, especially when moving between degrees and radians.
+- **Opening line:** Type one expression per line to compare results. Check the angle setting before using sine or cosine, especially when moving between degrees and radians.
 - **Why the title or meta changed:** Title promised full screen.
 
 **When you'd use it:**
@@ -1403,32 +1403,25 @@
 ## BMI Calculator (/tools/bmi-calculator)
 
 - **Priority:** High · **Category:** Money, work and health calculators
-- **Title:** BMI Calculator: Body Mass Index (kg/cm & lb/ft)
-- **Meta description:** Work out BMI from height and weight, in metric or imperial. Free online calculator with the formula, a worked example and instant results.
-- **Opening line:** BMI = weight in kg ÷ (height in m)². A BMI of 18.5 to 24.9 is in the healthy range for most adults.
+- **Title:** Adult BMI Calculator in Metric or Imperial Units
+- **Meta description:** Calculate adult BMI from height and weight in metric or imperial units. The category is a screening reference and cannot assess overall health.
+- **Opening line:** Calculate adult BMI from height and weight in metric or imperial units. The category is a screening reference and cannot assess overall health.
 
 **When you'd use it:**
 
-- Seeing where your weight sits against the WHO adult ranges.
-- Getting the healthy weight range for your height before a check-up.
-- Filling in insurance, visa medical or fitness forms that ask for BMI.
-- Working it out in kg and cm or in pounds, feet and inches.
-- Following a general health goal over months, alongside other measures.
+- Checking a BMI calculation using height in centimetres or feet and inches.
+- Comparing the same example in metric and imperial units.
+- Understanding the difference between a rounded number and the category shown.
 
 **Tips and common mistakes:**
 
-- BMI doesn't tell muscle from fat, so very muscular people can read as overweight.
-- Waist size adds a lot. A waist larger than half your height is a common sign to talk to a doctor.
-- For people of South Asian, Chinese and some other Asian backgrounds, health risks start at a lower BMI. Many guidelines use 23 as the overweight line.
-- Measure height without shoes, and weigh yourself at the same time of day if you're tracking it.
-- BMI is a screening number, not a diagnosis. Talk to a doctor about any concerns.
+- Use the correct system for both height and weight. Enter 5 feet 9 inches in two boxes.
+- A BMI of 25 falls in the next category even if a nearby decimal looks almost identical.
+- Use the adult screening table only for ages 20 and older. A health professional can interpret a result in context.
 
 **New FAQs:**
 
-- **What is a normal BMI?** For adults, the WHO healthy range is 18.5 to 24.9.
-- **What BMI is overweight for Indians?** Indian guidelines treat 23 to 24.9 as overweight and 25 or more as obese, lower than the WHO's general cut-offs.
-- **Is BMI accurate for muscular people?** Not very. Muscle is denser than fat, so strong, fit people can read as overweight.
-- **What else should I check besides BMI?** Waist size, blood pressure and blood tests give a fuller picture. Your doctor can tell you which matter for you.
+- **What happens if I double the height in the formula?** For a fixed weight the BMI falls to one quarter of its original value, because the denominator is height squared.
 
 **Continue with:** [BMR Calculator](https://unfck.site/tools/bmr-calculator), [Body Fat Calculator](https://unfck.site/tools/body-fat-calculator), [KG to LBS Converter](https://unfck.site/tools/kg-to-lbs), [CM to Inches Converter](https://unfck.site/tools/cm-to-inches)
 **Related tools:** [Body Surface Area](https://unfck.site/tools/body-surface-area-calculator), [Age Calculator](https://unfck.site/tools/age-calculator), [Running Pace Calculator](https://unfck.site/tools/pace-calculator), [LBS to KG Converter](https://unfck.site/tools/lbs-to-kg)
@@ -1437,8 +1430,8 @@
 
 - **Priority:** High · **Category:** Money, work and health calculators
 - **Title:** EMI Calculator: Home, Car & Personal Loan EMI
-- **Meta description:** Work out the monthly EMI for a home, car or personal loan. Free online calculator with the formula, a worked example and instant results.
-- **Opening line:** EMI = P × r × (1 + r)^n ÷ ((1 + r)^n − 1), where r is the monthly rate and n the number of months.
+- **Meta description:** Estimate a fixed monthly loan instalment and see the yearly principal and interest split. Compare two terms using the same amount and rate.
+- **Opening line:** Estimate a fixed monthly loan instalment and see the yearly principal and interest split. Compare two terms using the same amount and rate.
 
 **When you'd use it:**
 
@@ -1468,9 +1461,9 @@
 ## GST Calculator (/tools/gst-calculator)
 
 - **Priority:** High · **Category:** Money, work and health calculators
-- **Title:** GST Calculator: Add or Remove GST (5%, 18%, 40%)
-- **Meta description:** Add or remove GST at the new 5%, 18% and 40% rates, with the CGST and SGST split. Free online calculator with worked examples and instant results.
-- **Opening line:** GST amount = price × GST rate ÷ 100. 18% GST on ₹1,000 is ₹180, so the total is ₹1,180.
+- **Title:** GST Calculator for Inclusive and Exclusive Prices
+- **Meta description:** Add GST to a base amount or separate it from an inclusive price. Choose the rate for the transaction and see the CGST and SGST or IGST split.
+- **Opening line:** Add GST to a base amount or separate it from an inclusive price. Choose the rate for the transaction and see the CGST and SGST or IGST split.
 - **Why the title or meta changed:** Title and meta listed the old 12% and 28% slabs. GST 2.0 rates apply from 22 Sep 2025, and the tool leads with 5%, 18% and 40%.
 
 **When you'd use it:**
@@ -1502,8 +1495,8 @@
 
 - **Priority:** High · **Category:** Money, work and health calculators
 - **Title:** Percentage Calculator: X% of Y, % Change & More
-- **Meta description:** Work out X% of Y, what percent X is of Y, and percent change. Free online calculator with worked examples and instant results.
-- **Opening line:** To find X% of Y, multiply Y by X and divide by 100. For example, 20% of 150 is 30.
+- **Meta description:** Choose the question you need. For 15 out of 60 the answer is 25%, while 15% of 60 is 9. The change mode compares an old value with a new one.
+- **Opening line:** Choose the question you need. For 15 out of 60 the answer is 25%, while 15% of 60 is 9. The change mode compares an old value with a new one.
 
 **When you'd use it:**
 
@@ -1533,8 +1526,8 @@
 
 - **Priority:** High · **Category:** Money, work and health calculators
 - **Title:** SIP Calculator: Mutual Fund SIP Returns
-- **Meta description:** Estimate what a monthly SIP grows to. Free online calculator with the formula, a worked example and instant results.
-- **Opening line:** Future value = P × ((1 + r)^n − 1) ÷ r × (1 + r), where r is the monthly return and n the months.
+- **Meta description:** Model monthly investments with an assumed annual return and an optional yearly increase in contributions. Compare deposits with projected growth.
+- **Opening line:** Model monthly investments with an assumed annual return and an optional yearly increase in contributions. Compare deposits with projected growth.
 
 **When you'd use it:**
 
@@ -1564,8 +1557,8 @@
 
 - **Priority:** High · **Category:** PDF
 - **Title:** Compress PDF: Reduce PDF Size Free, No Upload
-- **Meta description:** Shrink a PDF for email or upload forms. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to shrink a PDF for email or upload forms. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Choose Lossless to keep text searchable. For a photo-heavy PDF, try image compression and compare the new size with your upload limit.
+- **Opening line:** Choose Lossless to keep text searchable. For a photo-heavy PDF, try image compression and compare the new size with your upload limit.
 
 **When you'd use it:**
 
@@ -1597,8 +1590,8 @@
 
 - **Priority:** High · **Category:** PDF
 - **Title:** Image to PDF: Combine Photos Into a PDF Free
-- **Meta description:** Turn JPG, PNG, WebP and HEIC images into one PDF. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to turn JPG, PNG, WebP and HEIC images into one PDF. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Combine photos and screenshots in one PDF, even when they use different image formats. Reorder the pages before creating the file.
+- **Opening line:** Combine photos and screenshots in one PDF, even when they use different image formats. Reorder the pages before creating the file.
 
 **When you'd use it:**
 
@@ -1629,8 +1622,8 @@
 
 - **Priority:** High · **Category:** PDF
 - **Title:** JPG to PDF Converter: Free, No Upload
-- **Meta description:** Turn JPG photos into one PDF. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to turn JPG photos into one PDF. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Combine JPG photos into one PDF in the order you choose. Match the paper to each image or fit the set onto standard pages.
+- **Opening line:** Combine JPG photos into one PDF in the order you choose. Match the paper to each image or fit the set onto standard pages.
 
 **When you'd use it:**
 
@@ -1660,8 +1653,8 @@
 
 - **Priority:** High · **Category:** PDF
 - **Title:** Merge PDF: Combine PDF Files Free, No Upload
-- **Meta description:** Join several PDFs into one in the order you choose. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to join several PDFs into one in the order you choose. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Arrange two or more PDFs in reading order and download one document. Check the page count at each join, especially when a cover is included.
+- **Opening line:** Arrange two or more PDFs in reading order and download one document. Check the page count at each join, especially when a cover is included.
 
 **When you'd use it:**
 
@@ -1692,8 +1685,8 @@
 
 - **Priority:** High · **Category:** PDF
 - **Title:** PDF to JPG Converter: Free, No Upload
-- **Meta description:** Turn each PDF page into a JPG image. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to turn each PDF page into a JPG image. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Save each selected PDF page as a JPG. For small text, compare a 150 DPI export with 300 DPI before converting a long document.
+- **Opening line:** Save each selected PDF page as a JPG. For small text, compare a 150 DPI export with 300 DPI before converting a long document.
 
 **When you'd use it:**
 
@@ -1722,11 +1715,9 @@
 ## PDF to Word Converter (/tools/pdf-to-word)
 
 - **Priority:** High · **Category:** PDF
-- **Title:** PDF to Word Converter: Free, No Upload
-- **Meta description:** Turn a PDF into an editable Word document. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to turn a PDF into an editable Word document. Everything happens in your browser, so nothing is uploaded.
-
-**About (replace the current one):** PDF to Word turns a PDF into an editable Word file (DOCX) that opens in Microsoft Word, Google Docs or LibreOffice. It rebuilds headings, paragraphs, lists, tables, images and links, follows the reading order of two-column pages, and leaves out repeated headers, footers and page numbers. It all runs in your browser, so the document is never uploaded.
+- **Title:** PDF to Word Converter for Editable DOCX Files
+- **Meta description:** Convert PDF to editable DOCX or place each page in Word as an image. Test the sample table, illustration and text before converting your own document.
+- **Opening line:** Convert a PDF to DOCX. Choose Editable text for changes or Exact look to keep each page as a picture. Scanned pages need OCR for editable text.
 
 **When you'd use it:**
 
@@ -1737,28 +1728,18 @@
 - Turning a research paper with two columns into one flowing document you can annotate.
 - Making a PDF easier to read aloud or translate by moving it into Word.
 
-**How to use it (replace):**
-
-1. Drop your PDF onto the box, or choose it.
-2. Keep images on if you want pictures and charts in the Word file.
-3. Turn on Start each PDF page on a new page if the page breaks must match the original, like on a form.
-4. Press the button and wait while your device converts the file.
-5. Download the DOCX and open it in Word or Google Docs to edit.
-
 **Tips and common mistakes:**
 
-- PDFs made from Word or Google Docs convert best, because they have real text inside.
-- A scanned PDF has no text layer, so its pages come through as pictures you can't edit. Retype or use a phone OCR app for those.
-- Fonts and text colours are simplified, so check headings and spacing once in Word.
-- For tables you want to sort or total, PDF to Excel usually gives a cleaner result.
+- Test one word on the page before converting. If the selection jumps to the entire picture, the page may need OCR.
+- Make a second copy in Exact look mode if you need to refer back to the original layout while editing.
+- Check the last line of each column for words that moved into the wrong paragraph.
+- When the job is finished, export a PDF from Word or use DOCX to PDF and compare the final pages.
 
 **New FAQs:**
 
-- **Why can't I edit the text after converting my PDF?** Your PDF is probably a scan or a photo, which has no text inside. Its pages are added to the Word file as pictures.
-- **Will my tables and images come through?** Yes. Tables are rebuilt as Word tables, and images are kept if Keep images is on. Very complex layouts may need some tidying.
-- **Can I open the converted file in Google Docs?** Yes. Upload the DOCX to Google Drive and open it with Google Docs, or open it in Word or LibreOffice.
-- **How do I turn the Word file back into a PDF after editing?** In Word, use Save as PDF. Or convert it here with DOCX to PDF.
-- **Does it keep links?** Yes. Links in the PDF are rebuilt as clickable links in the Word file.
+- **Can I open the download in a different editor?** Open the DOCX in Word or LibreOffice. If you choose to import it into Google Docs, that step sends your copy to Google.
+- **Should I keep the illustrations?** Leave Keep images on for diagrams and photos. Turn it off on a second pass if you only need the wording and want a smaller file.
+- **How can I check hyperlinks?** Compare a link in the document with its original destination. A printed web address in a picture needs to be entered as a link in the editor.
 
 **Continue with:** [Word to PDF Converter](https://unfck.site/tools/docx-to-pdf), [PDF to Excel Converter](https://unfck.site/tools/pdf-to-excel), [PDF to Text](https://unfck.site/tools/pdf-to-text), [Compress PDF](https://unfck.site/tools/compress-pdf)
 **Related tools:** [PDF to Markdown Converter](https://unfck.site/tools/pdf-to-markdown), [Free PDF Editor](https://unfck.site/tools/pdf-editor), [Merge PDF](https://unfck.site/tools/merge-pdf), [Word to Text](https://unfck.site/tools/docx-to-text)
@@ -1767,8 +1748,8 @@
 
 - **Priority:** High · **Category:** PDF
 - **Title:** Split PDF: Separate PDF Pages Free, No Upload
-- **Meta description:** Split a PDF into separate files or page ranges. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to split a PDF into separate files or page ranges. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Split a PDF into individual pages or ranges. In a six-page report, save the first two pages as an introduction and the remaining four as a separate file.
+- **Opening line:** Split a PDF into individual pages or ranges. In a six-page report, save the first two pages as an introduction and the remaining four as a separate file.
 
 **When you'd use it:**
 
@@ -1799,8 +1780,8 @@
 
 - **Priority:** High · **Category:** Text and writing
 - **Title:** Word Counter: Count Words & Characters Online Free
-- **Meta description:** Count words, characters, sentences and paragraphs, with reading time. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to count words, characters, sentences and paragraphs, with reading time. Results appear as you type.
+- **Meta description:** Count words, characters with and without spaces, sentences and paragraphs. Estimate reading time and check how hyphenated words are counted.
+- **Opening line:** Count the words in an essay, check characters with and without spaces and see how long it takes to read. A hyphenated word like “well-known” counts once.
 
 **When you'd use it:**
 
@@ -1831,8 +1812,8 @@
 
 - **Priority:** High · **Category:** Unit converters
 - **Title:** Celsius to Fahrenheit Converter (°C to °F)
-- **Meta description:** °F = °C × 9/5 + 32. Convert Celsius to Fahrenheit for any value in one step. Free, instant and no sign-up.
-- **Opening line:** °F = °C × 9/5 + 32. 25 °C is 77 °F.
+- **Meta description:** For a Celsius temperature, multiply by 1.8 and add 32. A recipe that calls for 180 °C works out to 356 °F.
+- **Opening line:** For a Celsius temperature, multiply by 1.8 and add 32. A recipe that calls for 180 °C works out to 356 °F.
 
 **When you'd use it:**
 
@@ -1863,8 +1844,8 @@
 
 - **Priority:** High · **Category:** Unit converters
 - **Title:** CM to Inches Converter (1 cm = 0.3937 in)
-- **Meta description:** 1 cm = 0.3937 inches. Convert centimeters to inches for any value in one step. Free, instant and no sign-up.
-- **Opening line:** 1 cm = 0.3937 inches. To convert cm to inches, divide by 2.54.
+- **Meta description:** Convert centimetres to inches by dividing by 2.54. A 30 cm ruler spans about 11.81 inches, just short of a foot.
+- **Opening line:** Convert centimetres to inches by dividing by 2.54. A 30 cm ruler spans about 11.81 inches, just short of a foot.
 
 **When you'd use it:**
 
@@ -1895,8 +1876,8 @@
 
 - **Priority:** High · **Category:** Unit converters
 - **Title:** KG to LBS Converter (1 kg = 2.2046 lbs)
-- **Meta description:** 1 kg = 2.2046 pounds. Convert kilograms to pounds for any value in one step. Free, instant and no sign-up.
-- **Opening line:** 1 kg = 2.2046 pounds. To convert kg to lbs, multiply by 2.2046.
+- **Meta description:** Compare a weight in kilograms with a limit in pounds. A 23 kg suitcase weighs about 50.71 lb, just over a 50 lb limit.
+- **Opening line:** Compare a weight in kilograms with a limit in pounds. A 23 kg suitcase weighs about 50.71 lb, just over a 50 lb limit.
 
 **When you'd use it:**
 
@@ -1927,8 +1908,8 @@
 
 - **Priority:** High · **Category:** Unit converters
 - **Title:** Square Meters to Square Feet (1 m² = 10.764 ft²)
-- **Meta description:** 1 square meter = 10.7639 square feet. Convert square meters to square feet for any value in one step. Free, instant and no sign-up.
-- **Opening line:** 1 square meter = 10.7639 square feet.
+- **Meta description:** Convert square metres to square feet for flooring or listings. A 4 m by 5 m room has 20 m² of floor space, about 215.28 ft².
+- **Opening line:** Convert square metres to square feet for flooring or listings. A 4 m by 5 m room has 20 m² of floor space, about 215.28 ft².
 
 **When you'd use it:**
 
@@ -1959,8 +1940,8 @@
 
 - **Priority:** High · **Category:** Video
 - **Title:** MOV to MP4 Converter: Free, No Upload
-- **Meta description:** Convert MOV (iPhone video) to MP4. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to convert MOV (iPhone video) to MP4. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Make an MP4 copy of a MOV camera recording for easier sharing. Check the orientation and sound on a short clip before converting a long take.
+- **Opening line:** Make an MP4 copy of a MOV camera recording for easier sharing. Check the orientation and sound on a short clip before converting a long take.
 
 **When you'd use it:**
 
@@ -1991,8 +1972,8 @@
 
 - **Priority:** High · **Category:** Video
 - **Title:** Video Compressor: Reduce Video Size, No Upload
-- **Meta description:** Shrink video files for email, WhatsApp or Discord. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to shrink video files for email, WhatsApp or Discord. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Shrink a video by adjusting quality or aiming for a file size in MB. Check the actual download size and play a scene with lots of movement.
+- **Opening line:** Shrink a video by adjusting quality or aiming for a file size in MB. Check the actual download size and play a scene with lots of movement.
 
 **When you'd use it:**
 
@@ -2023,8 +2004,8 @@
 
 - **Priority:** High · **Category:** Image editing
 - **Title:** Remove Background from Photo Free: AI, No Upload
-- **Meta description:** Cut a person out of any photo and get a transparent PNG. The AI runs in your browser, so it is free, needs no sign-up and nothing is uploaded.
-- **Opening line:** Drop a photo of a person to cut them out and download a transparent PNG.
+- **Meta description:** Cut a person out of a portrait or selfie and save the transparent result. A clear outline and even lighting help preserve fine hair.
+- **Opening line:** Cut a person out of a portrait or selfie and save the transparent result. A clear outline and even lighting help preserve fine hair.
 
 **When you'd use it:**
 
@@ -2055,8 +2036,8 @@
 
 - **Priority:** High · **Category:** Image editing
 - **Title:** Passport Size Photo Maker Online Free, with Print Sheet
-- **Meta description:** Crop a photo to US, UK, Canada, India or a custom passport size at 300 dpi, then print copies on one 6 x 4 inch sheet. Free, and nothing is uploaded.
-- **Opening line:** Pick a country size, line up your face, and download the photo or a ready-to-print 6 x 4 sheet.
+- **Meta description:** Set a photo size in millimetres, position the face and arrange copies on a print sheet. Check the current requirements of the receiving office.
+- **Opening line:** Set a photo size in millimetres, position the face and arrange copies on a print sheet. Check the current requirements of the receiving office.
 
 **When you'd use it:**
 
@@ -2087,8 +2068,8 @@
 
 - **Priority:** High · **Category:** Image editing
 - **Title:** Compress Image to 20 KB Online for Forms (Photo & Signature)
-- **Meta description:** Shrink a photo or signature to 20 KB or less for exam and job forms, at the best quality that fits. Free, no sign-up, and nothing leaves your device.
-- **Opening line:** Drop a photo or signature and download a copy that is 20 KB or smaller.
+- **Meta description:** Fit a photo or signature under a 20 KB limit. Check the pixel dimensions and zoom in on fine strokes before using it in an application.
+- **Opening line:** Fit a photo or signature under a 20 KB limit. Check the pixel dimensions and zoom in on fine strokes before using it in an application.
 
 **When you'd use it:**
 
@@ -2119,8 +2100,8 @@
 
 - **Priority:** High · **Category:** Image editing
 - **Title:** Signature Resizer: Resize Signature to Pixels & KB
-- **Meta description:** Resize a scanned signature to the exact pixels and KB limit an online form asks for, without stretching it. Free, and your signature is never uploaded.
-- **Opening line:** Drop a photo of your signature, enter the pixel size and KB limit, and download a form-ready JPG.
+- **Meta description:** Give a signature scan exact pixel dimensions and a file size limit. A clear image with dark ink on light paper makes the edges easier to find.
+- **Opening line:** Give a signature scan exact pixel dimensions and a file size limit. A clear image with dark ink on light paper makes the edges easier to find.
 
 **When you'd use it:**
 
@@ -2151,8 +2132,8 @@
 
 - **Priority:** High · **Category:** Image converters
 - **Title:** PSD to PNG Converter: Open PSD Files Without Photoshop
-- **Meta description:** Convert a Photoshop PSD to PNG or JPG in your browser, no Photoshop needed. Transparency is kept in PNG. Free, no account, and the file stays with you.
-- **Opening line:** Drop a PSD file to save its full image as a PNG or JPG.
+- **Meta description:** Export the flattened preview in a Photoshop file as PNG or JPEG. The PSD needs a saved composite image for this conversion.
+- **Opening line:** Export the flattened preview in a Photoshop file as PNG or JPEG. The PSD needs a saved composite image for this conversion.
 
 **When you'd use it:**
 
@@ -2183,8 +2164,8 @@
 
 - **Priority:** High · **Category:** Fancy text and fonts
 - **Title:** Font Generator: Fancy Fonts to Copy and Paste
-- **Meta description:** Type once and see your text in about 22 fancy Unicode fonts, from cursive to bubble letters. Copy any style into Instagram, Discord or WhatsApp. Free.
-- **Opening line:** Type your text once and copy it in any of about 22 fancy styles.
+- **Meta description:** Preview a name or short phrase in several Unicode styles and copy a favorite into your bio. Some devices display fewer symbols than others.
+- **Opening line:** Preview a name or short phrase in several Unicode styles and copy a favorite into your bio. Some devices display fewer symbols than others.
 
 **When you'd use it:**
 
@@ -2215,8 +2196,8 @@
 
 - **Priority:** High · **Category:** Generators
 - **Title:** Email Signature Generator for Gmail & Outlook, Free
-- **Meta description:** Make a clean HTML email signature with your name, title, phone and links, then paste it into Gmail, Outlook or Apple Mail. Free, no sign-up.
-- **Opening line:** Fill in your details, pick a colour, and copy a signature ready for Gmail, Outlook or Apple Mail.
+- **Meta description:** Lay out a name, job title and contact details for an email signature. Choose an accent colour and check the links in a test draft.
+- **Opening line:** Lay out a name, job title and contact details for an email signature. Choose an accent colour and check the links in a test draft.
 
 **When you'd use it:**
 
@@ -2247,8 +2228,8 @@
 
 - **Priority:** High · **Category:** Generators
 - **Title:** Fantasy Name Generator for D&D Characters and Stories
-- **Meta description:** Make fantasy character names for D&D, novels and games, with epithets and homelands like Thaldor of the Vale. Free, no sign-up, nothing uploaded.
-- **Opening line:** Press Generate for fantasy names and copy any one with its button.
+- **Meta description:** Generate names for characters in a story or game. Pick several with different opening sounds so readers can tell the characters apart.
+- **Opening line:** Generate names for characters in a story or game. Pick several with different opening sounds so readers can tell the characters apart.
 
 **When you'd use it:**
 
@@ -2279,8 +2260,8 @@
 
 - **Priority:** High · **Category:** Generators
 - **Title:** Business Plan Template (Word): Traditional or Lean
-- **Meta description:** Download a business plan outline in Word, built on the SBA sections, in a full traditional or one-page lean format. Free, no sign-up, nothing uploaded.
-- **Opening line:** Choose traditional or lean, add your business name if you like, and download the Word outline.
+- **Meta description:** Start a business plan with an editable outline. Add the business name and use the section headings to organize the research you still need.
+- **Opening line:** Start a business plan with an editable outline. Add the business name and use the section headings to organize the research you still need.
 
 **When you'd use it:**
 
@@ -2311,8 +2292,8 @@
 
 - **Priority:** High · **Category:** Apps, editors and device tests
 - **Title:** Monthly Budget Template Excel: 50/30/20 Spreadsheet
-- **Meta description:** Enter your take-home pay and download a monthly budget spreadsheet split 50/30/20 or your own way, with Planned and Actual columns. Free, works in Sheets.
-- **Opening line:** Enter your monthly take-home pay, pick a split, and download a budget you can fill in.
+- **Meta description:** Build a monthly budget worksheet from an income figure and a chosen split. Start with the sample percentages and adapt the amounts to your expenses.
+- **Opening line:** Build a monthly budget worksheet from an income figure and a chosen split. Start with the sample percentages and adapt the amounts to your expenses.
 
 **When you'd use it:**
 
@@ -2342,9 +2323,9 @@
 ## Etsy Fee Calculator (/tools/etsy-fee-calculator)
 
 - **Priority:** High · **Category:** Money, work and health calculators
-- **Title:** Etsy Fee Calculator: Fees and Profit per Sale
-- **Meta description:** See every Etsy fee on a sale, listing, transaction, payment processing and Offsite Ads, and the profit you keep. Free, and your numbers stay in the browser.
-- **Opening line:** Enter your price, shipping and costs to see each Etsy fee and what you keep.
+- **Title:** Etsy Fee Calculator for US Orders and Profit
+- **Meta description:** Estimate profit on a US Etsy order after listing, transaction and payment fees. Enter shipping charged to the buyer and your postage cost separately.
+- **Opening line:** Estimate profit on a US Etsy order after listing, transaction and payment fees. Enter shipping charged to the buyer and your postage cost separately.
 
 **When you'd use it:**
 
@@ -2374,9 +2355,9 @@
 ## Amazon FBA Calculator (/tools/amazon-fba-calculator)
 
 - **Priority:** High · **Category:** Money, work and health calculators
-- **Title:** Amazon FBA Calculator: Profit, Margin and ROI per Unit
-- **Meta description:** Work out profit, margin, ROI and break-even price per unit after Amazon referral, FBA and storage fees. Free, and your numbers never leave the browser.
-- **Opening line:** Enter your selling price, fees and costs to see profit, margin and ROI per unit.
+- **Title:** Amazon FBA Profit and Break-Even Calculator
+- **Meta description:** Estimate profit per unit with your referral rate, fulfilment fee, storage, inbound shipping and product costs. Check the assumptions for your category.
+- **Opening line:** Estimate profit per unit with your referral rate, fulfilment fee, storage, inbound shipping and product costs. Check the assumptions for your category.
 
 **When you'd use it:**
 
@@ -2397,7 +2378,7 @@
 **New FAQs:**
 
 - **What profit is left on a $25 item?** With a 15% referral fee ($3.75), a $4.00 FBA fee, a $7 product cost, $1 inbound shipping and $0.30 storage, profit is $8.95 per unit. That is a 35.8% margin.
-- **Is ROI different from margin?** Yes. Margin is profit divided by the selling price. ROI here is profit divided by your product cost, so the same $8.95 profit on a $7 cost is about 128% ROI.
+- **Is ROI different from margin?** Yes. Margin is profit divided by the selling price. ROI here divides profit by product cost plus inbound shipping. With costs of $7 and $1, the $8.95 profit gives about 111.9% ROI.
 - **Does it work for Amazon India?** The fees are entered by you, so you can use rupee amounts from Amazon India's fee page. The referral percentages differ by marketplace.
 
 **Continue with:** [Etsy Fee Calculator](https://unfck.site/tools/etsy-fee-calculator), [Profit Margin Calculator](https://unfck.site/tools/profit-margin-calculator), [Break-Even Calculator](https://unfck.site/tools/break-even-calculator), [ROI Calculator](https://unfck.site/tools/roi-calculator)
@@ -2407,8 +2388,8 @@
 
 - **Priority:** High · **Category:** Money, work and health calculators
 - **Title:** Roof Pitch Calculator: Pitch, Angle and Rafter Length
-- **Meta description:** Turn rise and run into roof pitch (x/12), angle and slope percent, or work back from an angle, and get rafter length. Free, and it runs in your browser.
-- **Opening line:** Enter the rise and run, or an angle, to get the pitch, angle, slope and rafter length.
+- **Meta description:** Convert rise and horizontal run into pitch over 12 and an angle. The geometric length is a starting estimate before construction allowances.
+- **Opening line:** Convert rise and horizontal run into pitch over 12 and an angle. The geometric length is a starting estimate before construction allowances.
 
 **When you'd use it:**
 
@@ -2439,8 +2420,8 @@
 
 - **Priority:** High · **Category:** Audio
 - **Title:** MP3 to MIDI Converter: Turn a Melody into MIDI Online
-- **Meta description:** Turn a sung, hummed, whistled or single-instrument melody into a MIDI file for GarageBand, FL Studio or MuseScore. Free, and nothing is uploaded.
-- **Opening line:** Drop a recording of one melody line and download it as a MIDI file.
+- **Meta description:** Estimate note pitches and timing from a solo recording you made. A clean single voice or instrument is easiest to turn into editable MIDI notes.
+- **Opening line:** Estimate note pitches and timing from a solo recording you made. A clean single voice or instrument is easiest to turn into editable MIDI notes.
 
 **When you'd use it:**
 
@@ -2471,8 +2452,8 @@
 
 - **Priority:** High · **Category:** Date and time
 - **Title:** Military Time Converter and Chart (24-Hour Clock)
-- **Meta description:** Convert military time to 12-hour time and back, with the spoken form and a full 0000 to 2300 chart. Paste a list to convert many at once. Free.
-- **Opening line:** Type a time like 2200 or 10 PM, or paste a list, to convert between military and 12-hour time.
+- **Meta description:** Convert 0730 to 7:30 AM or 10:00 PM to 2200. Enter several times on separate lines to check a whole shift schedule.
+- **Opening line:** Convert 0730 to 7:30 AM or 10:00 PM to 2200. Enter several times on separate lines to check a whole shift schedule.
 
 **When you'd use it:**
 
@@ -2503,8 +2484,8 @@
 
 - **Priority:** High · **Category:** Files and archives
 - **Title:** File Compressor: Make Files Smaller Online, Free
-- **Meta description:** Make photos, PDFs and text files smaller in one go, with a before and after size table. It never hands back a bigger file. Free, nothing uploaded.
-- **Opening line:** Drop one or more files to shrink them and download a single ZIP.
+- **Meta description:** Reduce the size of photos and PDFs or bundle other file types into a ZIP. Compare the result with your original before replacing a copy.
+- **Opening line:** Reduce the size of photos and PDFs or bundle other file types into a ZIP. Compare the result with your original before replacing a copy.
 
 **When you'd use it:**
 
@@ -2534,9 +2515,9 @@
 ## Change PDF Page Size (/tools/change-pdf-page-size)
 
 - **Priority:** Medium · **Category:** PDF
-- **Title:** Change PDF Page Size: Resize PDF to A4 Free
-- **Meta description:** Fit every PDF page onto A4, Letter, A3, A5 or Legal. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to fit every PDF page onto A4, Letter, A3, A5 or Legal. Everything happens in your browser, so nothing is uploaded.
+- **Title:** Resize PDF Pages to A4, Letter, Legal, A3 or A5
+- **Meta description:** Resize PDF pages to A4 or Letter without cropping the edges. Try a four-page sample with mixed paper sizes and compare the margins before printing.
+- **Opening line:** Fit mixed PDF pages onto A4, Letter, Legal, A3 or A5. Match each page’s orientation or force portrait or landscape for the whole file.
 - **Why the title or meta changed:** Meta said 'or a custom size'.
 
 **When you'd use it:**
@@ -2567,8 +2548,8 @@
 
 - **Priority:** Medium · **Category:** Video
 - **Title:** Rotate or Flip Video Online Free, No Upload
-- **Meta description:** Rotate a video 90 or 180 degrees, or flip it. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to rotate a video 90 or 180 degrees, or flip it. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Turn a sideways recording upright or rotate a clip filmed upside down. Check its orientation in a second player before sharing it.
+- **Opening line:** Turn a sideways recording upright or rotate a clip filmed upside down. Check its orientation in a second player before sharing it.
 
 **When you'd use it:**
 
@@ -2598,8 +2579,8 @@
 
 - **Priority:** Medium · **Category:** Text and writing
 - **Title:** Title Case Converter: Capitalize Titles Online
-- **Meta description:** Capitalize titles and headlines, keeping small words like of and the in lower case. Free and instant, and your text stays in your browser.
-- **Opening line:** Paste your text here to capitalize titles and headlines, keeping small words like of and the in lower case. Results appear as you type.
+- **Meta description:** Capitalize a headline while keeping short words such as “of” and “the” lowercase in the middle. Try “a map of the stars”.
+- **Opening line:** Capitalize a headline while keeping short words such as “of” and “the” lowercase in the middle. Try “a map of the stars”.
 - **Why the title or meta changed:** Title and meta promised AP, APA and Chicago styles. The tool uses one general rule set.
 
 **About (replace the current one):** Title Case Converter capitalises the main words of a title or heading and keeps short words like "a", "of" and "the" lower case. Paste one title per line to convert many at once. It follows one general rule set rather than a specific style guide, so check brand names and acronyms after converting.
@@ -2632,8 +2613,8 @@
 
 - **Priority:** Medium · **Category:** Generators
 - **Title:** Passphrase Generator: Strong Memorable Passwords
-- **Meta description:** Make memorable multi-word passphrases in one click. Free, no sign-up, nothing to install, and everything is made right on your device.
-- **Opening line:** Use this free tool to make memorable multi-word passphrases. Nothing is sent to a server.
+- **Meta description:** Create a phrase from randomly chosen words. Adjust the word count and separator to match the length and character rules of the destination.
+- **Opening line:** Create a phrase from randomly chosen words. Adjust the word count and separator to match the length and character rules of the destination.
 
 **When you'd use it:**
 
@@ -2663,8 +2644,8 @@
 
 - **Priority:** Medium · **Category:** Math and statistics
 - **Title:** Z-Score Calculator: Z-Score & Probability
-- **Meta description:** Work out a z-score and its probability. Free online calculator with the formula, a worked example and instant results.
-- **Opening line:** z = (x − mean) ÷ standard deviation.
+- **Meta description:** A score of 85 with a mean of 70 and a standard deviation of 10 is 1.5 standard deviations above average. Try your own values.
+- **Opening line:** A score of 85 with a mean of 70 and a standard deviation of 10 is 1.5 standard deviations above average. Try your own values.
 
 **When you'd use it:**
 
@@ -2694,8 +2675,8 @@
 
 - **Priority:** Medium · **Category:** PDF
 - **Title:** WebP to PDF Converter: Free, No Upload
-- **Meta description:** Turn WebP images into one PDF. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to turn WebP images into one PDF. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Make a PDF from WebP files for a recipient who can’t open them. Each image gets its own page, with your choice of margins.
+- **Opening line:** Make a PDF from WebP files for a recipient who can’t open them. Each image gets its own page, with your choice of margins.
 
 **When you'd use it:**
 
@@ -2725,8 +2706,8 @@
 
 - **Priority:** Medium · **Category:** Unit converters
 - **Title:** KW to HP Converter (1 kW = 1.341 hp)
-- **Meta description:** 1 kW = 1.341 horsepower. Convert kilowatts to horsepower for any value in one step. Free, instant and no sign-up.
-- **Opening line:** 1 kW = 1.341 horsepower. 100 kW is 134.1 hp.
+- **Meta description:** One kilowatt is about 1.341 mechanical horsepower. Check a motor rated at 75 kW to see why it’s listed at about 101 hp.
+- **Opening line:** One kilowatt is about 1.341 mechanical horsepower. Check a motor rated at 75 kW to see why it’s listed at about 101 hp.
 
 **When you'd use it:**
 
@@ -2756,8 +2737,8 @@
 
 - **Priority:** Medium · **Category:** Web and SEO
 - **Title:** Robots.txt Tester & Validator: Free Online
-- **Meta description:** Test robots.txt rules against any URL. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to test robots.txt rules against any URL. Results appear as you type.
+- **Meta description:** Check robots.txt rules against a specific URL and crawler. An allowed result means the rules permit the crawl, with indexing decided separately.
+- **Opening line:** Check robots.txt rules against a specific URL and crawler. An allowed result means the rules permit the crawl, with indexing decided separately.
 
 **When you'd use it:**
 
@@ -2788,8 +2769,8 @@
 
 - **Priority:** Medium · **Category:** Audio
 - **Title:** MP3 Cutter: Cut MP3 Online Free, No Upload
-- **Meta description:** Cut an MP3 to the part you want, for ringtones too. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to cut an MP3 to the part you want, for ringtones too. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Keep the section between two times in an MP3. Add a short fade at either edge to soften a cut made in the middle of a sound.
+- **Opening line:** Keep the section between two times in an MP3. Add a short fade at either edge to soften a cut made in the middle of a sound.
 
 **When you'd use it:**
 
@@ -2820,8 +2801,8 @@
 
 - **Priority:** Medium · **Category:** Math and statistics
 - **Title:** Statistics Calculator: Mean, Median, SD & More
-- **Meta description:** Work out mean, median, mode, standard deviation and more from a list. Free online calculator with worked examples and instant results.
-- **Opening line:** Enter your values to work out mean, median, mode, standard deviation and more from a list. The answer appears instantly, with a worked example below.
+- **Meta description:** Paste one data set to compare the mean, median, quartiles and spread. Switch to population mode if the list covers the entire group.
+- **Opening line:** Paste one data set to compare the mean, median, quartiles and spread. Switch to population mode if the list covers the entire group.
 
 **When you'd use it:**
 
@@ -2851,8 +2832,8 @@
 
 - **Priority:** Medium · **Category:** Image editing
 - **Title:** Flip Image: Mirror a Photo Online Free
-- **Meta description:** Flip an image horizontally or vertically. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to flip an image horizontally or vertically. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Mirror a photo from left to right or flip it vertically. Watch lettering in the preview, since a horizontal flip reverses it too.
+- **Opening line:** Mirror a photo from left to right or flip it vertically. Watch lettering in the preview, since a horizontal flip reverses it too.
 
 **When you'd use it:**
 
@@ -2883,8 +2864,8 @@
 
 - **Priority:** Medium · **Category:** Unit converters
 - **Title:** Stone to KG Converter (1 st = 6.35 kg)
-- **Meta description:** 1 stone = 6.3503 kg. Convert stone and pounds to kilograms for any value in one step. Free, instant and no sign-up.
-- **Opening line:** 1 stone = 6.3503 kg. 10 stone is 63.5 kg.
+- **Meta description:** One stone is 14 lb or 6.35029318 kg. For 11 stone 7 pounds, enter 11.5 stone to get about 73.03 kg.
+- **Opening line:** One stone is 14 lb or 6.35029318 kg. For 11 stone 7 pounds, enter 11.5 stone to get about 73.03 kg.
 
 **When you'd use it:**
 
@@ -2914,8 +2895,8 @@
 
 - **Priority:** Medium · **Category:** Encoders, decoders and ciphers
 - **Title:** Text to Hex Converter: Text to Hexadecimal
-- **Meta description:** Turn text into hexadecimal bytes. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to turn text into hexadecimal bytes. Results appear as you type.
+- **Meta description:** Convert a string to hexadecimal bytes. Choose the separator and letter case to match the format of a code sample or test fixture.
+- **Opening line:** Convert a string to hexadecimal bytes. Choose the separator and letter case to match the format of a code sample or test fixture.
 
 **When you'd use it:**
 
@@ -2945,8 +2926,8 @@
 
 - **Priority:** Medium · **Category:** Text and writing
 - **Title:** Lowercase Converter: Convert Text to Lowercase
-- **Meta description:** Turn any text into lowercase in one click. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to turn any text into lowercase in one click. Results appear as you type.
+- **Meta description:** Standardize mixed-case tags before sorting them. “Weekend SALE” becomes “weekend sale” and the space stays in place.
+- **Opening line:** Standardize mixed-case tags before sorting them. “Weekend SALE” becomes “weekend sale” and the space stays in place.
 
 **When you'd use it:**
 
@@ -2976,8 +2957,8 @@
 
 - **Priority:** Medium · **Category:** Unit converters
 - **Title:** Tbsp to ML Converter (1 tbsp = 15 ml)
-- **Meta description:** 1 tablespoon = 15 ml (14.79 ml for a US tablespoon). Convert tablespoons to milliliters for any value in one step. Free, instant and no sign-up.
-- **Opening line:** 1 tablespoon = 15 ml (14.79 ml for a US tablespoon).
+- **Meta description:** One US tablespoon is about 14.787 mL. Two measure about 29.57 mL. Check the recipe if it specifies a 15 or 20 mL spoon.
+- **Opening line:** One US tablespoon is about 14.787 mL. Two measure about 29.57 mL. Check the recipe if it specifies a 15 or 20 mL spoon.
 
 **When you'd use it:**
 
@@ -3007,8 +2988,8 @@
 
 - **Priority:** Medium · **Category:** Image editing
 - **Title:** Social Media Image Resizer: All Sizes 2026
-- **Meta description:** Resize images for Instagram, Facebook, X, LinkedIn and YouTube. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to resize images for Instagram, Facebook, X, LinkedIn and YouTube. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Fit a photo into a social post or header preset. Choose how to handle spare space, then check the crop around faces and text.
+- **Opening line:** Fit a photo into a social post or header preset. Choose how to handle spare space, then check the crop around faces and text.
 
 **When you'd use it:**
 
@@ -3039,8 +3020,8 @@
 
 - **Priority:** Medium · **Category:** Math and statistics
 - **Title:** Mode Calculator: Find the Most Common Number
-- **Meta description:** Find the most common value in a list. Free online calculator with worked examples and instant results.
-- **Opening line:** The mode is the value that appears most often. A list can have more than one mode.
+- **Meta description:** Find which values occur most often. In the list 2, 2, 5, 5, 8 the two modes are 2 and 5 because they tie for first place.
+- **Opening line:** Find which values occur most often. In the list 2, 2, 5, 5, 8 the two modes are 2 and 5 because they tie for first place.
 
 **When you'd use it:**
 
@@ -3070,8 +3051,8 @@
 
 - **Priority:** Medium · **Category:** Color and CSS
 - **Title:** Color Mixer: Mix Colors Online & Get HEX
-- **Meta description:** Mix two colors at any ratio and see the steps in between. Free, no sign-up, nothing to install, and everything is made right on your device.
-- **Opening line:** Use this free tool to mix two colors at any ratio and see the steps in between. It works in your browser, with nothing to install.
+- **Meta description:** Choose two colours and a mixing ratio, then generate the steps between them. Compare a halfway blend with one weighted toward either end.
+- **Opening line:** Choose two colours and a mixing ratio, then generate the steps between them. Compare a halfway blend with one weighted toward either end.
 - **Why the title or meta changed:** Meta said two or more colors.
 
 **When you'd use it:**
@@ -3102,8 +3083,8 @@
 
 - **Priority:** Medium · **Category:** QR codes and barcodes
 - **Title:** WiFi QR Code Generator: Share Wi-Fi Free
-- **Meta description:** Make a QR code guests scan to join your Wi-Fi in one click. Free, no sign-up, nothing to install, and everything is made right on your device.
-- **Opening line:** Use this free tool to make a QR code guests scan to join your Wi-Fi. Nothing is sent to a server.
+- **Meta description:** Create a Wi-Fi QR code with the network name, security type and password. Share it only with people who should have access to that network.
+- **Opening line:** Create a Wi-Fi QR code with the network name, security type and password. Share it only with people who should have access to that network.
 
 **When you'd use it:**
 
@@ -3133,8 +3114,8 @@
 
 - **Priority:** Medium · **Category:** Unit converters
 - **Title:** Yards to Meters Converter (1 yd = 0.9144 m)
-- **Meta description:** 1 yard = 0.9144 meters. Convert yards to meters for any value in one step. Free, instant and no sign-up.
-- **Opening line:** 1 yard = 0.9144 meters. To convert yards to meters, multiply by 0.9144.
+- **Meta description:** Convert yards of fabric or track distance into metres. Two and a half yards is 2.286 m before allowing for hems.
+- **Opening line:** Convert yards of fabric or track distance into metres. Two and a half yards is 2.286 m before allowing for hems.
 
 **When you'd use it:**
 
@@ -3164,8 +3145,8 @@
 
 - **Priority:** Medium · **Category:** Files and archives
 - **Title:** Extract TAR.GZ Online: Open TAR Files Free
-- **Meta description:** Open a .tar or .tar.gz and save the files inside. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to open a .tar or .tar.gz and save the files inside. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Open a TAR, TAR.GZ or TGZ archive, inspect the file list and download selected files or a ZIP. Try the included two-file archive in your browser.
+- **Opening line:** Open a .tar, .tar.gz or .tgz archive and save individual entries. The sample contains two CSVs you can inspect and download separately.
 
 **When you'd use it:**
 
@@ -3195,8 +3176,8 @@
 
 - **Priority:** Medium · **Category:** Text and writing
 - **Title:** Word Frequency Counter: Most Used Words in Text
-- **Meta description:** List every word in your text by how often it appears. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to list every word in your text by how often it appears. Results appear as you type.
+- **Meta description:** See which words repeat most often in a draft. Filter out common filler words and set how many entries appear in the frequency table.
+- **Opening line:** See which words repeat most often in a draft. Filter out common filler words and set how many entries appear in the frequency table.
 
 **When you'd use it:**
 
@@ -3226,8 +3207,8 @@
 
 - **Priority:** Medium · **Category:** Math and statistics
 - **Title:** Simplify Ratio: Ratio Simplifier Calculator
-- **Meta description:** Reduce a ratio to its simplest form. Free online calculator with worked examples and instant results.
-- **Opening line:** Divide each part by their greatest common divisor. 12:18 simplifies to 2:3.
+- **Meta description:** Reduce two or more whole numbers to the same proportions. A 1920:1080 screen and a 1280:720 video both simplify to 16:9.
+- **Opening line:** Reduce two or more whole numbers to the same proportions. A 1920:1080 screen and a 1280:720 video both simplify to 16:9.
 
 **When you'd use it:**
 
@@ -3257,8 +3238,8 @@
 
 - **Priority:** Medium · **Category:** Apps, editors and device tests
 - **Title:** Online Tone Generator: Play Any Frequency (Hz)
-- **Meta description:** Play a pure tone at any frequency. Free, works right in your browser, nothing to install and no sign-up.
-- **Opening line:** Use this free tool to play a pure tone at any frequency. It works in your browser, with nothing to install.
+- **Meta description:** Choose a frequency and compare sine, square, sawtooth and triangle waves at low volume. Start quietly and stop playback between changes.
+- **Opening line:** Choose a frequency and compare sine, square, sawtooth and triangle waves at low volume. Start quietly and stop playback between changes.
 
 **When you'd use it:**
 
@@ -3289,8 +3270,8 @@
 
 - **Priority:** Medium · **Category:** Audio
 - **Title:** Audio Speed Changer: Speed Up or Slow Down Audio
-- **Meta description:** Speed up or slow down audio from 0.25x to 4x, with pitch moving like a tape. Runs in your browser, so your files never leave your device. Free, no sign-up.
-- **Opening line:** Drop your file here to speed up or slow down audio from 0.25x to 4x, with pitch moving like a tape. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Change playback speed from 0.25× to 4×. Pitch changes with speed, so a faster version also sounds higher.
+- **Opening line:** Change playback speed from 0.25× to 4×. Pitch changes with speed, so a faster version also sounds higher.
 - **Why the title or meta changed:** Meta said 'with or without changing pitch'. Pitch always changes with speed here.
 
 **About (replace the current one):** Audio Speed Changer makes a song or recording faster or slower, from 0.25× to 4×, and saves it as MP3 or WAV. Like speeding up or slowing down a tape, the pitch moves with the speed: slower sounds deeper and faster sounds higher. It runs in your browser, so your audio is never uploaded.
@@ -3323,8 +3304,8 @@
 
 - **Priority:** Medium · **Category:** Apps, editors and device tests
 - **Title:** Online Audio Editor: Edit MP3 Free, No Upload
-- **Meta description:** Cut, trim, fade, normalize, reverse and change the speed of audio, then save MP3 or WAV. Free, works right in your browser, nothing to install and no sign-up.
-- **Opening line:** Use this free tool to cut, trim, fade, normalize, reverse and change the speed of audio, then save MP3 or WAV. It works in your browser, with nothing to install.
+- **Meta description:** Select a section of a recording to trim, fade or adjust its volume. Play across the edit before exporting to check for a sudden jump in sound.
+- **Opening line:** Select a section of a recording to trim, fade or adjust its volume. Play across the edit before exporting to check for a sudden jump in sound.
 - **Why the title or meta changed:** Meta said it joins audio. Audio Joiner does that.
 
 **When you'd use it:**
@@ -3357,8 +3338,8 @@
 
 - **Priority:** Medium · **Category:** QR codes and barcodes
 - **Title:** EAN-8 Barcode Generator Free
-- **Meta description:** Make EAN-8 barcodes for small packs in one click. Free, no sign-up, nothing to install, and everything is made right on your device.
-- **Opening line:** Use this free tool to make EAN-8 barcodes for small packs. Nothing is sent to a server.
+- **Meta description:** Render an EAN-8 code for a small product label. Check that the eight printed digits and the scan agree with your assigned number.
+- **Opening line:** Render an EAN-8 code for a small product label. Check that the eight printed digits and the scan agree with your assigned number.
 
 **When you'd use it:**
 
@@ -3389,8 +3370,8 @@
 
 - **Priority:** Medium · **Category:** Money, work and health calculators
 - **Title:** Hourly to Salary Calculator: Hourly to Yearly
-- **Meta description:** Turn an hourly rate into a yearly salary. Free online calculator with the formula, a worked example and instant results.
-- **Opening line:** Yearly salary = hourly rate × hours per week × 52. $25 an hour at 40 hours a week is $52,000 a year.
+- **Meta description:** Multiply an hourly rate by paid hours per week and weeks per year. At 20 an hour for 35 hours over 50 weeks, gross pay is 35,000.
+- **Opening line:** Multiply an hourly rate by paid hours per week and weeks per year. At 20 an hour for 35 hours over 50 weeks, gross pay is 35,000.
 
 **When you'd use it:**
 
@@ -3420,8 +3401,8 @@
 
 - **Priority:** Medium · **Category:** Documents
 - **Title:** Word to Markdown Converter: DOCX to MD Free
-- **Meta description:** Turn a Word document into Markdown. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to turn a Word document into Markdown. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Move a Word draft into Markdown with headings, lists, links and tables. Check complex cells in a preview before publishing.
+- **Opening line:** Move a Word draft into Markdown with headings, lists, links and tables. Check complex cells in a preview before publishing.
 
 **When you'd use it:**
 
@@ -3452,8 +3433,8 @@
 
 - **Priority:** Medium · **Category:** Files and archives
 - **Title:** Gzip Compress Online: Make .gz Files Free
-- **Meta description:** Compress a file with gzip. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to compress a file with gzip. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Compress a log or CSV into a .gz file. Try different compression levels on the same text file to compare the size you save.
+- **Opening line:** Compress a log or CSV into a .gz file. Try different compression levels on the same text file to compare the size you save.
 
 **When you'd use it:**
 
@@ -3483,8 +3464,8 @@
 
 - **Priority:** Medium · **Category:** Math and statistics
 - **Title:** Scientific Notation Converter: Standard Form
-- **Meta description:** Convert numbers to and from scientific notation. Free online calculator with worked examples and instant results.
-- **Opening line:** Enter your values to convert numbers to and from scientific notation. The answer appears instantly, with a worked example below.
+- **Meta description:** Write the same value in scientific, E and engineering notation. A number such as 0.000045 becomes 4.5 × 10⁻⁵ in scientific notation.
+- **Opening line:** Write the same value in scientific, E and engineering notation. A number such as 0.000045 becomes 4.5 × 10⁻⁵ in scientific notation.
 
 **When you'd use it:**
 
@@ -3514,8 +3495,8 @@
 
 - **Priority:** Medium · **Category:** Unit converters
 - **Title:** Mbps to MB/s Converter (Divide by 8)
-- **Meta description:** 1 MB/s = 8 Mbps. Convert internet speed in Mbps to download speed in MB/s for any value in one step. Free, instant and no sign-up.
-- **Opening line:** 1 MB/s = 8 Mbps. A 100 Mbps connection downloads about 12.5 MB per second.
+- **Meta description:** Divide megabits by eight for megabytes. A 100 Mbps connection has a theoretical ceiling of 12.5 MB/s before network overhead.
+- **Opening line:** Divide megabits by eight for megabytes. A 100 Mbps connection has a theoretical ceiling of 12.5 MB/s before network overhead.
 
 **When you'd use it:**
 
@@ -3545,8 +3526,8 @@
 
 - **Priority:** Medium · **Category:** Developer tools
 - **Title:** Markdown Formatter: Clean Up Markdown Online
-- **Meta description:** Clean up and format Markdown. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to clean up and format Markdown. Results appear as you type.
+- **Meta description:** Clean up inconsistent heading, list and table spacing in a Markdown draft. Preview it afterward to check nested lists and code blocks.
+- **Opening line:** Clean up inconsistent heading, list and table spacing in a Markdown draft. Preview it afterward to check nested lists and code blocks.
 
 **When you'd use it:**
 
@@ -3576,8 +3557,8 @@
 
 - **Priority:** Medium · **Category:** Documents
 - **Title:** PowerPoint to Text: Extract Text From PPTX
-- **Meta description:** Pull the text out of every slide in a PowerPoint. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to pull the text out of every slide in a PowerPoint. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Extract slide text and speaker notes from a PowerPoint deck in slide order. Review the notes before sharing a transcript.
+- **Opening line:** Extract slide text and speaker notes from a PowerPoint deck in slide order. Review the notes before sharing a transcript.
 
 **When you'd use it:**
 
@@ -3608,8 +3589,8 @@
 
 - **Priority:** Medium · **Category:** Encoders, decoders and ciphers
 - **Title:** Caesar Cipher Decoder & Encoder (All Shifts)
-- **Meta description:** Encrypt or crack a Caesar shift cipher. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to encrypt or crack a Caesar shift cipher. Results appear as you type.
+- **Meta description:** Make a classroom word puzzle with a chosen alphabet shift. Use the same shift and the other direction to check your own example.
+- **Opening line:** Make a classroom word puzzle with a chosen alphabet shift. Use the same shift and the other direction to check your own example.
 
 **When you'd use it:**
 
@@ -3639,8 +3620,8 @@
 
 - **Priority:** Medium · **Category:** Money, work and health calculators
 - **Title:** ROI Calculator: Return on Investment & Annual ROI
-- **Meta description:** Work out return on investment, simple and annualised. Free online calculator with the formula, a worked example and instant results.
-- **Opening line:** ROI = (gain − cost) ÷ cost × 100.
+- **Meta description:** Compare the amount invested with the total returned. Add the holding period to see how the overall return translates to an annual rate.
+- **Opening line:** Compare the amount invested with the total returned. Add the holding period to see how the overall return translates to an annual rate.
 
 **When you'd use it:**
 
@@ -3670,8 +3651,8 @@
 
 - **Priority:** Medium · **Category:** Unit converters
 - **Title:** Bar to PSI Converter (1 bar = 14.5 psi)
-- **Meta description:** 1 bar = 14.5038 psi. Convert bar to psi, handy for tyre pressure for any value in one step. Free, instant and no sign-up.
-- **Opening line:** 1 bar = 14.5038 psi. 2.2 bar is 31.9 psi.
+- **Meta description:** Enter a pressure in bar to find the reading on a psi dial. For example, 2.4 bar is about 34.81 psi.
+- **Opening line:** Enter a pressure in bar to find the reading on a psi dial. For example, 2.4 bar is about 34.81 psi.
 
 **When you'd use it:**
 
@@ -3701,8 +3682,8 @@
 
 - **Priority:** Medium · **Category:** Text and writing
 - **Title:** Sentence Case Converter: Fix Capitalization Online
-- **Meta description:** Fix capitalization so each sentence starts with a capital. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to fix capitalization so each sentence starts with a capital. Results appear as you type.
+- **Meta description:** Turn all-caps notes into sentences. The first letter after a full stop is capitalized, so check proper names and abbreviations afterward.
+- **Opening line:** Turn all-caps notes into sentences. The first letter after a full stop is capitalized, so check proper names and abbreviations afterward.
 
 **When you'd use it:**
 
@@ -3732,8 +3713,8 @@
 
 - **Priority:** Medium · **Category:** Apps, editors and device tests
 - **Title:** Mouse Tester: Test Clicks, Double Click & Scroll
-- **Meta description:** Test mouse buttons, double-click and scroll. Free, works right in your browser, nothing to install and no sign-up.
-- **Opening line:** Use this free tool to test mouse buttons, double-click and scroll. It works in your browser, with nothing to install.
+- **Meta description:** Check the left, middle, right and side buttons along with the scroll wheel. Try a few single clicks to spot accidental double clicks.
+- **Opening line:** Check the left, middle, right and side buttons along with the scroll wheel. Try a few single clicks to spot accidental double clicks.
 
 **When you'd use it:**
 
@@ -3764,8 +3745,8 @@
 
 - **Priority:** Medium · **Category:** CSV, JSON and spreadsheets
 - **Title:** CSV to XML Converter Online Free
-- **Meta description:** Turn a CSV into XML. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to turn a CSV into XML. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Wrap each CSV record in an XML element. Choose names for the overall document and each row to match your import format.
+- **Opening line:** Wrap each CSV record in an XML element. Choose names for the overall document and each row to match your import format.
 
 **When you'd use it:**
 
@@ -3795,8 +3776,8 @@
 
 - **Priority:** Medium · **Category:** Color and CSS
 - **Title:** HEX to HSL Converter Online Free
-- **Meta description:** Convert a HEX color code to HSL. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to convert a HEX color code to HSL. Results appear as you type.
+- **Meta description:** Translate a HEX colour to hue, saturation and lightness. Try #008080 to see the hue and lightness that make teal.
+- **Opening line:** Translate a HEX colour to hue, saturation and lightness. Try #008080 to see the hue and lightness that make teal.
 
 **When you'd use it:**
 
@@ -3826,8 +3807,8 @@
 
 - **Priority:** Medium · **Category:** Math and statistics
 - **Title:** Median Calculator: Find the Median Online
-- **Meta description:** Find the middle value of a list of numbers. Free online calculator with worked examples and instant results.
-- **Opening line:** Sort the numbers; the median is the middle one, or the average of the two middle ones.
+- **Meta description:** Paste the numbers in any order. With an even count, the median falls halfway between the two middle values in the sorted list.
+- **Opening line:** Paste the numbers in any order. With an even count, the median falls halfway between the two middle values in the sorted list.
 
 **When you'd use it:**
 
@@ -3857,8 +3838,8 @@
 
 - **Priority:** Medium · **Category:** Apps, editors and device tests
 - **Title:** Speaker Test: Left Right & Headphone Check
-- **Meta description:** Check left and right speakers or headphones. Free, works right in your browser, nothing to install and no sign-up.
-- **Opening line:** Use this free tool to check left and right speakers or headphones. It works in your browser, with nothing to install.
+- **Meta description:** Play the left and right channels separately at low volume to check speaker placement or find a reversed pair of headphones.
+- **Opening line:** Play the left and right channels separately at low volume to check speaker placement or find a reversed pair of headphones.
 
 **When you'd use it:**
 
@@ -3889,8 +3870,8 @@
 
 - **Priority:** Medium · **Category:** CSV, JSON and spreadsheets
 - **Title:** Excel to CSV Converter: XLSX to CSV, No Upload
-- **Meta description:** Turn an Excel sheet into CSV. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to turn an Excel sheet into CSV. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Choose a worksheet and export its rows as CSV. Keep the workbook if you still need formulas, cell styles or other sheets.
+- **Opening line:** Choose a worksheet and export its rows as CSV. Keep the workbook if you still need formulas, cell styles or other sheets.
 
 **When you'd use it:**
 
@@ -3920,8 +3901,8 @@
 
 - **Priority:** Medium · **Category:** Color and CSS
 - **Title:** HSL to HEX Converter Online Free
-- **Meta description:** Convert HSL values to a HEX color code. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to convert HSL values to a HEX color code. Results appear as you type.
+- **Meta description:** Turn a hue angle and two percentages into a HEX value. A hue of 120° at full saturation and 50% lightness gives #00FF00.
+- **Opening line:** Turn a hue angle and two percentages into a HEX value. A hue of 120° at full saturation and 50% lightness gives #00FF00.
 
 **When you'd use it:**
 
@@ -3951,8 +3932,8 @@
 
 - **Priority:** Medium · **Category:** Encoders, decoders and ciphers
 - **Title:** ROT47 Encoder & Decoder Online
-- **Meta description:** Encode or decode ROT47 text. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to encode or decode ROT47 text. Results appear as you type.
+- **Meta description:** Make a reversible puzzle hint from printable ASCII. ROT47 changes digits and punctuation as well as letters.
+- **Opening line:** Make a reversible puzzle hint from printable ASCII. ROT47 changes digits and punctuation as well as letters.
 
 **When you'd use it:**
 
@@ -3982,8 +3963,8 @@
 
 - **Priority:** Medium · **Category:** Encoders, decoders and ciphers
 - **Title:** UTF-8 Encoder: Text to UTF-8 Bytes Online
-- **Meta description:** Turn text into UTF-8 bytes. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to turn text into UTF-8 bytes. Results appear as you type.
+- **Meta description:** See the UTF-8 bytes of a string in hexadecimal. Compare “e” with “é” to see why a one-character change can increase the byte count.
+- **Opening line:** See the UTF-8 bytes of a string in hexadecimal. Compare “e” with “é” to see why a one-character change can increase the byte count.
 
 **When you'd use it:**
 
@@ -4013,8 +3994,8 @@
 
 - **Priority:** Medium · **Category:** Math and statistics
 - **Title:** Range Calculator: Max Minus Min
-- **Meta description:** Find the range of a data set. Free online calculator with the formula, a worked example and instant results.
-- **Opening line:** Range = largest value − smallest value.
+- **Meta description:** Subtract the smallest value from the largest. The range of −2, 3 and 9 is 11 because the interval crosses zero.
+- **Opening line:** Subtract the smallest value from the largest. The range of −2, 3 and 9 is 11 because the interval crosses zero.
 
 **When you'd use it:**
 
@@ -4044,8 +4025,8 @@
 
 - **Priority:** Medium · **Category:** Text and writing
 - **Title:** Join Lines: Combine Lines Into One Online
-- **Meta description:** Join lines into one with a separator of your choice. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to join lines into one with a separator of your choice. Results appear as you type.
+- **Meta description:** Combine one item per line into a single list. Pick a separator, wrap each item in quotes and decide whether empty rows should count.
+- **Opening line:** Combine one item per line into a single list. Pick a separator, wrap each item in quotes and decide whether empty rows should count.
 
 **When you'd use it:**
 
@@ -4075,8 +4056,8 @@
 
 - **Priority:** Medium · **Category:** Unit converters
 - **Title:** KM to Miles Converter (1 km = 0.6214 mi)
-- **Meta description:** 1 km = 0.6214 miles. Convert kilometers to miles for any value in one step. Free, instant and no sign-up.
-- **Opening line:** 1 km = 0.6214 miles. To convert km to miles, multiply by 0.6214.
+- **Meta description:** A 5 km run is about 3.107 miles. Enter a race distance in kilometres to compare it with mile markers on a course.
+- **Opening line:** A 5 km run is about 3.107 miles. Enter a race distance in kilometres to compare it with mile markers on a course.
 
 **When you'd use it:**
 
@@ -4106,8 +4087,8 @@
 
 - **Priority:** Medium · **Category:** Developer tools
 - **Title:** YAML Validator: Check YAML Online (YAML Lint)
-- **Meta description:** Check YAML for errors and see the line. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to check YAML for errors and see the line. Results appear as you type.
+- **Meta description:** Check YAML syntax and count documents in a stream. Look closely at indentation above the first error when a list will not parse.
+- **Opening line:** Check YAML syntax and count documents in a stream. Look closely at indentation above the first error when a list will not parse.
 
 **When you'd use it:**
 
@@ -4137,8 +4118,8 @@
 
 - **Priority:** Medium · **Category:** Documents
 - **Title:** HTML to Markdown Converter Online Free
-- **Meta description:** Turn HTML into clean Markdown. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to turn HTML into clean Markdown. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Convert an HTML article into Markdown for a documentation site. Copy just the article markup to leave out navigation and footers.
+- **Opening line:** Convert an HTML article into Markdown for a documentation site. Copy just the article markup to leave out navigation and footers.
 
 **When you'd use it:**
 
@@ -4168,8 +4149,8 @@
 
 - **Priority:** Medium · **Category:** Files and archives
 - **Title:** Compare Two Files Byte by Byte Online
-- **Meta description:** Compare two files byte by byte. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to compare two files byte by byte. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Check whether two downloads are identical byte for byte, even if their names differ. If they disagree, see where the first difference occurs.
+- **Opening line:** Check whether two downloads are identical byte for byte, even if their names differ. If they disagree, see where the first difference occurs.
 
 **When you'd use it:**
 
@@ -4199,8 +4180,8 @@
 
 - **Priority:** Medium · **Category:** Math and statistics
 - **Title:** Percentile Calculator: Percentile & Rank
-- **Meta description:** Find a percentile or a value's percentile rank. Free online calculator with worked examples and instant results.
-- **Opening line:** Enter your values to find a percentile or a value's percentile rank. The answer appears instantly, with a worked example below.
+- **Meta description:** Enter a percentile to find its value in a list, or enter a score to find its rank. The 50th percentile is the median.
+- **Opening line:** Enter a percentile to find its value in a list, or enter a score to find its rank. The 50th percentile is the median.
 
 **When you'd use it:**
 
@@ -4229,9 +4210,9 @@
 ## PDF Page Size Checker (/tools/pdf-page-size-checker)
 
 - **Priority:** Medium · **Category:** PDF
-- **Title:** PDF Page Size Checker: A4, Letter & More
-- **Meta description:** See each PDF page's size in mm and inches, and whether it's A4 or Letter. Runs in your browser, so your files never leave your device. Free, no sign-up.
-- **Opening line:** Drop your file here to see each PDF page's size in mm and inches, and whether it's A4 or Letter. Everything happens in your browser, so nothing is uploaded.
+- **Title:** PDF Page Size Checker for A4, Letter and Mixed Pages
+- **Meta description:** Check the width, height, rotation and paper size of every PDF page. Try a mixed A4 and US Letter file before printing a document.
+- **Opening line:** Find A4, Letter and other page sizes in one PDF. Check every sheet in millimetres and inches before ordering prints.
 - **Why the title or meta changed:** Meta said points.
 
 **When you'd use it:**
@@ -4262,8 +4243,8 @@
 
 - **Priority:** Medium · **Category:** QR codes and barcodes
 - **Title:** Free Barcode Generator: EAN, UPC, Code 128
-- **Meta description:** Make EAN, UPC, Code 128 and other barcodes in one click. Free, no sign-up, nothing to install, and everything is made right on your device.
-- **Opening line:** Use this free tool to make EAN, UPC, Code 128 and other barcodes. Nothing is sent to a server.
+- **Meta description:** Choose a barcode format and enter a value for your label. Adjust the bar height, width and readable text before checking a printed sample.
+- **Opening line:** Choose a barcode format and enter a value for your label. Adjust the bar height, width and readable text before checking a printed sample.
 
 **When you'd use it:**
 
@@ -4294,8 +4275,8 @@
 
 - **Priority:** Medium · **Category:** CSV, JSON and spreadsheets
 - **Title:** CSV Viewer: Open CSV Files Online Free
-- **Meta description:** Open a CSV as a readable, scrollable table. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to open a CSV as a readable, scrollable table. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Preview delimited data as a table. Choose the separator that puts each heading above its values before checking the rest of the file.
+- **Opening line:** Preview delimited data as a table. Choose the separator that puts each heading above its values before checking the rest of the file.
 - **Why the title or meta changed:** Meta and opening said 'search'.
 
 **When you'd use it:**
@@ -4326,8 +4307,8 @@
 
 - **Priority:** Medium · **Category:** Developer tools
 - **Title:** JWT Generator: Create & Sign JWT (HS256) Online
-- **Meta description:** Build and sign a JWT with HS256 and other algorithms. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to build and sign a JWT with HS256 and other algorithms. Results appear as you type.
+- **Meta description:** Create a signed JWT for an isolated test fixture using a sample payload and a disposable test key. Keep production secrets out of examples.
+- **Opening line:** Create a signed JWT for an isolated test fixture using a sample payload and a disposable test key. Keep production secrets out of examples.
 
 **When you'd use it:**
 
@@ -4357,8 +4338,8 @@
 
 - **Priority:** Medium · **Category:** Encoders, decoders and ciphers
 - **Title:** Text to ASCII Converter: Get ASCII Codes
-- **Meta description:** Show the ASCII code of every character. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to show the ASCII code of every character. Results appear as you type.
+- **Meta description:** Look up the numeric code for each character in decimal, hexadecimal or octal. A capital A is 65 in decimal and 41 in hex.
+- **Opening line:** Look up the numeric code for each character in decimal, hexadecimal or octal. A capital A is 65 in decimal and 41 in hex.
 
 **When you'd use it:**
 
@@ -4388,8 +4369,8 @@
 
 - **Priority:** Medium · **Category:** Encoders, decoders and ciphers
 - **Title:** URL Decode Online: Decode %20 & Percent Encoding
-- **Meta description:** Turn %20-style encoded URLs back into readable text. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to turn %20-style encoded URLs back into readable text. Results appear as you type.
+- **Meta description:** Turn percent-encoded characters back into readable text. Treat plus signs as spaces for form data, or keep them for text such as C++.
+- **Opening line:** Turn percent-encoded characters back into readable text. Treat plus signs as spaces for form data, or keep them for text such as C++.
 
 **When you'd use it:**
 
@@ -4419,8 +4400,8 @@
 
 - **Priority:** Medium · **Category:** Fancy text and fonts
 - **Title:** Small Caps Generator (ꜱᴍᴀʟʟ ᴄᴀᴘꜱ) Copy & Paste
-- **Meta description:** Turn text into ꜱᴍᴀʟʟ ᴄᴀᴘꜱ you can paste anywhere. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to turn text into ꜱᴍᴀʟʟ ᴄᴀᴘꜱ you can paste anywhere. Results appear as you type.
+- **Meta description:** Give a short label the look of small capitals using copyable Unicode characters. Check the result in your destination app before posting.
+- **Opening line:** Give a short label the look of small capitals using copyable Unicode characters. Check the result in your destination app before posting.
 
 **When you'd use it:**
 
@@ -4450,8 +4431,8 @@
 
 - **Priority:** Medium · **Category:** Generators
 - **Title:** Band Name Generator: Random Band Name Ideas
-- **Meta description:** Get up to 50 random band name ideas per press, from The Velvet Wolves to Neon Harbor. Free, no sign-up, and nothing you type leaves your browser.
-- **Opening line:** Press Generate for a fresh list of band names and copy the ones you like.
+- **Meta description:** Browse a batch of band name ideas and say the shortlist aloud. Check how each name looks on a small poster and how easily a listener can spell it.
+- **Opening line:** Browse a batch of band name ideas and say the shortlist aloud. Check how each name looks on a small poster and how easily a listener can spell it.
 
 **When you'd use it:**
 
@@ -4482,8 +4463,8 @@
 
 - **Priority:** Medium · **Category:** Generators
 - **Title:** Podcast Name Generator: Catchy Podcast Name Ideas
-- **Meta description:** Get short, catchy podcast name ideas for any topic, like Money Unpacked or Startup Decoded. Free, no sign-up, and nothing you type is uploaded.
-- **Opening line:** Press Generate for podcast name ideas, then swap in your own topic word.
+- **Meta description:** Generate possible podcast titles and try each one in a spoken introduction. Check the shortlist in a podcast directory before picking a name.
+- **Opening line:** Generate possible podcast titles and try each one in a spoken introduction. Check the shortlist in a podcast directory before picking a name.
 
 **When you'd use it:**
 
@@ -4514,8 +4495,8 @@
 
 - **Priority:** Medium · **Category:** Generators
 - **Title:** Clan Name Generator: Clan, Guild & Team Names
-- **Meta description:** Get clan, guild and gaming team name ideas like Iron Legion or House Ravencrest, plus tips for a short clan tag. Free, no sign-up, nothing uploaded.
-- **Opening line:** Press Generate for clan and guild names and copy any one with its button.
+- **Meta description:** Build a shortlist of names for a team or gaming group. Try each one with a short tag to see how it will look on a scoreboard.
+- **Opening line:** Build a shortlist of names for a team or gaming group. Try each one with a short tag to see how it will look on a scoreboard.
 
 **When you'd use it:**
 
@@ -4545,9 +4526,9 @@
 ## Twitch Bits to USD Calculator (/tools/twitch-bits-calculator)
 
 - **Priority:** Medium · **Category:** Money, work and health calculators
-- **Title:** Twitch Bits to USD Calculator: What Bits Are Worth
-- **Meta description:** See what Twitch Bits pay a streamer in dollars, for cheers in chat or in an Extension, with a quick table for 100 to 10,000 Bits. Free, nothing uploaded.
-- **Opening line:** Enter a number of Bits to see what the streamer earns in dollars.
+- **Title:** Twitch Bits Calculator for Chat and Extensions
+- **Meta description:** Compare estimated creator earnings for Bits used in chat and in extensions. The calculator separates the creator share from the viewer’s purchase price.
+- **Opening line:** Compare estimated creator earnings for Bits used in chat and in extensions. The calculator separates the creator share from the viewer’s purchase price.
 
 **When you'd use it:**
 
@@ -4578,8 +4559,8 @@
 
 - **Priority:** Normal · **Category:** Apps, editors and device tests
 - **Title:** Online Metronome: Free, Any BPM & Time Signature
-- **Meta description:** Keep time with a metronome at any tempo and meter. Free, works right in your browser, nothing to install and no sign-up.
-- **Opening line:** Use this free tool to keep time with a metronome at any tempo and meter. It works in your browser, with nothing to install.
+- **Meta description:** Set the tempo, time signature and subdivisions for a practice session. Accent the first beat to hear where each new measure begins.
+- **Opening line:** Set the tempo, time signature and subdivisions for a practice session. Accent the first beat to hear where each new measure begins.
 
 **When you'd use it:**
 
@@ -4610,8 +4591,8 @@
 
 - **Priority:** Normal · **Category:** Apps, editors and device tests
 - **Title:** Reaction Time Test: How Fast Are You?
-- **Meta description:** Measure your reaction time in milliseconds. Free, works right in your browser, nothing to install and no sign-up.
-- **Opening line:** Use this free tool to measure your reaction time in milliseconds. It works in your browser, with nothing to install.
+- **Meta description:** Wait for the colour change, then click as quickly as you can. Compare several rounds on the same device to reduce the effect of a single guess.
+- **Opening line:** Wait for the colour change, then click as quickly as you can. Compare several rounds on the same device to reduce the effect of a single guess.
 
 **When you'd use it:**
 
@@ -4641,8 +4622,8 @@
 
 - **Priority:** Normal · **Category:** Audio
 - **Title:** Audio Joiner: Merge MP3 Files Online Free
-- **Meta description:** Join several audio files into one. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to join several audio files into one. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Join recordings in order and add a pause or soften the sound between them. The fade lowers the end of one clip and raises the start of the next.
+- **Opening line:** Join recordings in order and add a pause or soften the sound between them. The fade lowers the end of one clip and raises the start of the next.
 
 **When you'd use it:**
 
@@ -4673,8 +4654,8 @@
 
 - **Priority:** Normal · **Category:** CSV, JSON and spreadsheets
 - **Title:** CSV Validator: Find Errors in CSV Files
-- **Meta description:** Find broken rows and quoting errors in a CSV. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to find broken rows and quoting errors in a CSV. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Find rows with extra fields, unmatched quotes or duplicated headings. Start at the first reported row, since a broken quote can affect later lines.
+- **Opening line:** Find rows with extra fields, unmatched quotes or duplicated headings. Start at the first reported row, since a broken quote can affect later lines.
 
 **When you'd use it:**
 
@@ -4704,8 +4685,8 @@
 
 - **Priority:** Normal · **Category:** Date and time
 - **Title:** Leap Year Checker: Is This Year a Leap Year?
-- **Meta description:** Check whether any year is a leap year. Free online calculator with worked examples and instant results.
-- **Opening line:** Enter your values to check whether any year is a leap year. The answer appears instantly, with a worked example below.
+- **Meta description:** Check whether February has 29 days in a given year. Try 1900 and 2000 to see why divisibility by four alone can give the wrong answer.
+- **Opening line:** Check whether February has 29 days in a given year. Try 1900 and 2000 to see why divisibility by four alone can give the wrong answer.
 
 **When you'd use it:**
 
@@ -4735,8 +4716,8 @@
 
 - **Priority:** Normal · **Category:** Developer tools
 - **Title:** HTML Validator: Check HTML Online Free
-- **Meta description:** Check HTML for unclosed tags and errors. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to check HTML for unclosed tags and errors. Results appear as you type.
+- **Meta description:** Look for unclosed tags, repeated IDs and missing image descriptions in a block of HTML. Check the reported elements in the original markup.
+- **Opening line:** Look for unclosed tags, repeated IDs and missing image descriptions in a block of HTML. Check the reported elements in the original markup.
 
 **When you'd use it:**
 
@@ -4766,8 +4747,8 @@
 
 - **Priority:** Normal · **Category:** Developer tools
 - **Title:** UUID Validator: Check a UUID & Its Version
-- **Meta description:** Check whether a UUID is valid and see its version. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to check whether a UUID is valid and see its version. Results appear as you type.
+- **Meta description:** Inspect a UUID’s structure, version and variant. If the format includes a timestamp, check that it matches the record you expected.
+- **Opening line:** Inspect a UUID’s structure, version and variant. If the format includes a timestamp, check that it matches the record you expected.
 
 **When you'd use it:**
 
@@ -4797,8 +4778,8 @@
 
 - **Priority:** Normal · **Category:** Encoders, decoders and ciphers
 - **Title:** ASCII to Text Converter: Codes to Characters
-- **Meta description:** Turn ASCII codes back into characters. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to turn ASCII codes back into characters. Results appear as you type.
+- **Meta description:** Translate character codes into a readable string. Select decimal for “72 105” or hexadecimal for “48 69” to get “Hi”.
+- **Opening line:** Translate character codes into a readable string. Select decimal for “72 105” or hexadecimal for “48 69” to get “Hi”.
 
 **When you'd use it:**
 
@@ -4828,8 +4809,8 @@
 
 - **Priority:** Normal · **Category:** Generators
 - **Title:** UUID Generator: v4 & v7 GUIDs in Bulk
-- **Meta description:** Make UUID v4 and v7 identifiers in bulk in one click. Free, no sign-up, nothing to install, and everything is made right on your device.
-- **Opening line:** Use this free tool to make UUID v4 and v7 identifiers in bulk. Nothing is sent to a server.
+- **Meta description:** Generate a batch of random version 4 or time-ordered version 7 UUIDs. Choose uppercase letters, braces or a compact form without hyphens.
+- **Opening line:** Generate a batch of random version 4 or time-ordered version 7 UUIDs. Choose uppercase letters, braces or a compact form without hyphens.
 
 **When you'd use it:**
 
@@ -4859,8 +4840,8 @@
 
 - **Priority:** Normal · **Category:** Image converters
 - **Title:** BMP to JPG Converter: Free, No Upload
-- **Meta description:** Convert BMP images to JPG. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to convert BMP images to JPG. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Turn a BMP photo into a JPEG for sharing. Set the quality high enough to keep fine detail around faces or textured surfaces.
+- **Opening line:** Turn a BMP photo into a JPEG for sharing. Set the quality high enough to keep fine detail around faces or textured surfaces.
 
 **When you'd use it:**
 
@@ -4890,8 +4871,8 @@
 
 - **Priority:** Normal · **Category:** Math and statistics
 - **Title:** Prime Factorization Calculator: Factors With Powers
-- **Meta description:** Break any number into its prime factors, written with powers like 2³ × 3. Free online calculator with worked examples and instant results.
-- **Opening line:** Enter your values to break any number into its prime factors, written with powers like 2³ × 3. The answer appears instantly, with a worked example below.
+- **Meta description:** See how a positive whole number breaks down into prime factors. For 60, the two copies of 2 combine into 2² × 3 × 5.
+- **Opening line:** See how a positive whole number breaks down into prime factors. For 60, the two copies of 2 combine into 2² × 3 × 5.
 - **Why the title or meta changed:** Title promised a factor tree.
 
 **When you'd use it:**
@@ -4922,8 +4903,8 @@
 
 - **Priority:** Normal · **Category:** Math and statistics
 - **Title:** Square Calculator: Area, Perimeter & Diagonal
-- **Meta description:** Work out a square's area, perimeter and diagonal. Free online calculator with worked examples and instant results.
-- **Opening line:** Enter your values to work out a square's area, perimeter and diagonal. The answer appears instantly, with a worked example below.
+- **Meta description:** Find the area, perimeter and diagonal from one side length. Doubling the side doubles the perimeter and quadruples the area.
+- **Opening line:** Find the area, perimeter and diagonal from one side length. Doubling the side doubles the perimeter and quadruples the area.
 
 **When you'd use it:**
 
@@ -4953,8 +4934,8 @@
 
 - **Priority:** Normal · **Category:** PDF
 - **Title:** PNG to PDF Converter: Free, No Upload
-- **Meta description:** Turn PNG images into one PDF. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to turn PNG images into one PDF. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Place screenshots on separate PDF pages. Use the original image size for a digital copy or choose A4 and margins for printing.
+- **Opening line:** Place screenshots on separate PDF pages. Use the original image size for a digital copy or choose A4 and margins for printing.
 
 **When you'd use it:**
 
@@ -4984,8 +4965,8 @@
 
 - **Priority:** Normal · **Category:** Unit converters
 - **Title:** ML to OZ Converter (1 ml = 0.0338 fl oz)
-- **Meta description:** 1 ml = 0.0338 US fluid ounces. Convert milliliters to fluid ounces for any value in one step. Free, instant and no sign-up.
-- **Opening line:** 1 ml = 0.0338 US fluid ounces. 500 ml is 16.9 fl oz.
+- **Meta description:** Convert millilitres to US fluid ounces. A 500 mL bottle holds about 16.91 fl oz. You can use the same conversion for any liquid.
+- **Opening line:** Convert millilitres to US fluid ounces. A 500 mL bottle holds about 16.91 fl oz. You can use the same conversion for any liquid.
 
 **When you'd use it:**
 
@@ -5015,8 +4996,8 @@
 
 - **Priority:** Normal · **Category:** Apps, editors and device tests
 - **Title:** Online Voice Recorder: Record & Save as MP3
-- **Meta description:** Record your voice and download it as MP3. Free, works right in your browser, nothing to install and no sign-up.
-- **Opening line:** Use this free tool to record your voice and download it as MP3. It works in your browser, with nothing to install.
+- **Meta description:** Record a voice note in the browser. Check the microphone level, pause between sections and listen to the result before saving a copy.
+- **Opening line:** Record a voice note in the browser. Check the microphone level, pause between sections and listen to the result before saving a copy.
 
 **When you'd use it:**
 
@@ -5048,8 +5029,8 @@
 
 - **Priority:** Normal · **Category:** Audio
 - **Title:** Fade In & Fade Out Audio Online Free
-- **Meta description:** Add fade-in and fade-out to audio. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to add fade-in and fade-out to audio. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Bring a sound in gradually or soften its ending. Try a one-second fade at each end of the six-second sample and listen to the middle.
+- **Opening line:** Bring a sound in gradually or soften its ending. Try a one-second fade at each end of the six-second sample and listen to the middle.
 
 **When you'd use it:**
 
@@ -5081,8 +5062,8 @@
 
 - **Priority:** Normal · **Category:** Audio
 - **Title:** Remove Silence From Audio Online Free
-- **Meta description:** Trim silence from the start and end of a recording automatically. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to trim silence from the start and end of a recording automatically. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Trim quiet space from both ends of a recording. Set the threshold low enough to keep soft opening words and the tail of the last sound.
+- **Opening line:** Trim quiet space from both ends of a recording. Set the threshold low enough to keep soft opening words and the tail of the last sound.
 - **Why the title or meta changed:** Meta said it cuts silent gaps out of a recording. It trims only the start and end.
 
 **When you'd use it:**
@@ -5114,8 +5095,8 @@
 
 - **Priority:** Normal · **Category:** CSV, JSON and spreadsheets
 - **Title:** CSV Splitter: Split Large CSV Files Free
-- **Meta description:** Split a large CSV into smaller files. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to split a large CSV into smaller files. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Break a large CSV into smaller files with a chosen number of data rows in each. The original header is included in every part.
+- **Opening line:** Break a large CSV into smaller files with a chosen number of data rows in each. The original header is included in every part.
 
 **When you'd use it:**
 
@@ -5146,8 +5127,8 @@
 
 - **Priority:** Normal · **Category:** Encoders, decoders and ciphers
 - **Title:** Atbash Cipher Encoder & Decoder Online
-- **Meta description:** Encode or decode the Atbash cipher. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to encode or decode the Atbash cipher. Results appear as you type.
+- **Meta description:** Mirror letters across the alphabet for a word game. A pairs with Z, B with Y and C with X, so “ABC” becomes “ZYX”.
+- **Opening line:** Mirror letters across the alphabet for a word game. A pairs with Z, B with Y and C with X, so “ABC” becomes “ZYX”.
 
 **When you'd use it:**
 
@@ -5177,8 +5158,8 @@
 
 - **Priority:** Normal · **Category:** Encoders, decoders and ciphers
 - **Title:** HTML Entity Decoder: Unescape HTML Online
-- **Meta description:** Turn &amp;-style entities back into characters. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to turn &amp;-style entities back into characters. Results appear as you type.
+- **Meta description:** Restore readable characters from named and numeric HTML entities. Try &eacute; to recover a lowercase é from copied HTML.
+- **Opening line:** Restore readable characters from named and numeric HTML entities. Try &eacute; to recover a lowercase é from copied HTML.
 
 **When you'd use it:**
 
@@ -5208,8 +5189,8 @@
 
 - **Priority:** Normal · **Category:** Encoders, decoders and ciphers
 - **Title:** XOR Cipher: Encrypt & Decrypt Text Online
-- **Meta description:** XOR text with a key and decode it again. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to XOR text with a key and decode it again. Results appear as you type.
+- **Meta description:** Visualize a repeating-key XOR exercise as hexadecimal bytes. Use fictional text and a sample key for the demonstration.
+- **Opening line:** Visualize a repeating-key XOR exercise as hexadecimal bytes. Use fictional text and a sample key for the demonstration.
 
 **When you'd use it:**
 
@@ -5240,8 +5221,8 @@
 
 - **Priority:** Normal · **Category:** Fancy text and fonts
 - **Title:** Monospace Text Generator (𝙼𝚘𝚗𝚘) Copy & Paste
-- **Meta description:** Turn text into 𝚖𝚘𝚗𝚘𝚜𝚙𝚊𝚌𝚎 letters you can paste anywhere. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to turn text into 𝚖𝚘𝚗𝚘𝚜𝚙𝚊𝚌𝚎 letters you can paste anywhere. Results appear as you type.
+- **Meta description:** Create monospaced Unicode lettering for a label or username. For actual code, keep the original characters in a code block.
+- **Opening line:** Create monospaced Unicode lettering for a label or username. For actual code, keep the original characters in a code block.
 
 **When you'd use it:**
 
@@ -5272,8 +5253,8 @@
 
 - **Priority:** Normal · **Category:** Files and archives
 - **Title:** Create TAR.GZ Archive Online Free
-- **Meta description:** Bundle files into a .tar.gz archive. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to bundle files into a .tar.gz archive. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Combine files into a TAR archive and compress it with gzip in one step. Download the resulting .tar.gz as a single bundle.
+- **Opening line:** Combine files into a TAR archive and compress it with gzip in one step. Download the resulting .tar.gz as a single bundle.
 
 **When you'd use it:**
 
@@ -5304,8 +5285,8 @@
 
 - **Priority:** Normal · **Category:** Generators
 - **Title:** Open Graph Tag Generator: OG Meta Tags
-- **Meta description:** Write Open Graph tags for social link previews in one click. Free, no sign-up, nothing to install, and everything is made right on your device.
-- **Opening line:** Use this free tool to write Open Graph tags for social link previews. Nothing is sent to a server.
+- **Meta description:** Set the title, description, image and URL used in link previews. Use a full image URL that someone outside your site can open.
+- **Opening line:** Set the title, description, image and URL used in link previews. Use a full image URL that someone outside your site can open.
 
 **When you'd use it:**
 
@@ -5336,8 +5317,8 @@
 
 - **Priority:** Normal · **Category:** Image converters
 - **Title:** TIFF to JPG Converter: Free, No Upload
-- **Meta description:** Convert TIFF images to JPG. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to convert TIFF images to JPG. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Make a lighter JPEG preview of a TIFF scan and choose the quality. Use the original TIFF for further editing or archival storage.
+- **Opening line:** Make a lighter JPEG preview of a TIFF scan and choose the quality. Use the original TIFF for further editing or archival storage.
 
 **When you'd use it:**
 
@@ -5368,8 +5349,8 @@
 
 - **Priority:** Normal · **Category:** Image editing
 - **Title:** Profile Picture Maker: Circle Crop for Any App
-- **Meta description:** Crop a round profile picture for any platform. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to crop a round profile picture for any platform. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Prepare a square or circular avatar at your chosen pixel size. Leave room around the face for round profile frames.
+- **Opening line:** Prepare a square or circular avatar at your chosen pixel size. Leave room around the face for round profile frames.
 
 **When you'd use it:**
 
@@ -5400,8 +5381,8 @@
 
 - **Priority:** Normal · **Category:** Math and statistics
 - **Title:** Inverse Matrix Calculator Online Free
-- **Meta description:** Find the inverse of a matrix. Free online calculator with worked examples and instant results.
-- **Opening line:** Enter your values to find the inverse of a matrix. The answer appears instantly, with a worked example below.
+- **Meta description:** Enter a square matrix to find its inverse. Multiplying a matrix by its inverse gives the identity matrix, up to rounding.
+- **Opening line:** Enter a square matrix to find its inverse. Multiplying a matrix by its inverse gives the identity matrix, up to rounding.
 
 **When you'd use it:**
 
@@ -5432,8 +5413,8 @@
 
 - **Priority:** Normal · **Category:** Math and statistics
 - **Title:** Percent Error Calculator With Formula
-- **Meta description:** Work out percent error from measured and true values. Free online calculator with the formula, a worked example and instant results.
-- **Opening line:** Percent error = |measured − true| ÷ |true| × 100.
+- **Meta description:** Compare a measurement with a known value. A measurement of 98 against a reference of 100 has a 2% error.
+- **Opening line:** Compare a measurement with a known value. A measurement of 98 against a reference of 100 has a 2% error.
 
 **When you'd use it:**
 
@@ -5464,8 +5445,8 @@
 
 - **Priority:** Normal · **Category:** Money, work and health calculators
 - **Title:** FD Calculator: Fixed Deposit Maturity & Interest
-- **Meta description:** Work out fixed deposit maturity and interest. Free online calculator with the formula, a worked example and instant results.
-- **Opening line:** Maturity = P × (1 + r ÷ n)^(n × t). Most Indian banks compound FDs quarterly, so n = 4.
+- **Meta description:** Estimate a fixed deposit’s maturity amount from the principal, annual rate, term and compounding frequency. Match those inputs to your deposit.
+- **Opening line:** Estimate a fixed deposit’s maturity amount from the principal, annual rate, term and compounding frequency. Match those inputs to your deposit.
 
 **When you'd use it:**
 
@@ -5498,8 +5479,8 @@
 
 - **Priority:** Normal · **Category:** Money, work and health calculators
 - **Title:** Split Bill Calculator: Split a Check Fairly
-- **Meta description:** Split a bill evenly with tax and tip, rounded up so nobody is short. Free online calculator with the formula, a worked example and instant results.
-- **Opening line:** Each share = (bill + tax + tip) ÷ number of people, rounded up so the payer is never short.
+- **Meta description:** Add the tax and tip to a shared bill and see each person’s share. Check how rounding affects the combined amount everyone pays.
+- **Opening line:** Add the tax and tip to a shared bill and see each person’s share. Check how rounding affects the combined amount everyone pays.
 - **Why the title or meta changed:** Meta said 'by share'.
 
 **When you'd use it:**
@@ -5531,8 +5512,8 @@
 
 - **Priority:** Normal · **Category:** Money, work and health calculators
 - **Title:** VAT Calculator: Add or Remove VAT at Any Rate
-- **Meta description:** Add or remove VAT at any rate. Free online calculator with the formula, a worked example and instant results.
-- **Opening line:** Price with VAT = net × (1 + VAT rate ÷ 100). To remove VAT, divide the gross price by (1 + VAT rate ÷ 100).
+- **Meta description:** Calculate the VAT on a net price or remove it from a gross total. At 20%, a total of 120 includes 20 in VAT.
+- **Opening line:** Calculate the VAT on a net price or remove it from a gross total. At 20%, a total of 120 includes 20 in VAT.
 
 **When you'd use it:**
 
@@ -5564,8 +5545,8 @@
 
 - **Priority:** Normal · **Category:** PDF
 - **Title:** Flatten PDF: Lock Form Fields Free
-- **Meta description:** Lock form fields so they can't be edited. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to lock form fields so they can't be edited. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Turn completed form fields into page content. Save an editable copy first, then check the filled answers in the flattened download.
+- **Opening line:** Turn completed form fields into page content. Save an editable copy first, then check the filled answers in the flattened download.
 
 **When you'd use it:**
 
@@ -5597,8 +5578,8 @@
 
 - **Priority:** Normal · **Category:** Text and writing
 - **Title:** Character Count Without Spaces: Free Online Counter
-- **Meta description:** Count characters without spaces, the way many forms and essay limits do. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to count characters without spaces, the way many forms and essay limits do. Results appear as you type.
+- **Meta description:** See how many characters count toward a limit that excludes whitespace. “Red fox” has six without the space and seven with it.
+- **Opening line:** See how many characters count toward a limit that excludes whitespace. “Red fox” has six without the space and seven with it.
 
 **When you'd use it:**
 
@@ -5630,8 +5611,8 @@
 
 - **Priority:** Normal · **Category:** Text and writing
 - **Title:** Text Splitter: Split Text by Delimiter Online
-- **Meta description:** Split text on a comma or any delimiter, one piece per line. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to split text on a comma or any delimiter, one piece per line. Results appear as you type.
+- **Meta description:** Break a list into separate lines at each comma, tab or custom delimiter. Trim spaces around entries and skip empty items if needed.
+- **Opening line:** Break a list into separate lines at each comma, tab or custom delimiter. Trim spaces around entries and skip empty items if needed.
 - **Why the title or meta changed:** Title and meta said it splits by word count or length; it splits on a delimiter.
 
 **When you'd use it:**
@@ -5663,8 +5644,8 @@
 
 - **Priority:** Normal · **Category:** Text and writing
 - **Title:** Uppercase Converter: Convert Text to All Caps
-- **Meta description:** Turn any text into ALL CAPS in one click. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to turn any text into ALL CAPS in one click. Results appear as you type.
+- **Meta description:** Turn a line of labels into capitals in one pass. “Bay 4, rack B” becomes “BAY 4, RACK B” with its numbers and punctuation intact.
+- **Opening line:** Turn a line of labels into capitals in one pass. “Bay 4, rack B” becomes “BAY 4, RACK B” with its numbers and punctuation intact.
 
 **When you'd use it:**
 
@@ -5694,8 +5675,8 @@
 
 - **Priority:** Normal · **Category:** Apps, editors and device tests
 - **Title:** Tap BPM: Find the Tempo of Any Song
-- **Meta description:** Find the BPM of a song by tapping along. Free, works right in your browser, nothing to install and no sign-up.
-- **Opening line:** Use this free tool to find the BPM of a song by tapping along. It works in your browser, with nothing to install.
+- **Meta description:** Tap along with a steady beat to estimate its tempo in BPM. Compare the average and median readings if one tap landed early.
+- **Opening line:** Tap along with a steady beat to estimate its tempo in BPM. Compare the average and median readings if one tap landed early.
 
 **When you'd use it:**
 
@@ -5727,8 +5708,8 @@
 
 - **Priority:** Normal · **Category:** Apps, editors and device tests
 - **Title:** Code to Image: Beautiful Code Screenshots Free
-- **Meta description:** Turn code into a clean, shareable image. Free, works right in your browser, nothing to install and no sign-up.
-- **Opening line:** Use this free tool to turn code into a clean, shareable image. It works in your browser, with nothing to install.
+- **Meta description:** Prepare a syntax-highlighted image of a short code sample for a presentation. Keep lines short and include the original text for readers who need it.
+- **Opening line:** Prepare a syntax-highlighted image of a short code sample for a presentation. Keep lines short and include the original text for readers who need it.
 
 **When you'd use it:**
 
@@ -5761,8 +5742,8 @@
 
 - **Priority:** Normal · **Category:** Apps, editors and device tests
 - **Title:** Color Picker: HEX, RGB & HSL Color Picker Online
-- **Meta description:** Pick colors and get HEX, RGB and HSL codes. Free, works right in your browser, nothing to install and no sign-up.
-- **Opening line:** Use this free tool to pick colors and get HEX, RGB and HSL codes. It works in your browser, with nothing to install.
+- **Meta description:** Build a colour palette from one swatch, check a foreground against its background and copy the values you need for a stylesheet.
+- **Opening line:** Build a colour palette from one swatch, check a foreground against its background and copy the values you need for a stylesheet.
 
 **When you'd use it:**
 
@@ -5794,8 +5775,8 @@
 
 - **Priority:** Normal · **Category:** Apps, editors and device tests
 - **Title:** Online Countdown Timer With Alarm: Free
-- **Meta description:** Set a countdown with an alarm. Free, works right in your browser, nothing to install and no sign-up.
-- **Opening line:** Use this free tool to set a countdown with an alarm. It works in your browser, with nothing to install.
+- **Meta description:** Set a labeled countdown for a short task. See the time left in the tab title and enable repeat for a series of equal intervals.
+- **Opening line:** Set a labeled countdown for a short task. See the time left in the tab title and enable repeat for a series of equal intervals.
 
 **When you'd use it:**
 
@@ -5827,8 +5808,8 @@
 
 - **Priority:** Normal · **Category:** Apps, editors and device tests
 - **Title:** Dead Pixel Test: Check Your Screen for Bad Pixels
-- **Meta description:** Find dead or stuck pixels with full-screen colors. Free, works right in your browser, nothing to install and no sign-up.
-- **Opening line:** Use this free tool to find dead or stuck pixels with full-screen colors. It works in your browser, with nothing to install.
+- **Meta description:** Fill the screen with one solid colour at a time. A dot that stays dark on white or bright on black is worth checking on the other colours.
+- **Opening line:** Fill the screen with one solid colour at a time. A dot that stays dark on white or bright on black is worth checking on the other colours.
 
 **When you'd use it:**
 
@@ -5859,8 +5840,8 @@
 
 - **Priority:** Normal · **Category:** Apps, editors and device tests
 - **Title:** Compare Two Images: Side by Side & Slider
-- **Meta description:** Compare two images side by side or as a slider. Free, works right in your browser, nothing to install and no sign-up.
-- **Opening line:** Use this free tool to compare two images side by side or as a slider. It works in your browser, with nothing to install.
+- **Meta description:** Slide between two versions of an image or switch to a pixel difference map. Use equally sized copies to check what compression changed.
+- **Opening line:** Slide between two versions of an image or switch to a pixel difference map. Use equally sized copies to check what compression changed.
 
 **When you'd use it:**
 
@@ -5892,8 +5873,8 @@
 
 - **Priority:** Normal · **Category:** Apps, editors and device tests
 - **Title:** Free Invoice Generator: Create PDF Invoices Online
-- **Meta description:** Make a professional PDF invoice in minutes, no account needed. Free, works right in your browser, nothing to install and no sign-up.
-- **Opening line:** Use this free tool to make a professional PDF invoice in minutes, no account needed. It works in your browser, with nothing to install.
+- **Meta description:** Turn line items into a PDF invoice, quote, receipt or purchase order. Check the quantity, discount and tax on a single item before adding the rest.
+- **Opening line:** Turn line items into a PDF invoice, quote, receipt or purchase order. Check the quantity, discount and tax on a single item before adding the rest.
 
 **When you'd use it:**
 
@@ -5926,8 +5907,8 @@
 
 - **Priority:** Normal · **Category:** Apps, editors and device tests
 - **Title:** Online Protractor: Measure Angles on Screen
-- **Meta description:** Measure angles on screen with a 180 degree protractor or by drawing a line. Free, works right in your browser, nothing to install and no sign-up.
-- **Opening line:** Use this free tool to measure angles on screen with a 180 degree protractor or by drawing a line. It works in your browser, with nothing to install.
+- **Meta description:** Place the centre of a 180° protractor over a corner and align its baseline with one edge. Read where the second edge meets the scale.
+- **Opening line:** Place the centre of a 180° protractor over a corner and align its baseline with one edge. Read where the second edge meets the scale.
 - **Why the title or meta changed:** Meta said it measures angles on a photo.
 
 **When you'd use it:**
@@ -5960,8 +5941,8 @@
 
 - **Priority:** Normal · **Category:** Apps, editors and device tests
 - **Title:** Online Ruler: Actual Size Ruler in CM & Inches
-- **Meta description:** Measure in cm and inches with a ruler calibrated to your screen. Free, works right in your browser, nothing to install and no sign-up.
-- **Opening line:** Use this free tool to measure in cm and inches with a ruler calibrated to your screen. It works in your browser, with nothing to install.
+- **Meta description:** Calibrate the on-screen scale with a card of known size, then measure in centimetres, millimetres or inches. Recalibrate if you change browser zoom.
+- **Opening line:** Calibrate the on-screen scale with a card of known size, then measure in centimetres, millimetres or inches. Recalibrate if you change browser zoom.
 
 **When you'd use it:**
 
@@ -5993,8 +5974,8 @@
 
 - **Priority:** Normal · **Category:** Apps, editors and device tests
 - **Title:** Online Tuner: Guitar & Chromatic Tuner by Mic
-- **Meta description:** Tune guitar, ukulele or any instrument with your mic. Free, works right in your browser, nothing to install and no sign-up.
-- **Opening line:** Use this free tool to tune guitar, ukulele or any instrument with your mic. It works in your browser, with nothing to install.
+- **Meta description:** Play one sustained note near your microphone. Watch the pitch settle, then adjust the string until the indicator centres on the target note.
+- **Opening line:** Play one sustained note near your microphone. Watch the pitch settle, then adjust the string until the indicator centres on the target note.
 
 **When you'd use it:**
 
@@ -6027,8 +6008,8 @@
 
 - **Priority:** Normal · **Category:** Apps, editors and device tests
 - **Title:** Free Online Whiteboard: Draw & Sketch Instantly
-- **Meta description:** Sketch and draw on an infinite canvas. Free, works right in your browser, nothing to install and no sign-up.
-- **Opening line:** Use this free tool to sketch and draw on an infinite canvas. It works in your browser, with nothing to install.
+- **Meta description:** Sketch a flowchart on an open canvas with sticky notes, arrows and images, then export a PNG to share a snapshot of the plan.
+- **Opening line:** Sketch a flowchart on an open canvas with sticky notes, arrows and images, then export a PNG to share a snapshot of the plan.
 
 **When you'd use it:**
 
@@ -6060,8 +6041,8 @@
 
 - **Priority:** Normal · **Category:** Apps, editors and device tests
 - **Title:** Organize PDF Pages: Reorder, Rotate & Delete Free
-- **Meta description:** Reorder, rotate, delete and merge PDF pages by dragging. Free, works right in your browser, nothing to install and no sign-up.
-- **Opening line:** Use this free tool to reorder, rotate, delete and merge PDF pages by dragging. It works in your browser, with nothing to install.
+- **Meta description:** Drag page thumbnails into order, rotate a scan or remove blank sheets. Add another PDF when you need to insert pages from a second file.
+- **Opening line:** Drag page thumbnails into order, rotate a scan or remove blank sheets. Add another PDF when you need to insert pages from a second file.
 
 **When you'd use it:**
 
@@ -6093,8 +6074,8 @@
 
 - **Priority:** Normal · **Category:** Apps, editors and device tests
 - **Title:** Pomodoro Timer: Free 25 Minute Focus Timer
-- **Meta description:** Work in 25-minute focus blocks with breaks. Free, works right in your browser, nothing to install and no sign-up.
-- **Opening line:** Use this free tool to work in 25-minute focus blocks with breaks. It works in your browser, with nothing to install.
+- **Meta description:** Run a 25-minute focus session followed by a five-minute break. Name the task and set a longer rest after a series of sessions.
+- **Opening line:** Run a 25-minute focus session followed by a five-minute break. Name the task and set a longer rest after a series of sessions.
 
 **When you'd use it:**
 
@@ -6126,8 +6107,8 @@
 
 - **Priority:** Normal · **Category:** Apps, editors and device tests
 - **Title:** Refresh Rate Test: Check Your Monitor's Hz
-- **Meta description:** Check your monitor's real refresh rate in Hz. Free, works right in your browser, nothing to install and no sign-up.
-- **Opening line:** Use this free tool to check your monitor's real refresh rate in Hz. It works in your browser, with nothing to install.
+- **Meta description:** Estimate how often this browser draws a frame. Keep the tab visible and let the reading settle before comparing two screens.
+- **Opening line:** Estimate how often this browser draws a frame. Keep the tab visible and let the reading settle before comparing two screens.
 
 **When you'd use it:**
 
@@ -6159,8 +6140,8 @@
 
 - **Priority:** Normal · **Category:** Apps, editors and device tests
 - **Title:** What Is My Screen Resolution? Check It Now
-- **Meta description:** See your screen resolution, pixel ratio and viewport. Free, works right in your browser, nothing to install and no sign-up.
-- **Opening line:** Use this free tool to see your screen resolution, pixel ratio and viewport. It works in your browser, with nothing to install.
+- **Meta description:** Compare the browser viewport with the reported screen size and pixel ratio. Resize the window to see which dimensions change with the page.
+- **Opening line:** Compare the browser viewport with the reported screen size and pixel ratio. Resize the window to see which dimensions change with the page.
 
 **When you'd use it:**
 
@@ -6192,8 +6173,8 @@
 
 - **Priority:** Normal · **Category:** Apps, editors and device tests
 - **Title:** Screenshot Beautifier: Make Screenshots Look Great
-- **Meta description:** Add backgrounds, window frames, 3D tilt, shadows and arrows to screenshots. Free, works right in your browser, nothing to install and no sign-up.
-- **Opening line:** Use this free tool to add backgrounds, window frames, 3D tilt, shadows and arrows to screenshots. It works in your browser, with nothing to install.
+- **Meta description:** Set a screenshot inside a window frame with padding and a custom background. Leave space around the one detail you want viewers to notice.
+- **Opening line:** Set a screenshot inside a window frame with padding and a custom background. Leave space around the one detail you want viewers to notice.
 - **Why the title or meta changed:** Meta said 'device frames'; the tool has window frames.
 
 **When you'd use it:**
@@ -6226,8 +6207,8 @@
 
 - **Priority:** Normal · **Category:** Apps, editors and device tests
 - **Title:** Webcam Recorder: Record Video Online Free
-- **Meta description:** Record video from your webcam and download it. Free, works right in your browser, nothing to install and no sign-up.
-- **Opening line:** Use this free tool to record video from your webcam and download it. It works in your browser, with nothing to install.
+- **Meta description:** Record a camera clip with sound. Check the framing and selected microphone with a few seconds of playback before filming a longer take.
+- **Opening line:** Record a camera clip with sound. Check the framing and selected microphone with a few seconds of playback before filming a longer take.
 
 **When you'd use it:**
 
@@ -6260,8 +6241,8 @@
 
 - **Priority:** Normal · **Category:** Audio
 - **Title:** AAC to MP3 Converter: Free, No Upload
-- **Meta description:** Convert AAC to MP3. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to convert AAC to MP3. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Convert an AAC recording to MP3 and choose a bitrate. Compare speech and background noise before keeping the new copy.
+- **Opening line:** Convert an AAC recording to MP3 and choose a bitrate. Compare speech and background noise before keeping the new copy.
 
 **When you'd use it:**
 
@@ -6292,8 +6273,8 @@
 
 - **Priority:** Normal · **Category:** Audio
 - **Title:** Audio Converter: MP3, WAV, M4A & More, No Upload
-- **Meta description:** Convert between MP3, WAV, M4A, OGG, FLAC and more. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to convert between MP3, WAV, M4A, OGG, FLAC and more. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Choose an audio format, channel count and sample rate for a recording. Match the destination app’s requirements before changing quality.
+- **Opening line:** Choose an audio format, channel count and sample rate for a recording. Match the destination app’s requirements before changing quality.
 
 **When you'd use it:**
 
@@ -6325,8 +6306,8 @@
 
 - **Priority:** Normal · **Category:** Audio
 - **Title:** Audio Cutter: Trim Audio Online Free, No Upload
-- **Meta description:** Trim any audio file to a start and end time and save it as MP3 or WAV. Runs in your browser, so your files never leave your device. Free, no sign-up.
-- **Opening line:** Drop your file here to trim any audio file to a start and end time and save it as MP3 or WAV. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Trim a recording to a start and end time, then choose the output format. Leave a little room around the first and last spoken words.
+- **Opening line:** Trim a recording to a start and end time, then choose the output format. Leave a little room around the first and last spoken words.
 - **Why the title or meta changed:** Wording made exact.
 
 **When you'd use it:**
@@ -6359,8 +6340,8 @@
 
 - **Priority:** Normal · **Category:** Audio
 - **Title:** Audio File Info: Bitrate, Sample Rate & Loudness
-- **Meta description:** See an audio file's duration, sample rate, channels, bitrate, peak and RMS level. Free, no sign-up, and your files stay on your device.
-- **Opening line:** Drop your file here to see an audio file's duration, sample rate, channels, bitrate, peak and RMS level. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Inspect duration, channels, sample rate, bitrate and audio levels. The test file is a six-second mono recording sampled at 16 kHz.
+- **Opening line:** Inspect duration, channels, sample rate, bitrate and audio levels. The test file is a six-second mono recording sampled at 16 kHz.
 - **Why the title or meta changed:** Title and meta promised tags. The tool doesn't read tags.
 
 **When you'd use it:**
@@ -6393,8 +6374,8 @@
 
 - **Priority:** Normal · **Category:** Audio
 - **Title:** Normalize Audio Online: Even Out Volume Free
-- **Meta description:** Raise or lower audio so its loudest peak hits a target level without clipping. Runs in your browser, so your files never leave your device. Free, no sign-up.
-- **Opening line:** Drop your file here to raise or lower audio so its loudest peak hits a target level without clipping. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Set the loudest peak in a recording to a target level. Matching peaks can still leave two speakers sounding different in volume.
+- **Opening line:** Set the loudest peak in a recording to a target level. Matching peaks can still leave two speakers sounding different in volume.
 - **Why the title or meta changed:** Meta said it evens out loudness across files; it is peak normalisation.
 
 **When you'd use it:**
@@ -6426,8 +6407,8 @@
 
 - **Priority:** Normal · **Category:** Audio
 - **Title:** Extract Audio From Video: Free, No Upload
-- **Meta description:** Pull the audio track out of any video. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to pull the audio track out of any video. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Save just the sound from a video. Choose an audio format and channel layout for a transcript, voice track or separate edit.
+- **Opening line:** Save just the sound from a video. Choose an audio format and channel layout for a transcript, voice track or separate edit.
 
 **When you'd use it:**
 
@@ -6459,8 +6440,8 @@
 
 - **Priority:** Normal · **Category:** Audio
 - **Title:** FLAC to MP3 Converter: Free, No Upload
-- **Meta description:** Convert FLAC to MP3. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to convert FLAC to MP3. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Make a portable MP3 copy of a lossless FLAC recording. Keep the original FLAC if you may need to export in another format later.
+- **Opening line:** Make a portable MP3 copy of a lossless FLAC recording. Keep the original FLAC if you may need to export in another format later.
 
 **When you'd use it:**
 
@@ -6491,8 +6472,8 @@
 
 - **Priority:** Normal · **Category:** Audio
 - **Title:** FLAC to WAV Converter: Free, No Upload
-- **Meta description:** Convert FLAC to WAV. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to convert FLAC to WAV. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Unpack a FLAC recording into a PCM WAV. Match the source bit depth, channels and sample rate to avoid unnecessary conversion.
+- **Opening line:** Unpack a FLAC recording into a PCM WAV. Match the source bit depth, channels and sample rate to avoid unnecessary conversion.
 
 **When you'd use it:**
 
@@ -6523,8 +6504,8 @@
 
 - **Priority:** Normal · **Category:** Audio
 - **Title:** M4A to MP3 Converter: Free, No Upload
-- **Meta description:** Convert M4A (iPhone voice memos too) to MP3. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to convert M4A (iPhone voice memos too) to MP3. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Convert an M4A voice memo into an MP3 that plays on older devices. Choose mono if your recording contains just one microphone channel.
+- **Opening line:** Convert an M4A voice memo into an MP3 that plays on older devices. Choose mono if your recording contains just one microphone channel.
 
 **When you'd use it:**
 
@@ -6555,8 +6536,8 @@
 
 - **Priority:** Normal · **Category:** Audio
 - **Title:** M4A to WAV Converter: Free, No Upload
-- **Meta description:** Convert M4A to WAV. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to convert M4A to WAV. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Prepare an M4A recording for a WAV-based editing session. Check the channel count before turning a stereo source into mono.
+- **Opening line:** Prepare an M4A recording for a WAV-based editing session. Check the channel count before turning a stereo source into mono.
 
 **When you'd use it:**
 
@@ -6586,8 +6567,8 @@
 
 - **Priority:** Normal · **Category:** Audio
 - **Title:** MOV to MP3 Converter: Free, No Upload
-- **Meta description:** Turn a MOV video into an MP3 file. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to turn a MOV video into an MP3 file. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Extract a voice track from a MOV camera clip and save it as MP3. Choose whether to keep the original channels or make a mono copy.
+- **Opening line:** Extract a voice track from a MOV camera clip and save it as MP3. Choose whether to keep the original channels or make a mono copy.
 
 **When you'd use it:**
 
@@ -6618,8 +6599,8 @@
 
 - **Priority:** Normal · **Category:** Audio
 - **Title:** MP3 to WAV Converter: Free, No Upload
-- **Meta description:** Convert MP3 to WAV. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to convert MP3 to WAV. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Decode an MP3 into a WAV for an editor that needs PCM audio. Choose bit depth and sample rate to match the project.
+- **Opening line:** Decode an MP3 into a WAV for an editor that needs PCM audio. Choose bit depth and sample rate to match the project.
 
 **When you'd use it:**
 
@@ -6649,8 +6630,8 @@
 
 - **Priority:** Normal · **Category:** Audio
 - **Title:** OGG to MP3 Converter: Free, No Upload
-- **Meta description:** Convert OGG to MP3. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to convert OGG to MP3. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Prepare an OGG recording for a player that requires MP3. Check the bitrate and channel setting before exporting the new file.
+- **Opening line:** Prepare an OGG recording for a player that requires MP3. Check the bitrate and channel setting before exporting the new file.
 
 **When you'd use it:**
 
@@ -6681,8 +6662,8 @@
 
 - **Priority:** Normal · **Category:** Audio
 - **Title:** OGG to WAV Converter: Free, No Upload
-- **Meta description:** Convert OGG to WAV. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to convert OGG to WAV. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Decode an OGG clip into a WAV for editing. Match the bit depth and sample rate to the rest of your session before importing it.
+- **Opening line:** Decode an OGG clip into a WAV for editing. Match the bit depth and sample rate to the rest of your session before importing it.
 
 **When you'd use it:**
 
@@ -6712,8 +6693,8 @@
 
 - **Priority:** Normal · **Category:** Audio
 - **Title:** OPUS to MP3: Convert WhatsApp Audio Free
-- **Meta description:** Convert OPUS (like WhatsApp voice notes) to MP3. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to convert OPUS (like WhatsApp voice notes) to MP3. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Turn an Opus voice message into an MP3 for a player that needs it. Keep the original sample rate unless your destination specifies one.
+- **Opening line:** Turn an Opus voice message into an MP3 for a player that needs it. Keep the original sample rate unless your destination specifies one.
 
 **When you'd use it:**
 
@@ -6744,8 +6725,8 @@
 
 - **Priority:** Normal · **Category:** Audio
 - **Title:** Remove Hum From Audio Online Free
-- **Meta description:** Reduce electrical hum and buzz in recordings. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to reduce electrical hum and buzz in recordings. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Reduce a steady 50 Hz or 60 Hz hum in a recording. Compare a quiet section before and after filtering to choose the closer frequency.
+- **Opening line:** Reduce a steady 50 Hz or 60 Hz hum in a recording. Compare a quiet section before and after filtering to choose the closer frequency.
 
 **When you'd use it:**
 
@@ -6776,8 +6757,8 @@
 
 - **Priority:** Normal · **Category:** Audio
 - **Title:** Reverse Audio: Play Audio Backwards Online
-- **Meta description:** Play any audio file backwards. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to play any audio file backwards. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Play a recording from its last sample back to its first. Try a short spoken word to hear how its ending becomes the opening sound.
+- **Opening line:** Play a recording from its last sample back to its first. Try a short spoken word to hear how its ending becomes the opening sound.
 
 **When you'd use it:**
 
@@ -6808,8 +6789,8 @@
 
 - **Priority:** Normal · **Category:** Audio
 - **Title:** Volume Booster: Make Audio Louder Online Free
-- **Meta description:** Make an audio file louder. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to make an audio file louder. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Raise the level of a quiet recording by a chosen number of decibels. Check the loudest moment for distortion before saving.
+- **Opening line:** Raise the level of a quiet recording by a chosen number of decibels. Check the loudest moment for distortion before saving.
 
 **When you'd use it:**
 
@@ -6840,8 +6821,8 @@
 
 - **Priority:** Normal · **Category:** Audio
 - **Title:** WAV to MP3 Converter: Free, No Upload
-- **Meta description:** Convert WAV to MP3 at the bitrate you choose. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to convert WAV to MP3 at the bitrate you choose. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Make a smaller MP3 copy of a WAV recording. Compare the same short passage at two bitrates and keep the WAV for future edits.
+- **Opening line:** Make a smaller MP3 copy of a WAV recording. Compare the same short passage at two bitrates and keep the WAV for future edits.
 
 **When you'd use it:**
 
@@ -6872,8 +6853,8 @@
 
 - **Priority:** Normal · **Category:** Audio
 - **Title:** WebM to MP3 Converter: Free, No Upload
-- **Meta description:** Pull MP3 audio from a WebM file. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to pull MP3 audio from a WebM file. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Save the sound from a browser recording as MP3. Check that the WebM contains an audio track before converting it.
+- **Opening line:** Save the sound from a browser recording as MP3. Check that the WebM contains an audio track before converting it.
 
 **When you'd use it:**
 
@@ -6904,8 +6885,8 @@
 
 - **Priority:** Normal · **Category:** CSV, JSON and spreadsheets
 - **Title:** Clean CSV Columns: Trim & Fix Values Free
-- **Meta description:** Trim spaces and fix values in CSV columns. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to trim spaces and fix values in CSV columns. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Trim stray spaces, standardize case and turn column headings into snake_case. Check for headings that become identical after cleanup.
+- **Opening line:** Trim stray spaces, standardize case and turn column headings into snake_case. Check for headings that become identical after cleanup.
 
 **When you'd use it:**
 
@@ -6937,8 +6918,8 @@
 
 - **Priority:** Normal · **Category:** CSV, JSON and spreadsheets
 - **Title:** Extract Columns From CSV Online Free
-- **Meta description:** Keep only the CSV columns you need. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to keep only the CSV columns you need. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Keep a subset of fields from a wide CSV. Select just the code and amount columns to make a compact file for checking totals.
+- **Opening line:** Keep a subset of fields from a wide CSV. Select just the code and amount columns to make a compact file for checking totals.
 
 **When you'd use it:**
 
@@ -6969,8 +6950,8 @@
 
 - **Priority:** Normal · **Category:** CSV, JSON and spreadsheets
 - **Title:** Remove Columns From CSV Online Free
-- **Meta description:** Delete columns from a CSV. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to delete columns from a CSV. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Drop unwanted fields before sharing a CSV. Check the remaining headers and a few rows for personal information in free-text columns.
+- **Opening line:** Drop unwanted fields before sharing a CSV. Check the remaining headers and a few rows for personal information in free-text columns.
 
 **When you'd use it:**
 
@@ -7001,8 +6982,8 @@
 
 - **Priority:** Normal · **Category:** CSV, JSON and spreadsheets
 - **Title:** Reorder CSV Columns Online Free
-- **Meta description:** Change the order of CSV columns. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to change the order of CSV columns. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Match a CSV to an import template by putting columns in a specified order. Choose whether unlisted columns stay at the end.
+- **Opening line:** Match a CSV to an import template by putting columns in a specified order. Choose whether unlisted columns stay at the end.
 
 **When you'd use it:**
 
@@ -7033,8 +7014,8 @@
 
 - **Priority:** Normal · **Category:** CSV, JSON and spreadsheets
 - **Title:** Change CSV Delimiter: Semicolon to Comma
-- **Meta description:** Switch a CSV between comma, semicolon, tab and pipe. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to switch a CSV between comma, semicolon, tab and pipe. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Change the field separator in a delimited file while preserving quoted values. Check a field that already contains the new separator.
+- **Opening line:** Change the field separator in a delimited file while preserving quoted values. Check a field that already contains the new separator.
 
 **When you'd use it:**
 
@@ -7065,8 +7046,8 @@
 
 - **Priority:** Normal · **Category:** CSV, JSON and spreadsheets
 - **Title:** Remove Duplicates From CSV Online Free
-- **Meta description:** Delete duplicate rows from a CSV. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to delete duplicate rows from a CSV. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Choose the columns that make a row unique. Use both order ID and product code to keep separate items from the same order.
+- **Opening line:** Choose the columns that make a row unique. Use both order ID and product code to keep separate items from the same order.
 
 **When you'd use it:**
 
@@ -7097,8 +7078,8 @@
 
 - **Priority:** Normal · **Category:** CSV, JSON and spreadsheets
 - **Title:** Remove Empty Columns From CSV Online Free
-- **Meta description:** Delete blank columns from a CSV. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to delete blank columns from a CSV. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Find and remove CSV columns with no data. A field with even one value should stay, so review sparse columns before saving.
+- **Opening line:** Find and remove CSV columns with no data. A field with even one value should stay, so review sparse columns before saving.
 
 **When you'd use it:**
 
@@ -7128,8 +7109,8 @@
 
 - **Priority:** Normal · **Category:** CSV, JSON and spreadsheets
 - **Title:** Remove Empty Rows From CSV Online Free
-- **Meta description:** Delete blank rows from a CSV. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to delete blank rows from a CSV. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Remove blank records between groups of CSV data. Check a row with one filled cell to see how partially completed records are handled.
+- **Opening line:** Remove blank records between groups of CSV data. Check a row with one filled cell to see how partially completed records are handled.
 
 **When you'd use it:**
 
@@ -7160,8 +7141,8 @@
 
 - **Priority:** Normal · **Category:** CSV, JSON and spreadsheets
 - **Title:** CSV Encoding Converter: Fix Garbled CSV (UTF-8)
-- **Meta description:** Fix garbled characters by changing a CSV's encoding. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to fix garbled characters by changing a CSV's encoding. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Convert a CSV to UTF-8 and choose whether to include a byte order mark. Check accented names to confirm you selected the right source encoding.
+- **Opening line:** Convert a CSV to UTF-8 and choose whether to include a byte order mark. Check accented names to confirm you selected the right source encoding.
 
 **When you'd use it:**
 
@@ -7191,8 +7172,8 @@
 
 - **Priority:** Normal · **Category:** CSV, JSON and spreadsheets
 - **Title:** CSV Formatter: Clean Up CSV Files Online
-- **Meta description:** Tidy and re-quote a CSV file. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to tidy and re-quote a CSV file. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Rewrite a CSV with consistent quoting, spacing and line endings. Check the output delimiter against the system that will import it.
+- **Opening line:** Rewrite a CSV with consistent quoting, spacing and line endings. Check the output delimiter against the system that will import it.
 
 **When you'd use it:**
 
@@ -7222,8 +7203,8 @@
 
 - **Priority:** Normal · **Category:** CSV, JSON and spreadsheets
 - **Title:** Merge CSV Files: Combine CSVs Free, No Upload
-- **Meta description:** Join several CSV files into one. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to join several CSV files into one. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Combine CSV files by matching column names, even when their order changes. Try the sample pair and check that every amount lands in the same column.
+- **Opening line:** Combine CSV files by matching column names, even when their order changes. Try the sample pair and check that every amount lands in the same column.
 
 **When you'd use it:**
 
@@ -7254,8 +7235,8 @@
 
 - **Priority:** Normal · **Category:** CSV, JSON and spreadsheets
 - **Title:** CSV Row Counter: Count Rows in CSV Free
-- **Meta description:** Count the rows, columns and cells in a CSV. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to count the rows, columns and cells in a CSV. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Count records in a CSV with a chosen delimiter. A quoted field can span several lines, which is why a line count can give a different total.
+- **Opening line:** Count records in a CSV with a chosen delimiter. A quoted field can span several lines, which is why a line count can give a different total.
 - **Why the title or meta changed:** Meta promised 'even a very large one'.
 
 **When you'd use it:**
@@ -7288,8 +7269,8 @@
 
 - **Priority:** Normal · **Category:** CSV, JSON and spreadsheets
 - **Title:** Filter CSV Rows Online Free
-- **Meta description:** Keep only rows that match your rules. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to keep only rows that match your rules. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Keep rows that meet a rule in one column. Filter the status field for “Pending” to make a follow-up list without editing the original data.
+- **Opening line:** Keep rows that meet a rule in one column. Filter the status field for “Pending” to make a follow-up list without editing the original data.
 
 **When you'd use it:**
 
@@ -7321,8 +7302,8 @@
 
 - **Priority:** Normal · **Category:** CSV, JSON and spreadsheets
 - **Title:** Sort CSV by Column Online Free
-- **Meta description:** Sort a CSV by any column. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to sort a CSV by any column. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Sort whole CSV rows by a chosen field. Use a numeric sort for quantities so 2 comes before 10 in ascending order.
+- **Opening line:** Sort whole CSV rows by a chosen field. Use a numeric sort for quantities so 2 comes before 10 in ascending order.
 
 **When you'd use it:**
 
@@ -7354,8 +7335,8 @@
 
 - **Priority:** Normal · **Category:** CSV, JSON and spreadsheets
 - **Title:** CSV to Excel Converter: CSV to XLSX Free
-- **Meta description:** Turn a CSV into an Excel file. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to turn a CSV into an Excel file. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Build an XLSX workbook from a delimited file. Choose whether to infer numbers or preserve a column of codes as text.
+- **Opening line:** Build an XLSX workbook from a delimited file. Choose whether to infer numbers or preserve a column of codes as text.
 
 **When you'd use it:**
 
@@ -7387,8 +7368,8 @@
 
 - **Priority:** Normal · **Category:** CSV, JSON and spreadsheets
 - **Title:** CSV to HTML Table Converter Free
-- **Meta description:** Turn a CSV into an HTML table. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to turn a CSV into an HTML table. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Create an HTML table from CSV data. Use the first row as headings when it contains labels, then preview the table before adding it to a page.
+- **Opening line:** Create an HTML table from CSV data. Use the first row as headings when it contains labels, then preview the table before adding it to a page.
 
 **When you'd use it:**
 
@@ -7419,8 +7400,8 @@
 
 - **Priority:** Normal · **Category:** CSV, JSON and spreadsheets
 - **Title:** CSV to JSON Converter: Free, No Upload
-- **Meta description:** Turn CSV rows into JSON. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to turn CSV rows into JSON. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Turn CSV rows into JSON objects using the first row as keys. Leave type inference off when codes such as 0012 must keep every digit.
+- **Opening line:** Turn CSV rows into JSON objects using the first row as keys. Leave type inference off when codes such as 0012 must keep every digit.
 
 **When you'd use it:**
 
@@ -7452,8 +7433,8 @@
 
 - **Priority:** Normal · **Category:** CSV, JSON and spreadsheets
 - **Title:** CSV to Markdown Table Converter Free
-- **Meta description:** Turn a CSV into a Markdown table. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to turn a CSV into a Markdown table. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Convert delimited rows into a Markdown table. Choose the separator from your original file and set the alignment for the finished columns.
+- **Opening line:** Convert delimited rows into a Markdown table. Choose the separator from your original file and set the alignment for the finished columns.
 
 **When you'd use it:**
 
@@ -7484,8 +7465,8 @@
 
 - **Priority:** Normal · **Category:** CSV, JSON and spreadsheets
 - **Title:** CSV to SQL: Generate INSERT Statements Free
-- **Meta description:** Turn CSV rows into SQL INSERT statements. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to turn CSV rows into SQL INSERT statements. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Turn CSV records into SQL INSERT statements for a chosen dialect. Review the proposed table name, column types and a sample row before use.
+- **Opening line:** Turn CSV records into SQL INSERT statements for a chosen dialect. Review the proposed table name, column types and a sample row before use.
 
 **When you'd use it:**
 
@@ -7516,8 +7497,8 @@
 
 - **Priority:** Normal · **Category:** CSV, JSON and spreadsheets
 - **Title:** CSV to TSV Converter Online Free
-- **Meta description:** Turn a CSV into a tab-separated file. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to turn a CSV into a tab-separated file. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Switch a CSV to tab-separated columns for pasting into a spreadsheet. Check a row with a comma inside a quoted name to confirm the split.
+- **Opening line:** Switch a CSV to tab-separated columns for pasting into a spreadsheet. Check a row with a comma inside a quoted name to confirm the split.
 
 **When you'd use it:**
 
@@ -7547,8 +7528,8 @@
 
 - **Priority:** Normal · **Category:** CSV, JSON and spreadsheets
 - **Title:** Transpose CSV: Swap Rows & Columns Free
-- **Meta description:** Swap a CSV's rows and columns. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to swap a CSV's rows and columns. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Swap the rows and columns of a CSV. Turn a vertical list of month names into headings across the top of a report.
+- **Opening line:** Swap the rows and columns of a CSV. Turn a vertical list of month names into headings across the top of a report.
 
 **When you'd use it:**
 
@@ -7579,8 +7560,8 @@
 
 - **Priority:** Normal · **Category:** CSV, JSON and spreadsheets
 - **Title:** CSV Column Type Checker Online Free
-- **Meta description:** See what type of data each CSV column holds. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to see what type of data each CSV column holds. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Review the likely data type, blank cells and distinct values in each column. Look for identifiers that resemble numbers before importing a CSV.
+- **Opening line:** Review the likely data type, blank cells and distinct values in each column. Look for identifiers that resemble numbers before importing a CSV.
 
 **When you'd use it:**
 
@@ -7612,8 +7593,8 @@
 
 - **Priority:** Normal · **Category:** CSV, JSON and spreadsheets
 - **Title:** Extract Sheets From Excel Online Free
-- **Meta description:** Save every sheet of a workbook as its own CSV file. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to save every sheet of a workbook as its own CSV file. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Export every worksheet as a separate CSV. Keep the original workbook alongside the extracts if formulas or formatting matter.
+- **Opening line:** Export every worksheet as a separate CSV. Keep the original workbook alongside the extracts if formulas or formatting matter.
 - **Why the title or meta changed:** Meta said it saves one sheet.
 
 **When you'd use it:**
@@ -7644,8 +7625,8 @@
 
 - **Priority:** Normal · **Category:** CSV, JSON and spreadsheets
 - **Title:** Merge Excel Files: Combine Workbooks Free
-- **Meta description:** Join several Excel files into one workbook. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to join several Excel files into one workbook. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Bring worksheets from several Excel files into a single workbook. Use this when each source sheet should keep its own tab.
+- **Opening line:** Bring worksheets from several Excel files into a single workbook. Use this when each source sheet should keep its own tab.
 
 **When you'd use it:**
 
@@ -7676,8 +7657,8 @@
 
 - **Priority:** Normal · **Category:** CSV, JSON and spreadsheets
 - **Title:** Excel Viewer: Open XLSX Files Online Free
-- **Meta description:** Open an Excel file without Excel. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to open an Excel file without Excel. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Open a workbook and choose which sheet to inspect. Use the sample to compare the print order with the separate sheet of repeated rows.
+- **Opening line:** Open a workbook and choose which sheet to inspect. Use the sample to compare the print order with the separate sheet of repeated rows.
 
 **When you'd use it:**
 
@@ -7707,8 +7688,8 @@
 
 - **Priority:** Normal · **Category:** CSV, JSON and spreadsheets
 - **Title:** Combine Excel Sheets Into One Sheet Free
-- **Meta description:** Stack every sheet of a workbook into one sheet. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to stack every sheet of a workbook into one sheet. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Stack rows from several worksheets into one sheet. Add a source column so you can trace a row back to the tab it came from.
+- **Opening line:** Stack rows from several worksheets into one sheet. Add a source column so you can trace a row back to the tab it came from.
 
 **When you'd use it:**
 
@@ -7738,8 +7719,8 @@
 
 - **Priority:** Normal · **Category:** CSV, JSON and spreadsheets
 - **Title:** Excel to JSON Converter: XLSX to JSON Free
-- **Meta description:** Turn an Excel sheet into JSON. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to turn an Excel sheet into JSON. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Turn a selected Excel sheet into JSON records. Check the types of dates and identifier fields before importing the result into an app.
+- **Opening line:** Turn a selected Excel sheet into JSON records. Check the types of dates and identifier fields before importing the result into an app.
 
 **When you'd use it:**
 
@@ -7770,8 +7751,8 @@
 
 - **Priority:** Normal · **Category:** CSV, JSON and spreadsheets
 - **Title:** HTML Table to CSV Converter Free
-- **Meta description:** Turn an HTML table into CSV. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to turn an HTML table into CSV. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Extract the first table in a block of HTML as CSV. Paste the specific table you need if the source page contains several.
+- **Opening line:** Extract the first table in a block of HTML as CSV. Paste the specific table you need if the source page contains several.
 
 **When you'd use it:**
 
@@ -7802,8 +7783,8 @@
 
 - **Priority:** Normal · **Category:** CSV, JSON and spreadsheets
 - **Title:** Flatten JSON: Nested JSON to Flat Keys Free
-- **Meta description:** Flatten nested JSON into dot-notation keys. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to flatten nested JSON into dot-notation keys. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Bring nested fields in a JSON array up to one level. Pick a separator that keeps keys like customer.name distinct from existing field names.
+- **Opening line:** Bring nested fields in a JSON array up to one level. Pick a separator that keeps keys like customer.name distinct from existing field names.
 
 **When you'd use it:**
 
@@ -7834,8 +7815,8 @@
 
 - **Priority:** Normal · **Category:** CSV, JSON and spreadsheets
 - **Title:** Merge JSON Arrays Online Free
-- **Meta description:** Join two JSON arrays into one, with an option to drop duplicates. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to join two JSON arrays into one, with an option to drop duplicates. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Join JSON arrays into one collection and choose whether to keep repeated entries. Check a pair of overlapping records before exporting.
+- **Opening line:** Join JSON arrays into one collection and choose whether to keep repeated entries. Check a pair of overlapping records before exporting.
 - **Why the title or meta changed:** Meta said several arrays; the tool joins two.
 
 **When you'd use it:**
@@ -7867,8 +7848,8 @@
 
 - **Priority:** Normal · **Category:** CSV, JSON and spreadsheets
 - **Title:** Remove Keys From JSON Online Free
-- **Meta description:** Remove keys from a JSON file. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to remove keys from a JSON file. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Remove a named key wherever it appears in a JSON document. Check nested records and any free-text fields separately before sharing the result.
+- **Opening line:** Remove a named key wherever it appears in a JSON document. Check nested records and any free-text fields separately before sharing the result.
 
 **When you'd use it:**
 
@@ -7899,8 +7880,8 @@
 
 - **Priority:** Normal · **Category:** CSV, JSON and spreadsheets
 - **Title:** Rename JSON Keys Online Free
-- **Meta description:** Rename keys across a whole JSON file. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to rename keys across a whole JSON file. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Map old field names to new ones across JSON records. Check that a destination name is free before renaming a key such as customer_id.
+- **Opening line:** Map old field names to new ones across JSON records. Check that a destination name is free before renaming a key such as customer_id.
 
 **When you'd use it:**
 
@@ -7931,8 +7912,8 @@
 
 - **Priority:** Normal · **Category:** CSV, JSON and spreadsheets
 - **Title:** Merge JSON Objects Online (Deep Merge)
-- **Meta description:** Merge JSON objects, deeply if you want. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to merge JSON objects, deeply if you want. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Combine JSON objects with a shallow or deep merge. Decide what should happen when both objects have a list under the same key.
+- **Opening line:** Combine JSON objects with a shallow or deep merge. Decide what should happen when both objects have a list under the same key.
 
 **When you'd use it:**
 
@@ -7963,8 +7944,8 @@
 
 - **Priority:** Normal · **Category:** CSV, JSON and spreadsheets
 - **Title:** JSON to CSV Converter: Free, No Upload
-- **Meta description:** Turn JSON into a CSV you can open in Excel. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to turn JSON into a CSV you can open in Excel. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Export a JSON array as delimited rows. Flatten nested fields to bring a value such as a customer’s city into its own column.
+- **Opening line:** Export a JSON array as delimited rows. Flatten nested fields to bring a value such as a customer’s city into its own column.
 
 **When you'd use it:**
 
@@ -7995,8 +7976,8 @@
 
 - **Priority:** Normal · **Category:** CSV, JSON and spreadsheets
 - **Title:** JSON to Excel Converter: JSON to XLSX Free
-- **Meta description:** Turn JSON into an Excel file. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to turn JSON into an Excel file. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Make a spreadsheet from an array of JSON records. Start with one object per row and check that each column contains a consistent kind of value.
+- **Opening line:** Make a spreadsheet from an array of JSON records. Start with one object per row and check that each column contains a consistent kind of value.
 
 **When you'd use it:**
 
@@ -8027,8 +8008,8 @@
 
 - **Priority:** Normal · **Category:** CSV, JSON and spreadsheets
 - **Title:** JSON to Table: View JSON as a Table Free
-- **Meta description:** Show JSON data as a readable table. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to show JSON data as a readable table. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Read an array of JSON objects as a grid and copy it as a Markdown table. Compare columns to find values missing from individual records.
+- **Opening line:** Read an array of JSON objects as a grid and copy it as a Markdown table. Compare columns to find values missing from individual records.
 
 **When you'd use it:**
 
@@ -8059,8 +8040,8 @@
 
 - **Priority:** Normal · **Category:** CSV, JSON and spreadsheets
 - **Title:** Unflatten JSON: Flat Keys to Nested JSON
-- **Meta description:** Turn dot-notation keys back into nested JSON. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to turn dot-notation keys back into nested JSON. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Turn flat keys such as customer.name and customer.city into a nested object. Match the separator to the one used to flatten the data.
+- **Opening line:** Turn flat keys such as customer.name and customer.city into a nested object. Match the separator to the one used to flatten the data.
 
 **When you'd use it:**
 
@@ -8091,8 +8072,8 @@
 
 - **Priority:** Normal · **Category:** CSV, JSON and spreadsheets
 - **Title:** Markdown Table to CSV Converter Free
-- **Meta description:** Turn a Markdown table into CSV. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to turn a Markdown table into CSV. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Copy a pipe-separated Markdown table into a CSV for a spreadsheet. Check any escaped bars inside the cells after conversion.
+- **Opening line:** Copy a pipe-separated Markdown table into a CSV for a spreadsheet. Check any escaped bars inside the cells after conversion.
 
 **When you'd use it:**
 
@@ -8122,8 +8103,8 @@
 
 - **Priority:** Normal · **Category:** CSV, JSON and spreadsheets
 - **Title:** Find Duplicates in Excel Online Free
-- **Meta description:** Find duplicate rows in a spreadsheet. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to find duplicate rows in a spreadsheet. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Find repeated records without changing the workbook. Compare whole rows or select key columns, then review the matching row numbers.
+- **Opening line:** Find repeated records without changing the workbook. Compare whole rows or select key columns, then review the matching row numbers.
 
 **When you'd use it:**
 
@@ -8154,8 +8135,8 @@
 
 - **Priority:** Normal · **Category:** CSV, JSON and spreadsheets
 - **Title:** Excel Formula Viewer: Show All Formulas
-- **Meta description:** List every formula in a spreadsheet. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to list every formula in a spreadsheet. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** List formula cells and their saved results without opening Excel. In the sample, check how D6 adds the four amounts, including the refund.
+- **Opening line:** List formula cells and their saved results without opening Excel. In the sample, check how D6 adds the four amounts, including the refund.
 
 **When you'd use it:**
 
@@ -8187,8 +8168,8 @@
 
 - **Priority:** Normal · **Category:** CSV, JSON and spreadsheets
 - **Title:** Excel File Info: Sheets, Rows & Columns
-- **Meta description:** See the sheets, rows and columns in a spreadsheet. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to see the sheets, rows and columns in a spreadsheet. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Check worksheet names, used ranges, formula counts and merged cells. The example workbook has two sheets and one formula.
+- **Opening line:** Check worksheet names, used ranges, formula counts and merged cells. The example workbook has two sheets and one formula.
 
 **When you'd use it:**
 
@@ -8218,8 +8199,8 @@
 
 - **Priority:** Normal · **Category:** CSV, JSON and spreadsheets
 - **Title:** Table to JSON Converter Online Free
-- **Meta description:** Turn a pasted table into JSON. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to turn a pasted table into JSON. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Turn a Markdown, HTML or CSV table into JSON records. Review the header row first so each value gets the intended key.
+- **Opening line:** Turn a Markdown, HTML or CSV table into JSON records. Review the header row first so each value gets the intended key.
 
 **When you'd use it:**
 
@@ -8250,8 +8231,8 @@
 
 - **Priority:** Normal · **Category:** CSV, JSON and spreadsheets
 - **Title:** TSV to CSV Converter Online Free
-- **Meta description:** Turn a tab-separated file into CSV. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to turn a tab-separated file into CSV. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Paste tab-separated cells copied from a spreadsheet and get CSV. Check that a value such as “Delhi, India” stays in a single column.
+- **Opening line:** Paste tab-separated cells copied from a spreadsheet and get CSV. Check that a value such as “Delhi, India” stays in a single column.
 
 **When you'd use it:**
 
@@ -8281,8 +8262,8 @@
 
 - **Priority:** Normal · **Category:** Color and CSS
 - **Title:** CSS Box Shadow Generator: Copy the Code
-- **Meta description:** Design CSS box shadows and copy the code. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to design CSS box shadows and copy the code. Results appear as you type.
+- **Meta description:** Build a CSS box shadow from offsets, blur, spread and opacity. Compare a single shadow with several softer layers on the same surface.
+- **Opening line:** Build a CSS box shadow from offsets, blur, spread and opacity. Compare a single shadow with several softer layers on the same surface.
 
 **When you'd use it:**
 
@@ -8314,8 +8295,8 @@
 
 - **Priority:** Normal · **Category:** Color and CSS
 - **Title:** CMYK to HEX Converter Online Free
-- **Meta description:** Convert CMYK values to a HEX color code. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to convert CMYK values to a HEX color code. Results appear as you type.
+- **Meta description:** Preview a CMYK colour as a HEX swatch for the web. Paper and printer profiles can shift how the printed colour compares with the screen.
+- **Opening line:** Preview a CMYK colour as a HEX swatch for the web. Paper and printer profiles can shift how the printed colour compares with the screen.
 
 **When you'd use it:**
 
@@ -8345,8 +8326,8 @@
 
 - **Priority:** Normal · **Category:** Color and CSS
 - **Title:** Color Blindness Simulator: Test Any Image
-- **Meta description:** See an image as people with color blindness see it. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to see an image as people with color blindness see it. Results appear as you type.
+- **Meta description:** Preview how parts of an image may look under different forms of colour vision deficiency. Check whether labels and shapes still separate the groups.
+- **Opening line:** Preview how parts of an image may look under different forms of colour vision deficiency. Check whether labels and shapes still separate the groups.
 
 **When you'd use it:**
 
@@ -8378,8 +8359,8 @@
 
 - **Priority:** Normal · **Category:** Color and CSS
 - **Title:** Color Contrast Checker: WCAG AA & AAA Test
-- **Meta description:** Check text and background contrast against WCAG AA and AAA. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to check text and background contrast against WCAG AA and AAA. Results appear as you type.
+- **Meta description:** Compare text and background colours and read the contrast ratio. Check the separate results for normal and large text before choosing a pair.
+- **Opening line:** Compare text and background colours and read the contrast ratio. Check the separate results for normal and large text before choosing a pair.
 
 **When you'd use it:**
 
@@ -8411,8 +8392,8 @@
 
 - **Priority:** Normal · **Category:** Color and CSS
 - **Title:** Color Converter: HEX, RGB, HSL, CMYK & OKLCH
-- **Meta description:** Convert colors between HEX, RGB, HSL, CMYK and more. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to convert colors between HEX, RGB, HSL, CMYK and more. Results appear as you type.
+- **Meta description:** Enter a colour once and compare its HEX, RGB, HSL, CMYK and OKLCH values. Use the same swatch to match settings across design tools.
+- **Opening line:** Enter a colour once and compare its HEX, RGB, HSL, CMYK and OKLCH values. Use the same swatch to match settings across design tools.
 
 **When you'd use it:**
 
@@ -8443,8 +8424,8 @@
 
 - **Priority:** Normal · **Category:** Color and CSS
 - **Title:** Color Name Finder: What Is This Color Called?
-- **Meta description:** Find the nearest named color for any HEX code. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to find the nearest named color for any HEX code. Results appear as you type.
+- **Meta description:** Find the closest named CSS colour to a HEX, RGB or HSL value. Keep the original code if a brand colour needs an exact match.
+- **Opening line:** Find the closest named CSS colour to a HEX, RGB or HSL value. Keep the original code if a brand colour needs an exact match.
 
 **When you'd use it:**
 
@@ -8475,8 +8456,8 @@
 
 - **Priority:** Normal · **Category:** Color and CSS
 - **Title:** Color Palette Generator: Free Color Schemes
-- **Meta description:** Make matching color palettes from one color. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to make matching color palettes from one color. Results appear as you type.
+- **Meta description:** Start with a base colour and compare complementary, analogous and triadic palettes. Try each combination on the same layout to judge the balance.
+- **Opening line:** Start with a base colour and compare complementary, analogous and triadic palettes. Try each combination on the same layout to judge the balance.
 
 **When you'd use it:**
 
@@ -8508,8 +8489,8 @@
 
 - **Priority:** Normal · **Category:** Color and CSS
 - **Title:** CSS Gradient Generator: Linear & Radial Free
-- **Meta description:** Design linear and radial gradients and copy the CSS. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to design linear and radial gradients and copy the CSS. Results appear as you type.
+- **Meta description:** Arrange colour stops in a linear, radial or conic CSS gradient. Adjust the angle or colour space and preview the transition before copying the CSS.
+- **Opening line:** Arrange colour stops in a linear, radial or conic CSS gradient. Adjust the angle or colour space and preview the transition before copying the CSS.
 
 **When you'd use it:**
 
@@ -8540,8 +8521,8 @@
 
 - **Priority:** Normal · **Category:** Color and CSS
 - **Title:** Glassmorphism CSS Generator: Frosted Glass
-- **Meta description:** Design frosted glass effects and copy the CSS. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to design frosted glass effects and copy the CSS. Results appear as you type.
+- **Meta description:** Preview a frosted panel and copy its CSS. Adjust the fill, blur, border and corner radius, then test the text over a busy background.
+- **Opening line:** Preview a frosted panel and copy its CSS. Adjust the fill, blur, border and corner radius, then test the text over a busy background.
 
 **When you'd use it:**
 
@@ -8572,8 +8553,8 @@
 
 - **Priority:** Normal · **Category:** Color and CSS
 - **Title:** HEX to CMYK Converter for Print Online
-- **Meta description:** Convert a HEX color to CMYK for print. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to convert a HEX color to CMYK for print. Results appear as you type.
+- **Meta description:** Estimate cyan, magenta, yellow and black percentages from a web colour. Confirm the final ink mix with the print shop’s colour profile.
+- **Opening line:** Estimate cyan, magenta, yellow and black percentages from a web colour. Confirm the final ink mix with the print shop’s colour profile.
 
 **When you'd use it:**
 
@@ -8604,8 +8585,8 @@
 
 - **Priority:** Normal · **Category:** Color and CSS
 - **Title:** HEX to HSV (HSB) Converter Online Free
-- **Meta description:** Convert a HEX color to HSV (HSB). Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to convert a HEX color to HSV (HSB). Results appear as you type.
+- **Meta description:** Look up the hue, saturation and value of a HEX colour. Compare black, grey and white to see how the value component changes.
+- **Opening line:** Look up the hue, saturation and value of a HEX colour. Compare black, grey and white to see how the value component changes.
 
 **When you'd use it:**
 
@@ -8636,8 +8617,8 @@
 
 - **Priority:** Normal · **Category:** Color and CSS
 - **Title:** HEX to LAB (CIELAB) Converter Online
-- **Meta description:** Convert a HEX color to CIELAB. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to convert a HEX color to CIELAB. Results appear as you type.
+- **Meta description:** Translate a HEX colour into Lab coordinates. Read L for lightness and the other two axes for green to red and blue to yellow.
+- **Opening line:** Translate a HEX colour into Lab coordinates. Read L for lightness and the other two axes for green to red and blue to yellow.
 
 **When you'd use it:**
 
@@ -8668,8 +8649,8 @@
 
 - **Priority:** Normal · **Category:** Color and CSS
 - **Title:** HEX to OKLCH Converter for CSS Online
-- **Meta description:** Convert a HEX color to OKLCH for modern CSS. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to convert a HEX color to OKLCH for modern CSS. Results appear as you type.
+- **Meta description:** Convert a brand HEX code to OKLCH. Read lightness, chroma and hue separately when you need to make lighter and darker variants.
+- **Opening line:** Convert a brand HEX code to OKLCH. Read lightness, chroma and hue separately when you need to make lighter and darker variants.
 
 **When you'd use it:**
 
@@ -8700,8 +8681,8 @@
 
 - **Priority:** Normal · **Category:** Color and CSS
 - **Title:** HEX to RGB Converter (#FF5733 to rgb)
-- **Meta description:** Convert a HEX color code to RGB. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to convert a HEX color code to RGB. Results appear as you type.
+- **Meta description:** Read a six-digit HEX colour as red, green and blue channels. For example, #336699 converts to RGB values of 51, 102 and 153.
+- **Opening line:** Read a six-digit HEX colour as red, green and blue channels. For example, #336699 converts to RGB values of 51, 102 and 153.
 
 **When you'd use it:**
 
@@ -8732,8 +8713,8 @@
 
 - **Priority:** Normal · **Category:** Color and CSS
 - **Title:** HSL to RGB Converter Online Free
-- **Meta description:** Convert HSL values to RGB. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to convert HSL values to RGB. Results appear as you type.
+- **Meta description:** Convert a hue angle, saturation and lightness into RGB channels. Use 240°, 100% and 50% as a quick check for pure blue.
+- **Opening line:** Convert a hue angle, saturation and lightness into RGB channels. Use 240°, 100% and 50% as a quick check for pure blue.
 
 **When you'd use it:**
 
@@ -8764,8 +8745,8 @@
 
 - **Priority:** Normal · **Category:** Color and CSS
 - **Title:** RGB to CMYK Converter for Print Online
-- **Meta description:** Convert RGB values to CMYK for print. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to convert RGB values to CMYK for print. Results appear as you type.
+- **Meta description:** Get a starting CMYK mix for an RGB swatch. Treat it as an approximation until you can check a proof on the intended stock.
+- **Opening line:** Get a starting CMYK mix for an RGB swatch. Treat it as an approximation until you can check a proof on the intended stock.
 
 **When you'd use it:**
 
@@ -8796,8 +8777,8 @@
 
 - **Priority:** Normal · **Category:** Color and CSS
 - **Title:** RGB to HEX Converter (rgb to #hex)
-- **Meta description:** Convert RGB values to a HEX color code. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to convert RGB values to a HEX color code. Results appear as you type.
+- **Meta description:** Combine red, green and blue channel values into a HEX code for CSS. RGB values of 255, 128 and 0 give #FF8000.
+- **Opening line:** Combine red, green and blue channel values into a HEX code for CSS. RGB values of 255, 128 and 0 give #FF8000.
 
 **When you'd use it:**
 
@@ -8828,8 +8809,8 @@
 
 - **Priority:** Normal · **Category:** Color and CSS
 - **Title:** RGB to HSL Converter Online Free
-- **Meta description:** Convert RGB values to HSL. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to convert RGB values to HSL. Results appear as you type.
+- **Meta description:** Convert three RGB channels into HSL to adjust brightness or saturation more easily. Equal red, green and blue values produce a grey with no saturation.
+- **Opening line:** Convert three RGB channels into HSL to adjust brightness or saturation more easily. Equal red, green and blue values produce a grey with no saturation.
 
 **When you'd use it:**
 
@@ -8860,8 +8841,8 @@
 
 - **Priority:** Normal · **Category:** Color and CSS
 - **Title:** Tailwind Color Generator: 50 to 950 Shades
-- **Meta description:** Turn one color into a full Tailwind 50 to 950 scale. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to turn one color into a full Tailwind 50 to 950 scale. Results appear as you type.
+- **Meta description:** Build a named 50–950 shade scale from one brand colour. Check the contrast of each text and background pair before using the CSS values.
+- **Opening line:** Build a named 50–950 shade scale from one brand colour. Check the contrast of each text and background pair before using the CSS values.
 
 **When you'd use it:**
 
@@ -8892,8 +8873,8 @@
 
 - **Priority:** Normal · **Category:** Date and time
 - **Title:** Business Days Calculator: Working Days Between Dates
-- **Meta description:** Count working days between dates, skipping weekends. Free online calculator with worked examples and instant results.
-- **Opening line:** Enter your values to count working days between dates, skipping weekends. The answer appears instantly, with a worked example below.
+- **Meta description:** Count working days between dates using your own weekend and holiday list. A holiday that falls on a weekend is only excluded once.
+- **Opening line:** Count working days between dates using your own weekend and holiday list. A holiday that falls on a weekend is only excluded once.
 
 **When you'd use it:**
 
@@ -8924,8 +8905,8 @@
 
 - **Priority:** Normal · **Category:** Date and time
 - **Title:** Days Between Dates Calculator: Date Difference
-- **Meta description:** Count the days, weeks and months between two dates. Free online calculator with worked examples and instant results.
-- **Opening line:** Enter your values to count the days, weeks and months between two dates. The answer appears instantly, with a worked example below.
+- **Meta description:** Compare two dates in calendar months and days or total elapsed days. Include the end date if both the first and last days count.
+- **Opening line:** Compare two dates in calendar months and days or total elapsed days. Include the end date if both the first and last days count.
 
 **When you'd use it:**
 
@@ -8956,8 +8937,8 @@
 
 - **Priority:** Normal · **Category:** Date and time
 - **Title:** Date Format Converter: DD/MM/YYYY, ISO & More
-- **Meta description:** Switch dates between formats like DD/MM/YYYY and ISO. Free online calculator with worked examples and instant results.
-- **Opening line:** Enter your values to switch dates between formats like DD/MM/YYYY and ISO. The answer appears instantly, with a worked example below.
+- **Meta description:** Turn one date into ISO 8601, SQL, Unix, Excel and other formats. An ISO date like 2027-04-03 makes the day and month unambiguous.
+- **Opening line:** Turn one date into ISO 8601, SQL, Unix, Excel and other formats. An ISO date like 2027-04-03 makes the day and month unambiguous.
 
 **When you'd use it:**
 
@@ -8988,8 +8969,8 @@
 
 - **Priority:** Normal · **Category:** Date and time
 - **Title:** Date to Unix Timestamp Converter Online
-- **Meta description:** Turn a date and time into a Unix timestamp. Free online calculator with worked examples and instant results.
-- **Opening line:** Enter your values to turn a date and time into a Unix timestamp. The answer appears instantly, with a worked example below.
+- **Meta description:** Choose the time zone where an event occurs, then enter its local date and time. Copy the Unix value in seconds or milliseconds.
+- **Opening line:** Choose the time zone where an event occurs, then enter its local date and time. Copy the Unix value in seconds or milliseconds.
 
 **When you'd use it:**
 
@@ -9020,8 +9001,8 @@
 
 - **Priority:** Normal · **Category:** Date and time
 - **Title:** What Day of the Week Was It? Calculator
-- **Meta description:** Find the weekday for any date. Free online calculator with worked examples and instant results.
-- **Opening line:** Enter your values to find the weekday for any date. The answer appears instantly, with a worked example below.
+- **Meta description:** Choose a calendar date to find its weekday. Check which day a birthday falls on next year or verify the weekday on an old invitation.
+- **Opening line:** Choose a calendar date to find its weekday. Check which day a birthday falls on next year or verify the weekday on an old invitation.
 
 **When you'd use it:**
 
@@ -9052,8 +9033,8 @@
 
 - **Priority:** Normal · **Category:** Date and time
 - **Title:** Days Until Calculator: How Many Days Until?
-- **Meta description:** Count the days left until any date. Free online calculator with worked examples and instant results.
-- **Opening line:** Enter your values to count the days left until any date. The answer appears instantly, with a worked example below.
+- **Meta description:** Choose a future date for a countdown or a past date for elapsed time. Compare calendar days, weeks and weekdays from today.
+- **Opening line:** Choose a future date for a countdown or a past date for elapsed time. Compare calendar days, weeks and weekdays from today.
 
 **When you'd use it:**
 
@@ -9084,8 +9065,8 @@
 
 - **Priority:** Normal · **Category:** Date and time
 - **Title:** Excel Date Converter: Serial Number to Date
-- **Meta description:** Turn Excel serial numbers into dates and back. Free online calculator with worked examples and instant results.
-- **Opening line:** Enter your values to turn Excel serial numbers into dates and back. The answer appears instantly, with a worked example below.
+- **Meta description:** Turn a spreadsheet serial number into a calendar date, or convert a date back to a serial. Check the workbook’s date system if the year looks wrong.
+- **Opening line:** Turn a spreadsheet serial number into a calendar date, or convert a date back to a serial. Check the workbook’s date system if the year looks wrong.
 
 **When you'd use it:**
 
@@ -9116,8 +9097,8 @@
 
 - **Priority:** Normal · **Category:** Date and time
 - **Title:** Julian Date Converter: Date to Julian Day
-- **Meta description:** Convert dates to Julian day numbers and back. Free online calculator with worked examples and instant results.
-- **Opening line:** Enter your values to convert dates to Julian day numbers and back. The answer appears instantly, with a worked example below.
+- **Meta description:** Convert a calendar date to Julian Date or Modified Julian Date. The Julian day changes at noon UTC, while the modified count changes at midnight.
+- **Opening line:** Convert a calendar date to Julian Date or Modified Julian Date. The Julian day changes at noon UTC, while the modified count changes at midnight.
 
 **When you'd use it:**
 
@@ -9148,8 +9129,8 @@
 
 - **Priority:** Normal · **Category:** Date and time
 - **Title:** Time Duration Calculator: Add Hours & Minutes
-- **Meta description:** Add and subtract durations like 1:30 + 45m and get the total in hours and minutes. Free online calculator with worked examples and instant results.
-- **Opening line:** Enter your values to add and subtract durations like 1:30 + 45m and get the total in hours and minutes. The answer appears instantly, with a worked example below.
+- **Meta description:** Add work sessions and subtract breaks on one line. Try 1:30 + 45m - 0:10 for a total of 2 hours and 5 minutes.
+- **Opening line:** Add work sessions and subtract breaks on one line. Try 1:30 + 45m - 0:10 for a total of 2 hours and 5 minutes.
 - **Why the title or meta changed:** Title and meta said it finds the time between two times. That is Work Hours Calculator; this one adds durations.
 
 **When you'd use it:**
@@ -9181,8 +9162,8 @@
 
 - **Priority:** Normal · **Category:** Date and time
 - **Title:** Unix Timestamp Converter: Epoch to Date & Back
-- **Meta description:** Convert Unix timestamps to dates and back. Free online calculator with worked examples and instant results.
-- **Opening line:** Enter your values to convert Unix timestamps to dates and back. The answer appears instantly, with a worked example below.
+- **Meta description:** Paste one Unix timestamp per line. The converter detects seconds, milliseconds, microseconds or nanoseconds and shows the corresponding dates.
+- **Opening line:** Paste one Unix timestamp per line. The converter detects seconds, milliseconds, microseconds or nanoseconds and shows the corresponding dates.
 
 **When you'd use it:**
 
@@ -9213,8 +9194,8 @@
 
 - **Priority:** Normal · **Category:** Date and time
 - **Title:** What Week Is It? Week Number Calculator
-- **Meta description:** Find the ISO week number for any date. Free online calculator with worked examples and instant results.
-- **Opening line:** Enter your values to find the ISO week number for any date. The answer appears instantly, with a worked example below.
+- **Meta description:** Find the ISO week, quarter and day of the year. January 1 can belong to the final ISO week of the previous year.
+- **Opening line:** Find the ISO week, quarter and day of the year. January 1 can belong to the final ISO week of the previous year.
 
 **When you'd use it:**
 
@@ -9245,8 +9226,8 @@
 
 - **Priority:** Normal · **Category:** Developer tools
 - **Title:** Cron Expression Explainer: Read Cron in Plain English
-- **Meta description:** Explain a cron schedule in plain words and list next run times. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to explain a cron schedule in plain words and list next run times. Results appear as you type.
+- **Meta description:** Read a cron schedule in plain English and check the next runs. Compare the times with your scheduler’s time zone before using the expression.
+- **Opening line:** Read a cron schedule in plain English and check the next runs. Compare the times with your scheduler’s time zone before using the expression.
 
 **When you'd use it:**
 
@@ -9277,8 +9258,8 @@
 
 - **Priority:** Normal · **Category:** Developer tools
 - **Title:** CSS Formatter: Beautify CSS Online Free
-- **Meta description:** Format and indent CSS. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to format and indent CSS. Results appear as you type.
+- **Meta description:** Expand compact CSS into readable rules with your preferred indentation. Review selectors, declarations and nested media queries in context.
+- **Opening line:** Expand compact CSS into readable rules with your preferred indentation. Review selectors, declarations and nested media queries in context.
 
 **When you'd use it:**
 
@@ -9309,8 +9290,8 @@
 
 - **Priority:** Normal · **Category:** Developer tools
 - **Title:** CSS Minifier: Minify CSS Online Free
-- **Meta description:** Strip spaces and comments from CSS. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to strip spaces and comments from CSS. Results appear as you type.
+- **Meta description:** Reduce a stylesheet’s size and choose whether to restructure rules. Compare the rendered page at each breakpoint before replacing the original.
+- **Opening line:** Reduce a stylesheet’s size and choose whether to restructure rules. Compare the rendered page at each breakpoint before replacing the original.
 
 **When you'd use it:**
 
@@ -9341,8 +9322,8 @@
 
 - **Priority:** Normal · **Category:** Developer tools
 - **Title:** CSS Validator: Check CSS Online Free
-- **Meta description:** Check CSS for syntax errors. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to check CSS for syntax errors. Results appear as you type.
+- **Meta description:** Locate CSS syntax problems by line and column. Check the declaration immediately above the highlighted point for missing punctuation.
+- **Opening line:** Locate CSS syntax problems by line and column. Check the declaration immediately above the highlighted point for missing punctuation.
 
 **When you'd use it:**
 
@@ -9373,8 +9354,8 @@
 
 - **Priority:** Normal · **Category:** Developer tools
 - **Title:** Diff Checker: Compare Text & Find Differences
-- **Meta description:** Compare two texts and highlight the differences. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to compare two texts and highlight the differences. Results appear as you type.
+- **Meta description:** Compare two drafts side by side. Ignore changes to spacing or capitalization when you only want to review changes in wording.
+- **Opening line:** Compare two drafts side by side. Ignore changes to spacing or capitalization when you only want to review changes in wording.
 
 **When you'd use it:**
 
@@ -9405,8 +9386,8 @@
 
 - **Priority:** Normal · **Category:** Developer tools
 - **Title:** GraphQL Formatter: Beautify Queries Online
-- **Meta description:** Format and indent GraphQL queries. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to format and indent GraphQL queries. Results appear as you type.
+- **Meta description:** Lay out a GraphQL query, fragment or schema in a readable form. Follow nested selections to see which fields belong to each object.
+- **Opening line:** Lay out a GraphQL query, fragment or schema in a readable form. Follow nested selections to see which fields belong to each object.
 
 **When you'd use it:**
 
@@ -9437,8 +9418,8 @@
 
 - **Priority:** Normal · **Category:** Developer tools
 - **Title:** HTML Minifier: Minify HTML Online Free
-- **Meta description:** Strip spaces and comments from HTML. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to strip spaces and comments from HTML. Results appear as you type.
+- **Meta description:** Compact a page by removing comments and reducing extra whitespace. Check inline words and links afterward to catch any missing spaces.
+- **Opening line:** Compact a page by removing comments and reducing extra whitespace. Check inline words and links afterward to catch any missing spaces.
 
 **When you'd use it:**
 
@@ -9469,8 +9450,8 @@
 
 - **Priority:** Normal · **Category:** Developer tools
 - **Title:** HTML to JSX Converter for React Online
-- **Meta description:** Convert HTML into JSX for React. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to convert HTML into JSX for React. Results appear as you type.
+- **Meta description:** Convert HTML into JSX for a React component. Check className, inline style objects and self-closing elements before adding behaviour.
+- **Opening line:** Convert HTML into JSX for a React component. Check className, inline style objects and self-closing elements before adding behaviour.
 
 **When you'd use it:**
 
@@ -9501,8 +9482,8 @@
 
 - **Priority:** Normal · **Category:** Developer tools
 - **Title:** HTTP Status Codes: Full List With Meanings
-- **Meta description:** Look up what each HTTP status code means. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to look up what each HTTP status code means. Results appear as you type.
+- **Meta description:** Look up the meaning of an HTTP response code. Compare a 301 permanent redirect with a 404 when checking what happened to a page.
+- **Opening line:** Look up the meaning of an HTTP response code. Compare a 301 permanent redirect with a 404 when checking what happened to a page.
 
 **When you'd use it:**
 
@@ -9533,8 +9514,8 @@
 
 - **Priority:** Normal · **Category:** Developer tools
 - **Title:** JavaScript Formatter: Beautify JS Online
-- **Meta description:** Format and indent JavaScript. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to format and indent JavaScript. Results appear as you type.
+- **Meta description:** Make JavaScript easier to read with a chosen line width, indentation, quote style and semicolon preference.
+- **Opening line:** Make JavaScript easier to read with a chosen line width, indentation, quote style and semicolon preference.
 
 **When you'd use it:**
 
@@ -9565,8 +9546,8 @@
 
 - **Priority:** Normal · **Category:** Developer tools
 - **Title:** JavaScript Minifier: Minify JS Online Free
-- **Meta description:** Shrink JavaScript for production. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to shrink JavaScript for production. Results appear as you type.
+- **Meta description:** Shrink a JavaScript file and choose how to handle compression, local names and licence comments. Run the result through your project tests.
+- **Opening line:** Shrink a JavaScript file and choose how to handle compression, local names and licence comments. Run the result through your project tests.
 
 **When you'd use it:**
 
@@ -9597,8 +9578,8 @@
 
 - **Priority:** Normal · **Category:** Developer tools
 - **Title:** JavaScript Validator: Check JS Syntax Online
-- **Meta description:** Check JavaScript for syntax errors. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to check JavaScript for syntax errors. Results appear as you type.
+- **Meta description:** Check JavaScript syntax without executing the snippet. Use the reported position to find an unmatched bracket, quote or incomplete expression.
+- **Opening line:** Check JavaScript syntax without executing the snippet. Use the reported position to find an unmatched bracket, quote or incomplete expression.
 
 **When you'd use it:**
 
@@ -9629,8 +9610,8 @@
 
 - **Priority:** Normal · **Category:** Developer tools
 - **Title:** Sort JSON Array by Key Online Free
-- **Meta description:** Sort a JSON array by any field. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to sort a JSON array by any field. Results appear as you type.
+- **Meta description:** Sort an array by value or by a field in each record. Enter a dotted path such as address.city to order records by a nested value.
+- **Opening line:** Sort an array by value or by a field in each record. Enter a dotted path such as address.city to order records by a nested value.
 
 **When you'd use it:**
 
@@ -9661,8 +9642,8 @@
 
 - **Priority:** Normal · **Category:** Developer tools
 - **Title:** JSON Diff: Compare Two JSON Files Online
-- **Meta description:** Compare two JSON files and see what changed. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to compare two JSON files and see what changed. Results appear as you type.
+- **Meta description:** Compare two JSON documents by path. See which fields were added, removed or changed without working through indentation differences.
+- **Opening line:** Compare two JSON documents by path. See which fields were added, removed or changed without working through indentation differences.
 
 **When you'd use it:**
 
@@ -9693,8 +9674,8 @@
 
 - **Priority:** Normal · **Category:** Developer tools
 - **Title:** JSON Duplicate Key Checker Online Free
-- **Meta description:** Find keys that appear twice in a JSON object. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to find keys that appear twice in a JSON object. Results appear as you type.
+- **Meta description:** Find repeated keys in a JSON object before parsing hides an earlier value. Check the original source for conflicting names at the same level.
+- **Opening line:** Find repeated keys in a JSON object before parsing hides an earlier value. Check the original source for conflicting names at the same level.
 
 **When you'd use it:**
 
@@ -9725,8 +9706,8 @@
 
 - **Priority:** Normal · **Category:** Developer tools
 - **Title:** JSON Key Extractor: List All Keys Online
-- **Meta description:** List every key path in a JSON file. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to list every key path in a JSON file. Results appear as you type.
+- **Meta description:** Get a list of paths, types and values in a JSON document. Use it to check whether an optional field belongs to a parent or child object.
+- **Opening line:** Get a list of paths, types and values in a JSON document. Use it to check whether an optional field belongs to a parent or child object.
 
 **When you'd use it:**
 
@@ -9757,8 +9738,8 @@
 
 - **Priority:** Normal · **Category:** Developer tools
 - **Title:** JSON Minifier: Minify JSON Online Free
-- **Meta description:** Strip spaces from JSON to make it smaller. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to strip spaces from JSON to make it smaller. Results appear as you type.
+- **Meta description:** Remove formatting whitespace from JSON while preserving spaces inside strings. Compare the compact version with the formatted original.
+- **Opening line:** Remove formatting whitespace from JSON while preserving spaces inside strings. Compare the compact version with the formatted original.
 
 **When you'd use it:**
 
@@ -9789,8 +9770,8 @@
 
 - **Priority:** Normal · **Category:** Developer tools
 - **Title:** JSONPath Tester: Test JSONPath Online Free
-- **Meta description:** Test JSONPath expressions against your data. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to test JSONPath expressions against your data. Results appear as you type.
+- **Meta description:** Try a JSONPath expression on a sample document and inspect the values it selects. Start at the root and add one segment at a time.
+- **Opening line:** Try a JSONPath expression on a sample document and inspect the values it selects. Start at the root and add one segment at a time.
 
 **When you'd use it:**
 
@@ -9821,8 +9802,8 @@
 
 - **Priority:** Normal · **Category:** Developer tools
 - **Title:** JSON Schema Validator Online Free
-- **Meta description:** Check JSON against a JSON Schema. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to check JSON against a JSON Schema. Results appear as you type.
+- **Meta description:** Check a JSON example against its schema to find missing fields, unexpected types and values outside the allowed range.
+- **Opening line:** Check a JSON example against its schema to find missing fields, unexpected types and values outside the allowed range.
 
 **When you'd use it:**
 
@@ -9853,8 +9834,8 @@
 
 - **Priority:** Normal · **Category:** Developer tools
 - **Title:** Sort JSON Keys Alphabetically Online
-- **Meta description:** Sort JSON object keys alphabetically. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to sort JSON object keys alphabetically. Results appear as you type.
+- **Meta description:** Put object keys in a consistent order before comparing JSON files. Use the array sorter separately if the records themselves need reordering.
+- **Opening line:** Put object keys in a consistent order before comparing JSON files. Use the array sorter separately if the records themselves need reordering.
 
 **When you'd use it:**
 
@@ -9885,8 +9866,8 @@
 
 - **Priority:** Normal · **Category:** Developer tools
 - **Title:** JSON to TOML Converter Online Free
-- **Meta description:** Convert JSON to TOML. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to convert JSON to TOML. Results appear as you type.
+- **Meta description:** Convert a JSON object into a TOML configuration. Check nested tables and any null values, since the two formats support different data types.
+- **Opening line:** Convert a JSON object into a TOML configuration. Check nested tables and any null values, since the two formats support different data types.
 
 **When you'd use it:**
 
@@ -9917,8 +9898,8 @@
 
 - **Priority:** Normal · **Category:** Developer tools
 - **Title:** JSON to TypeScript: Generate Interfaces Online
-- **Meta description:** Turn JSON into TypeScript interfaces. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to turn JSON into TypeScript interfaces. Results appear as you type.
+- **Meta description:** Infer TypeScript definitions from a JSON example and name the root type. Review optional and nullable fields against other responses.
+- **Opening line:** Infer TypeScript definitions from a JSON example and name the root type. Review optional and nullable fields against other responses.
 
 **When you'd use it:**
 
@@ -9949,8 +9930,8 @@
 
 - **Priority:** Normal · **Category:** Developer tools
 - **Title:** JSON to XML Converter Online Free
-- **Meta description:** Convert JSON to XML. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to convert JSON to XML. Results appear as you type.
+- **Meta description:** Choose the root element for a JSON document, then turn nested keys into XML. Use a key like @_id when a value belongs in an attribute.
+- **Opening line:** Choose the root element for a JSON document, then turn nested keys into XML. Use a key like @_id when a value belongs in an attribute.
 
 **When you'd use it:**
 
@@ -9981,8 +9962,8 @@
 
 - **Priority:** Normal · **Category:** Developer tools
 - **Title:** JSON to YAML Converter Online Free
-- **Meta description:** Convert JSON to YAML. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to convert JSON to YAML. Results appear as you type.
+- **Meta description:** Turn a JSON object or array into indented YAML. Choose the spacing used by the rest of your configuration files.
+- **Opening line:** Turn a JSON object or array into indented YAML. Choose the spacing used by the rest of your configuration files.
 
 **When you'd use it:**
 
@@ -10013,8 +9994,8 @@
 
 - **Priority:** Normal · **Category:** Developer tools
 - **Title:** JSON Validator: Check JSON Online (JSON Lint)
-- **Meta description:** Check JSON for errors and see the exact line. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to check JSON for errors and see the exact line. Results appear as you type.
+- **Meta description:** Check whether a JSON document parses and locate the first syntax problem. Start there before chasing later commas or closing brackets.
+- **Opening line:** Check whether a JSON document parses and locate the first syntax problem. Start there before chasing later commas or closing brackets.
 
 **When you'd use it:**
 
@@ -10045,8 +10026,8 @@
 
 - **Priority:** Normal · **Category:** Developer tools
 - **Title:** Search JSON: Find Values in JSON Online
-- **Meta description:** Find values anywhere inside a JSON file. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to find values anywhere inside a JSON file. Results appear as you type.
+- **Meta description:** Search JSON for a key or value and see where each match occurs. The full paths help distinguish fields with the same name.
+- **Opening line:** Search JSON for a key or value and see where each match occurs. The full paths help distinguish fields with the same name.
 
 **When you'd use it:**
 
@@ -10077,8 +10058,8 @@
 
 - **Priority:** Normal · **Category:** Developer tools
 - **Title:** JWT Decoder: Decode JSON Web Tokens Online
-- **Meta description:** Decode a JWT's header and payload without sending it anywhere. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to decode a JWT's header and payload without sending it anywhere. Results appear as you type.
+- **Meta description:** Read the header, claims and expiry of a test JSON Web Token. Decoding displays the contents without verifying the signature.
+- **Opening line:** Read the header, claims and expiry of a test JSON Web Token. Decoding displays the contents without verifying the signature.
 
 **When you'd use it:**
 
@@ -10109,8 +10090,8 @@
 
 - **Priority:** Normal · **Category:** Developer tools
 - **Title:** Less Formatter: Beautify Less CSS Online
-- **Meta description:** Format and indent Less CSS. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to format and indent Less CSS. Results appear as you type.
+- **Meta description:** Reformat a Less stylesheet with consistent indentation. Follow nested selectors and mixin calls without expanding them into compiled CSS.
+- **Opening line:** Reformat a Less stylesheet with consistent indentation. Follow nested selectors and mixin calls without expanding them into compiled CSS.
 
 **When you'd use it:**
 
@@ -10141,8 +10122,8 @@
 
 - **Priority:** Normal · **Category:** Developer tools
 - **Title:** MIME Type Lookup: File Extension to MIME Type
-- **Meta description:** Find the MIME type for a file extension and back. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to find the MIME type for a file extension and back. Results appear as you type.
+- **Meta description:** Look up a MIME type from a file extension or find common extensions for a content type. Use it to check a download’s expected format.
+- **Opening line:** Look up a MIME type from a file extension or find common extensions for a content type. Use it to check a download’s expected format.
 
 **When you'd use it:**
 
@@ -10173,8 +10154,8 @@
 
 - **Priority:** Normal · **Category:** Developer tools
 - **Title:** Port Number List: Common TCP & UDP Ports
-- **Meta description:** Look up what each network port is used for. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to look up what each network port is used for. Results appear as you type.
+- **Meta description:** Look up a common TCP or UDP port by number or service name. The reference describes conventional assignments for configuration and documentation.
+- **Opening line:** Look up a common TCP or UDP port by number or service name. The reference describes conventional assignments for configuration and documentation.
 
 **When you'd use it:**
 
@@ -10205,8 +10186,8 @@
 
 - **Priority:** Normal · **Category:** Developer tools
 - **Title:** Query String Builder: Build URL Parameters
-- **Meta description:** Build a query string from key and value pairs. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to build a query string from key and value pairs. Results appear as you type.
+- **Meta description:** Build an encoded query string from a JSON object. Add a base URL to see the full link, including values with spaces or ampersands.
+- **Opening line:** Build an encoded query string from a JSON object. Add a base URL to see the full link, including values with spaces or ampersands.
 
 **When you'd use it:**
 
@@ -10237,8 +10218,8 @@
 
 - **Priority:** Normal · **Category:** Developer tools
 - **Title:** Query String Parser: Decode URL Parameters
-- **Meta description:** Turn a query string into a readable table. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to turn a query string into a readable table. Results appear as you type.
+- **Meta description:** Read the parameters after a question mark as a table or JSON. Try “page=2&sort=name” to see the two keys and their values.
+- **Opening line:** Read the parameters after a question mark as a table or JSON. Try “page=2&sort=name” to see the two keys and their values.
 
 **When you'd use it:**
 
@@ -10269,8 +10250,8 @@
 
 - **Priority:** Normal · **Category:** Developer tools
 - **Title:** Regex Escape: Escape Special Characters Online
-- **Meta description:** Escape special characters so text matches literally. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to escape special characters so text matches literally. Results appear as you type.
+- **Meta description:** Turn a literal phrase into a regular expression fragment. Escape the dot in a file name so it matches a period instead of any character.
+- **Opening line:** Turn a literal phrase into a regular expression fragment. Escape the dot in a file name so it matches a period instead of any character.
 
 **When you'd use it:**
 
@@ -10301,8 +10282,8 @@
 
 - **Priority:** Normal · **Category:** Developer tools
 - **Title:** Regex Tester: Test Regular Expressions Online
-- **Meta description:** Test regular expressions with live highlighting. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to test regular expressions with live highlighting. Results appear as you type.
+- **Meta description:** Try a pattern and flags on sample text to see which parts match. Include one expected match and one near miss to check the boundaries.
+- **Opening line:** Try a pattern and flags on sample text to see which parts match. Include one expected match and one near miss to check the boundaries.
 
 **When you'd use it:**
 
@@ -10333,8 +10314,8 @@
 
 - **Priority:** Normal · **Category:** Developer tools
 - **Title:** SCSS Formatter: Beautify SCSS Online Free
-- **Meta description:** Format and indent SCSS. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to format and indent SCSS. Results appear as you type.
+- **Meta description:** Clean up indentation in SCSS so variables, mixins and nested selectors are easier to review before compiling the stylesheet.
+- **Opening line:** Clean up indentation in SCSS so variables, mixins and nested selectors are easier to review before compiling the stylesheet.
 
 **When you'd use it:**
 
@@ -10365,8 +10346,8 @@
 
 - **Priority:** Normal · **Category:** Developer tools
 - **Title:** SQL Formatter: Beautify SQL Queries Online
-- **Meta description:** Format and indent SQL queries. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to format and indent SQL queries. Results appear as you type.
+- **Meta description:** Choose a SQL dialect, keyword case and indentation. Break a long query into readable clauses to review joins and filters together.
+- **Opening line:** Choose a SQL dialect, keyword case and indentation. Break a long query into readable clauses to review joins and filters together.
 
 **When you'd use it:**
 
@@ -10397,8 +10378,8 @@
 
 - **Priority:** Normal · **Category:** Developer tools
 - **Title:** SQL Minifier: Minify SQL Online Free
-- **Meta description:** Squash SQL into one line. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to squash SQL into one line. Results appear as you type.
+- **Meta description:** Remove SQL comments and excess whitespace while keeping quoted strings intact. Check the compact query against a formatted copy.
+- **Opening line:** Remove SQL comments and excess whitespace while keeping quoted strings intact. Check the compact query against a formatted copy.
 
 **When you'd use it:**
 
@@ -10429,8 +10410,8 @@
 
 - **Priority:** Normal · **Category:** Developer tools
 - **Title:** TOML Formatter & Validator Online Free
-- **Meta description:** Format and check TOML files. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to format and check TOML files. Results appear as you type.
+- **Meta description:** Validate TOML and put its settings into a consistent layout. Review the table headings to see where each group of keys belongs.
+- **Opening line:** Validate TOML and put its settings into a consistent layout. Review the table headings to see where each group of keys belongs.
 
 **When you'd use it:**
 
@@ -10461,8 +10442,8 @@
 
 - **Priority:** Normal · **Category:** Developer tools
 - **Title:** TOML to JSON Converter Online Free
-- **Meta description:** Convert TOML to JSON. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to convert TOML to JSON. Results appear as you type.
+- **Meta description:** Turn TOML tables and settings into an indented JSON object. Inspect nested sections before passing the output to an application.
+- **Opening line:** Turn TOML tables and settings into an indented JSON object. Inspect nested sections before passing the output to an application.
 
 **When you'd use it:**
 
@@ -10493,8 +10474,8 @@
 
 - **Priority:** Normal · **Category:** Developer tools
 - **Title:** TypeScript Formatter: Beautify TS Online
-- **Meta description:** Format and indent TypeScript. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to format and indent TypeScript. Results appear as you type.
+- **Meta description:** Format TypeScript interfaces, generics and functions with consistent indentation and quotes. Use the project compiler for a separate type check.
+- **Opening line:** Format TypeScript interfaces, generics and functions with consistent indentation and quotes. Use the project compiler for a separate type check.
 
 **When you'd use it:**
 
@@ -10525,8 +10506,8 @@
 
 - **Priority:** Normal · **Category:** Developer tools
 - **Title:** URL Parser: Break a URL Into Parts Online
-- **Meta description:** Split a URL into protocol, host, path and query. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to split a URL into protocol, host, path and query. Results appear as you type.
+- **Meta description:** Separate a URL into its scheme, host, port, path, query and fragment. Check which part changes when you add a filter or a section link.
+- **Opening line:** Separate a URL into its scheme, host, port, path, query and fragment. Check which part changes when you add a filter or a section link.
 
 **When you'd use it:**
 
@@ -10557,8 +10538,8 @@
 
 - **Priority:** Normal · **Category:** Developer tools
 - **Title:** User Agent Parser: Decode Any User Agent
-- **Meta description:** Break a user agent string into browser, OS and device. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to break a user agent string into browser, OS and device. Results appear as you type.
+- **Meta description:** Interpret a user-agent string as a browser, operating system, engine and device. The result reflects only what the string reports.
+- **Opening line:** Interpret a user-agent string as a browser, operating system, engine and device. The result reflects only what the string reports.
 
 **When you'd use it:**
 
@@ -10589,8 +10570,8 @@
 
 - **Priority:** Normal · **Category:** Developer tools
 - **Title:** XML Formatter: Beautify XML Online Free
-- **Meta description:** Format and indent XML. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to format and indent XML. Results appear as you type.
+- **Meta description:** Indent XML so parent and child elements are easier to follow. Check mixed text and tags closely if spacing matters to the reader.
+- **Opening line:** Indent XML so parent and child elements are easier to follow. Check mixed text and tags closely if spacing matters to the reader.
 
 **When you'd use it:**
 
@@ -10621,8 +10602,8 @@
 
 - **Priority:** Normal · **Category:** Developer tools
 - **Title:** XML Minifier: Minify XML Online Free
-- **Meta description:** Strip spaces from XML. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to strip spaces from XML. Results appear as you type.
+- **Meta description:** Remove comments and whitespace between XML tags. Keep a readable copy for maintenance and check any mixed-content paragraphs after conversion.
+- **Opening line:** Remove comments and whitespace between XML tags. Keep a readable copy for maintenance and check any mixed-content paragraphs after conversion.
 
 **When you'd use it:**
 
@@ -10653,8 +10634,8 @@
 
 - **Priority:** Normal · **Category:** Developer tools
 - **Title:** XML to JSON Converter Online Free
-- **Meta description:** Convert XML to JSON. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to convert XML to JSON. Results appear as you type.
+- **Meta description:** Convert XML elements and attributes to JSON. Look for @_id on an element with an id attribute and keep number parsing off for zero-padded codes.
+- **Opening line:** Convert XML elements and attributes to JSON. Look for @_id on an element with an id attribute and keep number parsing off for zero-padded codes.
 
 **When you'd use it:**
 
@@ -10685,8 +10666,8 @@
 
 - **Priority:** Normal · **Category:** Developer tools
 - **Title:** XML Validator: Check XML Online Free
-- **Meta description:** Check XML for errors and see the line. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to check XML for errors and see the line. Results appear as you type.
+- **Meta description:** Check whether an XML document is well formed and locate the first error. Compare opening and closing tag names at the reported position.
+- **Opening line:** Check whether an XML document is well formed and locate the first error. Compare opening and closing tag names at the reported position.
 
 **When you'd use it:**
 
@@ -10717,8 +10698,8 @@
 
 - **Priority:** Normal · **Category:** Developer tools
 - **Title:** YAML Formatter: Beautify YAML Online Free
-- **Meta description:** Format and indent YAML. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to format and indent YAML. Results appear as you type.
+- **Meta description:** Standardize indentation and layout in a YAML file. Check the parent of each nested list after making the formatting consistent.
+- **Opening line:** Standardize indentation and layout in a YAML file. Check the parent of each nested list after making the formatting consistent.
 
 **When you'd use it:**
 
@@ -10749,8 +10730,8 @@
 
 - **Priority:** Normal · **Category:** Developer tools
 - **Title:** YAML to JSON Converter Online Free
-- **Meta description:** Convert YAML to JSON. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to convert YAML to JSON. Results appear as you type.
+- **Meta description:** Convert a YAML document to JSON and inspect how scalars were interpreted. Check values with leading zeros and strings that resemble booleans.
+- **Opening line:** Convert a YAML document to JSON and inspect how scalars were interpreted. Check values with leading zeros and strings that resemble booleans.
 
 **When you'd use it:**
 
@@ -10781,8 +10762,8 @@
 
 - **Priority:** Normal · **Category:** Documents
 - **Title:** Word to HTML Converter: DOCX to Clean HTML
-- **Meta description:** Turn a Word document into clean HTML. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to turn a Word document into clean HTML. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Export a Word document as HTML with embedded images. Check whether the heading levels make sense before moving the markup into your site.
+- **Opening line:** Export a Word document as HTML with embedded images. Check whether the heading levels make sense before moving the markup into your site.
 
 **When you'd use it:**
 
@@ -10813,8 +10794,8 @@
 
 - **Priority:** Normal · **Category:** Documents
 - **Title:** Word to Text: Convert DOCX to TXT Online
-- **Meta description:** Pull plain text out of a Word document. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to pull plain text out of a Word document. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Get the words from a .docx file without carrying Word styles into your next draft. Useful for a clean word count or a text-only form.
+- **Opening line:** Get the words from a .docx file without carrying Word styles into your next draft. Useful for a clean word count or a text-only form.
 
 **When you'd use it:**
 
@@ -10845,8 +10826,8 @@
 
 - **Priority:** Normal · **Category:** Documents
 - **Title:** EPUB to Text Converter Online Free
-- **Meta description:** Pull plain text out of an EPUB book. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to pull plain text out of an EPUB book. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Read the chapters of an EPUB in book order and export the text as TXT, Markdown or HTML. Choose Markdown to keep headings in a draft.
+- **Opening line:** Read the chapters of an EPUB in book order and export the text as TXT, Markdown or HTML. Choose Markdown to keep headings in a draft.
 
 **When you'd use it:**
 
@@ -10877,8 +10858,8 @@
 
 - **Priority:** Normal · **Category:** Documents
 - **Title:** HTML to PDF Converter Online Free
-- **Meta description:** Turn HTML into a PDF. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to turn HTML into a PDF. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Lay out an HTML snippet on printable pages with adjustable margins and paper size. Check page breaks and basic formatting in the PDF.
+- **Opening line:** Lay out an HTML snippet on printable pages with adjustable margins and paper size. Check page breaks and basic formatting in the PDF.
 
 **When you'd use it:**
 
@@ -10909,8 +10890,8 @@
 
 - **Priority:** Normal · **Category:** Documents
 - **Title:** Markdown to Word Converter: MD to DOCX Free
-- **Meta description:** Turn Markdown into a Word document. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to turn Markdown into a Word document. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Give an editor a Word copy of your Markdown draft with editable headings, lists and tables. Add a document title before exporting.
+- **Opening line:** Give an editor a Word copy of your Markdown draft with editable headings, lists and tables. Add a document title before exporting.
 
 **When you'd use it:**
 
@@ -10941,8 +10922,8 @@
 
 - **Priority:** Normal · **Category:** Documents
 - **Title:** Markdown to HTML Converter Online Free
-- **Meta description:** Turn Markdown into HTML. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to turn Markdown into HTML. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Convert Markdown into an HTML fragment for an existing page or a complete document with its own title and styling.
+- **Opening line:** Convert Markdown into an HTML fragment for an existing page or a complete document with its own title and styling.
 
 **When you'd use it:**
 
@@ -10973,8 +10954,8 @@
 
 - **Priority:** Normal · **Category:** Documents
 - **Title:** Markdown to PDF Converter Online Free
-- **Meta description:** Turn Markdown into a styled PDF. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to turn Markdown into a styled PDF. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Turn a Markdown README or handout into a PDF. Choose paper size, margins and type style, then check wide tables near the page edges.
+- **Opening line:** Turn a Markdown README or handout into a PDF. Choose paper size, margins and type style, then check wide tables near the page edges.
 
 **When you'd use it:**
 
@@ -11005,8 +10986,8 @@
 
 - **Priority:** Normal · **Category:** Documents
 - **Title:** ODT to Text Converter Online Free
-- **Meta description:** Pull plain text out of an ODT document. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to pull plain text out of an ODT document. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Copy the text out of a LibreOffice or OpenOffice document without opening a word processor. The plain-text result leaves styling behind.
+- **Opening line:** Copy the text out of a LibreOffice or OpenOffice document without opening a word processor. The plain-text result leaves styling behind.
 
 **When you'd use it:**
 
@@ -11037,8 +11018,8 @@
 
 - **Priority:** Normal · **Category:** Documents
 - **Title:** RTF to Text Converter Online Free
-- **Meta description:** Pull plain text out of an RTF file. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to pull plain text out of an RTF file. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Extract readable text from an RTF document. Use it to recover a paragraph when an editor shows formatting commands around every line.
+- **Opening line:** Extract readable text from an RTF document. Use it to recover a paragraph when an editor shows formatting commands around every line.
 
 **When you'd use it:**
 
@@ -11069,8 +11050,8 @@
 
 - **Priority:** Normal · **Category:** Encoders, decoders and ciphers
 - **Title:** Base32 Decode: Base32 to Text Online Free
-- **Meta description:** Decode Base32 back to text. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to decode Base32 back to text. Results appear as you type.
+- **Meta description:** Decode RFC 4648 Base32 into text. Check that the source uses the same alphabet before comparing the result with the original.
+- **Opening line:** Decode RFC 4648 Base32 into text. Check that the source uses the same alphabet before comparing the result with the original.
 
 **When you'd use it:**
 
@@ -11101,8 +11082,8 @@
 
 - **Priority:** Normal · **Category:** Encoders, decoders and ciphers
 - **Title:** Base32 Encode: Text to Base32 Online Free
-- **Meta description:** Encode text to Base32. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to encode text to Base32. Results appear as you type.
+- **Meta description:** Encode text with the RFC 4648 Base32 alphabet. Compare a short sample with a fixture that expects letters and digits from 2 to 7.
+- **Opening line:** Encode text with the RFC 4648 Base32 alphabet. Compare a short sample with a fixture that expects letters and digits from 2 to 7.
 
 **When you'd use it:**
 
@@ -11133,8 +11114,8 @@
 
 - **Priority:** Normal · **Category:** Encoders, decoders and ciphers
 - **Title:** Base58 Decode: Base58 to Text Online Free
-- **Meta description:** Decode Base58 back to text. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to decode Base58 back to text. Results appear as you type.
+- **Meta description:** Read a Base58 string made with the Bitcoin alphabet as text. Use a short encoded label to check a round trip between formats.
+- **Opening line:** Read a Base58 string made with the Bitcoin alphabet as text. Use a short encoded label to check a round trip between formats.
 
 **When you'd use it:**
 
@@ -11165,8 +11146,8 @@
 
 - **Priority:** Normal · **Category:** Encoders, decoders and ciphers
 - **Title:** Base58 Encode: Text to Base58 Online Free
-- **Meta description:** Encode text to Base58, the format Bitcoin uses. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to encode text to Base58, the format Bitcoin uses. Results appear as you type.
+- **Meta description:** Represent a text sample in Base58 using the Bitcoin alphabet. Check the spelling of the alphabet when matching another implementation.
+- **Opening line:** Represent a text sample in Base58 using the Bitcoin alphabet. Check the spelling of the alphabet when matching another implementation.
 
 **When you'd use it:**
 
@@ -11197,8 +11178,8 @@
 
 - **Priority:** Normal · **Category:** Encoders, decoders and ciphers
 - **Title:** Base64 Decode: Base64 to Text Online Free
-- **Meta description:** Decode standard or URL-safe Base64 back to text. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to decode standard or URL-safe Base64 back to text. Results appear as you type.
+- **Meta description:** Read a standard or URL-safe Base64 string as text. Try SGVsbG8= to see the original word “Hello”.
+- **Opening line:** Read a standard or URL-safe Base64 string as text. Try SGVsbG8= to see the original word “Hello”.
 - **Why the title or meta changed:** Title and meta said it decodes to a file. It decodes to text; Base64 to Image handles images.
 
 **When you'd use it:**
@@ -11230,8 +11211,8 @@
 
 - **Priority:** Normal · **Category:** Encoders, decoders and ciphers
 - **Title:** Base64 Encode: Text to Base64 Online Free
-- **Meta description:** Encode text to Base64, UTF-8 safe, with a URL-safe option. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to encode text to Base64, UTF-8 safe, with a URL-safe option. Results appear as you type.
+- **Meta description:** Convert a short text sample to standard or URL-safe Base64. Choose line wrapping to match the field that will receive the encoded value.
+- **Opening line:** Convert a short text sample to standard or URL-safe Base64. Choose line wrapping to match the field that will receive the encoded value.
 - **Why the title or meta changed:** Title and meta said it encodes files. It encodes text; Image to Base64 handles images.
 
 **When you'd use it:**
@@ -11263,8 +11244,8 @@
 
 - **Priority:** Normal · **Category:** Encoders, decoders and ciphers
 - **Title:** Binary to Text Converter: Binary Translator
-- **Meta description:** Turn 0s and 1s back into readable text. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to turn 0s and 1s back into readable text. Results appear as you type.
+- **Meta description:** Read a sequence of eight-bit groups as text. Try 01001000 01101001 to turn the two bytes into “Hi”.
+- **Opening line:** Read a sequence of eight-bit groups as text. Try 01001000 01101001 to turn the two bytes into “Hi”.
 
 **When you'd use it:**
 
@@ -11295,8 +11276,8 @@
 
 - **Priority:** Normal · **Category:** Encoders, decoders and ciphers
 - **Title:** Hex to Text Converter: Hex to ASCII Online
-- **Meta description:** Turn hexadecimal bytes back into text. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to turn hexadecimal bytes back into text. Results appear as you type.
+- **Meta description:** Turn pairs of hexadecimal digits back into text. The two bytes 48 69 spell “Hi” when read in order.
+- **Opening line:** Turn pairs of hexadecimal digits back into text. The two bytes 48 69 spell “Hi” when read in order.
 
 **When you'd use it:**
 
@@ -11327,8 +11308,8 @@
 
 - **Priority:** Normal · **Category:** Encoders, decoders and ciphers
 - **Title:** HTML Entity Encoder: Escape HTML Online Free
-- **Meta description:** Turn <, > and & into HTML entities. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to turn <, > and & into HTML entities. Results appear as you type.
+- **Meta description:** Represent special characters as HTML entities. Encode angle brackets when a code sample should appear as text on a page.
+- **Opening line:** Represent special characters as HTML entities. Encode angle brackets when a code sample should appear as text on a page.
 
 **When you'd use it:**
 
@@ -11359,8 +11340,8 @@
 
 - **Priority:** Normal · **Category:** Encoders, decoders and ciphers
 - **Title:** Morse Code Translator: Text to Morse & Back
-- **Meta description:** Translate text to Morse code and back, with sound. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to translate text to Morse code and back, with sound. Results appear as you type.
+- **Meta description:** Write a short label as Morse dots and dashes or read a spaced sequence as letters. Keep a clear gap between the groups for each letter.
+- **Opening line:** Write a short label as Morse dots and dashes or read a spaced sequence as letters. Keep a clear gap between the groups for each letter.
 
 **When you'd use it:**
 
@@ -11391,8 +11372,8 @@
 
 - **Priority:** Normal · **Category:** Encoders, decoders and ciphers
 - **Title:** NATO Phonetic Alphabet Converter (Alfa, Bravo)
-- **Meta description:** Spell text in the NATO alphabet (Alfa, Bravo, Charlie). Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to spell text in the NATO alphabet (Alfa, Bravo, Charlie). Results appear as you type.
+- **Meta description:** Spell a name or reference number out loud using the phonetic alphabet. “ABC” becomes “Alfa Bravo Charlie” for a clearer phone call.
+- **Opening line:** Spell a name or reference number out loud using the phonetic alphabet. “ABC” becomes “Alfa Bravo Charlie” for a clearer phone call.
 
 **When you'd use it:**
 
@@ -11423,8 +11404,8 @@
 
 - **Priority:** Normal · **Category:** Encoders, decoders and ciphers
 - **Title:** Punycode Converter: IDN to xn-- and Back
-- **Meta description:** Convert international domain names to Punycode and back. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to convert international domain names to Punycode and back. Results appear as you type.
+- **Meta description:** Compare a domain written with international characters with its ASCII form. Convert in either direction and check each label between the dots.
+- **Opening line:** Compare a domain written with international characters with its ASCII form. Convert in either direction and check each label between the dots.
 
 **When you'd use it:**
 
@@ -11455,8 +11436,8 @@
 
 - **Priority:** Normal · **Category:** Encoders, decoders and ciphers
 - **Title:** Quoted-Printable Decoder: Fix =3D Email Text
-- **Meta description:** Decode =3D-style quoted-printable email text. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to decode =3D-style quoted-printable email text. Results appear as you type.
+- **Meta description:** Recover readable text from a quoted-printable email body. A sequence such as =C3=A9 is how an accented é can appear in UTF-8 mail.
+- **Opening line:** Recover readable text from a quoted-printable email body. A sequence such as =C3=A9 is how an accented é can appear in UTF-8 mail.
 
 **When you'd use it:**
 
@@ -11487,8 +11468,8 @@
 
 - **Priority:** Normal · **Category:** Encoders, decoders and ciphers
 - **Title:** Quoted-Printable Encoder Online Free
-- **Meta description:** Encode text as quoted-printable for email. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to encode text as quoted-printable for email. Results appear as you type.
+- **Meta description:** Prepare an email text sample in MIME quoted-printable form. Inspect how accents and equals signs are represented in the message body.
+- **Opening line:** Prepare an email text sample in MIME quoted-printable form. Inspect how accents and equals signs are represented in the message body.
 
 **When you'd use it:**
 
@@ -11519,8 +11500,8 @@
 
 - **Priority:** Normal · **Category:** Encoders, decoders and ciphers
 - **Title:** ROT13 Encoder & Decoder Online
-- **Meta description:** Encode or decode ROT13 text. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to encode or decode ROT13 text. Results appear as you type.
+- **Meta description:** Hide the answer to a word puzzle with ROT13. The same transformation restores it, so readers can reveal a spoiler when they are ready.
+- **Opening line:** Hide the answer to a word puzzle with ROT13. The same transformation restores it, so readers can reveal a spoiler when they are ready.
 
 **When you'd use it:**
 
@@ -11551,8 +11532,8 @@
 
 - **Priority:** Normal · **Category:** Encoders, decoders and ciphers
 - **Title:** Escape String Online: JSON, JS, Java & More
-- **Meta description:** Escape quotes and special characters for JSON, JS or other code. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to escape quotes and special characters for JSON, JS or other code. Results appear as you type.
+- **Meta description:** Prepare a line of text for a quoted string or CSV field. Choose the destination syntax so quotes and backslashes get the right treatment.
+- **Opening line:** Prepare a line of text for a quoted string or CSV field. Choose the destination syntax so quotes and backslashes get the right treatment.
 
 **When you'd use it:**
 
@@ -11583,8 +11564,8 @@
 
 - **Priority:** Normal · **Category:** Encoders, decoders and ciphers
 - **Title:** Unescape String Online: JSON, JS & More
-- **Meta description:** Turn escaped strings back into plain text. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to turn escaped strings back into plain text. Results appear as you type.
+- **Meta description:** Restore a string containing escaped line breaks or quotation marks. Choose the format it came from before interpreting the escapes.
+- **Opening line:** Restore a string containing escaped line breaks or quotation marks. Choose the format it came from before interpreting the escapes.
 
 **When you'd use it:**
 
@@ -11615,8 +11596,8 @@
 
 - **Priority:** Normal · **Category:** Encoders, decoders and ciphers
 - **Title:** Text to Binary Converter (Binary Translator)
-- **Meta description:** Turn letters into 0s and 1s. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to turn letters into 0s and 1s. Results appear as you type.
+- **Meta description:** See how a word is represented as groups of eight bits. The capital letter A becomes 01000001, with a separator between successive bytes.
+- **Opening line:** See how a word is represented as groups of eight bits. The capital letter A becomes 01000001, with a separator between successive bytes.
 
 **When you'd use it:**
 
@@ -11647,8 +11628,8 @@
 
 - **Priority:** Normal · **Category:** Encoders, decoders and ciphers
 - **Title:** Unicode Escape: Text to \u Sequences Online
-- **Meta description:** Turn characters into \u escape sequences. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to turn characters into \u escape sequences. Results appear as you type.
+- **Meta description:** Write Unicode characters as escape sequences for a text fixture. Choose an output form and decide whether ordinary letters should also be escaped.
+- **Opening line:** Write Unicode characters as escape sequences for a text fixture. Choose an output form and decide whether ordinary letters should also be escaped.
 
 **When you'd use it:**
 
@@ -11679,8 +11660,8 @@
 
 - **Priority:** Normal · **Category:** Encoders, decoders and ciphers
 - **Title:** Unicode Character Inspector: Find Hidden Characters
-- **Meta description:** See every character's code point, UTF-8 bytes and type, including invisible ones. Free and instant, and your text stays in your browser.
-- **Opening line:** Paste your text here to see every character's code point, UTF-8 bytes and type, including invisible ones. Results appear as you type.
+- **Meta description:** See the code point and UTF-8 bytes behind each character. Compare two lookalike labels to spot a nonbreaking space or a combining accent.
+- **Opening line:** See the code point and UTF-8 bytes behind each character. Compare two lookalike labels to spot a nonbreaking space or a combining accent.
 - **Why the title or meta changed:** Meta said it shows character names.
 
 **When you'd use it:**
@@ -11712,8 +11693,8 @@
 
 - **Priority:** Normal · **Category:** Encoders, decoders and ciphers
 - **Title:** Unicode Unescape: Decode \u Sequences Online
-- **Meta description:** Turn \u escape sequences back into characters. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to turn \u escape sequences back into characters. Results appear as you type.
+- **Meta description:** Read a Unicode escape or code point as the character it represents. Try U+00E9 to recover a lowercase é.
+- **Opening line:** Read a Unicode escape or code point as the character it represents. Try U+00E9 to recover a lowercase é.
 
 **When you'd use it:**
 
@@ -11744,8 +11725,8 @@
 
 - **Priority:** Normal · **Category:** Encoders, decoders and ciphers
 - **Title:** URL Encode Online: Percent-Encode Text Free
-- **Meta description:** Percent-encode text so it is safe in a URL. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to percent-encode text so it is safe in a URL. Results appear as you type.
+- **Meta description:** Encode a value for a URL. Choose the component mode for a search term such as “tea & coffee” so the ampersand stays inside the value.
+- **Opening line:** Encode a value for a URL. Choose the component mode for a search term such as “tea & coffee” so the ampersand stays inside the value.
 
 **When you'd use it:**
 
@@ -11776,8 +11757,8 @@
 
 - **Priority:** Normal · **Category:** Encoders, decoders and ciphers
 - **Title:** Vigenère Cipher Encoder & Decoder Online
-- **Meta description:** Encrypt or decrypt text with a Vigenère key. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to encrypt or decrypt text with a Vigenère key. Results appear as you type.
+- **Meta description:** Try a repeating keyword on a short classroom message. Switch direction with the same keyword to check that your example round-trips.
+- **Opening line:** Try a repeating keyword on a short classroom message. Switch direction with the same keyword to check that your example round-trips.
 
 **When you'd use it:**
 
@@ -11808,8 +11789,8 @@
 
 - **Priority:** Normal · **Category:** Fancy text and fonts
 - **Title:** Bold Text Generator (𝐁𝐨𝐥𝐝) Copy & Paste
-- **Meta description:** Turn text into 𝐛𝐨𝐥𝐝 Unicode letters for social bios and posts. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to turn text into 𝐛𝐨𝐥𝐝 Unicode letters for social bios and posts. Results appear as you type.
+- **Meta description:** Make a short heading stand out in a plain-text profile with bold Unicode letters. Keep searchable names and handles in ordinary text.
+- **Opening line:** Make a short heading stand out in a plain-text profile with bold Unicode letters. Keep searchable names and handles in ordinary text.
 
 **When you'd use it:**
 
@@ -11840,8 +11821,8 @@
 
 - **Priority:** Normal · **Category:** Fancy text and fonts
 - **Title:** Double Struck Text Generator (𝔻𝕠𝕦𝕓𝕝𝕖) Copy & Paste
-- **Meta description:** Turn text into 𝕕𝕠𝕦𝕓𝕝𝕖-𝕤𝕥𝕣𝕦𝕔𝕜 letters. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to turn text into 𝕕𝕠𝕦𝕓𝕝𝕖-𝕤𝕥𝕣𝕦𝕔𝕜 letters. Results appear as you type.
+- **Meta description:** Turn letters and digits into double-struck Unicode symbols. Try “R” to get ℝ, the symbol often used for the real numbers.
+- **Opening line:** Turn letters and digits into double-struck Unicode symbols. Try “R” to get ℝ, the symbol often used for the real numbers.
 
 **When you'd use it:**
 
@@ -11872,8 +11853,8 @@
 
 - **Priority:** Normal · **Category:** Fancy text and fonts
 - **Title:** Italic Text Generator (𝘐𝘵𝘢𝘭𝘪𝘤) Copy & Paste
-- **Meta description:** Turn text into 𝘪𝘵𝘢𝘭𝘪𝘤 Unicode letters you can paste anywhere. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to turn text into 𝘪𝘵𝘢𝘭𝘪𝘤 Unicode letters you can paste anywhere. Results appear as you type.
+- **Meta description:** Turn a word or short caption into italic Unicode letters you can paste into an app that lacks an italic formatting button.
+- **Opening line:** Turn a word or short caption into italic Unicode letters you can paste into an app that lacks an italic formatting button.
 
 **When you'd use it:**
 
@@ -11904,8 +11885,8 @@
 
 - **Priority:** Normal · **Category:** Fancy text and fonts
 - **Title:** Underline Text Generator (U̲n̲d̲e̲r̲l̲i̲n̲e̲) Copy & Paste
-- **Meta description:** Underline text with Unicode so it stays underlined anywhere. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to underline text with Unicode so it stays underlined anywhere. Results appear as you type.
+- **Meta description:** Place a line beneath each character in a short phrase. Paste a test word into the destination app to see how the marks line up.
+- **Opening line:** Place a line beneath each character in a short phrase. Paste a test word into the destination app to see how the marks line up.
 
 **When you'd use it:**
 
@@ -11936,8 +11917,8 @@
 
 - **Priority:** Normal · **Category:** Fancy text and fonts
 - **Title:** Upside Down Text Generator (ʇxǝʇ uʍop ǝpısdn)
-- **Meta description:** Flip your text upside down to copy and paste. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to flip your text upside down to copy and paste. Results appear as you type.
+- **Meta description:** Flip a short message for a chat or bio. The generator reverses the order of the characters and swaps letters for upside-down lookalikes.
+- **Opening line:** Flip a short message for a chat or bio. The generator reverses the order of the characters and swaps letters for upside-down lookalikes.
 
 **When you'd use it:**
 
@@ -11968,8 +11949,8 @@
 
 - **Priority:** Normal · **Category:** Files and archives
 - **Title:** File Joiner: Join Split Files Online
-- **Meta description:** Join split file parts back into one. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to join split file parts back into one. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Reassemble numbered parts such as .001 and .002 into one file. Check for missing numbers before joining the parts in sequence.
+- **Opening line:** Reassemble numbered parts such as .001 and .002 into one file. Check for missing numbers before joining the parts in sequence.
 
 **When you'd use it:**
 
@@ -12000,8 +11981,8 @@
 
 - **Priority:** Normal · **Category:** Files and archives
 - **Title:** File Splitter: Split Large Files Online
-- **Meta description:** Split a big file into smaller parts. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to split a big file into smaller parts. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Cut a large file into numbered parts that fit a size limit. Keep the complete set together so the recipient can reassemble the original.
+- **Opening line:** Cut a large file into numbered parts that fit a size limit. Keep the complete set together so the recipient can reassemble the original.
 
 **When you'd use it:**
 
@@ -12032,8 +12013,8 @@
 
 - **Priority:** Normal · **Category:** Files and archives
 - **Title:** File Type Checker: What Type of File Is This?
-- **Meta description:** Work out a file's real type from its contents. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to work out a file's real type from its contents. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Check a file’s opening bytes against known formats. Compare the detected format with the extension before renaming an unfamiliar download.
+- **Opening line:** Check a file’s opening bytes against known formats. Compare the detected format with the extension before renaming an unfamiliar download.
 
 **When you'd use it:**
 
@@ -12064,8 +12045,8 @@
 
 - **Priority:** Normal · **Category:** Files and archives
 - **Title:** Open GZ File Online: Gzip Decompress Free
-- **Meta description:** Open a .gz file and save what is inside. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to open a .gz file and save what is inside. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Restore the file inside a .gz archive. If the result is a .tar file, open that archive separately to reach the individual documents.
+- **Opening line:** Restore the file inside a .gz archive. If the result is a .tar file, open that archive separately to reach the individual documents.
 
 **When you'd use it:**
 
@@ -12096,8 +12077,8 @@
 
 - **Priority:** Normal · **Category:** Files and archives
 - **Title:** Hex Viewer Online: View File Bytes in Hex
-- **Meta description:** View any file's bytes in hex. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to view any file's bytes in hex. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Inspect a section of a file as hexadecimal bytes and readable characters. Set the offset and length to jump directly to the part you need.
+- **Opening line:** Inspect a section of a file as hexadecimal bytes and readable characters. Set the offset and length to jump directly to the part you need.
 
 **When you'd use it:**
 
@@ -12128,8 +12109,8 @@
 
 - **Priority:** Normal · **Category:** Files and archives
 - **Title:** Create TAR File Online Free, No Upload
-- **Meta description:** Bundle files into a .tar archive. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to bundle files into a .tar archive. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Pack a set of files into one uncompressed TAR archive. Use this when the receiving system expects a .tar file and handles compression separately.
+- **Opening line:** Pack a set of files into one uncompressed TAR archive. Use this when the receiving system expects a .tar file and handles compression separately.
 
 **When you'd use it:**
 
@@ -12160,8 +12141,8 @@
 
 - **Priority:** Normal · **Category:** Files and archives
 - **Title:** Unzip Files Online: Extract ZIP Free, No Upload
-- **Meta description:** Open a ZIP and save the files inside. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to open a ZIP and save the files inside. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Open a ZIP, check the names inside and download just the files you need. Try the sample to separate the print order from the mailing list.
+- **Opening line:** Open a ZIP, check the names inside and download just the files you need. Try the sample to separate the print order from the mailing list.
 
 **When you'd use it:**
 
@@ -12192,8 +12173,8 @@
 
 - **Priority:** Normal · **Category:** Files and archives
 - **Title:** ZIP Viewer: See Inside a ZIP File Online
-- **Meta description:** See what is inside a ZIP without extracting it. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to see what is inside a ZIP without extracting it. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Check the file names, sizes and compression method inside a ZIP before extracting it. Compare packed and original sizes for each entry.
+- **Opening line:** Check the file names, sizes and compression method inside a ZIP before extracting it. Compare packed and original sizes for each entry.
 
 **When you'd use it:**
 
@@ -12224,8 +12205,8 @@
 
 - **Priority:** Normal · **Category:** Generators
 - **Title:** Cron Expression Generator: Build Cron Jobs
-- **Meta description:** Build a cron schedule by picking times in one click. Free, no sign-up, nothing to install, and everything is made right on your device.
-- **Opening line:** Use this free tool to build a cron schedule by picking times. Nothing is sent to a server.
+- **Meta description:** Choose when a recurring task should run and copy the cron expression. For a weekday schedule, check both the hour and the day-of-week field.
+- **Opening line:** Choose when a recurring task should run and copy the cron expression. For a weekday schedule, check both the hour and the day-of-week field.
 
 **When you'd use it:**
 
@@ -12256,8 +12237,8 @@
 
 - **Priority:** Normal · **Category:** Generators
 - **Title:** CSS Reset Generator: Modern CSS Reset
-- **Meta description:** Get a modern CSS reset in one click. Free, no sign-up, nothing to install, and everything is made right on your device.
-- **Opening line:** Use this free tool to get a modern CSS reset. Nothing is sent to a server.
+- **Meta description:** Choose a baseline stylesheet for a new project. Test headings, lists and form controls after applying the reset to see which defaults changed.
+- **Opening line:** Choose a baseline stylesheet for a new project. Test headings, lists and form controls after applying the reset to see which defaults changed.
 
 **When you'd use it:**
 
@@ -12288,8 +12269,8 @@
 
 - **Priority:** Normal · **Category:** Generators
 - **Title:** Dice Roller: Roll Dice Online (D6, D20 & More)
-- **Meta description:** Roll one or more dice, including D20 in one click. Free, no sign-up, nothing to install, and everything is made right on your device.
-- **Opening line:** Use this free tool to roll one or more dice, including D20. Nothing is sent to a server.
+- **Meta description:** Roll several dice at once with your choice of sides. For a 3d6 roll, set the number of dice to three and the sides to six.
+- **Opening line:** Roll several dice at once with your choice of sides. For a 3d6 roll, set the number of dice to three and the sides to six.
 
 **When you'd use it:**
 
@@ -12320,8 +12301,8 @@
 
 - **Priority:** Normal · **Category:** Generators
 - **Title:** Dockerfile Generator: Templates for Any Stack
-- **Meta description:** Make a Dockerfile for common stacks in one click. Free, no sign-up, nothing to install, and everything is made right on your device.
-- **Opening line:** Use this free tool to make a Dockerfile for common stacks. Nothing is sent to a server.
+- **Meta description:** Draft a Dockerfile from a runtime, version, entry point and port. Match the generated command to the way your application starts locally.
+- **Opening line:** Draft a Dockerfile from a runtime, version, entry point and port. Match the generated command to the way your application starts locally.
 
 **When you'd use it:**
 
@@ -12352,8 +12333,8 @@
 
 - **Priority:** Normal · **Category:** Generators
 - **Title:** Fake Data Generator: Mock Test Data JSON & CSV
-- **Meta description:** Make realistic test data as JSON or CSV in one click. Free, no sign-up, nothing to install, and everything is made right on your device.
-- **Opening line:** Use this free tool to make realistic test data as JSON or CSV. Nothing is sent to a server.
+- **Meta description:** Make fictional rows for a demo or test import. Select the fields and record count, then export the examples as JSON, CSV or SQL.
+- **Opening line:** Make fictional rows for a demo or test import. Select the fields and record count, then export the examples as JSON, CSV or SQL.
 
 **When you'd use it:**
 
@@ -12384,8 +12365,8 @@
 
 - **Priority:** Normal · **Category:** Generators
 - **Title:** Gitignore Generator: .gitignore Templates
-- **Meta description:** Make a .gitignore for your stack in one click. Free, no sign-up, nothing to install, and everything is made right on your device.
-- **Opening line:** Use this free tool to make a .gitignore for your stack. Nothing is sent to a server.
+- **Meta description:** Combine ignore patterns for your languages, editors and operating systems. Review the list before adding it to an existing repository.
+- **Opening line:** Combine ignore patterns for your languages, editors and operating systems. Review the list before adding it to an existing repository.
 
 **When you'd use it:**
 
@@ -12416,8 +12397,8 @@
 
 - **Priority:** Normal · **Category:** Generators
 - **Title:** HTML5 Boilerplate Generator: Starter Template
-- **Meta description:** Get a clean HTML5 starter template in one click. Free, no sign-up, nothing to install, and everything is made right on your device.
-- **Opening line:** Use this free tool to get a clean HTML5 starter template. Nothing is sent to a server.
+- **Meta description:** Start an HTML page with a language, title and description. Add references to your stylesheet or script and check the generated paths.
+- **Opening line:** Start an HTML page with a language, title and description. Add references to your stylesheet or script and check the generated paths.
 
 **When you'd use it:**
 
@@ -12448,8 +12429,8 @@
 
 - **Priority:** Normal · **Category:** Generators
 - **Title:** HTML Table Generator Online Free
-- **Meta description:** Get accessible HTML table markup with a header row and caption. Free, no sign-up, nothing to install, and everything is made right on your device.
-- **Opening line:** Use this free tool to get accessible HTML table markup with a header row and caption. Nothing is sent to a server.
+- **Meta description:** Create the markup for a table with a caption and a chosen number of rows and columns. Replace the placeholders with headings and values.
+- **Opening line:** Create the markup for a table with a caption and a chosen number of rows and columns. Replace the placeholders with headings and values.
 - **Why the title or meta changed:** Meta said 'in a grid'.
 
 **When you'd use it:**
@@ -12481,8 +12462,8 @@
 
 - **Priority:** Normal · **Category:** Generators
 - **Title:** Invoice Number Generator: Numbering Formats
-- **Meta description:** Make sequential invoice numbers in your format in one click. Free, no sign-up, nothing to install, and everything is made right on your device.
-- **Opening line:** Use this free tool to make sequential invoice numbers in your format. Nothing is sent to a server.
+- **Meta description:** Generate a sequence of invoice IDs with a prefix, starting number and padding. Check the last number already issued before choosing the first one.
+- **Opening line:** Generate a sequence of invoice IDs with a prefix, starting number and padding. Check the last number already issued before choosing the first one.
 
 **When you'd use it:**
 
@@ -12513,8 +12494,8 @@
 
 - **Priority:** Normal · **Category:** Generators
 - **Title:** Lorem Ipsum Generator: Placeholder Text
-- **Meta description:** Make placeholder text by paragraphs, sentences or words in one click. Free, no sign-up, nothing to install, and everything is made right on your device.
-- **Opening line:** Use this free tool to make placeholder text by paragraphs, sentences or words. Nothing is sent to a server.
+- **Meta description:** Fill a draft layout with a chosen number of placeholder words, sentences or paragraphs. Switch on HTML for a page template.
+- **Opening line:** Fill a draft layout with a chosen number of placeholder words, sentences or paragraphs. Switch on HTML for a page template.
 
 **When you'd use it:**
 
@@ -12545,8 +12526,8 @@
 
 - **Priority:** Normal · **Category:** Generators
 - **Title:** Markdown Table Generator Online Free
-- **Meta description:** Get an empty Markdown table with the rows and columns you need. Free, no sign-up, nothing to install, and everything is made right on your device.
-- **Opening line:** Use this free tool to get an empty Markdown table with the rows and columns you need. Nothing is sent to a server.
+- **Meta description:** Create a blank Markdown table with the rows, columns and alignment you need, then fill in the headings and values in your editor.
+- **Opening line:** Create a blank Markdown table with the rows, columns and alignment you need, then fill in the headings and values in your editor.
 - **Why the title or meta changed:** Meta said 'in a grid'.
 
 **When you'd use it:**
@@ -12578,8 +12559,8 @@
 
 - **Priority:** Normal · **Category:** Generators
 - **Title:** Meta Tag Generator: SEO Title & Description
-- **Meta description:** Write title, description and other meta tags in one click. Free, no sign-up, nothing to install, and everything is made right on your device.
-- **Opening line:** Use this free tool to write title, description and other meta tags. Nothing is sent to a server.
+- **Meta description:** Build a set of page metadata from a title, description and URL. Check the indexing option before copying the tags into a public page.
+- **Opening line:** Build a set of page metadata from a title, description and URL. Check the indexing option before copying the tags into a public page.
 
 **When you'd use it:**
 
@@ -12610,8 +12591,8 @@
 
 - **Priority:** Normal · **Category:** Generators
 - **Title:** Nano ID Generator Online Free
-- **Meta description:** Make short, URL-safe Nano IDs in one click. Free, no sign-up, nothing to install, and everything is made right on your device.
-- **Opening line:** Use this free tool to make short, URL-safe Nano IDs. Nothing is sent to a server.
+- **Meta description:** Create short IDs with a custom length and alphabet. Exclude lookalike characters when someone has to read a code aloud.
+- **Opening line:** Create short IDs with a custom length and alphabet. Exclude lookalike characters when someone has to read a code aloud.
 
 **When you'd use it:**
 
@@ -12642,8 +12623,8 @@
 
 - **Priority:** Normal · **Category:** Generators
 - **Title:** Nginx Config Generator Online Free
-- **Meta description:** Write an Nginx server config in one click. Free, no sign-up, nothing to install, and everything is made right on your device.
-- **Opening line:** Use this free tool to write an Nginx server config. Nothing is sent to a server.
+- **Meta description:** Draft an Nginx configuration for a static site or a reverse proxy. Review the domain, document root or upstream and certificate paths before use.
+- **Opening line:** Draft an Nginx configuration for a static site or a reverse proxy. Review the domain, document root or upstream and certificate paths before use.
 
 **When you'd use it:**
 
@@ -12674,8 +12655,8 @@
 
 - **Priority:** Normal · **Category:** Generators
 - **Title:** Random PIN Generator: 4 or 6 Digit PINs
-- **Meta description:** Make random PIN codes in one click. Free, no sign-up, nothing to install, and everything is made right on your device.
-- **Opening line:** Use this free tool to make random PIN codes. Nothing is sent to a server.
+- **Meta description:** Generate a numeric PIN with a chosen number of digits. Keep leading zeros when copying it into a field that expects a fixed length.
+- **Opening line:** Generate a numeric PIN with a chosen number of digits. Keep leading zeros when copying it into a field that expects a fixed length.
 
 **When you'd use it:**
 
@@ -12706,8 +12687,8 @@
 
 - **Priority:** Normal · **Category:** Generators
 - **Title:** Random Date Generator Online Free
-- **Meta description:** Pick random dates in a range in one click. Free, no sign-up, nothing to install, and everything is made right on your device.
-- **Opening line:** Use this free tool to pick random dates in a range. Nothing is sent to a server.
+- **Meta description:** Set the earliest and latest dates for your sample records. Include times if you need mock events that occur throughout the day.
+- **Opening line:** Set the earliest and latest dates for your sample records. Include times if you need mock events that occur throughout the day.
 
 **When you'd use it:**
 
@@ -12738,8 +12719,8 @@
 
 - **Priority:** Normal · **Category:** Generators
 - **Title:** Random Name Generator: Random Names Free
-- **Meta description:** Make random first and last names in one click. Free, no sign-up, nothing to install, and everything is made right on your device.
-- **Opening line:** Use this free tool to make random first and last names. Nothing is sent to a server.
+- **Meta description:** Create fictional names in a selected style for a mock directory, story or demo. Choose a count to fill a whole set of example records.
+- **Opening line:** Create fictional names in a selected style for a mock directory, story or demo. Choose a count to fill a whole set of example records.
 
 **When you'd use it:**
 
@@ -12770,8 +12751,8 @@
 
 - **Priority:** Normal · **Category:** Generators
 - **Title:** Random String Generator Online Free
-- **Meta description:** Make random strings with the characters you choose in one click. Free, no sign-up, nothing to install, and everything is made right on your device.
-- **Opening line:** Use this free tool to make random strings with the characters you choose. Nothing is sent to a server.
+- **Meta description:** Generate test strings of a fixed length using letters, digits or your own alphabet. Make a batch to check a form’s input limits.
+- **Opening line:** Generate test strings of a fixed length using letters, digits or your own alphabet. Make a batch to check a form’s input limits.
 
 **When you'd use it:**
 
@@ -12802,8 +12783,8 @@
 
 - **Priority:** Normal · **Category:** Generators
 - **Title:** Random Team Generator: Split Names Into Teams
-- **Meta description:** Split a list of names into random teams in one click. Free, no sign-up, nothing to install, and everything is made right on your device.
-- **Opening line:** Use this free tool to split a list of names into random teams. Nothing is sent to a server.
+- **Meta description:** Put one name on each line and choose how many teams to form. Add an initial for people who share a first name before shuffling.
+- **Opening line:** Put one name on each line and choose how many teams to form. Add an initial for people who share a first name before shuffling.
 
 **When you'd use it:**
 
@@ -12834,8 +12815,8 @@
 
 - **Priority:** Normal · **Category:** Generators
 - **Title:** Robots.txt Generator: Block or Allow AI Bots
-- **Meta description:** Write a robots.txt file, with AI crawler rules in one click. Free, no sign-up, nothing to install, and everything is made right on your device.
-- **Opening line:** Use this free tool to write a robots.txt file, with AI crawler rules. Nothing is sent to a server.
+- **Meta description:** Draft a robots.txt file with selected path rules and a sitemap location. Review any site-wide block before publishing it at the root of your domain.
+- **Opening line:** Draft a robots.txt file with selected path rules and a sitemap location. Review any site-wide block before publishing it at the root of your domain.
 
 **When you'd use it:**
 
@@ -12866,8 +12847,8 @@
 
 - **Priority:** Normal · **Category:** Generators
 - **Title:** XML Sitemap Generator Free
-- **Meta description:** Make an XML sitemap from a list of URLs in one click. Free, no sign-up, nothing to install, and everything is made right on your device.
-- **Opening line:** Use this free tool to make an XML sitemap from a list of URLs. Nothing is sent to a server.
+- **Meta description:** Create an XML sitemap from a list of preferred page URLs. Include a last modified date only when it reflects a meaningful page change.
+- **Opening line:** Create an XML sitemap from a list of preferred page URLs. Include a last modified date only when it reflects a meaningful page change.
 
 **When you'd use it:**
 
@@ -12898,8 +12879,8 @@
 
 - **Priority:** Normal · **Category:** Generators
 - **Title:** Twitter Card Generator: X Meta Tags
-- **Meta description:** Write Twitter (X) card tags in one click. Free, no sign-up, nothing to install, and everything is made right on your device.
-- **Opening line:** Use this free tool to write Twitter (X) card tags. Nothing is sent to a server.
+- **Meta description:** Prepare card tags for a link shared on X. Set a title, short summary, image and account handle for the preview.
+- **Opening line:** Prepare card tags for a link shared on X. Set a title, short summary, image and account handle for the preview.
 
 **When you'd use it:**
 
@@ -12930,8 +12911,8 @@
 
 - **Priority:** Normal · **Category:** Generators
 - **Title:** ULID Generator Online Free
-- **Meta description:** Make sortable ULIDs in one click. Free, no sign-up, nothing to install, and everything is made right on your device.
-- **Opening line:** Use this free tool to make sortable ULIDs. Nothing is sent to a server.
+- **Meta description:** Make a list of ULIDs for test records that need sortable identifiers. Choose how many entries to generate in one batch.
+- **Opening line:** Make a list of ULIDs for test records that need sortable identifiers. Choose how many entries to generate in one batch.
 
 **When you'd use it:**
 
@@ -12962,8 +12943,8 @@
 
 - **Priority:** Normal · **Category:** Generators
 - **Title:** Web App Manifest Generator for PWAs
-- **Meta description:** Write a site.webmanifest so your site installs like an app. Free, no sign-up, nothing to install, and everything is made right on your device.
-- **Opening line:** Use this free tool to write a site.webmanifest so your site installs like an app. Nothing is sent to a server.
+- **Meta description:** Build a web app manifest with an app name, short label, launch URL, display mode and colours. Check the short label on a small screen.
+- **Opening line:** Build a web app manifest with an app name, short label, launch URL, display mode and colours. Check the short label on a small screen.
 - **Why the title or meta changed:** Meta said manifest.json; the tool writes site.webmanifest.
 
 **When you'd use it:**
@@ -12995,8 +12976,8 @@
 
 - **Priority:** Normal · **Category:** Hashes, checksums and passwords
 - **Title:** Adler-32 Checksum Calculator Online Free
-- **Meta description:** Work out the Adler-32 checksum of text, the one zlib uses. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to work out the Adler-32 checksum of text, the one zlib uses. Results appear as you type.
+- **Meta description:** Check the Adler-32 value of a text sample for a data-format test. Match the exact uncompressed input used to produce the reference value.
+- **Opening line:** Check the Adler-32 value of a text sample for a data-format test. Match the exact uncompressed input used to produce the reference value.
 - **Why the title or meta changed:** Meta said 'or a file'; the tool takes text.
 
 **When you'd use it:**
@@ -13028,8 +13009,8 @@
 
 - **Priority:** Normal · **Category:** Hashes, checksums and passwords
 - **Title:** Argon2 Hash Generator (Argon2id) Online
-- **Meta description:** Hash a password with Argon2id. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to hash a password with Argon2id. Results appear as you type.
+- **Meta description:** Generate an Argon2 example for a local integration test. Record the memory, iteration and parallelism settings alongside the fixture.
+- **Opening line:** Generate an Argon2 example for a local integration test. Record the memory, iteration and parallelism settings alongside the fixture.
 
 **When you'd use it:**
 
@@ -13060,8 +13041,8 @@
 
 - **Priority:** Normal · **Category:** Hashes, checksums and passwords
 - **Title:** Argon2 Verifier: Check an Argon2 Hash Online
-- **Meta description:** Check a password against an Argon2 hash. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to check a password against an Argon2 hash. Results appear as you type.
+- **Meta description:** Verify a known sample input against its own encoded Argon2 value. Keep the algorithm and parameter fields intact when copying the test fixture.
+- **Opening line:** Verify a known sample input against its own encoded Argon2 value. Keep the algorithm and parameter fields intact when copying the test fixture.
 
 **When you'd use it:**
 
@@ -13092,8 +13073,8 @@
 
 - **Priority:** Normal · **Category:** Hashes, checksums and passwords
 - **Title:** Bcrypt Generator: Hash Passwords Online
-- **Meta description:** Hash a password with bcrypt at the cost you choose. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to hash a password with bcrypt at the cost you choose. Results appear as you type.
+- **Meta description:** Create a bcrypt test value for a sample password and a chosen cost. Use a fictional input when preparing a development fixture.
+- **Opening line:** Create a bcrypt test value for a sample password and a chosen cost. Use a fictional input when preparing a development fixture.
 
 **When you'd use it:**
 
@@ -13124,8 +13105,8 @@
 
 - **Priority:** Normal · **Category:** Hashes, checksums and passwords
 - **Title:** Bcrypt Checker: Verify a Bcrypt Hash Online
-- **Meta description:** Check a password against a bcrypt hash. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to check a password against a bcrypt hash. Results appear as you type.
+- **Meta description:** Check one known test password against its own bcrypt fixture. Use a sample account to confirm your application handles the stored format.
+- **Opening line:** Check one known test password against its own bcrypt fixture. Use a sample account to confirm your application handles the stored format.
 
 **When you'd use it:**
 
@@ -13156,8 +13137,8 @@
 
 - **Priority:** Normal · **Category:** Hashes, checksums and passwords
 - **Title:** BLAKE2b Hash Generator Online Free
-- **Meta description:** Make the BLAKE2b hash of any text. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to make the BLAKE2b hash of any text. Results appear as you type.
+- **Meta description:** Check BLAKE2b output for a short text fixture. Match the digest length and input representation used by the other implementation.
+- **Opening line:** Check BLAKE2b output for a short text fixture. Match the digest length and input representation used by the other implementation.
 
 **When you'd use it:**
 
@@ -13188,8 +13169,8 @@
 
 - **Priority:** Normal · **Category:** Hashes, checksums and passwords
 - **Title:** BLAKE3 Hash Generator Online Free
-- **Meta description:** Make the BLAKE3 hash of any text. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to make the BLAKE3 hash of any text. Results appear as you type.
+- **Meta description:** Generate a BLAKE3 digest from text and choose the case of its hex output. Include the final newline only if it belongs to the test message.
+- **Opening line:** Generate a BLAKE3 digest from text and choose the case of its hex output. Include the final newline only if it belongs to the test message.
 
 **When you'd use it:**
 
@@ -13220,8 +13201,8 @@
 
 - **Priority:** Normal · **Category:** Hashes, checksums and passwords
 - **Title:** Verify Checksum: Check a File's MD5 or SHA-256
-- **Meta description:** Check a download against the checksum the publisher lists. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to check a download against the checksum the publisher lists. Results appear as you type.
+- **Meta description:** Paste the expected checksum, select the matching algorithm and choose the file. The result tells you whether the two values agree.
+- **Opening line:** Paste the expected checksum, select the matching algorithm and choose the file. The result tells you whether the two values agree.
 
 **When you'd use it:**
 
@@ -13252,8 +13233,8 @@
 
 - **Priority:** Normal · **Category:** Hashes, checksums and passwords
 - **Title:** CRC32 Calculator: CRC32 Checksum Online
-- **Meta description:** Work out the CRC-32 checksum of text, the same one ZIP and PNG use. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to work out the CRC-32 checksum of text, the same one ZIP and PNG use. Results appear as you type.
+- **Meta description:** Calculate a CRC32 checksum for a text fragment. Compare the same line of sample data before and after changing a character.
+- **Opening line:** Calculate a CRC32 checksum for a text fragment. Compare the same line of sample data before and after changing a character.
 - **Why the title or meta changed:** Meta said 'or a file'; the tool takes text.
 
 **When you'd use it:**
@@ -13285,8 +13266,8 @@
 
 - **Priority:** Normal · **Category:** Hashes, checksums and passwords
 - **Title:** Duplicate File Finder Online (No Upload)
-- **Meta description:** Find identical files among many by their SHA-256 hash. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your files here to find identical ones by their SHA-256 hash. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Group files with identical contents even when their names differ. Use the sample set to see how two copies are grouped beside a different file.
+- **Opening line:** Group files with identical contents even when their names differ. Use the sample set to see how two copies are grouped beside a different file.
 - **Why the title or meta changed:** Meta said 'in a folder'; it compares the files you add.
 
 **When you'd use it:**
@@ -13318,8 +13299,8 @@
 
 - **Priority:** Normal · **Category:** Hashes, checksums and passwords
 - **Title:** Compare Two Files by Hash: Are They Identical?
-- **Meta description:** Check whether two files are byte-for-byte the same. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to check whether two files are byte-for-byte the same. Results appear as you type.
+- **Meta description:** Compare the checksums of two local files. Try a saved copy and its original to see whether their contents stayed the same after a transfer.
+- **Opening line:** Compare the checksums of two local files. Try a saved copy and its original to see whether their contents stayed the same after a transfer.
 
 **When you'd use it:**
 
@@ -13350,8 +13331,8 @@
 
 - **Priority:** Normal · **Category:** Hashes, checksums and passwords
 - **Title:** File Hash Checker: MD5 & SHA-256 of Any File
-- **Meta description:** Hash any file with MD5, SHA-1, SHA-256 and more, without uploading it. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to hash any file with MD5, SHA-1, SHA-256 and more, without uploading it. Results appear as you type.
+- **Meta description:** Select a file and the checksum algorithm named by its publisher. The calculation reads the file’s bytes, so changing its name alone has no effect.
+- **Opening line:** Select a file and the checksum algorithm named by its publisher. The calculation reads the file’s bytes, so changing its name alone has no effect.
 
 **When you'd use it:**
 
@@ -13382,8 +13363,8 @@
 
 - **Priority:** Normal · **Category:** Hashes, checksums and passwords
 - **Title:** Hash Compare: Check Two Hashes Match
-- **Meta description:** Compare two hash strings, ignoring case and spaces. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to compare two hash strings, ignoring case and spaces. Results appear as you type.
+- **Meta description:** Compare two existing checksum strings without retyping them. Differences in capitalization, spacing and colon separators are ignored.
+- **Opening line:** Compare two existing checksum strings without retyping them. Differences in capitalization, spacing and colon separators are ignored.
 
 **When you'd use it:**
 
@@ -13414,8 +13395,8 @@
 
 - **Priority:** Normal · **Category:** Hashes, checksums and passwords
 - **Title:** Hash Generator: MD5, SHA-256 & More Online
-- **Meta description:** Make MD5, SHA-1, SHA-256 and other hashes at once. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to make MD5, SHA-1, SHA-256 and other hashes at once. Results appear as you type.
+- **Meta description:** See several digests of the same text together. Choose the algorithm named in your test fixture and copy its value in the required letter case.
+- **Opening line:** See several digests of the same text together. Choose the algorithm named in your test fixture and copy its value in the required letter case.
 
 **When you'd use it:**
 
@@ -13446,8 +13427,8 @@
 
 - **Priority:** Normal · **Category:** Hashes, checksums and passwords
 - **Title:** HMAC Generator: HMAC-SHA256 Online Free
-- **Meta description:** Make HMAC-SHA256 and other HMAC signatures. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to make HMAC-SHA256 and other HMAC signatures. Results appear as you type.
+- **Meta description:** Make an HMAC for a local test message with a disposable example key. Match the algorithm and output format used by your integration test.
+- **Opening line:** Make an HMAC for a local test message with a disposable example key. Match the algorithm and output format used by your integration test.
 
 **When you'd use it:**
 
@@ -13478,8 +13459,8 @@
 
 - **Priority:** Normal · **Category:** Hashes, checksums and passwords
 - **Title:** Keccak-256 Hash Generator Online (Ethereum)
-- **Meta description:** Make the Keccak-256 hash Ethereum uses. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to make the Keccak-256 hash Ethereum uses. Results appear as you type.
+- **Meta description:** Read the Keccak-256 digest of a string as hex. Choose this version when your reference fixture specifically names Keccak-256.
+- **Opening line:** Read the Keccak-256 digest of a string as hex. Choose this version when your reference fixture specifically names Keccak-256.
 
 **When you'd use it:**
 
@@ -13510,8 +13491,8 @@
 
 - **Priority:** Normal · **Category:** Hashes, checksums and passwords
 - **Title:** MD5 Checksum of a File Online (No Upload)
-- **Meta description:** Get a file's MD5 checksum without uploading it. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to get a file's MD5 checksum without uploading it. Results appear as you type.
+- **Meta description:** Check an older download against an existing MD5 file manifest. Compare the same version of the file to spot accidental changes during transfer.
+- **Opening line:** Check an older download against an existing MD5 file manifest. Compare the same version of the file to spot accidental changes during transfer.
 
 **When you'd use it:**
 
@@ -13542,8 +13523,8 @@
 
 - **Priority:** Normal · **Category:** Hashes, checksums and passwords
 - **Title:** MD5 Hash Generator Online (Text to MD5)
-- **Meta description:** Make the MD5 hash of any text. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to make the MD5 hash of any text. Results appear as you type.
+- **Meta description:** Reproduce an MD5 value for a legacy text fixture. Check whether the original includes a trailing line break before comparing the two results.
+- **Opening line:** Reproduce an MD5 value for a legacy text fixture. Check whether the original includes a trailing line break before comparing the two results.
 
 **When you'd use it:**
 
@@ -13574,8 +13555,8 @@
 
 - **Priority:** Normal · **Category:** Hashes, checksums and passwords
 - **Title:** Password Strength Checker: How Secure Is It?
-- **Meta description:** See how long a password would take to crack, without sending it anywhere. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to see how long a password would take to crack, without sending it anywhere. Results appear as you type.
+- **Meta description:** Explore how the strength estimate changes with a longer example or a less predictable phrase. Use a made-up example you never use to sign in.
+- **Opening line:** Explore how the strength estimate changes with a longer example or a less predictable phrase. Use a made-up example you never use to sign in.
 
 **When you'd use it:**
 
@@ -13606,8 +13587,8 @@
 
 - **Priority:** Normal · **Category:** Hashes, checksums and passwords
 - **Title:** PBKDF2 Generator: Derive Keys Online Free
-- **Meta description:** Derive a PBKDF2 key from a password and salt. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to derive a PBKDF2 key from a password and salt. Results appear as you type.
+- **Meta description:** Reproduce a PBKDF2 integration fixture with sample inputs. Match the salt, iteration count, hash and output length specified by the test.
+- **Opening line:** Reproduce a PBKDF2 integration fixture with sample inputs. Match the salt, iteration count, hash and output length specified by the test.
 
 **When you'd use it:**
 
@@ -13638,8 +13619,8 @@
 
 - **Priority:** Normal · **Category:** Hashes, checksums and passwords
 - **Title:** RIPEMD-160 Hash Generator Online Free
-- **Meta description:** Make the RIPEMD-160 hash of any text. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to make the RIPEMD-160 hash of any text. Results appear as you type.
+- **Meta description:** Produce the 40 hexadecimal characters of a RIPEMD-160 text digest for a compatibility test. Check the source text for hidden spaces.
+- **Opening line:** Produce the 40 hexadecimal characters of a RIPEMD-160 text digest for a compatibility test. Check the source text for hidden spaces.
 
 **When you'd use it:**
 
@@ -13670,8 +13651,8 @@
 
 - **Priority:** Normal · **Category:** Hashes, checksums and passwords
 - **Title:** SHA1 Hash Generator Online (Text to SHA-1)
-- **Meta description:** Make the SHA-1 hash of any text. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to make the SHA-1 hash of any text. Results appear as you type.
+- **Meta description:** Generate the SHA-1 digest of a text sample for a compatibility check. A line ending copied from a file is also part of the input.
+- **Opening line:** Generate the SHA-1 digest of a text sample for a compatibility check. A line ending copied from a file is also part of the input.
 
 **When you'd use it:**
 
@@ -13702,8 +13683,8 @@
 
 - **Priority:** Normal · **Category:** Hashes, checksums and passwords
 - **Title:** SHA-224 Hash Generator Online Free
-- **Meta description:** Make the SHA-224 hash of any text. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to make the SHA-224 hash of any text. Results appear as you type.
+- **Meta description:** Create a SHA-224 digest for a string and compare its 56 hexadecimal characters with the expected output of another implementation.
+- **Opening line:** Create a SHA-224 digest for a string and compare its 56 hexadecimal characters with the expected output of another implementation.
 
 **When you'd use it:**
 
@@ -13734,8 +13715,8 @@
 
 - **Priority:** Normal · **Category:** Hashes, checksums and passwords
 - **Title:** SHA256 Checksum of a File Online (No Upload)
-- **Meta description:** Get a file's SHA-256 checksum without uploading it. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to get a file's SHA-256 checksum without uploading it. Results appear as you type.
+- **Meta description:** Calculate a file’s SHA-256 checksum locally and compare it with the full value published for the same release and platform.
+- **Opening line:** Calculate a file’s SHA-256 checksum locally and compare it with the full value published for the same release and platform.
 
 **When you'd use it:**
 
@@ -13766,8 +13747,8 @@
 
 - **Priority:** Normal · **Category:** Hashes, checksums and passwords
 - **Title:** SHA256 Hash Generator Online (Text to SHA-256)
-- **Meta description:** Make the SHA-256 hash of any text. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to make the SHA-256 hash of any text. Results appear as you type.
+- **Meta description:** Get the SHA-256 value of a text string in hexadecimal. For a downloaded file, use the file checksum tool to read the original bytes directly.
+- **Opening line:** Get the SHA-256 value of a text string in hexadecimal. For a downloaded file, use the file checksum tool to read the original bytes directly.
 
 **When you'd use it:**
 
@@ -13798,8 +13779,8 @@
 
 - **Priority:** Normal · **Category:** Hashes, checksums and passwords
 - **Title:** SHA3-256 Hash Generator Online Free
-- **Meta description:** Make the SHA3-256 hash of any text. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to make the SHA3-256 hash of any text. Results appear as you type.
+- **Meta description:** Compute SHA3-256 for a test string. Check the full algorithm name in your specification because SHA-256 produces a different value.
+- **Opening line:** Compute SHA3-256 for a test string. Check the full algorithm name in your specification because SHA-256 produces a different value.
 
 **When you'd use it:**
 
@@ -13830,8 +13811,8 @@
 
 - **Priority:** Normal · **Category:** Hashes, checksums and passwords
 - **Title:** SHA3-512 Hash Generator Online Free
-- **Meta description:** Make the SHA3-512 hash of any text. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to make the SHA3-512 hash of any text. Results appear as you type.
+- **Meta description:** Compare the SHA3-512 digest of a sample message with your application’s output. Use the same text encoding and line endings in both tests.
+- **Opening line:** Compare the SHA3-512 digest of a sample message with your application’s output. Use the same text encoding and line endings in both tests.
 
 **When you'd use it:**
 
@@ -13862,8 +13843,8 @@
 
 - **Priority:** Normal · **Category:** Hashes, checksums and passwords
 - **Title:** SHA-384 Hash Generator Online Free
-- **Meta description:** Make the SHA-384 hash of any text. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to make the SHA-384 hash of any text. Results appear as you type.
+- **Meta description:** Check the SHA-384 output of a text fixture in upper- or lowercase hex. The same 384 bits take 96 hexadecimal characters.
+- **Opening line:** Check the SHA-384 output of a text fixture in upper- or lowercase hex. The same 384 bits take 96 hexadecimal characters.
 
 **When you'd use it:**
 
@@ -13894,8 +13875,8 @@
 
 - **Priority:** Normal · **Category:** Hashes, checksums and passwords
 - **Title:** SHA512 File Checksum Online (No Upload)
-- **Meta description:** Get a file's SHA-512 checksum without uploading it. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to get a file's SHA-512 checksum without uploading it. Results appear as you type.
+- **Meta description:** Read the SHA-512 checksum of a downloaded archive. If the published value covers the archive, select the original download before extracting it.
+- **Opening line:** Read the SHA-512 checksum of a downloaded archive. If the published value covers the archive, select the original download before extracting it.
 
 **When you'd use it:**
 
@@ -13926,8 +13907,8 @@
 
 - **Priority:** Normal · **Category:** Hashes, checksums and passwords
 - **Title:** SHA512 Hash Generator Online (Text to SHA-512)
-- **Meta description:** Make the SHA-512 hash of any text. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to make the SHA-512 hash of any text. Results appear as you type.
+- **Meta description:** Generate a 128-character SHA-512 hex digest from a text sample. Keep spaces and line endings identical when comparing implementations.
+- **Opening line:** Generate a 128-character SHA-512 hex digest from a text sample. Keep spaces and line endings identical when comparing implementations.
 
 **When you'd use it:**
 
@@ -13958,8 +13939,8 @@
 
 - **Priority:** Normal · **Category:** Hashes, checksums and passwords
 - **Title:** Compare Text Hashes Online Free
-- **Meta description:** Check whether two texts produce the same hash. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to check whether two texts produce the same hash. Results appear as you type.
+- **Meta description:** Compare the digests of two text samples using one algorithm. Check trailing spaces, tabs and line endings when the strings look alike.
+- **Opening line:** Compare the digests of two text samples using one algorithm. Check trailing spaces, tabs and line endings when the strings look alike.
 
 **When you'd use it:**
 
@@ -13990,8 +13971,8 @@
 
 - **Priority:** Normal · **Category:** Hashes, checksums and passwords
 - **Title:** Whirlpool Hash Generator Online Free
-- **Meta description:** Make the Whirlpool hash of any text. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to make the Whirlpool hash of any text. Results appear as you type.
+- **Meta description:** Calculate a Whirlpool digest from a sample string. Compare the complete hexadecimal value with a reference that uses the same algorithm.
+- **Opening line:** Calculate a Whirlpool digest from a sample string. Compare the complete hexadecimal value with a reference that uses the same algorithm.
 
 **When you'd use it:**
 
@@ -14022,8 +14003,8 @@
 
 - **Priority:** Normal · **Category:** Hashes, checksums and passwords
 - **Title:** xxHash Generator Online: XXH64 Hash of Text
-- **Meta description:** Make a fast xxHash64 of any text, with a seed. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to make a fast xxHash64 of any text, with a seed. Results appear as you type.
+- **Meta description:** Get an xxHash64 value for a string when testing a cache key or data pipeline. Check that both sides use the 64-bit version.
+- **Opening line:** Get an xxHash64 value for a string when testing a cache key or data pipeline. Check that both sides use the 64-bit version.
 - **Why the title or meta changed:** Title and meta listed XXH32 and XXH3; the tool makes XXH64.
 
 **When you'd use it:**
@@ -14055,8 +14036,8 @@
 
 - **Priority:** Normal · **Category:** Image converters
 - **Title:** AVIF to JPG Converter: Free, No Upload
-- **Meta description:** Convert AVIF images to JPG. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to convert AVIF images to JPG. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Export a JPEG version of an AVIF photo for a device or upload form that rejects AVIF. Transparent pixels are filled with white.
+- **Opening line:** Export a JPEG version of an AVIF photo for a device or upload form that rejects AVIF. Transparent pixels are filled with white.
 
 **When you'd use it:**
 
@@ -14087,8 +14068,8 @@
 
 - **Priority:** Normal · **Category:** Image converters
 - **Title:** AVIF to PNG Converter: Free, No Upload
-- **Meta description:** Convert AVIF images to PNG. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to convert AVIF images to PNG. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Make a PNG copy of an AVIF image for editing or pasting into a slide. Transparent pixels stay transparent where the source includes them.
+- **Opening line:** Make a PNG copy of an AVIF image for editing or pasting into a slide. Transparent pixels stay transparent where the source includes them.
 
 **When you'd use it:**
 
@@ -14119,8 +14100,8 @@
 
 - **Priority:** Normal · **Category:** Image converters
 - **Title:** AVIF to WebP Converter: Free, No Upload
-- **Meta description:** Convert AVIF images to WebP. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to convert AVIF images to WebP. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Prepare a WebP fallback for an AVIF image. Adjust quality and compare the result with the original before choosing which version to serve.
+- **Opening line:** Prepare a WebP fallback for an AVIF image. Adjust quality and compare the result with the original before choosing which version to serve.
 
 **When you'd use it:**
 
@@ -14151,8 +14132,8 @@
 
 - **Priority:** Normal · **Category:** Image converters
 - **Title:** BMP to PNG Converter: Free, No Upload
-- **Meta description:** Convert BMP images to PNG. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to convert BMP images to PNG. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Convert an uncompressed bitmap into a PNG. Large solid areas in icons and diagrams often take much less space after conversion.
+- **Opening line:** Convert an uncompressed bitmap into a PNG. Large solid areas in icons and diagrams often take much less space after conversion.
 
 **When you'd use it:**
 
@@ -14183,8 +14164,8 @@
 
 - **Priority:** Normal · **Category:** Image converters
 - **Title:** GIF to PNG Converter: Free, No Upload
-- **Meta description:** Convert GIF images to PNG. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to convert GIF images to PNG. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Save the first frame of a GIF as a still PNG for a document or thumbnail. Use GIF Frame Extractor if you need a moment later in the clip.
+- **Opening line:** Save the first frame of a GIF as a still PNG for a document or thumbnail. Use GIF Frame Extractor if you need a moment later in the clip.
 
 **When you'd use it:**
 
@@ -14215,8 +14196,8 @@
 
 - **Priority:** Normal · **Category:** Image converters
 - **Title:** HEIC to PNG Converter: Free, No Upload
-- **Meta description:** Convert iPhone HEIC photos to PNG. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to convert iPhone HEIC photos to PNG. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Convert a HEIC photo to PNG for an editing workflow that needs it. Allow extra space for the PNG, especially with large camera images.
+- **Opening line:** Convert a HEIC photo to PNG for an editing workflow that needs it. Allow extra space for the PNG, especially with large camera images.
 
 **When you'd use it:**
 
@@ -14247,8 +14228,8 @@
 
 - **Priority:** Normal · **Category:** Image converters
 - **Title:** ICO to PNG Converter: Free, No Upload
-- **Meta description:** Convert ICO icons to PNG. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to convert ICO icons to PNG. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Make a PNG preview of an ICO icon so you can place it in a design or inspect the edges against another background.
+- **Opening line:** Make a PNG preview of an ICO icon so you can place it in a design or inspect the edges against another background.
 
 **When you'd use it:**
 
@@ -14279,8 +14260,8 @@
 
 - **Priority:** Normal · **Category:** Image converters
 - **Title:** Image Converter: JPG, PNG, WebP, HEIC, No Upload
-- **Meta description:** Convert any image, HEIC included, to JPG, PNG, WebP, AVIF, GIF or BMP in bulk. Runs in your browser, so your files never leave your device. Free, no sign-up.
-- **Opening line:** Drop your file here to convert any image, HEIC included, to JPG, PNG, WebP, AVIF, GIF or BMP in bulk. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Choose one output format for a batch of pictures. Start with PNG for transparent artwork or JPEG for a photo going into a form.
+- **Opening line:** Choose one output format for a batch of pictures. Start with PNG for transparent artwork or JPEG for a photo going into a form.
 - **Why the title or meta changed:** Meta implied HEIC as an output format.
 
 **When you'd use it:**
@@ -14312,8 +14293,8 @@
 
 - **Priority:** Normal · **Category:** Image converters
 - **Title:** JFIF to JPG Converter: Free, No Upload
-- **Meta description:** Convert JFIF images to standard JPG. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to convert JFIF images to standard JPG. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Create a JPEG with a .jpg extension from a JFIF image. The tool re-encodes the picture, so review fine lines at the chosen quality.
+- **Opening line:** Create a JPEG with a .jpg extension from a JFIF image. The tool re-encodes the picture, so review fine lines at the chosen quality.
 
 **When you'd use it:**
 
@@ -14344,8 +14325,8 @@
 
 - **Priority:** Normal · **Category:** Image converters
 - **Title:** JPG to AVIF Converter: Free, No Upload
-- **Meta description:** Convert JPG images to AVIF. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to convert JPG images to AVIF. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Try an AVIF version of a large JPEG photo for your site. Compare the download size and check gradients for banding after compression.
+- **Opening line:** Try an AVIF version of a large JPEG photo for your site. Compare the download size and check gradients for banding after compression.
 
 **When you'd use it:**
 
@@ -14376,8 +14357,8 @@
 
 - **Priority:** Normal · **Category:** Image converters
 - **Title:** JPG to BMP Converter: Free, No Upload
-- **Meta description:** Convert JPG images to BMP. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to convert JPG images to BMP. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Create a bitmap copy of a JPEG for an older application or display. The larger BMP carries the same image detail as the JPEG you started with.
+- **Opening line:** Create a bitmap copy of a JPEG for an older application or display. The larger BMP carries the same image detail as the JPEG you started with.
 
 **When you'd use it:**
 
@@ -14408,8 +14389,8 @@
 
 - **Priority:** Normal · **Category:** Image converters
 - **Title:** JPG to WebP Converter: Free, No Upload
-- **Meta description:** Convert JPG images to WebP. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to convert JPG images to WebP. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Compare a WebP copy with the original JPEG by file size and detail. Zoom in on hair, lettering and textured areas when choosing quality.
+- **Opening line:** Compare a WebP copy with the original JPEG by file size and detail. Zoom in on hair, lettering and textured areas when choosing quality.
 
 **When you'd use it:**
 
@@ -14440,8 +14421,8 @@
 
 - **Priority:** Normal · **Category:** Image converters
 - **Title:** PNG to AVIF Converter: Free, No Upload
-- **Meta description:** Convert PNG images to AVIF. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to convert PNG images to AVIF. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Turn a large PNG into an AVIF and choose the quality. Check small text and flat colour boundaries carefully if the source is a screenshot.
+- **Opening line:** Turn a large PNG into an AVIF and choose the quality. Check small text and flat colour boundaries carefully if the source is a screenshot.
 
 **When you'd use it:**
 
@@ -14472,8 +14453,8 @@
 
 - **Priority:** Normal · **Category:** Image converters
 - **Title:** PNG to BMP Converter: Free, No Upload
-- **Meta description:** Convert PNG images to BMP. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to convert PNG images to BMP. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Export a PNG as a 24-bit bitmap for software that requires BMP. Check the white fill on transparent areas and allow for a larger file.
+- **Opening line:** Export a PNG as a 24-bit bitmap for software that requires BMP. Check the white fill on transparent areas and allow for a larger file.
 
 **When you'd use it:**
 
@@ -14504,8 +14485,8 @@
 
 - **Priority:** Normal · **Category:** Image converters
 - **Title:** PNG to ICO Converter: Make ICO Icons Free
-- **Meta description:** Turn a PNG into an ICO icon. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to turn a PNG into an ICO icon. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Build a Windows icon or favicon from a square PNG. Pick several sizes and check whether the design is still recognizable at 16 pixels.
+- **Opening line:** Build a Windows icon or favicon from a square PNG. Pick several sizes and check whether the design is still recognizable at 16 pixels.
 
 **When you'd use it:**
 
@@ -14536,8 +14517,8 @@
 
 - **Priority:** Normal · **Category:** Image converters
 - **Title:** PNG to WebP Converter: Free, No Upload
-- **Meta description:** Convert PNG images to WebP. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to convert PNG images to WebP. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Prepare a transparent PNG for the web as a WebP. Compare the border of a logo and any small lettering before settling on the quality setting.
+- **Opening line:** Prepare a transparent PNG for the web as a WebP. Compare the border of a logo and any small lettering before settling on the quality setting.
 
 **When you'd use it:**
 
@@ -14568,8 +14549,8 @@
 
 - **Priority:** Normal · **Category:** Image converters
 - **Title:** SVG to JPG Converter: Free, No Upload
-- **Meta description:** Turn SVG graphics into JPG. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to turn SVG graphics into JPG. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Create a JPEG preview of an SVG drawing with a white background. Set the output width before exporting to keep small labels legible.
+- **Opening line:** Create a JPEG preview of an SVG drawing with a white background. Set the output width before exporting to keep small labels legible.
 
 **When you'd use it:**
 
@@ -14600,8 +14581,8 @@
 
 - **Priority:** Normal · **Category:** Image converters
 - **Title:** SVG to PNG Converter: Any Size, No Upload
-- **Meta description:** Turn SVG graphics into PNG at any size. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to turn SVG graphics into PNG at any size. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Render an SVG at a chosen pixel width or scale. A 2× PNG for a 160-pixel logo gives you a 320-pixel image for high-density screens.
+- **Opening line:** Render an SVG at a chosen pixel width or scale. A 2× PNG for a 160-pixel logo gives you a 320-pixel image for high-density screens.
 
 **When you'd use it:**
 
@@ -14632,8 +14613,8 @@
 
 - **Priority:** Normal · **Category:** Image converters
 - **Title:** SVG to WebP Converter: Free, No Upload
-- **Meta description:** Turn SVG graphics into WebP. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to turn SVG graphics into WebP. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Render vector artwork as a WebP at a chosen width or scale. Inspect thin strokes after adjusting the quality setting.
+- **Opening line:** Render vector artwork as a WebP at a chosen width or scale. Inspect thin strokes after adjusting the quality setting.
 
 **When you'd use it:**
 
@@ -14664,8 +14645,8 @@
 
 - **Priority:** Normal · **Category:** Image converters
 - **Title:** TIFF to PNG Converter: Free, No Upload
-- **Meta description:** Convert TIFF images to PNG. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to convert TIFF images to PNG. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Convert the first image in a TIFF to PNG for a screen preview. Keep the original scan if you need all pages or the source colour data.
+- **Opening line:** Convert the first image in a TIFF to PNG for a screen preview. Keep the original scan if you need all pages or the source colour data.
 
 **When you'd use it:**
 
@@ -14696,8 +14677,8 @@
 
 - **Priority:** Normal · **Category:** Image converters
 - **Title:** WebP to AVIF Converter: Free, No Upload
-- **Meta description:** Convert WebP images to AVIF. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to convert WebP images to AVIF. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Compare WebP and AVIF for the same picture. Try a high quality setting first, since the original WebP may have already lost detail.
+- **Opening line:** Compare WebP and AVIF for the same picture. Try a high quality setting first, since the original WebP may have already lost detail.
 
 **When you'd use it:**
 
@@ -14728,8 +14709,8 @@
 
 - **Priority:** Normal · **Category:** Image converters
 - **Title:** WebP to PNG Converter: Free, No Upload
-- **Meta description:** Convert WebP images to PNG. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to convert WebP images to PNG. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Keep a WebP cutout’s transparent edges in a PNG for an editor that requires it. The PNG may take up more storage than the original.
+- **Opening line:** Keep a WebP cutout’s transparent edges in a PNG for an editor that requires it. The PNG may take up more storage than the original.
 
 **When you'd use it:**
 
@@ -14760,8 +14741,8 @@
 
 - **Priority:** Normal · **Category:** Image editing
 - **Title:** App Icon Generator: iOS & Android All Sizes
-- **Meta description:** Make every iOS and Android app icon size. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to make every iOS and Android app icon size. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Generate the set of icon sizes for a chosen platform from a single image. Start with a large square design and leave clear space near the edges.
+- **Opening line:** Generate the set of icon sizes for a chosen platform from a single image. Start with a large square design and leave clear space near the edges.
 
 **When you'd use it:**
 
@@ -14792,8 +14773,8 @@
 
 - **Priority:** Normal · **Category:** Image editing
 - **Title:** Compress AVIF Images Free, No Upload
-- **Meta description:** Shrink AVIF images. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to shrink AVIF images. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Reduce the size of an AVIF image and compare the result. Look at areas of smooth colour to decide how much compression the image can take.
+- **Opening line:** Reduce the size of an AVIF image and compare the result. Look at areas of smooth colour to decide how much compression the image can take.
 
 **When you'd use it:**
 
@@ -14824,8 +14805,8 @@
 
 - **Priority:** Normal · **Category:** Image editing
 - **Title:** Base64 to Image Converter Online Free
-- **Meta description:** Turn a Base64 string back into an image. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to turn a Base64 string back into an image. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Preview an image stored as a Base64 string or data URL and download it as a file. Include the entire encoded value for a complete picture.
+- **Opening line:** Preview an image stored as a Base64 string or data URL and download it as a file. Include the entire encoded value for a complete picture.
 
 **When you'd use it:**
 
@@ -14856,8 +14837,8 @@
 
 - **Priority:** Normal · **Category:** Image editing
 - **Title:** Dominant Color Finder: Main Color of an Image
-- **Meta description:** Find the main color in an image. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to find the main color in an image. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Compare the colour covering the most area with the average across the picture. In the sample landscape, the dark sky strongly influences the palette.
+- **Opening line:** Compare the colour covering the most area with the average across the picture. In the sample landscape, the dark sky strongly influences the palette.
 
 **When you'd use it:**
 
@@ -14888,8 +14869,8 @@
 
 - **Priority:** Normal · **Category:** Image editing
 - **Title:** Favicon Generator: All Sizes From One Image
-- **Meta description:** Make every favicon size from one image. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to make every favicon size from one image. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Create a favicon and home-screen icons from a square image. Copy the matching HTML and check the smallest icon at its actual display size.
+- **Opening line:** Create a favicon and home-screen icons from a square image. Copy the matching HTML and check the smallest icon at its actual display size.
 
 **When you'd use it:**
 
@@ -14920,8 +14901,8 @@
 
 - **Priority:** Normal · **Category:** Image editing
 - **Title:** GIF Frame Extractor: Split GIF Into Frames
-- **Meta description:** Save each frame of a GIF. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to save each frame of a GIF. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Split an animated GIF into separate PNG frames. Step through them to find a clear still or check a jump between two frames.
+- **Opening line:** Split an animated GIF into separate PNG frames. Step through them to find a clear still or check a jump between two frames.
 
 **When you'd use it:**
 
@@ -14952,8 +14933,8 @@
 
 - **Priority:** Normal · **Category:** Image editing
 - **Title:** GIF to JPG: Save GIF Frames as Images
-- **Meta description:** Save each GIF frame as a JPG. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to save each GIF frame as a JPG. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Export each frame of a GIF as a JPEG for a contact sheet or slide deck. Use PNG frames if you need to keep transparency.
+- **Opening line:** Export each frame of a GIF as a JPEG for a contact sheet or slide deck. Use PNG frames if you need to keep transparency.
 
 **When you'd use it:**
 
@@ -14984,8 +14965,8 @@
 
 - **Priority:** Normal · **Category:** Image editing
 - **Title:** GIF to Sprite Sheet Converter Free
-- **Meta description:** Turn a GIF into a sprite sheet. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to turn a GIF into a sprite sheet. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Pack GIF frames into a single PNG grid with matching CSS. Choose the number of columns to control the shape of the sprite sheet.
+- **Opening line:** Pack GIF frames into a single PNG grid with matching CSS. Choose the number of columns to control the shape of the sprite sheet.
 
 **When you'd use it:**
 
@@ -15016,8 +14997,8 @@
 
 - **Priority:** Normal · **Category:** Image editing
 - **Title:** Change Image Aspect Ratio: 1:1, 4:5, 16:9
-- **Meta description:** Fit a photo into 1:1, 4:5, 16:9 or 9:16 without cropping it. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to fit a photo into 1:1, 4:5, 16:9 or 9:16 without cropping it. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Fit the whole picture into a new aspect ratio by adding space around it. Choose transparent padding or a background colour.
+- **Opening line:** Fit the whole picture into a new aspect ratio by adding space around it. Choose transparent padding or a background colour.
 - **Why the title or meta changed:** Meta said 'any ratio'.
 
 **When you'd use it:**
@@ -15049,8 +15030,8 @@
 
 - **Priority:** Normal · **Category:** Image editing
 - **Title:** Change Image Background Color Online Free
-- **Meta description:** Put a color behind a transparent image. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to put a color behind a transparent image. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Place a transparent picture on a solid background. Try a dark colour first to reveal pale edges around a cutout.
+- **Opening line:** Place a transparent picture on a solid background. Try a dark colour first to reveal pale edges around a cutout.
 
 **When you'd use it:**
 
@@ -15081,8 +15062,8 @@
 
 - **Priority:** Normal · **Category:** Image editing
 - **Title:** Black and White Photo Converter Free
-- **Meta description:** Turn a photo into black and white. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to turn a photo into black and white. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Turn a scan into pure black and white. Adjust the threshold to keep faint handwriting, or try dithering to show detail in shaded areas.
+- **Opening line:** Turn a scan into pure black and white. Adjust the threshold to keep faint handwriting, or try dithering to show detail in shaded areas.
 
 **When you'd use it:**
 
@@ -15113,8 +15094,8 @@
 
 - **Priority:** Normal · **Category:** Image editing
 - **Title:** Blur Image Online: Blur Photos Free
-- **Meta description:** Blur a whole photo for a soft background or a privacy screen. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to blur a whole photo for a soft background or a privacy screen. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Soften a photo for use behind text. Increase the blur radius until fine detail stops competing with the lettering.
+- **Opening line:** Soften a photo for use behind text. Increase the blur radius until fine detail stops competing with the lettering.
 - **Why the title or meta changed:** Meta said it can blur part of a photo; it blurs the whole image.
 
 **When you'd use it:**
@@ -15146,8 +15127,8 @@
 
 - **Priority:** Normal · **Category:** Image editing
 - **Title:** Add Border to Image Online Free
-- **Meta description:** Add a border or frame around a photo. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to add a border or frame around a photo. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Frame a picture with a solid border in a chosen colour and width. Check the result against the background of the page where it will appear.
+- **Opening line:** Frame a picture with a solid border in a chosen colour and width. Check the result against the background of the page where it will appear.
 
 **When you'd use it:**
 
@@ -15178,8 +15159,8 @@
 
 - **Priority:** Normal · **Category:** Image editing
 - **Title:** Brighten Image: Adjust Brightness Online Free
-- **Meta description:** Brighten or darken a photo. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to brighten or darken a photo. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Lighten a dark picture or tone down an overexposed one. Watch the brightest part of the image so you can stop before it loses detail.
+- **Opening line:** Lighten a dark picture or tone down an overexposed one. Watch the brightest part of the image so you can stop before it loses detail.
 
 **When you'd use it:**
 
@@ -15210,8 +15191,8 @@
 
 - **Priority:** Normal · **Category:** Image editing
 - **Title:** Photo Collage Maker: Free, No Sign-up
-- **Meta description:** Put several photos into one collage. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to put several photos into one collage. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Arrange several photos in a grid. Choose the column count and gaps, then check how the fit setting treats portraits beside landscapes.
+- **Opening line:** Arrange several photos in a grid. Choose the column count and gaps, then check how the fit setting treats portraits beside landscapes.
 
 **When you'd use it:**
 
@@ -15242,8 +15223,8 @@
 
 - **Priority:** Normal · **Category:** Image editing
 - **Title:** Color Palette From Image: Extract Colors Free
-- **Meta description:** Pull a color palette from any photo. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to pull a color palette from any photo. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Extract a chosen number of swatches from a photo or illustration. Start with a few colours for a broad palette and add more to capture accents.
+- **Opening line:** Extract a chosen number of swatches from a photo or illustration. Start with a few colours for a broad palette and add more to capture accents.
 
 **When you'd use it:**
 
@@ -15274,8 +15255,8 @@
 
 - **Priority:** Normal · **Category:** Image editing
 - **Title:** Contact Sheet Maker: Many Photos on One Page
-- **Meta description:** Lay out many photos on one sheet. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to lay out many photos on one sheet. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Arrange a batch of photos on a single preview sheet. Choose fewer columns for larger thumbnails when you need to compare details.
+- **Opening line:** Arrange a batch of photos on a single preview sheet. Choose fewer columns for larger thumbnails when you need to compare details.
 
 **When you'd use it:**
 
@@ -15306,8 +15287,8 @@
 
 - **Priority:** Normal · **Category:** Image editing
 - **Title:** Adjust Image Contrast Online Free
-- **Meta description:** Raise or lower a photo's contrast. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to raise or lower a photo's contrast. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Adjust the difference between light and dark areas. Try a small increase on a faded scan and check whether faint lines remain visible.
+- **Opening line:** Adjust the difference between light and dark areas. Try a small increase on a faded scan and check whether faint lines remain visible.
 
 **When you'd use it:**
 
@@ -15338,8 +15319,8 @@
 
 - **Priority:** Normal · **Category:** Image editing
 - **Title:** Crop Image Online Free: Any Size or Ratio
-- **Meta description:** Crop images to any size or aspect ratio. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to crop images to any size or aspect ratio. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Cut a photo to a preset ratio or specify a rectangle in pixels. Adjust the position before cropping so the subject stays in the frame.
+- **Opening line:** Cut a photo to a preset ratio or specify a rectangle in pixels. Adjust the position before cropping so the subject stays in the frame.
 
 **When you'd use it:**
 
@@ -15370,8 +15351,8 @@
 
 - **Priority:** Normal · **Category:** Image editing
 - **Title:** Grayscale Image Converter: Free, No Upload
-- **Meta description:** Turn a photo into grayscale. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to turn a photo into grayscale. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Remove the colour from a photo while keeping shades of grey. Check whether nearby colours still have enough contrast when printed.
+- **Opening line:** Remove the colour from a photo while keeping shades of grey. Check whether nearby colours still have enough contrast when printed.
 
 **When you'd use it:**
 
@@ -15402,8 +15383,8 @@
 
 - **Priority:** Normal · **Category:** Image editing
 - **Title:** Change Image Hue: Shift Colors Online Free
-- **Meta description:** Shift the colors of an image. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to shift the colors of an image. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Shift the colours of an entire image to explore a different palette. Compare a few angles on the same illustration before exporting it.
+- **Opening line:** Shift the colours of an entire image to explore a different palette. Compare a few angles on the same illustration before exporting it.
 
 **When you'd use it:**
 
@@ -15434,8 +15415,8 @@
 
 - **Priority:** Normal · **Category:** Image editing
 - **Title:** Image Info: Check Image Size & Dimensions
-- **Meta description:** See an image's dimensions, size and format. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to see an image's dimensions, size and format. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Check the actual width, height, aspect ratio and megapixels of a photo. The sample is 1,440 × 960 pixels, a 3:2 image.
+- **Opening line:** Check the actual width, height, aspect ratio and megapixels of a photo. The sample is 1,440 × 960 pixels, a 3:2 image.
 
 **When you'd use it:**
 
@@ -15466,8 +15447,8 @@
 
 - **Priority:** Normal · **Category:** Image editing
 - **Title:** Invert Image Colors: Make a Negative Free
-- **Meta description:** Invert the colors of an image. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to invert the colors of an image. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Reverse the colours of a picture to make a negative. Black becomes white, and a bright red area becomes cyan.
+- **Opening line:** Reverse the colours of a picture to make a negative. Black becomes white, and a bright red area becomes cyan.
 
 **When you'd use it:**
 
@@ -15498,8 +15479,8 @@
 
 - **Priority:** Normal · **Category:** Image editing
 - **Title:** Combine Images: Merge Photos Into One Free
-- **Meta description:** Put photos side by side or stacked into one image. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to put photos side by side or stacked into one image. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Join screenshots in a vertical strip or put two photos side by side. Match their dimensions and choose a gap between them.
+- **Opening line:** Join screenshots in a vertical strip or put two photos side by side. Match their dimensions and choose a gap between them.
 
 **When you'd use it:**
 
@@ -15530,8 +15511,8 @@
 
 - **Priority:** Normal · **Category:** Image editing
 - **Title:** EXIF Viewer: See Photo Metadata & Location
-- **Meta description:** See a photo's EXIF data, camera and location. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to see a photo's EXIF data, camera and location. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Check which EXIF, camera, location or IPTC fields are stored in a photo before sharing a copy. Some apps strip these fields on export.
+- **Opening line:** Check which EXIF, camera, location or IPTC fields are stored in a photo before sharing a copy. Some apps strip these fields on export.
 
 **When you'd use it:**
 
@@ -15562,8 +15543,8 @@
 
 - **Priority:** Normal · **Category:** Image editing
 - **Title:** Add Padding to Image Online Free
-- **Meta description:** Add space around an image. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to add space around an image. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Add breathing room around a logo or screenshot. Choose a solid colour or transparent padding without trimming any of the artwork.
+- **Opening line:** Add breathing room around a logo or screenshot. Choose a solid colour or transparent padding without trimming any of the artwork.
 
 **When you'd use it:**
 
@@ -15594,8 +15575,8 @@
 
 - **Priority:** Normal · **Category:** Image editing
 - **Title:** Pixelate Image Online: Pixel Blocks Free, No Upload
-- **Meta description:** Pixelate a whole image into blocks of the size you choose. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to pixelate a whole image into blocks of the size you choose. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Turn a photograph into a mosaic of coloured blocks. Raise the block size for a coarser look or reduce it to keep more detail.
+- **Opening line:** Turn a photograph into a mosaic of coloured blocks. Raise the block size for a coarser look or reduce it to keep more detail.
 - **Why the title or meta changed:** Title and meta said it can censor part of a photo; it pixelates the whole image.
 
 **When you'd use it:**
@@ -15627,8 +15608,8 @@
 
 - **Priority:** Normal · **Category:** Image editing
 - **Title:** Rotate Image Online Free: Any Angle
-- **Meta description:** Rotate an image by any angle. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to rotate an image by any angle. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Straighten a tilted horizon or turn a sideways photo upright. Choose a background colour for any corners exposed by the rotation.
+- **Opening line:** Straighten a tilted horizon or turn a sideways photo upright. Choose a background colour for any corners exposed by the rotation.
 
 **When you'd use it:**
 
@@ -15659,8 +15640,8 @@
 
 - **Priority:** Normal · **Category:** Image editing
 - **Title:** Round Image Corners Online Free
-- **Meta description:** Round the corners of an image. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to round the corners of an image. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Round the corners of a screenshot or photo with a chosen radius. Save the transparent corners so the page colour shows through.
+- **Opening line:** Round the corners of a screenshot or photo with a chosen radius. Save the transparent corners so the page colour shows through.
 
 **When you'd use it:**
 
@@ -15691,8 +15672,8 @@
 
 - **Priority:** Normal · **Category:** Image editing
 - **Title:** Image Saturation: Boost or Mute Colors Free
-- **Meta description:** Boost or mute a photo's colors. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to boost or mute a photo's colors. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Make colours more vivid or more muted. Adjust in small steps and check skin tones or the strongest colour in the picture.
+- **Opening line:** Make colours more vivid or more muted. Adjust in small steps and check skin tones or the strongest colour in the picture.
 
 **When you'd use it:**
 
@@ -15723,8 +15704,8 @@
 
 - **Priority:** Normal · **Category:** Image editing
 - **Title:** Sepia Filter: Add a Sepia Tone to Photos
-- **Meta description:** Give a photo a sepia tone. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to give a photo a sepia tone. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Give a colour or grayscale photo a warm brown tone. Preview the highlights and shadows before saving a sepia copy.
+- **Opening line:** Give a colour or grayscale photo a warm brown tone. Preview the highlights and shadows before saving a sepia copy.
 
 **When you'd use it:**
 
@@ -15755,8 +15736,8 @@
 
 - **Priority:** Normal · **Category:** Image editing
 - **Title:** GIF Maker: Make a GIF From Images Free
-- **Meta description:** Turn a set of images into an animated GIF. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to turn a set of images into an animated GIF. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Turn a sequence of still images into a GIF. Put the frames in order, set the delay between them and choose whether the sequence loops.
+- **Opening line:** Turn a sequence of still images into a GIF. Put the frames in order, set the delay between them and choose whether the sequence loops.
 
 **When you'd use it:**
 
@@ -15787,8 +15768,8 @@
 
 - **Priority:** Normal · **Category:** Image editing
 - **Title:** Sharpen Image Online: Make Photos Crisper
-- **Meta description:** Sharpen a soft or slightly blurry photo. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to sharpen a soft or slightly blurry photo. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Bring out edges in a slightly soft photo. Check high-contrast boundaries for bright outlines before increasing the sharpening strength.
+- **Opening line:** Bring out edges in a slightly soft photo. Check high-contrast boundaries for bright outlines before increasing the sharpening strength.
 
 **When you'd use it:**
 
@@ -15819,8 +15800,8 @@
 
 - **Priority:** Normal · **Category:** Image editing
 - **Title:** Split Image Into Grid: Instagram Grid Maker
-- **Meta description:** Cut an image into a grid for Instagram or puzzles. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to cut an image into a grid for Instagram or puzzles. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Divide one picture into an even grid of separate files. A 3 × 3 layout creates nine tiles for a puzzle or tiled display.
+- **Opening line:** Divide one picture into an even grid of separate files. A 3 × 3 layout creates nine tiles for a puzzle or tiled display.
 
 **When you'd use it:**
 
@@ -15851,8 +15832,8 @@
 
 - **Priority:** Normal · **Category:** Image editing
 - **Title:** Add Text to Image: Write on Photos Free
-- **Meta description:** Put text on a photo. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to put text on a photo. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Place a label at the top or bottom of a photo. Set the lettering and background colours to keep it readable over a busy scene.
+- **Opening line:** Place a label at the top or bottom of a photo. Set the lettering and background colours to keep it readable over a busy scene.
 
 **When you'd use it:**
 
@@ -15883,8 +15864,8 @@
 
 - **Priority:** Normal · **Category:** Image editing
 - **Title:** Image to Base64 Converter: Data URI Free
-- **Meta description:** Turn an image into a Base64 string or data URI. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to turn an image into a Base64 string or data URI. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Encode an image as Base64 or a data URL for an inline preview. Check whether the destination field expects the image type prefix.
+- **Opening line:** Encode an image as Base64 or a data URL for an inline preview. Check whether the destination field expects the image type prefix.
 
 **When you'd use it:**
 
@@ -15915,8 +15896,8 @@
 
 - **Priority:** Normal · **Category:** Image editing
 - **Title:** Add Watermark to Photo: Free, No Upload
-- **Meta description:** Add a text watermark to photos, tiled or in a corner, in bulk. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to add a text watermark to photos, tiled or in a corner, in bulk. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Add a name or credit to a picture. Set its size, colour, position and opacity so the mark remains readable across light and dark areas.
+- **Opening line:** Add a name or credit to a picture. Set its size, colour, position and opacity so the mark remains readable across light and dark areas.
 - **Why the title or meta changed:** Meta said 'text or a logo'. The tool adds text.
 
 **When you'd use it:**
@@ -15948,8 +15929,8 @@
 
 - **Priority:** Normal · **Category:** Image editing
 - **Title:** Compress JPG: Reduce JPEG Size Free, No Upload
-- **Meta description:** Shrink JPG photos with a quality slider you control. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to shrink JPG photos with a quality slider you control. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Reduce a JPEG’s file size with the quality control. Compare the fine bars in the sample image to spot detail lost to compression.
+- **Opening line:** Reduce a JPEG’s file size with the quality control. Compare the fine bars in the sample image to spot detail lost to compression.
 - **Why the title or meta changed:** Meta promised 'without visible loss'.
 
 **When you'd use it:**
@@ -15981,8 +15962,8 @@
 
 - **Priority:** Normal · **Category:** Image editing
 - **Title:** Open Graph Image Resizer: 1200x630 OG Size
-- **Meta description:** Resize images to the 1200x630 Open Graph size. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to resize images to the 1200x630 Open Graph size. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Fit a picture to a social link preview. Check how the crop treats faces, headings and logos close to the edges.
+- **Opening line:** Fit a picture to a social link preview. Check how the crop treats faces, headings and logos close to the edges.
 
 **When you'd use it:**
 
@@ -16013,8 +15994,8 @@
 
 - **Priority:** Normal · **Category:** Image editing
 - **Title:** Compress PNG: Reduce PNG Size Free, No Upload
-- **Meta description:** Shrink PNG images, transparency kept. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to shrink PNG images, transparency kept. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Reduce the number of colours in a PNG to save space. Check soft shadows and gradients for visible steps before choosing a smaller palette.
+- **Opening line:** Reduce the number of colours in a PNG to save space. Check soft shadows and gradients for visible steps before choosing a smaller palette.
 
 **When you'd use it:**
 
@@ -16045,8 +16026,8 @@
 
 - **Priority:** Normal · **Category:** Image editing
 - **Title:** Remove EXIF Data From Photos: Free, No Upload
-- **Meta description:** Strip EXIF and location data from photos. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to strip EXIF and location data from photos. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Make a copy of a photo without embedded camera and location details. Check the visible picture separately for addresses or identifying signs.
+- **Opening line:** Make a copy of a photo without embedded camera and location details. Check the visible picture separately for addresses or identifying signs.
 
 **When you'd use it:**
 
@@ -16077,8 +16058,8 @@
 
 - **Priority:** Normal · **Category:** Image editing
 - **Title:** Compress WebP Images Free, No Upload
-- **Meta description:** Shrink WebP images. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to shrink WebP images. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Recompress a WebP image at a chosen quality. Keep the original if the new version saves little space or makes small lettering harder to read.
+- **Opening line:** Recompress a WebP image at a chosen quality. Keep the original if the new version saves little space or makes small lettering harder to read.
 
 **When you'd use it:**
 
@@ -16109,8 +16090,8 @@
 
 - **Priority:** Normal · **Category:** Math and statistics
 - **Title:** Average Calculator: Find the Mean of Numbers
-- **Meta description:** Work out the average (mean) of a list of numbers. Free online calculator with the formula, a worked example and instant results.
-- **Opening line:** Average = sum of the numbers ÷ how many numbers there are.
+- **Meta description:** Add the values and divide by how many there are. If the list contains an unusually large number, compare the average with the median.
+- **Opening line:** Add the values and divide by how many there are. If the list contains an unusually large number, compare the average with the median.
 
 **When you'd use it:**
 
@@ -16141,8 +16122,8 @@
 
 - **Priority:** Normal · **Category:** Math and statistics
 - **Title:** Speed Distance Time Calculator: Average Speed
-- **Meta description:** Work out speed, distance or time. Free online calculator with the formula, a worked example and instant results.
-- **Opening line:** Speed = distance ÷ time.
+- **Meta description:** Find average speed from total distance and elapsed time, or solve for a missing distance or duration. Include stops for a door-to-door average.
+- **Opening line:** Find average speed from total distance and elapsed time, or solve for a missing distance or duration. Include stops for a door-to-door average.
 
 **When you'd use it:**
 
@@ -16173,8 +16154,8 @@
 
 - **Priority:** Normal · **Category:** Math and statistics
 - **Title:** Binary to Decimal Converter: Exact for Any Size
-- **Meta description:** Convert binary numbers to decimal, exact even for very long inputs. Free online calculator with worked examples and instant results.
-- **Opening line:** Multiply each bit by its power of 2 and add them up. 1101 is 13.
+- **Meta description:** Read a string of zeros and ones as a base-10 number. Binary 1010 represents 8 plus 2, which gives 10.
+- **Opening line:** Read a string of zeros and ones as a base-10 number. Binary 1010 represents 8 plus 2, which gives 10.
 - **Why the title or meta changed:** Title said 'With Steps'. The tool gives the answer only.
 
 **When you'd use it:**
@@ -16206,8 +16187,8 @@
 
 - **Priority:** Normal · **Category:** Math and statistics
 - **Title:** Binary to Hex Converter Online Free
-- **Meta description:** Convert binary to hexadecimal. Free online calculator with worked examples and instant results.
-- **Opening line:** Enter your values to convert binary to hexadecimal. The answer appears instantly, with a worked example below.
+- **Meta description:** Convert bits to hexadecimal. Each group of four bits becomes one hex digit, so 10101111 becomes af.
+- **Opening line:** Convert bits to hexadecimal. Each group of four bits becomes one hex digit, so 10101111 becomes af.
 
 **When you'd use it:**
 
@@ -16238,8 +16219,8 @@
 
 - **Priority:** Normal · **Category:** Math and statistics
 - **Title:** Circle Calculator: Area, Circumference & Radius
-- **Meta description:** Work out a circle's area, circumference, radius and diameter. Free online calculator with the formula, a worked example and instant results.
-- **Opening line:** Area = πr². Circumference = 2πr.
+- **Meta description:** Find the area and circumference of a circle. A radius of 5 gives a diameter of 10 and a circumference of 10π.
+- **Opening line:** Find the area and circumference of a circle. A radius of 5 gives a diameter of 10 and a circumference of 10π.
 
 **When you'd use it:**
 
@@ -16270,8 +16251,8 @@
 
 - **Priority:** Normal · **Category:** Math and statistics
 - **Title:** Combination Calculator: nCr With Formula
-- **Meta description:** Work out combinations (nCr). Free online calculator with the formula, a worked example and instant results.
-- **Opening line:** nCr = n! ÷ (r! × (n − r)!)
+- **Meta description:** Count selections where order makes no difference. Picking any three people from eight gives 56 different teams.
+- **Opening line:** Count selections where order makes no difference. Picking any three people from eight gives 56 different teams.
 
 **When you'd use it:**
 
@@ -16302,8 +16283,8 @@
 
 - **Priority:** Normal · **Category:** Math and statistics
 - **Title:** Decimal to Binary Converter: Exact for Any Size
-- **Meta description:** Convert decimal numbers to binary, exact even for huge numbers. Free online calculator with worked examples and instant results.
-- **Opening line:** Divide by 2 and keep the remainders, read from bottom to top. 13 in binary is 1101.
+- **Meta description:** Convert a base-10 integer into bits. For 13, the places worth 8, 4 and 1 are on, producing 1101.
+- **Opening line:** Convert a base-10 integer into bits. For 13, the places worth 8, 4 and 1 are on, producing 1101.
 - **Why the title or meta changed:** Title said 'With Steps'. The tool gives the answer; the method is only explained in the page text.
 
 **When you'd use it:**
@@ -16335,8 +16316,8 @@
 
 - **Priority:** Normal · **Category:** Math and statistics
 - **Title:** Decimal to Fraction Converter (0.75 = 3/4)
-- **Meta description:** Turn a decimal into a fraction. Free online calculator with the formula, a worked example and instant results.
-- **Opening line:** 0.75 = 75/100 = 3/4.
+- **Meta description:** Convert a decimal to a reduced fraction. For a repeating decimal, put the repeating digits in parentheses, as in 0.(3) for one third.
+- **Opening line:** Convert a decimal to a reduced fraction. For a repeating decimal, put the repeating digits in parentheses, as in 0.(3) for one third.
 
 **When you'd use it:**
 
@@ -16367,8 +16348,8 @@
 
 - **Priority:** Normal · **Category:** Math and statistics
 - **Title:** Decimal to Hex Converter Online Free
-- **Meta description:** Convert decimal numbers to hexadecimal. Free online calculator with worked examples and instant results.
-- **Opening line:** 255 in decimal is FF in hexadecimal.
+- **Meta description:** Convert a whole number to hexadecimal. The decimal value 255 becomes ff, the maximum value of one unsigned byte.
+- **Opening line:** Convert a whole number to hexadecimal. The decimal value 255 becomes ff, the maximum value of one unsigned byte.
 
 **When you'd use it:**
 
@@ -16399,8 +16380,8 @@
 
 - **Priority:** Normal · **Category:** Math and statistics
 - **Title:** Decimal to Octal Converter Online Free
-- **Meta description:** Convert decimal numbers to octal. Free online calculator with worked examples and instant results.
-- **Opening line:** Enter your values to convert decimal numbers to octal. The answer appears instantly, with a worked example below.
+- **Meta description:** Write a decimal integer in base eight. The value 64 becomes 100 in octal because it equals eight squared.
+- **Opening line:** Write a decimal integer in base eight. The value 64 becomes 100 in octal because it equals eight squared.
 
 **When you'd use it:**
 
@@ -16431,8 +16412,8 @@
 
 - **Priority:** Normal · **Category:** Math and statistics
 - **Title:** Exponent Calculator: Powers of Any Number
-- **Meta description:** Raise a number to any power. Free online calculator with worked examples and instant results.
-- **Opening line:** Enter your values to raise a number to any power. The answer appears instantly, with a worked example below.
+- **Meta description:** Raise a base to a power. Try a negative exponent to see the reciprocal, as in 2⁻³ = 1/8 = 0.125.
+- **Opening line:** Raise a base to a power. Try a negative exponent to see the reciprocal, as in 2⁻³ = 1/8 = 0.125.
 
 **When you'd use it:**
 
@@ -16463,8 +16444,8 @@
 
 - **Priority:** Normal · **Category:** Math and statistics
 - **Title:** Factor Calculator: All Factors of a Number
-- **Meta description:** List every factor of a number. Free online calculator with worked examples and instant results.
-- **Opening line:** Enter your values to list every factor of a number. The answer appears instantly, with a worked example below.
+- **Meta description:** Find every positive divisor and its partner. For 36, the pair 6 × 6 appears once because both factors are the same.
+- **Opening line:** Find every positive divisor and its partner. For 36, the pair 6 × 6 appears once because both factors are the same.
 
 **When you'd use it:**
 
@@ -16495,8 +16476,8 @@
 
 - **Priority:** Normal · **Category:** Math and statistics
 - **Title:** Factorial Calculator: n! for Any Number
-- **Meta description:** Work out n! for any whole number. Free online calculator with worked examples and instant results.
-- **Opening line:** Enter your values to work out n! for any whole number. The answer appears instantly, with a worked example below.
+- **Meta description:** Calculate n! for whole numbers up to 20,000. Five distinct books can be arranged on a shelf in 5! = 120 ways.
+- **Opening line:** Calculate n! for whole numbers up to 20,000. Five distinct books can be arranged on a shelf in 5! = 120 ways.
 
 **When you'd use it:**
 
@@ -16527,8 +16508,8 @@
 
 - **Priority:** Normal · **Category:** Math and statistics
 - **Title:** Fibonacci Sequence Generator & Calculator
-- **Meta description:** List Fibonacci numbers or find the nth one. Free online calculator with worked examples and instant results.
-- **Opening line:** Enter your values to list Fibonacci numbers or find the nth one. The answer appears instantly, with a worked example below.
+- **Meta description:** Choose how many Fibonacci terms to list. Each new term adds the previous two, so 13 and 21 lead to 34.
+- **Opening line:** Choose how many Fibonacci terms to list. Each new term adds the previous two, so 13 and 21 lead to 34.
 
 **When you'd use it:**
 
@@ -16559,8 +16540,8 @@
 
 - **Priority:** Normal · **Category:** Math and statistics
 - **Title:** Fraction Calculator: Add, Subtract, Multiply
-- **Meta description:** Add, subtract, multiply and divide fractions and mixed numbers, with the answer simplified. Free online calculator with worked examples and instant results.
-- **Opening line:** Enter your values to add, subtract, multiply and divide fractions and mixed numbers, with the answer simplified. The answer appears instantly, with a worked example below.
+- **Meta description:** Calculate with fractions and mixed numbers. Try 1/2 plus 1 1/3 to see how the two pieces combine into 1 5/6.
+- **Opening line:** Calculate with fractions and mixed numbers. Try 1/2 plus 1 1/3 to see how the two pieces combine into 1 5/6.
 - **Why the title or meta changed:** Meta said 'with steps'. The tool shows the result as a simplified fraction, mixed number and decimal, not step-by-step working.
 
 **When you'd use it:**
@@ -16592,8 +16573,8 @@
 
 - **Priority:** Normal · **Category:** Math and statistics
 - **Title:** Simplify Fractions: Lowest Terms Calculator
-- **Meta description:** Reduce a fraction to its lowest terms. Free online calculator with worked examples and instant results.
-- **Opening line:** Divide the top and bottom by their greatest common divisor. 12/18 simplifies to 2/3.
+- **Meta description:** Reduce a fraction without changing its value. For 42/56, dividing both numbers by 14 gives 3/4.
+- **Opening line:** Reduce a fraction without changing its value. For 42/56, dividing both numbers by 14 gives 3/4.
 
 **When you'd use it:**
 
@@ -16624,8 +16605,8 @@
 
 - **Priority:** Normal · **Category:** Math and statistics
 - **Title:** Fraction to Decimal Converter (3/8 = 0.375)
-- **Meta description:** Turn a fraction into a decimal. Free online calculator with the formula, a worked example and instant results.
-- **Opening line:** Divide the top number by the bottom number. 3/8 = 0.375.
+- **Meta description:** Divide the numerator by the denominator and see where the digits repeat. Compare 1/8, which ends at 0.125, with 1/3.
+- **Opening line:** Divide the numerator by the denominator and see where the digits repeat. Compare 1/8, which ends at 0.125, with 1/3.
 
 **When you'd use it:**
 
@@ -16656,8 +16637,8 @@
 
 - **Priority:** Normal · **Category:** Math and statistics
 - **Title:** GCF Calculator: Greatest Common Factor (GCD)
-- **Meta description:** Find the greatest common divisor (GCF, HCF). Free online calculator with worked examples and instant results.
-- **Opening line:** Enter your values to find the greatest common divisor (GCF, HCF). The answer appears instantly, with a worked example below.
+- **Meta description:** Find the greatest common divisor of several whole numbers. It tells you the largest equal group size that leaves no remainder.
+- **Opening line:** Find the greatest common divisor of several whole numbers. It tells you the largest equal group size that leaves no remainder.
 
 **When you'd use it:**
 
@@ -16688,8 +16669,8 @@
 
 - **Priority:** Normal · **Category:** Math and statistics
 - **Title:** Hex to Binary Converter Online Free
-- **Meta description:** Convert hexadecimal to binary. Free online calculator with worked examples and instant results.
-- **Opening line:** Enter your values to convert hexadecimal to binary. The answer appears instantly, with a worked example below.
+- **Meta description:** Turn a hexadecimal number into bits. Each hex digit represents four binary places. For example, A5 is 10100101.
+- **Opening line:** Turn a hexadecimal number into bits. Each hex digit represents four binary places. For example, A5 is 10100101.
 
 **When you'd use it:**
 
@@ -16720,8 +16701,8 @@
 
 - **Priority:** Normal · **Category:** Math and statistics
 - **Title:** Hex to Decimal Converter Online Free
-- **Meta description:** Convert hexadecimal to decimal. Free online calculator with worked examples and instant results.
-- **Opening line:** FF in hexadecimal is 255 in decimal.
+- **Meta description:** Convert hexadecimal digits to base 10. In 2A, the 2 stands for 32 and A stands for 10, giving 42.
+- **Opening line:** Convert hexadecimal digits to base 10. In 2A, the 2 stands for 32 and A stands for 10, giving 42.
 
 **When you'd use it:**
 
@@ -16752,8 +16733,8 @@
 
 - **Priority:** Normal · **Category:** Math and statistics
 - **Title:** LCM Calculator: Least Common Multiple
-- **Meta description:** Find the least common multiple of numbers. Free online calculator with worked examples and instant results.
-- **Opening line:** Enter your values to find the least common multiple of numbers. The answer appears instantly, with a worked example below.
+- **Meta description:** Find when repeating cycles line up again. Events every 6 and 8 days coincide after 24 days if they start together.
+- **Opening line:** Find when repeating cycles line up again. Events every 6 and 8 days coincide after 24 days if they start together.
 
 **When you'd use it:**
 
@@ -16784,8 +16765,8 @@
 
 - **Priority:** Normal · **Category:** Math and statistics
 - **Title:** Linear Equation Solver: Systems of Equations
-- **Meta description:** Solve two linear equations in x and y. Free online calculator with the formula, a worked example and instant results.
-- **Opening line:** Enter your values to solve two linear equations in x and y. The answer appears instantly, with a worked example below.
+- **Meta description:** Solve two equations in x and y. Put both in the form ax + by = c before entering the coefficients, including any minus signs.
+- **Opening line:** Solve two equations in x and y. Put both in the form ax + by = c before entering the coefficients, including any minus signs.
 - **Why the title or meta changed:** Meta said 'linear equations and systems'.
 
 **When you'd use it:**
@@ -16817,8 +16798,8 @@
 
 - **Priority:** Normal · **Category:** Math and statistics
 - **Title:** Log Calculator: Log Base 10, ln & Any Base
-- **Meta description:** Work out logs in any base, including ln and log10. Free online calculator with worked examples and instant results.
-- **Opening line:** Enter your values to work out logs in any base, including ln and log10. The answer appears instantly, with a worked example below.
+- **Meta description:** Find the exponent that turns the base into your number. A logarithm of 1,000 in base 10 is 3 because 10³ equals 1,000.
+- **Opening line:** Find the exponent that turns the base into your number. A logarithm of 1,000 in base 10 is 3 because 10³ equals 1,000.
 
 **When you'd use it:**
 
@@ -16849,8 +16830,8 @@
 
 - **Priority:** Normal · **Category:** Math and statistics
 - **Title:** Matrix Calculator: Add, Subtract & Multiply
-- **Meta description:** Add, subtract or multiply two matrices. Free online calculator with the formula, a worked example and instant results.
-- **Opening line:** Enter your values to add, subtract or multiply two matrices. The answer appears instantly, with a worked example below.
+- **Meta description:** Enter one row per line for each matrix. To multiply A by B, match the number of columns in A to the number of rows in B.
+- **Opening line:** Enter one row per line for each matrix. To multiply A by B, match the number of columns in A to the number of rows in B.
 - **Why the title or meta changed:** Title and meta said it inverts matrices. Matrix Inverse does that.
 
 **When you'd use it:**
@@ -16882,8 +16863,8 @@
 
 - **Priority:** Normal · **Category:** Math and statistics
 - **Title:** Determinant Calculator: Matrix Determinant
-- **Meta description:** Work out the determinant of a matrix. Free online calculator with worked examples and instant results.
-- **Opening line:** Enter your values to work out the determinant of a matrix. The answer appears instantly, with a worked example below.
+- **Meta description:** Calculate the determinant of a square matrix. Swapping two rows changes the sign, so you can use a row swap to check your work.
+- **Opening line:** Calculate the determinant of a square matrix. Swapping two rows changes the sign, so you can use a row swap to check your work.
 
 **When you'd use it:**
 
@@ -16914,8 +16895,8 @@
 
 - **Priority:** Normal · **Category:** Math and statistics
 - **Title:** Matrix Transpose Calculator Online Free
-- **Meta description:** Transpose a matrix. Free online calculator with worked examples and instant results.
-- **Opening line:** Enter your values to transpose a matrix. The answer appears instantly, with a worked example below.
+- **Meta description:** Turn rows into columns without changing their order. A two-row, three-column matrix becomes three rows and two columns.
+- **Opening line:** Turn rows into columns without changing their order. A two-row, three-column matrix becomes three rows and two columns.
 
 **When you'd use it:**
 
@@ -16946,8 +16927,8 @@
 
 - **Priority:** Normal · **Category:** Math and statistics
 - **Title:** Mean Absolute Deviation (MAD) Calculator
-- **Meta description:** Work out the mean absolute deviation of a data set. Free online calculator with worked examples and instant results.
-- **Opening line:** Enter your values to work out the mean absolute deviation of a data set. The answer appears instantly, with a worked example below.
+- **Meta description:** See how far a typical value sits from the mean. Taking absolute distances prevents positive and negative differences from cancelling out.
+- **Opening line:** See how far a typical value sits from the mean. Taking absolute distances prevents positive and negative differences from cancelling out.
 
 **When you'd use it:**
 
@@ -16978,8 +16959,8 @@
 
 - **Priority:** Normal · **Category:** Math and statistics
 - **Title:** Number Base Converter: Binary, Hex, Decimal
-- **Meta description:** Convert numbers between binary, octal, decimal, hex and any base. Free online calculator with worked examples and instant results.
-- **Opening line:** Enter your values to convert numbers between binary, octal, decimal, hex and any base. The answer appears instantly, with a worked example below.
+- **Meta description:** Convert a number between bases 2 and 36. Try decimal 255 to compare its binary form 11111111 with hexadecimal FF.
+- **Opening line:** Convert a number between bases 2 and 36. Try decimal 255 to compare its binary form 11111111 with hexadecimal FF.
 
 **When you'd use it:**
 
@@ -17010,8 +16991,8 @@
 
 - **Priority:** Normal · **Category:** Math and statistics
 - **Title:** Number to Words Converter (Lakh, Crore & Million)
-- **Meta description:** Write any number in words, including Indian lakh and crore style. Free online calculator with worked examples and instant results.
-- **Opening line:** Enter your values to write any number in words, including Indian lakh and crore style. The answer appears instantly, with a worked example below.
+- **Meta description:** Write an amount in words using international or Indian numbering. For 1,000,000, compare “one million” with “ten lakh”.
+- **Opening line:** Write an amount in words using international or Indian numbering. For 1,000,000, compare “one million” with “ten lakh”.
 
 **When you'd use it:**
 
@@ -17042,8 +17023,8 @@
 
 - **Priority:** Normal · **Category:** Math and statistics
 - **Title:** Octal to Decimal Converter Online Free
-- **Meta description:** Convert octal numbers to decimal. Free online calculator with worked examples and instant results.
-- **Opening line:** Enter your values to convert octal numbers to decimal. The answer appears instantly, with a worked example below.
+- **Meta description:** Convert an octal number to base 10 using digits 0 through 7. Octal 17 is one eight plus seven, or 15.
+- **Opening line:** Convert an octal number to base 10 using digits 0 through 7. Octal 17 is one eight plus seven, or 15.
 
 **When you'd use it:**
 
@@ -17074,8 +17055,8 @@
 
 - **Priority:** Normal · **Category:** Math and statistics
 - **Title:** Running Pace Calculator: Pace per km or Mile
-- **Meta description:** Work out running pace, time or distance. Free online calculator with worked examples and instant results.
-- **Opening line:** Enter your values to work out running pace, time or distance. The answer appears instantly, with a worked example below.
+- **Meta description:** Convert a finishing time into pace per kilometre or mile. A 5 km run in 27 minutes 30 seconds averages 5 minutes 30 seconds per kilometre.
+- **Opening line:** Convert a finishing time into pace per kilometre or mile. A 5 km run in 27 minutes 30 seconds averages 5 minutes 30 seconds per kilometre.
 
 **When you'd use it:**
 
@@ -17106,8 +17087,8 @@
 
 - **Priority:** Normal · **Category:** Math and statistics
 - **Title:** Permutation Calculator: nPr With Formula
-- **Meta description:** Work out permutations (nPr). Free online calculator with the formula, a worked example and instant results.
-- **Opening line:** nPr = n! ÷ (n − r)!
+- **Meta description:** Count ordered selections without repetition. Awarding gold, silver and bronze to three of eight runners gives 336 possible podiums.
+- **Opening line:** Count ordered selections without repetition. Awarding gold, silver and bronze to three of eight runners gives 336 possible podiums.
 
 **When you'd use it:**
 
@@ -17138,8 +17119,8 @@
 
 - **Priority:** Normal · **Category:** Math and statistics
 - **Title:** Prime Number Generator: List of Prime Numbers
-- **Meta description:** List primes up to any number. Free online calculator with worked examples and instant results.
-- **Opening line:** Enter your values to list primes up to any number. The answer appears instantly, with a worked example below.
+- **Meta description:** Choose a starting and ending number to list the primes in that interval. Try 1 through 100 for the first 25 primes.
+- **Opening line:** Choose a starting and ending number to list the primes in that interval. Try 1 through 100 for the first 25 primes.
 
 **When you'd use it:**
 
@@ -17170,8 +17151,8 @@
 
 - **Priority:** Normal · **Category:** Math and statistics
 - **Title:** Probability Calculator: Events, And, Or
-- **Meta description:** Work out the probability of single and combined events. Free online calculator with worked examples and instant results.
-- **Opening line:** Enter your values to work out the probability of single and combined events. The answer appears instantly, with a worked example below.
+- **Meta description:** Enter two probabilities as decimals to find the chance of both events, either one or neither. The calculation assumes independent events.
+- **Opening line:** Enter two probabilities as decimals to find the chance of both events, either one or neither. The calculation assumes independent events.
 
 **When you'd use it:**
 
@@ -17202,8 +17183,8 @@
 
 - **Priority:** Normal · **Category:** Math and statistics
 - **Title:** Proportion Calculator: Solve for X
-- **Meta description:** Solve a/b = c/x for the missing value. Free online calculator with worked examples and instant results.
-- **Opening line:** Enter your values to solve a/b = c/x for the missing value. The answer appears instantly, with a worked example below.
+- **Meta description:** Solve for the missing fourth value in equal ratios. If 2 tickets cost 5, then 8 at the same rate cost 20.
+- **Opening line:** Solve for the missing fourth value in equal ratios. If 2 tickets cost 5, then 8 at the same rate cost 20.
 
 **When you'd use it:**
 
@@ -17234,8 +17215,8 @@
 
 - **Priority:** Normal · **Category:** Math and statistics
 - **Title:** Pythagorean Theorem Calculator: Find Any Side
-- **Meta description:** Find a missing side of a right triangle. Free online calculator with the formula, a worked example and instant results.
-- **Opening line:** a² + b² = c².
+- **Meta description:** Find a missing side of a right triangle. The hypotenuse faces the right angle and must be longer than either leg.
+- **Opening line:** Find a missing side of a right triangle. The hypotenuse faces the right angle and must be longer than either leg.
 
 **When you'd use it:**
 
@@ -17266,8 +17247,8 @@
 
 - **Priority:** Normal · **Category:** Math and statistics
 - **Title:** Quadratic Equation Solver: Quadratic Formula
-- **Meta description:** Solve ax² + bx + c = 0 with the quadratic formula. Free online calculator with the formula, a worked example and instant results.
-- **Opening line:** x = (−b ± √(b² − 4ac)) ÷ 2a.
+- **Meta description:** Enter a, b and c from ax² + bx + c = 0. Try 1, −3 and 2 for two real roots, then change the coefficients to explore complex answers.
+- **Opening line:** Enter a, b and c from ax² + bx + c = 0. Try 1, −3 and 2 for two real roots, then change the coefficients to explore complex answers.
 
 **When you'd use it:**
 
@@ -17298,8 +17279,8 @@
 
 - **Priority:** Normal · **Category:** Math and statistics
 - **Title:** Quartile Calculator: Q1, Q3 & IQR
-- **Meta description:** Work out Q1, Q3 and the interquartile range. Free online calculator with worked examples and instant results.
-- **Opening line:** Enter your values to work out Q1, Q3 and the interquartile range. The answer appears instantly, with a worked example below.
+- **Meta description:** Check where the middle half of your data falls. The gap between the first and third quartiles is the interquartile range.
+- **Opening line:** Check where the middle half of your data falls. The gap between the first and third quartiles is the interquartile range.
 
 **When you'd use it:**
 
@@ -17330,8 +17311,8 @@
 
 - **Priority:** Normal · **Category:** Math and statistics
 - **Title:** Ratio Calculator: Solve & Scale Ratios
-- **Meta description:** Solve ratios and scale them up or down. Free online calculator with worked examples and instant results.
-- **Opening line:** Enter your values to solve ratios and scale them up or down. The answer appears instantly, with a worked example below.
+- **Meta description:** Keep two amounts in proportion as you scale them. If a 3:5 mix starts with 12 parts of the first ingredient, it needs 20 of the second.
+- **Opening line:** Keep two amounts in proportion as you scale them. If a 3:5 mix starts with 12 parts of the first ingredient, it needs 20 of the second.
 
 **When you'd use it:**
 
@@ -17362,8 +17343,8 @@
 
 - **Priority:** Normal · **Category:** Math and statistics
 - **Title:** Rectangle Calculator: Area, Perimeter & Diagonal
-- **Meta description:** Work out a rectangle's area, perimeter and diagonal. Free online calculator with the formula, a worked example and instant results.
-- **Opening line:** Area = length × width. Perimeter = 2 × (length + width).
+- **Meta description:** Enter length and width in the same unit. A 3 m by 4 m room covers 12 m² and measures 5 m from corner to corner.
+- **Opening line:** Enter length and width in the same unit. A 3 m by 4 m room covers 12 m² and measures 5 m from corner to corner.
 
 **When you'd use it:**
 
@@ -17394,8 +17375,8 @@
 
 - **Priority:** Normal · **Category:** Math and statistics
 - **Title:** Roman Numeral Converter: Numbers to Roman & Back
-- **Meta description:** Convert numbers to Roman numerals and back. Free online calculator with worked examples and instant results.
-- **Opening line:** Enter your values to convert numbers to Roman numerals and back. The answer appears instantly, with a worked example below.
+- **Meta description:** Enter a year or a Roman numeral to convert in either direction. Try 1994 to see how MCMXCIV combines 1000, 900, 90 and 4.
+- **Opening line:** Enter a year or a Roman numeral to convert in either direction. Try 1994 to see how MCMXCIV combines 1000, 900, 90 and 4.
 
 **When you'd use it:**
 
@@ -17426,8 +17407,8 @@
 
 - **Priority:** Normal · **Category:** Math and statistics
 - **Title:** Square Root Calculator: Square, Cube & Nth Root
-- **Meta description:** Work out square, cube and nth roots. Free online calculator with worked examples and instant results.
-- **Opening line:** Enter your values to work out square, cube and nth roots. The answer appears instantly, with a worked example below.
+- **Meta description:** Find a square, cube or higher root. The cube root of 125 is 5 because multiplying 5 by itself three times gives 125.
+- **Opening line:** Find a square, cube or higher root. The cube root of 125 is 5 because multiplying 5 by itself three times gives 125.
 
 **When you'd use it:**
 
@@ -17458,8 +17439,8 @@
 
 - **Priority:** Normal · **Category:** Math and statistics
 - **Title:** Rounding Calculator: Round to Any Place
-- **Meta description:** Round numbers to any decimal place or nearest value. Free online calculator with worked examples and instant results.
-- **Opening line:** Enter your values to round numbers to any decimal place or nearest value. The answer appears instantly, with a worked example below.
+- **Meta description:** Compare rounding rules on the same number. At zero decimal places, 2.5 rounds to 3 with half-up and 2 with half-even.
+- **Opening line:** Compare rounding rules on the same number. At zero decimal places, 2.5 rounds to 3 with half-up and 2 with half-even.
 
 **When you'd use it:**
 
@@ -17490,8 +17471,8 @@
 
 - **Priority:** Normal · **Category:** Math and statistics
 - **Title:** Sig Fig Calculator: Significant Figures Counter
-- **Meta description:** Count or round to significant figures. Free online calculator with worked examples and instant results.
-- **Opening line:** Enter your values to count or round to significant figures. The answer appears instantly, with a worked example below.
+- **Meta description:** Count significant digits before rounding. In 0.004560 the leading zeros set the scale and the final zero brings the count to four.
+- **Opening line:** Count significant digits before rounding. In 0.004560 the leading zeros set the scale and the final zero brings the count to four.
 
 **When you'd use it:**
 
@@ -17522,8 +17503,8 @@
 
 - **Priority:** Normal · **Category:** Math and statistics
 - **Title:** Standard Deviation Calculator: Sample & Population
-- **Meta description:** Work out sample and population standard deviation. Free online calculator with worked examples and instant results.
-- **Opening line:** Standard deviation is the square root of the variance. Sample SD divides by n − 1; population SD divides by n.
+- **Meta description:** Measure how far values spread around the mean. Choose sample for a subset of observations or population for the entire group.
+- **Opening line:** Measure how far values spread around the mean. Choose sample for a subset of observations or population for the entire group.
 
 **When you'd use it:**
 
@@ -17554,8 +17535,8 @@
 
 - **Priority:** Normal · **Category:** Math and statistics
 - **Title:** Surface Area Calculator: Cube, Cylinder & More
-- **Meta description:** Work out the surface area of common 3D shapes. Free online calculator with worked examples and instant results.
-- **Opening line:** Enter your values to work out the surface area of common 3D shapes. The answer appears instantly, with a worked example below.
+- **Meta description:** Calculate how much area covers a solid. For a cube with 3 cm sides, each face measures 9 cm² and all six total 54 cm².
+- **Opening line:** Calculate how much area covers a solid. For a cube with 3 cm sides, each face measures 9 cm² and all six total 54 cm².
 
 **When you'd use it:**
 
@@ -17586,8 +17567,8 @@
 
 - **Priority:** Normal · **Category:** Math and statistics
 - **Title:** Triangle Calculator: Sides, Angles & Area
-- **Meta description:** Work out a triangle's area, perimeter and angles from its three sides. Free online calculator with worked examples and instant results.
-- **Opening line:** Enter your values to work out a triangle's area, perimeter and angles from its three sides. The answer appears instantly, with a worked example below.
+- **Meta description:** Enter the three side lengths to find the perimeter, area and angles. A 3, 4, 5 triangle has a right angle opposite the longest side.
+- **Opening line:** Enter the three side lengths to find the perimeter, area and angles. A 3, 4, 5 triangle has a right angle opposite the longest side.
 - **Why the title or meta changed:** Meta implied any mix of sides and angles; it works from three sides.
 
 **When you'd use it:**
@@ -17619,8 +17600,8 @@
 
 - **Priority:** Normal · **Category:** Math and statistics
 - **Title:** Variance Calculator: Sample & Population
-- **Meta description:** Work out sample and population variance. Free online calculator with worked examples and instant results.
-- **Opening line:** Enter your values to work out sample and population variance. The answer appears instantly, with a worked example below.
+- **Meta description:** Find the variance of a list of measurements. If the inputs are metres, variance is in square metres and standard deviation is in metres.
+- **Opening line:** Find the variance of a list of measurements. If the inputs are metres, variance is in square metres and standard deviation is in metres.
 
 **When you'd use it:**
 
@@ -17651,8 +17632,8 @@
 
 - **Priority:** Normal · **Category:** Math and statistics
 - **Title:** Volume Calculator: Cube, Cylinder, Sphere & More
-- **Meta description:** Work out the volume of cubes, cylinders, spheres and more. Free online calculator with worked examples and instant results.
-- **Opening line:** Enter your values to work out the volume of cubes, cylinders, spheres and more. The answer appears instantly, with a worked example below.
+- **Meta description:** Choose the solid and enter its dimensions in matching units. A box measuring 2 × 3 × 4 cm has a volume of 24 cm³.
+- **Opening line:** Choose the solid and enter its dimensions in matching units. A box measuring 2 × 3 × 4 cm has a volume of 24 cm³.
 
 **When you'd use it:**
 
@@ -17683,8 +17664,8 @@
 
 - **Priority:** Normal · **Category:** Math and statistics
 - **Title:** Weighted Average Calculator With Formula
-- **Meta description:** Work out a weighted average from values and weights. Free online calculator with the formula, a worked example and instant results.
-- **Opening line:** Weighted average = Σ(value × weight) ÷ Σ(weights).
+- **Meta description:** Put a value and its weight on each line. Weights of 30 and 70 give the same result as 0.3 and 0.7.
+- **Opening line:** Put a value and its weight on each line. Weights of 30 and 70 give the same result as 0.3 and 0.7.
 
 **When you'd use it:**
 
@@ -17715,8 +17696,8 @@
 
 - **Priority:** Normal · **Category:** Math and statistics
 - **Title:** Words to Number Converter Online Free
-- **Meta description:** Turn written numbers into digits. Free online calculator with worked examples and instant results.
-- **Opening line:** Enter your values to turn written numbers into digits. The answer appears instantly, with a worked example below.
+- **Meta description:** Turn a written number into digits. Try “two thousand and fifteen” and check the result before copying it into a form.
+- **Opening line:** Turn a written number into digits. Try “two thousand and fifteen” and check the result before copying it into a form.
 
 **When you'd use it:**
 
@@ -17747,8 +17728,8 @@
 
 - **Priority:** Normal · **Category:** Money, work and health calculators
 - **Title:** Annual to Monthly Salary Calculator
-- **Meta description:** Turn a yearly salary into monthly, weekly and hourly pay. Free online calculator with the formula, a worked example and instant results.
-- **Opening line:** Monthly pay = yearly salary ÷ 12.
+- **Meta description:** Split yearly gross pay into monthly, biweekly and weekly amounts. A salary of 60,000 averages 5,000 per month before deductions.
+- **Opening line:** Split yearly gross pay into monthly, biweekly and weekly amounts. A salary of 60,000 averages 5,000 per month before deductions.
 
 **When you'd use it:**
 
@@ -17779,8 +17760,8 @@
 
 - **Priority:** Normal · **Category:** Money, work and health calculators
 - **Title:** Bandwidth Calculator: Monthly Website Bandwidth
-- **Meta description:** Estimate a website's monthly bandwidth from page views and page size. Free online calculator with worked examples and instant results.
-- **Opening line:** Enter your values to estimate a website's monthly bandwidth from page views and page size. The answer appears instantly, with a worked example below.
+- **Meta description:** Estimate monthly data transfer from page views and average page size. Allow extra capacity for a busier month or a page with more images.
+- **Opening line:** Estimate monthly data transfer from page views and average page size. Allow extra capacity for a busier month or a page with more images.
 - **Why the title or meta changed:** Title promised speed and transfer time; the tool estimates monthly site bandwidth.
 
 **When you'd use it:**
@@ -17811,31 +17792,26 @@
 ## BMR Calculator (/tools/bmr-calculator)
 
 - **Priority:** Normal · **Category:** Money, work and health calculators
-- **Title:** BMR Calculator: Calories Burned at Rest
-- **Meta description:** Estimate the calories your body burns at rest. Free online calculator with worked examples and instant results.
-- **Opening line:** Enter your values to estimate the calories your body burns at rest. The answer appears instantly, with a worked example below.
+- **Title:** Adult BMR Calculator with Activity Estimates
+- **Meta description:** Compare an adult’s estimated resting energy expenditure with an activity-adjusted estimate using the Mifflin–St Jeor equation and a chosen multiplier.
+- **Opening line:** Estimate an adult’s energy use at rest and see how a chosen activity factor changes the estimate. The figures describe a model for adults.
 
 **When you'd use it:**
 
-- Getting a starting calorie estimate before planning meals with a dietitian or a gym trainer.
-- Seeing how much your daily needs change between a desk job and an active routine with walks or workouts.
-- Planning meals for training, like a marathon build-up or a sports season, so you don't run low on energy.
-- Checking a fitness app's or smartwatch's calorie target against a well-known formula.
-- Understanding why a parent, partner or sibling needs a different amount of food from you.
-- Learning what BMR and maintenance calories mean before reading nutrition labels or a diet plan.
+- Checking the arithmetic behind a resting energy estimate for an adult.
+- Comparing the resting estimate with the result after an activity multiplier.
+- Seeing how changing one assumption affects a model while the other inputs stay the same.
 
 **Tips and common mistakes:**
 
-- Weigh yourself in the morning and measure height without shoes for a better estimate.
-- Most people overestimate their activity. If unsure, pick the lower level.
-- Treat the result as a starting point. Track your weight for 2 to 3 weeks and adjust from what actually happens.
-- Recalculate after a big change in weight or routine.
+- Use centimetres for height and kilograms for weight. A height of 1.75 metres goes in as 175.
+- Compare two activity factors with the same age, height and weight to isolate the effect of that choice.
+- The activity factors are approximations. The equation does not measure your actual energy use.
 
 **New FAQs:**
 
-- **Why is this different from my smartwatch?** Watches add an estimate of the calories you burned moving, which can be off by a fair amount. Both are estimates, so watch the trend over weeks.
-- **Should I eat less than my BMR to lose weight faster?** Eating below BMR for long is not usually advised without a doctor or dietitian. A gentle, steady change is easier to keep up and safer.
-- **Does BMR change as I get older?** Yes, it usually drops slowly with age, partly from losing muscle. Staying active and doing strength work helps.
+- **Why does changing the activity setting leave the first number alone?** The equation estimates resting expenditure from age, height, weight and the selected sex coefficient. The activity adjustment is a separate multiplication.
+- **Can I use a smartwatch number in place of the multiplier?** The multiplier is a ratio. A watch may display active calories or total daily calories, which are different quantities.
 
 **Continue with:** [BMI Calculator](https://unfck.site/tools/bmi-calculator), [Body Fat Calculator](https://unfck.site/tools/body-fat-calculator), [Running Pace Calculator](https://unfck.site/tools/pace-calculator), [Calories to KJ Converter](https://unfck.site/tools/calories-to-kilojoules)
 **Related tools:** [Body Surface Area](https://unfck.site/tools/body-surface-area-calculator), [Weight Converter](https://unfck.site/tools/weight-converter), [KJ to Calories Converter](https://unfck.site/tools/kilojoules-to-calories), [Age Calculator](https://unfck.site/tools/age-calculator)
@@ -17843,9 +17819,9 @@
 ## Body Fat Calculator (/tools/body-fat-calculator)
 
 - **Priority:** Normal · **Category:** Money, work and health calculators
-- **Title:** Body Fat Calculator: US Navy Method
-- **Meta description:** Estimate body fat percentage with the US Navy method. Free online calculator with worked examples and instant results.
-- **Opening line:** Enter your values to estimate body fat percentage with the US Navy method. The answer appears instantly, with a worked example below.
+- **Title:** Body Fat Estimate Using Tape Measurements
+- **Meta description:** Explore how a tape-based estimate changes with height, neck and waist measurements. Keep the units consistent and treat the result as approximate.
+- **Opening line:** Explore how a tape-based estimate changes with height, neck and waist measurements. Keep the units consistent and treat the result as approximate.
 
 **When you'd use it:**
 
@@ -17865,9 +17841,8 @@
 
 **New FAQs:**
 
-- **Why does my gym scale show a different number?** Gym and smart scales use a small electric current, which shifts with how much water you've had. Both are estimates, so compare each method only with itself.
-- **Where exactly do I measure my waist?** Follow the spot the form asks for. For this method men usually measure at the navel and women at the narrowest point. Keep using the same spot.
-- **Why hasn't my weight changed but my waist has?** You may be gaining muscle while losing fat. Tape measures and body fat estimates show that change when the scale doesn't.
+- **Why does my scale show a different number?** This method uses body measurements. A scale may use a different model and sensors. Comparing the two methods cannot tell you the true percentage.
+- **Does a change in the estimate prove a change in body composition?** No. Changing tape position or tension can also affect the figure. A clinician can help interpret measurements in context.
 
 **Continue with:** [BMI Calculator](https://unfck.site/tools/bmi-calculator), [BMR Calculator](https://unfck.site/tools/bmr-calculator), [Length Converter](https://unfck.site/tools/length-converter), [Weight Converter](https://unfck.site/tools/weight-converter)
 **Related tools:** [Body Surface Area](https://unfck.site/tools/body-surface-area-calculator), [Running Pace Calculator](https://unfck.site/tools/pace-calculator), [Percentage Calculator](https://unfck.site/tools/percentage-calculator), [Average Calculator](https://unfck.site/tools/average-calculator)
@@ -17876,18 +17851,15 @@
 
 - **Priority:** Normal · **Category:** Money, work and health calculators
 - **Title:** Body Surface Area (BSA) Calculator: Mosteller
-- **Meta description:** Work out body surface area with the Mosteller and Du Bois formulas. Free online calculator with the formula, a worked example and instant results.
-- **Opening line:** BSA (Mosteller) = √(height in cm × weight in kg ÷ 3600).
+- **Meta description:** Compare Mosteller and Du Bois estimates of body surface area in square metres for the same height and weight. For educational use only.
+- **Opening line:** Compare Mosteller and Du Bois estimates of body surface area in square metres for the same height and weight. For educational use only.
 - **Why the title or meta changed:** Meta said 'other formulas'.
 
 **When you'd use it:**
 
-- Checking BSA answers in MBBS, BDS, nursing or pharmacy coursework and practicals.
-- Understanding why a kidney test report shows eGFR "per 1.73 m²", which is an average adult BSA.
-- Working out a cardiac index from cardiac output in a physiology exercise.
-- Comparing the Mosteller and Du Bois formulas side by side for a project or viva.
-- Calculating BSA for a research data sheet where values are adjusted for body size.
-- Checking a hand-worked Mosteller answer, like 170 cm and 65 kg giving about 1.75 m².
+- Comparing two equations on the same example measurements.
+- Practising unit conversions for an exercise in surface area.
+- Checking a calculation that uses height in centimetres and weight in kilograms.
 
 **Tips and common mistakes:**
 
@@ -17898,9 +17870,8 @@
 
 **New FAQs:**
 
-- **How do I calculate Mosteller BSA by hand?** Multiply height in cm by weight in kg, divide by 3600 and take the square root. 170 × 65 ÷ 3600 = 3.07, and its square root is about 1.75 m².
-- **What does "per 1.73 m²" mean on a lab report?** The result is scaled to an average adult body size of 1.73 m², so it can be compared between people of different sizes.
-- **How do I work out cardiac index?** Divide cardiac output by BSA. 5 L/min with a BSA of 1.75 m² gives about 2.9 L/min/m².
+- **What does m² represent?** A square metre is a unit of area. The number estimates the area of the body surface from two measurements.
+- **Why do two people of the same height get different estimates?** Both equations include weight as well as height. Hold the height fixed and compare the results for two example weights.
 
 **Continue with:** [BMI Calculator](https://unfck.site/tools/bmi-calculator), [BMR Calculator](https://unfck.site/tools/bmr-calculator), [Square Root Calculator](https://unfck.site/tools/root-calculator), [Weight Converter](https://unfck.site/tools/weight-converter)
 **Related tools:** [Body Fat Calculator](https://unfck.site/tools/body-fat-calculator), [Length Converter](https://unfck.site/tools/length-converter), [Scientific Calculator](https://unfck.site/tools/scientific-calculator), [Sig Fig Calculator](https://unfck.site/tools/significant-figures-calculator)
@@ -17909,8 +17880,8 @@
 
 - **Priority:** Normal · **Category:** Money, work and health calculators
 - **Title:** Break-Even Calculator: Units to Break Even
-- **Meta description:** Work out how many units you must sell to break even. Free online calculator with the formula, a worked example and instant results.
-- **Opening line:** Break-even units = fixed costs ÷ (price per unit − variable cost per unit).
+- **Meta description:** Estimate how many units cover fixed costs. With 600 in fixed costs and 12 left per unit after variable costs, the break-even point is 50 units.
+- **Opening line:** Estimate how many units cover fixed costs. With 600 in fixed costs and 12 left per unit after variable costs, the break-even point is 50 units.
 
 **When you'd use it:**
 
@@ -17941,8 +17912,8 @@
 
 - **Priority:** Normal · **Category:** Money, work and health calculators
 - **Title:** CAGR Calculator: Compound Annual Growth Rate
-- **Meta description:** Work out compound annual growth rate between two values. Free online calculator with the formula, a worked example and instant results.
-- **Opening line:** CAGR = (end value ÷ start value)^(1 ÷ years) − 1.
+- **Meta description:** Find the constant annual growth rate between a starting value and an ending value. Going from 100 to 121 in two years gives 10% a year.
+- **Opening line:** Find the constant annual growth rate between a starting value and an ending value. Going from 100 to 121 in two years gives 10% a year.
 
 **When you'd use it:**
 
@@ -17973,8 +17944,8 @@
 
 - **Priority:** Normal · **Category:** Money, work and health calculators
 - **Title:** Compound Interest Calculator: Daily to Yearly
-- **Meta description:** Work out compound interest with monthly top-ups, year by year. Free online calculator with the formula, a worked example and instant results.
-- **Opening line:** A = P × (1 + r ÷ n)^(n × t), where n is how many times a year interest compounds.
+- **Meta description:** Compare growth at different compounding intervals. Add a monthly contribution to see how much of the final balance comes from your own deposits.
+- **Opening line:** Compare growth at different compounding intervals. Add a monthly contribution to see how much of the final balance comes from your own deposits.
 - **Why the title or meta changed:** Meta stressed 'any compounding frequency'; the tool leads with contributions and a yearly table.
 
 **When you'd use it:**
@@ -18006,8 +17977,8 @@
 
 - **Priority:** Normal · **Category:** Money, work and health calculators
 - **Title:** Compression Ratio Calculator Online Free
-- **Meta description:** Work out the compression ratio between two file sizes. Free online calculator with worked examples and instant results.
-- **Opening line:** Enter your values to work out the compression ratio between two file sizes. The answer appears instantly, with a worked example below.
+- **Meta description:** Compare file sizes before and after compression. Going from 12 MB to 3 MB gives a fourfold reduction and saves 75% of the original space.
+- **Opening line:** Compare file sizes before and after compression. Going from 12 MB to 3 MB gives a fourfold reduction and saves 75% of the original space.
 
 **When you'd use it:**
 
@@ -18038,8 +18009,8 @@
 
 - **Priority:** Normal · **Category:** Money, work and health calculators
 - **Title:** Credit Card Payoff Calculator: Time & Interest
-- **Meta description:** See how long a card balance takes to clear and what it costs. Free online calculator with worked examples and instant results.
-- **Opening line:** Enter your values to see how long a card balance takes to clear and what it costs. The answer appears instantly, with a worked example below.
+- **Meta description:** Estimate the months and interest it takes to pay down a card balance with fixed payments. The calculation assumes no new purchases.
+- **Opening line:** Estimate the months and interest it takes to pay down a card balance with fixed payments. The calculation assumes no new purchases.
 
 **When you'd use it:**
 
@@ -18070,8 +18041,8 @@
 
 - **Priority:** Normal · **Category:** Money, work and health calculators
 - **Title:** Depreciation Calculator: Straight Line & Declining
-- **Meta description:** Make a straight-line, double-declining or sum-of-years depreciation schedule. Free online calculator with the formula, a worked example and instant results.
-- **Opening line:** Straight-line depreciation per year = (cost − salvage value) ÷ useful life.
+- **Meta description:** Compare how an asset’s book value changes under three depreciation methods. Enter its cost, useful life and estimated value at the end.
+- **Opening line:** Compare how an asset’s book value changes under three depreciation methods. Enter its cost, useful life and estimated value at the end.
 - **Why the title or meta changed:** Title said WDV and meta said 'declining balance'. The tool offers double-declining and sum-of-years, not India's WDV rate method.
 
 **When you'd use it:**
@@ -18103,8 +18074,8 @@
 
 - **Priority:** Normal · **Category:** Money, work and health calculators
 - **Title:** Discount Calculator: Price After % Off
-- **Meta description:** Work out the sale price and savings after a discount. Free online calculator with the formula, a worked example and instant results.
-- **Opening line:** Sale price = original price × (1 − discount ÷ 100). 25% off $80 is $60, so you save $20.
+- **Meta description:** Check the final price after one or two discounts. Taking 20% off 100 and another 10% off the remaining 80 gives 72.
+- **Opening line:** Check the final price after one or two discounts. Taking 20% off 100 and another 10% off the remaining 80 gives 72.
 
 **When you'd use it:**
 
@@ -18135,8 +18106,8 @@
 
 - **Priority:** Normal · **Category:** Money, work and health calculators
 - **Title:** Download Time Calculator: How Long to Download?
-- **Meta description:** Work out how long a file takes to download at your speed. Free online calculator with the formula, a worked example and instant results.
-- **Opening line:** Time = file size in megabits ÷ speed in Mbps. A 1 GB file at 100 Mbps takes about 80 seconds.
+- **Meta description:** Estimate how long a file will take to download. Check whether the speed is in megabits or megabytes per second before comparing times.
+- **Opening line:** Estimate how long a file will take to download. Check whether the speed is in megabits or megabytes per second before comparing times.
 
 **When you'd use it:**
 
@@ -18167,8 +18138,8 @@
 
 - **Priority:** Normal · **Category:** Money, work and health calculators
 - **Title:** Electricity Cost Calculator: Cost to Run Appliances
-- **Meta description:** Work out what an appliance costs to run. Free online calculator with the formula, a worked example and instant results.
-- **Opening line:** Cost = watts × hours used ÷ 1,000 × price per kWh.
+- **Meta description:** Estimate what an appliance costs to run from its wattage, hours of use and price per kWh. A 500 W device running for two hours uses 1 kWh.
+- **Opening line:** Estimate what an appliance costs to run from its wattage, hours of use and price per kWh. A 500 W device running for two hours uses 1 kWh.
 
 **When you'd use it:**
 
@@ -18199,8 +18170,8 @@
 
 - **Priority:** Normal · **Category:** Money, work and health calculators
 - **Title:** Fuel Cost Calculator: Trip Petrol & Gas Cost
-- **Meta description:** Work out the fuel cost of a trip. Free online calculator with the formula, a worked example and instant results.
-- **Opening line:** Fuel cost = distance ÷ fuel economy × price per litre (or gallon).
+- **Meta description:** Estimate a trip’s fuel bill from distance, fuel economy and price per unit. Set the number of travellers to divide the cost.
+- **Opening line:** Estimate a trip’s fuel bill from distance, fuel economy and price per unit. Set the number of travellers to divide the cost.
 
 **When you'd use it:**
 
@@ -18231,8 +18202,8 @@
 
 - **Priority:** Normal · **Category:** Money, work and health calculators
 - **Title:** GPA Calculator: College & High School GPA
-- **Meta description:** Work out GPA from grades and credits. Free online calculator with the formula, a worked example and instant results.
-- **Opening line:** GPA = sum of (grade points × credits) ÷ total credits.
+- **Meta description:** Enter a letter grade and credits for each course. A four-credit class carries twice the weight of a two-credit class in the average.
+- **Opening line:** Enter a letter grade and credits for each course. A four-credit class carries twice the weight of a two-credit class in the average.
 
 **When you'd use it:**
 
@@ -18263,8 +18234,8 @@
 
 - **Priority:** Normal · **Category:** Money, work and health calculators
 - **Title:** Grade Calculator: What Do I Need on My Final?
-- **Meta description:** Work out your course grade or the score you need on a final. Free online calculator with worked examples and instant results.
-- **Opening line:** Enter your values to work out your course grade or the score you need on a final. The answer appears instantly, with a worked example below.
+- **Meta description:** Find the final exam score you need for a target grade. Use the exam’s share of the course grade as its weight.
+- **Opening line:** Find the final exam score you need for a target grade. Use the exam’s share of the course grade as its weight.
 
 **When you'd use it:**
 
@@ -18295,8 +18266,8 @@
 
 - **Priority:** Normal · **Category:** Money, work and health calculators
 - **Title:** Inflation Calculator: Value of Money Over Time
-- **Meta description:** See what money will be worth after inflation. Free online calculator with the formula, a worked example and instant results.
-- **Opening line:** Future cost = today's cost × (1 + inflation rate)^years.
+- **Meta description:** Explore what a purchase might cost after several years at a rate you choose. The projection holds that rate constant throughout the period.
+- **Opening line:** Explore what a purchase might cost after several years at a rate you choose. The projection holds that rate constant throughout the period.
 
 **When you'd use it:**
 
@@ -18327,8 +18298,8 @@
 
 - **Priority:** Normal · **Category:** Money, work and health calculators
 - **Title:** Loan Calculator: Monthly Payment & Total Interest
-- **Meta description:** Work out monthly payments and total interest on a loan. Free online calculator with the formula, a worked example and instant results.
-- **Opening line:** Monthly payment = P × r ÷ (1 − (1 + r)^−n), where r is the monthly rate and n the number of payments.
+- **Meta description:** Build a month-by-month repayment schedule for a fixed-rate loan. See how much of each payment reduces the balance and how much goes to interest.
+- **Opening line:** Build a month-by-month repayment schedule for a fixed-rate loan. See how much of each payment reduces the balance and how much goes to interest.
 
 **When you'd use it:**
 
@@ -18359,8 +18330,8 @@
 
 - **Priority:** Normal · **Category:** Money, work and health calculators
 - **Title:** Loan Payoff Calculator: Pay Off Early & Save
-- **Meta description:** See how extra payments shorten a loan and cut interest. Free online calculator with worked examples and instant results.
-- **Opening line:** Enter your values to see how extra payments shorten a loan and cut interest. The answer appears instantly, with a worked example below.
+- **Meta description:** Estimate the time to clear an outstanding balance at a fixed monthly payment. Compare two payment amounts while keeping the rate unchanged.
+- **Opening line:** Estimate the time to clear an outstanding balance at a fixed monthly payment. Compare two payment amounts while keeping the rate unchanged.
 
 **When you'd use it:**
 
@@ -18391,8 +18362,8 @@
 
 - **Priority:** Normal · **Category:** Money, work and health calculators
 - **Title:** Markup Calculator: Markup % and Selling Price
-- **Meta description:** Work out markup and selling price from cost. Free online calculator with the formula, a worked example and instant results.
-- **Opening line:** Markup = (price − cost) ÷ cost × 100. Selling for $100 what cost $70 is a 42.9% markup.
+- **Meta description:** Set a selling price by adding a percentage of cost. A 25% markup on 80 gives a price of 100 and a profit margin of 20%.
+- **Opening line:** Set a selling price by adding a percentage of cost. A 25% markup on 80 gives a price of 100 and a profit margin of 20%.
 
 **When you'd use it:**
 
@@ -18423,8 +18394,8 @@
 
 - **Priority:** Normal · **Category:** Money, work and health calculators
 - **Title:** Mortgage Calculator: Monthly Payment & Schedule
-- **Meta description:** Work out a monthly mortgage payment with an amortization table. Free online calculator with the formula, a worked example and instant results.
-- **Opening line:** Monthly payment = P × r ÷ (1 − (1 + r)^−n), with r the monthly rate and n the months.
+- **Meta description:** Estimate a monthly mortgage payment from the home price, down payment, rate and term. Include property tax and insurance for a broader estimate.
+- **Opening line:** Estimate a monthly mortgage payment from the home price, down payment, rate and term. Include property tax and insurance for a broader estimate.
 
 **When you'd use it:**
 
@@ -18455,8 +18426,8 @@
 
 - **Priority:** Normal · **Category:** Money, work and health calculators
 - **Title:** Overtime Calculator: Time and a Half Pay
-- **Meta description:** Work out overtime pay at 1.5x or any rate. Free online calculator with the formula, a worked example and instant results.
-- **Opening line:** Overtime pay = hourly rate × overtime multiplier × overtime hours.
+- **Meta description:** Add regular pay and extra hours at a chosen multiplier. At a rate of 20 and a multiplier of 1.5, each overtime hour adds 30.
+- **Opening line:** Add regular pay and extra hours at a chosen multiplier. At a rate of 20 and a multiplier of 1.5, each overtime hour adds 30.
 
 **When you'd use it:**
 
@@ -18487,8 +18458,8 @@
 
 - **Priority:** Normal · **Category:** Money, work and health calculators
 - **Title:** Percentage Decrease Calculator: Subtract % Off
-- **Meta description:** Take a percentage off any number, like 10% TDS or a 20% budget cut. Free online calculator with the formula, a worked example and instant results.
-- **Opening line:** New value = original × (1 − % ÷ 100). 10% TDS on ₹50,000 leaves ₹45,000.
+- **Meta description:** Reduce a starting value by a percentage. A 15% decrease on 80 takes away 12 and leaves 68.
+- **Opening line:** Reduce a starting value by a percentage. A 15% decrease on 80 takes away 12 and leaves 68.
 - **Why the title or meta changed:** Meta said it finds the percent decrease between two numbers. The tool subtracts a percentage.
 
 **When you'd use it:**
@@ -18520,8 +18491,8 @@
 
 - **Priority:** Normal · **Category:** Money, work and health calculators
 - **Title:** Percentage Difference Calculator With Formula
-- **Meta description:** Compare two numbers as a percentage of their average. Free online calculator with the formula, a worked example and instant results.
-- **Opening line:** Percentage difference = |a − b| ÷ ((a + b) ÷ 2) × 100.
+- **Meta description:** Compare two positive readings when neither is the starting point. The gap between 90 and 110 is 20% of their average, 100.
+- **Opening line:** Compare two positive readings when neither is the starting point. The gap between 90 and 110 is 20% of their average, 100.
 - **Why the title or meta changed:** Wording made exact.
 
 **When you'd use it:**
@@ -18553,8 +18524,8 @@
 
 - **Priority:** Normal · **Category:** Money, work and health calculators
 - **Title:** Percentage Increase Calculator: Add % to a Number
-- **Meta description:** Add a percentage to any number, like a 12% hike on a salary or a 5% rent rise. Free online calculator with the formula, a worked example and instant results.
-- **Opening line:** New value = original × (1 + % ÷ 100). A 12% hike on ₹50,000 makes ₹56,000.
+- **Meta description:** Add a percentage to a starting value. A 12% increase on 250 adds 30, bringing the new total to 280.
+- **Opening line:** Add a percentage to a starting value. A 12% increase on 250 adds 30, bringing the new total to 280.
 - **Why the title or meta changed:** Meta said it finds the percent increase between two numbers. The tool adds a percentage to a number.
 
 **When you'd use it:**
@@ -18586,8 +18557,8 @@
 
 - **Priority:** Normal · **Category:** Money, work and health calculators
 - **Title:** Due Date Calculator: Pregnancy Due Date & Week
-- **Meta description:** Estimate a due date and how many weeks along you are from your last period. Free online calculator with the formula, a worked example and instant results.
-- **Opening line:** Due date = first day of last period + 280 days (Naegele's rule).
+- **Meta description:** Estimate a due date from the first day of your last period and your usual cycle length. A clinician can review the date after a scan.
+- **Opening line:** Estimate a due date from the first day of your last period and your usual cycle length. A clinician can review the date after a scan.
 - **Why the title or meta changed:** Meta said it also works from a conception date.
 
 **When you'd use it:**
@@ -18608,9 +18579,8 @@
 
 **New FAQs:**
 
-- **When can I start maternity leave in India?** Under the Maternity Benefit Act, many employees can take up to 8 weeks of their 26 weeks before the expected delivery date. Check your employer's policy and eligibility.
-- **When do the trimesters start?** The first trimester runs to about week 13, the second to about week 27, and the third until birth. Doctors sometimes count these slightly differently.
-- **My scan date and this date are different. Which is right?** Go with the date your doctor gives from the early scan. It measures the baby directly and is usually more accurate than counting from your period.
+- **What if I am unsure of the first day?** Small changes to the start date move the estimate by the same number of days. A maternity professional can help with uncertain dates or irregular cycles.
+- **Why is the scan date different?** This calculator uses dates and an assumed cycle length. A dating scan uses measurements and may lead your maternity team to revise the estimate.
 
 **Continue with:** [Days Between Dates Calculator](https://unfck.site/tools/date-difference-calculator), [Age Calculator](https://unfck.site/tools/age-calculator), [What Day of the Week Was It? Calculator](https://unfck.site/tools/day-of-the-week-calculator), [Time Duration Calculator](https://unfck.site/tools/time-duration-calculator)
 **Related tools:** [BMI Calculator](https://unfck.site/tools/bmi-calculator), [BMR Calculator](https://unfck.site/tools/bmr-calculator), [What Week Is It? Week Number Calculator](https://unfck.site/tools/week-number-calculator), [Date Format Converter](https://unfck.site/tools/date-format-converter)
@@ -18619,8 +18589,8 @@
 
 - **Priority:** Normal · **Category:** Money, work and health calculators
 - **Title:** Profit Calculator: Profit, Margin & Markup
-- **Meta description:** Work out profit or loss, margin and markup from cost and selling price. Free online calculator with the formula, a worked example and instant results.
-- **Opening line:** Profit = selling price − cost. Diyas bought at ₹40 and sold at ₹60 make ₹20 profit, a 33.3% margin and a 50% markup.
+- **Meta description:** Compare the selling price with cost to see profit, margin and markup. An item bought for 80 and sold for 100 earns 20 at a 20% margin.
+- **Opening line:** Compare the selling price with cost to see profit, margin and markup. An item bought for 80 and sold for 100 earns 20 at a 20% margin.
 - **Why the title or meta changed:** Title and meta said revenue minus costs; the tool works from cost and selling price.
 
 **When you'd use it:**
@@ -18652,8 +18622,8 @@
 
 - **Priority:** Normal · **Category:** Money, work and health calculators
 - **Title:** Profit Margin Calculator: Price for a Target Margin
-- **Meta description:** Find the selling price that gives you the margin you want. Free online calculator with the formula, a worked example and instant results.
-- **Opening line:** Selling price = cost ÷ (1 − margin ÷ 100). For a 40% margin on an item that costs ₹600, sell it at ₹1,000.
+- **Meta description:** Find a selling price for a target profit margin. A cost of 60 needs a price of 80 to leave 25% of the sale as profit.
+- **Opening line:** Find a selling price for a target profit margin. A cost of 60 needs a price of 80 to leave 25% of the sale as profit.
 - **Why the title or meta changed:** Title and meta said it works out margin from cost and price. It finds the price for a target margin; Profit Calculator gives the margin.
 
 **When you'd use it:**
@@ -18685,8 +18655,8 @@
 
 - **Priority:** Normal · **Category:** Money, work and health calculators
 - **Title:** RD Calculator: Recurring Deposit Maturity
-- **Meta description:** Work out recurring deposit maturity. Free online calculator with worked examples and instant results.
-- **Opening line:** Enter your values to work out recurring deposit maturity. The answer appears instantly, with a worked example below.
+- **Meta description:** Project the maturity value of recurring deposits from a monthly contribution, rate and term. Each later deposit spends less time earning interest.
+- **Opening line:** Project the maturity value of recurring deposits from a monthly contribution, rate and term. Each later deposit spends less time earning interest.
 
 **When you'd use it:**
 
@@ -18717,8 +18687,8 @@
 
 - **Priority:** Normal · **Category:** Money, work and health calculators
 - **Title:** Reverse GST Calculator: Price Before GST
-- **Meta description:** Work out the price before GST from a GST-inclusive total. Free online calculator with the formula, a worked example and instant results.
-- **Opening line:** Price before GST = total ÷ (1 + GST rate ÷ 100). ₹1,180 including 18% GST is ₹1,000 before tax.
+- **Meta description:** Separate the taxable value and GST in an inclusive amount. At an example rate of 18%, ₹1,180 consists of ₹1,000 plus ₹180 GST.
+- **Opening line:** Separate the taxable value and GST in an inclusive amount. At an example rate of 18%, ₹1,180 consists of ₹1,000 plus ₹180 GST.
 
 **When you'd use it:**
 
@@ -18749,8 +18719,8 @@
 
 - **Priority:** Normal · **Category:** Money, work and health calculators
 - **Title:** Salary Calculator: Hourly, Monthly & Yearly Pay
-- **Meta description:** Convert pay between hourly, daily, weekly, monthly and yearly. Free online calculator with worked examples and instant results.
-- **Opening line:** Enter your values to convert pay between hourly, daily, weekly, monthly and yearly. The answer appears instantly, with a worked example below.
+- **Meta description:** Convert a pay rate between hourly, daily, weekly, monthly and yearly figures. Set the actual hours and paid weeks for the schedule you want to model.
+- **Opening line:** Convert a pay rate between hourly, daily, weekly, monthly and yearly figures. Set the actual hours and paid weeks for the schedule you want to model.
 
 **When you'd use it:**
 
@@ -18781,8 +18751,8 @@
 
 - **Priority:** Normal · **Category:** Money, work and health calculators
 - **Title:** Sales Tax Calculator: Add or Remove Tax
-- **Meta description:** Add or remove sales tax from a price. Free online calculator with the formula, a worked example and instant results.
-- **Opening line:** Price with tax = price × (1 + tax rate ÷ 100).
+- **Meta description:** Add a chosen sales tax rate to a price or work backward from a receipt. At an example rate of 8%, a total of 108 contains 8 in tax.
+- **Opening line:** Add a chosen sales tax rate to a price or work backward from a receipt. At an example rate of 8%, a total of 108 contains 8 in tax.
 
 **When you'd use it:**
 
@@ -18813,8 +18783,8 @@
 
 - **Priority:** Normal · **Category:** Money, work and health calculators
 - **Title:** Savings Goal Calculator: Monthly Savings Needed
-- **Meta description:** Work out how much to save each month to reach a goal. Free online calculator with worked examples and instant results.
-- **Opening line:** Enter your values to work out how much to save each month to reach a goal. The answer appears instantly, with a worked example below.
+- **Meta description:** Estimate the monthly contribution needed to reach a target. Include what you have already saved and compare different dates and assumed returns.
+- **Opening line:** Estimate the monthly contribution needed to reach a target. Include what you have already saved and compare different dates and assumed returns.
 
 **When you'd use it:**
 
@@ -18845,8 +18815,8 @@
 
 - **Priority:** Normal · **Category:** Money, work and health calculators
 - **Title:** Simple Interest Calculator With Formula
-- **Meta description:** Work out simple interest and the total amount. Free online calculator with the formula, a worked example and instant results.
-- **Opening line:** Simple interest = principal × rate × time ÷ 100.
+- **Meta description:** Estimate flat interest on the original principal. At 5% a year, 1,000 earns 50 each year and 150 over three years.
+- **Opening line:** Estimate flat interest on the original principal. At 5% a year, 1,000 earns 50 each year and 150 over three years.
 
 **When you'd use it:**
 
@@ -18877,8 +18847,8 @@
 
 - **Priority:** Normal · **Category:** Money, work and health calculators
 - **Title:** Tip Calculator: Tip Amount & Split per Person
-- **Meta description:** Work out the tip and split it between people. Free online calculator with the formula, a worked example and instant results.
-- **Opening line:** Tip = bill × tip % ÷ 100. A 15% tip on $60 is $9.
+- **Meta description:** Choose a tip percentage and split the total among the people at the table. Compare the suggested share with the bill before rounding.
+- **Opening line:** Choose a tip percentage and split the total among the people at the table. Compare the suggested share with the bill before rounding.
 
 **When you'd use it:**
 
@@ -18909,8 +18879,8 @@
 
 - **Priority:** Normal · **Category:** Money, work and health calculators
 - **Title:** Unit Price Calculator: Which Is the Better Deal?
-- **Meta description:** Compare prices per gram, litre or item. Free online calculator with worked examples and instant results.
-- **Opening line:** Enter your values to compare prices per gram, litre or item. The answer appears instantly, with a worked example below.
+- **Meta description:** Compare different pack sizes on the same basis. Enter both quantities in one unit, such as 500 g and 1,000 g, before comparing cost per gram.
+- **Opening line:** Compare different pack sizes on the same basis. Enter both quantities in one unit, such as 500 g and 1,000 g, before comparing cost per gram.
 
 **When you'd use it:**
 
@@ -18941,8 +18911,8 @@
 
 - **Priority:** Normal · **Category:** Money, work and health calculators
 - **Title:** Work Hours Calculator: Time Card & Timesheet
-- **Meta description:** Add up hours worked from clock-in and clock-out times. Free online calculator with worked examples and instant results.
-- **Opening line:** Enter your values to add up hours worked from clock-in and clock-out times. The answer appears instantly, with a worked example below.
+- **Meta description:** Count the paid time between clock-in and clock-out after subtracting a break. Repeat the same shift over several days to get total hours.
+- **Opening line:** Count the paid time between clock-in and clock-out after subtracting a break. Repeat the same shift over several days to get total hours.
 
 **When you'd use it:**
 
@@ -18973,8 +18943,8 @@
 
 - **Priority:** Normal · **Category:** PDF
 - **Title:** Insert Blank Pages Into a PDF Free
-- **Meta description:** Insert blank pages anywhere in a PDF. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to insert blank pages anywhere in a PDF. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Insert a blank page before a chapter, after selected pages or between every sheet. Use the preview in your PDF reader to check duplex order.
+- **Opening line:** Insert a blank page before a chapter, after selected pages or between every sheet. Use the preview in your PDF reader to check duplex order.
 
 **When you'd use it:**
 
@@ -19005,8 +18975,8 @@
 
 - **Priority:** Normal · **Category:** PDF
 - **Title:** Add Text to PDF: Type on a PDF Free
-- **Meta description:** Type text onto PDF pages at the position you set. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to type text onto PDF pages at the position you set. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Place a label or note at a fixed distance from a page’s top and left edges. Try one page first if the PDF contains mixed paper sizes.
+- **Opening line:** Place a label or note at a fixed distance from a page’s top and left edges. Try one page first if the PDF contains mixed paper sizes.
 - **Why the title or meta changed:** Meta said 'anywhere'; small wording fix.
 
 **When you'd use it:**
@@ -19038,8 +19008,8 @@
 
 - **Priority:** Normal · **Category:** PDF
 - **Title:** Add Watermark to PDF Free, No Upload
-- **Meta description:** Stamp diagonal text like CONFIDENTIAL or DRAFT across your PDF pages. Runs in your browser, so your files never leave your device. Free, no sign-up.
-- **Opening line:** Drop your file here to stamp diagonal text like CONFIDENTIAL or DRAFT across your PDF pages. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Stamp a word such as DRAFT across selected pages. Adjust the angle and opacity so the text underneath stays readable.
+- **Opening line:** Stamp a word such as DRAFT across selected pages. Adjust the angle and opacity so the text underneath stays readable.
 - **Why the title or meta changed:** Meta said 'text or a logo'. The tool stamps text.
 
 **When you'd use it:**
@@ -19071,8 +19041,8 @@
 
 - **Priority:** Normal · **Category:** PDF
 - **Title:** Compare PDF Files: Find Differences Free
-- **Meta description:** Compare two PDFs and see the differences. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to compare two PDFs and see the differences. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Compare the text in two versions of a PDF. Look for changed dates, quantities or wording. A purely visual layout change may produce no text difference.
+- **Opening line:** Compare the text in two versions of a PDF. Look for changed dates, quantities or wording. A purely visual layout change may produce no text difference.
 
 **When you'd use it:**
 
@@ -19103,8 +19073,8 @@
 
 - **Priority:** Normal · **Category:** PDF
 - **Title:** Crop PDF: Trim PDF Margins Free, No Upload
-- **Meta description:** Crop PDF pages to the area you need. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to crop PDF pages to the area you need. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Trim uneven margins in millimetres on any side of a PDF page. Cropping hides content outside the visible area and is unsuitable for redaction.
+- **Opening line:** Trim uneven margins in millimetres on any side of a PDF page. Cropping hides content outside the visible area and is unsuitable for redaction.
 
 **When you'd use it:**
 
@@ -19135,8 +19105,8 @@
 
 - **Priority:** Normal · **Category:** PDF
 - **Title:** Delete Pages From PDF: Remove Pages Free
-- **Meta description:** Remove pages you don't need from a PDF. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to remove pages you don't need from a PDF. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Remove blank scans, duplicate sheets or an unwanted appendix. Enter the pages to discard and keep the original as a backup.
+- **Opening line:** Remove blank scans, duplicate sheets or an unwanted appendix. Enter the pages to discard and keep the original as a backup.
 
 **When you'd use it:**
 
@@ -19167,8 +19137,8 @@
 
 - **Priority:** Normal · **Category:** PDF
 - **Title:** Duplicate PDF Pages Online Free
-- **Meta description:** Copy pages within a PDF. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to copy pages within a PDF. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Repeat a form or worksheet inside a PDF. Choose which pages to copy, then check the new page count before printing.
+- **Opening line:** Repeat a form or worksheet inside a PDF. Choose which pages to copy, then check the new page count before printing.
 
 **When you'd use it:**
 
@@ -19199,8 +19169,8 @@
 
 - **Priority:** Normal · **Category:** PDF
 - **Title:** Edit PDF Metadata: Change Title & Author Free
-- **Meta description:** Change a PDF's title, author and other metadata. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to change a PDF's title, author and other metadata. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Correct a PDF’s internal title or remove old author details. Reopen the download in the metadata viewer to verify your changes.
+- **Opening line:** Correct a PDF’s internal title or remove old author details. Reopen the download in the metadata viewer to verify your changes.
 
 **When you'd use it:**
 
@@ -19231,8 +19201,8 @@
 
 - **Priority:** Normal · **Category:** PDF
 - **Title:** Extract Images From PDF Free, No Upload
-- **Meta description:** Save every image inside a PDF. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to save every image inside a PDF. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Save pictures embedded in a PDF. For a chart made of lines and text, convert the full page to PNG to keep the labels together.
+- **Opening line:** Save pictures embedded in a PDF. For a chart made of lines and text, convert the full page to PNG to keep the labels together.
 
 **When you'd use it:**
 
@@ -19263,8 +19233,8 @@
 
 - **Priority:** Normal · **Category:** PDF
 - **Title:** Extract Pages From PDF Free, No Upload
-- **Meta description:** Save chosen pages from a PDF as a new file. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to save chosen pages from a PDF as a new file. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Save just the pages you need in a new PDF. Use page positions in the file, counting the cover as page 1.
+- **Opening line:** Save just the pages you need in a new PDF. Use page positions in the file, counting the cover as page 1.
 
 **When you'd use it:**
 
@@ -19295,8 +19265,8 @@
 
 - **Priority:** Normal · **Category:** PDF
 - **Title:** Interleave PDF: Merge Odd & Even Scanned Pages
-- **Meta description:** Combine separately scanned odd and even pages in order. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to combine separately scanned odd and even pages in order. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Combine two scans by alternating front and back pages. Check whether the back stack was scanned in reverse before merging it.
+- **Opening line:** Combine two scans by alternating front and back pages. Check whether the back stack was scanned in reverse before merging it.
 
 **When you'd use it:**
 
@@ -19327,8 +19297,8 @@
 
 - **Priority:** Normal · **Category:** PDF
 - **Title:** PDF Form Field Viewer: List Fillable Fields
-- **Meta description:** List every fillable field in a PDF form. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to list every fillable field in a PDF form. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** List interactive field names, types and current values. A line drawn on a scanned form has no field name and won’t appear in the list.
+- **Opening line:** List interactive field names, types and current values. A line drawn on a scanned form has no field name and won’t appear in the list.
 
 **When you'd use it:**
 
@@ -19359,8 +19329,8 @@
 
 - **Priority:** Normal · **Category:** PDF
 - **Title:** PDF Info: See PDF Properties Online
-- **Meta description:** See a PDF's pages, page size, version, title and form fields at a glance. Runs in your browser, so your files never leave your device. Free, no sign-up.
-- **Opening line:** Drop your file here to see a PDF's pages, page size, version, title and form fields at a glance. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Check the PDF version, page count, paper size and form fields before choosing how to edit or print a document.
+- **Opening line:** Check the PDF version, page count, paper size and form fields before choosing how to edit or print a document.
 - **Why the title or meta changed:** Meta said it lists fonts.
 
 **When you'd use it:**
@@ -19392,8 +19362,8 @@
 
 - **Priority:** Normal · **Category:** PDF
 - **Title:** PDF Metadata Viewer: See Hidden PDF Data
-- **Meta description:** See a PDF's author, title and other hidden data. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to see a PDF's author, title and other hidden data. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Inspect the author, document title, creation dates and producing app stored inside a PDF. The title can differ from the file name.
+- **Opening line:** Inspect the author, document title, creation dates and producing app stored inside a PDF. The title can differ from the file name.
 
 **When you'd use it:**
 
@@ -19424,8 +19394,8 @@
 
 - **Priority:** Normal · **Category:** PDF
 - **Title:** PDF N-Up: Print Multiple Pages Per Sheet
-- **Meta description:** Put 2, 4 or more pages on each sheet. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to put 2, 4 or more pages on each sheet. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Arrange 2, 4, 6 or 9 pages per sheet. A 24-slide deck takes six sheets at four slides per sheet when printed on one side.
+- **Opening line:** Arrange 2, 4, 6 or 9 pages per sheet. A 24-slide deck takes six sheets at four slides per sheet when printed on one side.
 
 **When you'd use it:**
 
@@ -19456,8 +19426,8 @@
 
 - **Priority:** Normal · **Category:** PDF
 - **Title:** PDF Page Counter: Count Pages in PDFs Free
-- **Meta description:** Count the pages in one or many PDFs. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to count the pages in one or many PDFs. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Count the pages in several PDFs at once. Compare the file counts with a merged document to catch a missing attachment.
+- **Opening line:** Count the pages in several PDFs at once. Compare the file counts with a merged document to catch a missing attachment.
 
 **When you'd use it:**
 
@@ -19488,8 +19458,8 @@
 
 - **Priority:** Normal · **Category:** PDF
 - **Title:** PDF to Black and White Converter Free
-- **Meta description:** Turn a PDF into pure black and white. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to turn a PDF into pure black and white. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Turn a scan into pure black and white. Check pale handwriting and stamps after conversion because faint marks can disappear.
+- **Opening line:** Turn a scan into pure black and white. Check pale handwriting and stamps after conversion because faint marks can disappear.
 
 **When you'd use it:**
 
@@ -19519,9 +19489,9 @@
 ## PDF to Excel Converter (/tools/pdf-to-excel)
 
 - **Priority:** Normal · **Category:** PDF
-- **Title:** PDF to Excel Converter: Free, No Upload
-- **Meta description:** Pull tables from a PDF into an Excel sheet. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to pull tables from a PDF into an Excel sheet. Everything happens in your browser, so nothing is uploaded.
+- **Title:** PDF to Excel Converter for Tables and Text
+- **Meta description:** Extract a PDF table into an Excel workbook. Inspect rows before downloading the XLSX and check how the sample handles a refund and codes like 0012.
+- **Opening line:** Extract aligned PDF tables to XLSX. Try the sample order to check whether the refund stays negative and item code 0012 keeps both zeros.
 
 **When you'd use it:**
 
@@ -19534,16 +19504,16 @@
 
 **Tips and common mistakes:**
 
-- Bank statements are usually password-protected. Unlock them first with Unlock PDF using the password the bank gave you.
-- Choose "every page on one sheet" for multi-page statements, so all transactions sit in one table.
-- Check debit and credit columns after converting. Wrapped narration lines are the most common place for a row to shift.
-- Scanned statements have no text, so they won't convert. Download the e-statement from net banking instead.
+- Use the original exported PDF if available. A screenshot inside a PDF needs text recognition first.
+- Match each amount with the description on the same line, especially where one description occupies two lines.
+- Keep a copy with its original page labels until your first and last transactions reconcile.
+- For a password-protected PDF, open it with the password supplied by the issuer and use an authorized readable copy.
 
 **New FAQs:**
 
-- **How do I convert a password-protected bank statement to Excel?** Unlock it first with Unlock PDF. The password is usually given in the bank's email, often a mix of your name and date of birth. Then convert it here.
-- **Will account numbers with leading zeros stay correct?** Yes. Codes with leading zeros are kept as text, so 00123 doesn't turn into 123.
-- **Can I get the result as CSV instead?** Open the file in Excel or Google Sheets and save it as CSV, or use the Excel to CSV tool.
+- **How can I keep a code like 0012 intact?** The sample stores this identifier as text. After exporting, check its cell type and compare any long identifiers with the source.
+- **Can I save a CSV instead?** Open the XLSX in Excel to CSV and select a sheet. Save the original workbook too if it contains other tabs.
+- **Does this upload my statement?** The converter processes the document in this browser. The sample order lets you check the format before selecting a real file.
 
 **Continue with:** [Unlock PDF](https://unfck.site/tools/unlock-pdf), [PDF to Text](https://unfck.site/tools/pdf-to-text), [Excel to CSV Converter](https://unfck.site/tools/excel-to-csv), [CSV Viewer](https://unfck.site/tools/csv-viewer)
 **Related tools:** [PDF to Word Converter](https://unfck.site/tools/pdf-to-word), [Split PDF](https://unfck.site/tools/split-pdf), [Extract Pages From PDF Free, No Upload](https://unfck.site/tools/extract-pdf-pages), [CSV to JSON Converter](https://unfck.site/tools/csv-to-json)
@@ -19552,8 +19522,8 @@
 
 - **Priority:** Normal · **Category:** PDF
 - **Title:** PDF to Grayscale: Make a PDF Black & White
-- **Meta description:** Turn a color PDF into grayscale. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to turn a color PDF into grayscale. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Render each PDF page in shades of grey. This preserves tonal differences in photographs but turns selectable text into pixels.
+- **Opening line:** Render each PDF page in shades of grey. This preserves tonal differences in photographs but turns selectable text into pixels.
 
 **When you'd use it:**
 
@@ -19584,8 +19554,8 @@
 
 - **Priority:** Normal · **Category:** PDF
 - **Title:** PDF to HTML Converter Online Free
-- **Meta description:** Turn a PDF into HTML. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to turn a PDF into HTML. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Turn the text of a PDF into an HTML page that can reflow on a phone. This is a reading copy, so the original page design is left out.
+- **Opening line:** Turn the text of a PDF into an HTML page that can reflow on a phone. This is a reading copy, so the original page design is left out.
 
 **When you'd use it:**
 
@@ -19616,8 +19586,8 @@
 
 - **Priority:** Normal · **Category:** PDF
 - **Title:** PDF to Markdown Converter Online Free
-- **Meta description:** Turn a PDF into Markdown. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to turn a PDF into Markdown. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Recover paragraphs and likely headings from a PDF. Check the heading levels after conversion because the tool infers them from type size.
+- **Opening line:** Recover paragraphs and likely headings from a PDF. Check the heading levels after conversion because the tool infers them from type size.
 
 **When you'd use it:**
 
@@ -19648,8 +19618,8 @@
 
 - **Priority:** Normal · **Category:** PDF
 - **Title:** PDF to PNG Converter: Free, No Upload
-- **Meta description:** Turn each PDF page into a PNG image. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to turn each PDF page into a PNG image. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Convert PDF pages to PNG images. PNG keeps sharp edges around diagrams, labels and small type without adding JPEG artifacts.
+- **Opening line:** Convert PDF pages to PNG images. PNG keeps sharp edges around diagrams, labels and small type without adding JPEG artifacts.
 
 **When you'd use it:**
 
@@ -19680,8 +19650,8 @@
 
 - **Priority:** Normal · **Category:** PDF
 - **Title:** PDF to Text: Extract Text From PDF Free
-- **Meta description:** Pull the text out of a PDF. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to pull the text out of a PDF. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Extract selectable text from a PDF for copying or searching. Try selecting one word in the original to check whether the page is a scan.
+- **Opening line:** Extract selectable text from a PDF for copying or searching. Try selecting one word in the original to check whether the page is a scan.
 
 **When you'd use it:**
 
@@ -19712,8 +19682,8 @@
 
 - **Priority:** Normal · **Category:** PDF
 - **Title:** PDF to WebP Converter: Free, No Upload
-- **Meta description:** Turn each PDF page into a WebP image. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to turn each PDF page into a WebP image. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Turn a PDF page into a WebP preview for a website. Adjust the resolution for the display size and the quality for the download size.
+- **Opening line:** Turn a PDF page into a WebP preview for a website. Adjust the resolution for the display size and the quality for the download size.
 
 **When you'd use it:**
 
@@ -19744,8 +19714,8 @@
 
 - **Priority:** Normal · **Category:** PDF
 - **Title:** Password Protect PDF: Lock a PDF Free
-- **Meta description:** Lock a PDF with a password. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to lock a PDF with a password. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Set an opening password for a PDF and download a protected copy. Reopen the copy to verify the password before sending it.
+- **Opening line:** Set an opening password for a PDF and download a protected copy. Reopen the copy to verify the password before sending it.
 
 **When you'd use it:**
 
@@ -19776,8 +19746,8 @@
 
 - **Priority:** Normal · **Category:** PDF
 - **Title:** Rearrange PDF Pages: Reorder PDF Free
-- **Meta description:** Rearrange PDF pages, reverse them or sort them odd then even. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to rearrange PDF pages, reverse them or sort them odd then even. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Enter 3, 1, 2 to move page three to the front. You can also reverse the document or group odd pages ahead of even ones.
+- **Opening line:** Enter 3, 1, 2 to move page three to the front. You can also reverse the document or group odd pages ahead of even ones.
 - **Why the title or meta changed:** Meta and opening said 'drag'. The organizer drags; this tool rearranges, reverses and sorts.
 
 **When you'd use it:**
@@ -19809,8 +19779,8 @@
 
 - **Priority:** Normal · **Category:** PDF
 - **Title:** Repair PDF: Fix Corrupted PDF Files Free
-- **Meta description:** Try to fix a damaged PDF so it opens again. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to try to fix a damaged PDF so it opens again. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Try rebuilding a PDF that opens with errors. Check the recovered pages against the original because missing content cannot be reconstructed.
+- **Opening line:** Try rebuilding a PDF that opens with errors. Check the recovered pages against the original because missing content cannot be reconstructed.
 
 **When you'd use it:**
 
@@ -19841,8 +19811,8 @@
 
 - **Priority:** Normal · **Category:** PDF
 - **Title:** Rotate PDF: Rotate PDF Pages & Save Free
-- **Meta description:** Turn PDF pages and save the result. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to turn PDF pages and save the result. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Straighten a sideways scan without turning the rest of the document. Enter the affected page numbers and choose 90°, 180° or 270°.
+- **Opening line:** Straighten a sideways scan without turning the rest of the document. Enter the affected page numbers and choose 90°, 180° or 270°.
 
 **When you'd use it:**
 
@@ -19873,8 +19843,8 @@
 
 - **Priority:** Normal · **Category:** PDF
 - **Title:** TXT to PDF Converter: Text to PDF Free
-- **Meta description:** Turn a text file into a PDF. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to turn a text file into a PDF. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Set a font, margins and page size for a plain-text document. Turn notes or a transcript into a paginated PDF ready to print.
+- **Opening line:** Set a font, margins and page size for a plain-text document. Turn notes or a transcript into a paginated PDF ready to print.
 
 **When you'd use it:**
 
@@ -19905,8 +19875,8 @@
 
 - **Priority:** Normal · **Category:** PDF
 - **Title:** Unlock PDF: Remove PDF Password Free
-- **Meta description:** Remove the password from a PDF you can open. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to remove the password from a PDF you can open. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Enter the opening password for a PDF you’re authorized to edit and save a copy that opens without prompting for it again.
+- **Opening line:** Enter the opening password for a PDF you’re authorized to edit and save a copy that opens without prompting for it again.
 
 **When you'd use it:**
 
@@ -19937,8 +19907,8 @@
 
 - **Priority:** Normal · **Category:** QR codes and barcodes
 - **Title:** Code 128 Barcode Generator Free
-- **Meta description:** Make Code 128 barcodes in one click. Free, no sign-up, nothing to install, and everything is made right on your device.
-- **Opening line:** Use this free tool to make Code 128 barcodes. Nothing is sent to a server.
+- **Meta description:** Make a Code 128 label for a stock code or order reference. Include readable text underneath when staff also need to enter it by hand.
+- **Opening line:** Make a Code 128 label for a stock code or order reference. Include readable text underneath when staff also need to enter it by hand.
 
 **When you'd use it:**
 
@@ -19969,8 +19939,8 @@
 
 - **Priority:** Normal · **Category:** QR codes and barcodes
 - **Title:** Code 39 Barcode Generator Free
-- **Meta description:** Make Code 39 barcodes in one click. Free, no sign-up, nothing to install, and everything is made right on your device.
-- **Opening line:** Use this free tool to make Code 39 barcodes. Nothing is sent to a server.
+- **Meta description:** Convert a short identifier such as ABC-123 into a Code 39 barcode for a badge or internal inventory label.
+- **Opening line:** Convert a short identifier such as ABC-123 into a Code 39 barcode for a badge or internal inventory label.
 
 **When you'd use it:**
 
@@ -20001,8 +19971,8 @@
 
 - **Priority:** Normal · **Category:** QR codes and barcodes
 - **Title:** EAN-13 Barcode Generator Free
-- **Meta description:** Make EAN-13 retail barcodes in one click. Free, no sign-up, nothing to install, and everything is made right on your device.
-- **Opening line:** Use this free tool to make EAN-13 retail barcodes. Nothing is sent to a server.
+- **Meta description:** Make an EAN-13 barcode from an existing retail item number. Check the final digit and compare the printed digits with the original identifier.
+- **Opening line:** Make an EAN-13 barcode from an existing retail item number. Check the final digit and compare the printed digits with the original identifier.
 
 **When you'd use it:**
 
@@ -20033,8 +20003,8 @@
 
 - **Priority:** Normal · **Category:** QR codes and barcodes
 - **Title:** Email QR Code Generator Free
-- **Meta description:** Make a QR code that opens a ready email in one click. Free, no sign-up, nothing to install, and everything is made right on your device.
-- **Opening line:** Use this free tool to make a QR code that opens a ready email. Nothing is sent to a server.
+- **Meta description:** Prepare a QR code that opens an email draft with an address, subject and optional message. Check the wording in a mail app before printing.
+- **Opening line:** Prepare a QR code that opens an email draft with an address, subject and optional message. Check the wording in a mail app before printing.
 
 **When you'd use it:**
 
@@ -20065,8 +20035,8 @@
 
 - **Priority:** Normal · **Category:** QR codes and barcodes
 - **Title:** ISBN Barcode Generator for Books Free
-- **Meta description:** Make an ISBN barcode for a book cover in one click. Free, no sign-up, nothing to install, and everything is made right on your device.
-- **Opening line:** Use this free tool to make an ISBN barcode for a book cover. Nothing is sent to a server.
+- **Meta description:** Generate a book barcode from a 978 or 979 ISBN. Confirm the number belongs to the edition and format printed on the cover.
+- **Opening line:** Generate a book barcode from a 978 or 979 ISBN. Confirm the number belongs to the edition and format printed on the cover.
 
 **When you'd use it:**
 
@@ -20097,8 +20067,8 @@
 
 - **Priority:** Normal · **Category:** QR codes and barcodes
 - **Title:** ITF-14 Barcode Generator Free
-- **Meta description:** Make ITF-14 carton barcodes in one click. Free, no sign-up, nothing to install, and everything is made right on your device.
-- **Opening line:** Use this free tool to make ITF-14 carton barcodes. Nothing is sent to a server.
+- **Meta description:** Prepare an ITF-14 barcode for a shipping carton. Check the packaging-level identifier and test the scan on the intended label material.
+- **Opening line:** Prepare an ITF-14 barcode for a shipping carton. Check the packaging-level identifier and test the scan on the intended label material.
 
 **When you'd use it:**
 
@@ -20129,8 +20099,8 @@
 
 - **Priority:** Normal · **Category:** QR codes and barcodes
 - **Title:** Phone Number QR Code Generator Free
-- **Meta description:** Make a QR code that dials a phone number in one click. Free, no sign-up, nothing to install, and everything is made right on your device.
-- **Opening line:** Use this free tool to make a QR code that dials a phone number. Nothing is sent to a server.
+- **Meta description:** Place a phone number in a QR code for a card or sign. Include the country code and verify the number shown on a test scan.
+- **Opening line:** Place a phone number in a QR code for a card or sign. Include the country code and verify the number shown on a test scan.
 
 **When you'd use it:**
 
@@ -20161,8 +20131,8 @@
 
 - **Priority:** Normal · **Category:** QR codes and barcodes
 - **Title:** QR Code Scanner Online: Scan From an Image
-- **Meta description:** Read a QR code from a photo or screenshot. Free, no sign-up, nothing to install, and everything is made right on your device.
-- **Opening line:** Use this free tool to read a QR code from a photo or screenshot. Nothing is sent to a server.
+- **Meta description:** Choose a photo or screenshot to see what a QR code contains. Try the sample and look for the text “UNFCK sample 42”.
+- **Opening line:** Choose a photo or screenshot to see what a QR code contains. Try the sample and look for the text “UNFCK sample 42”.
 - **Why the title or meta changed:** Title and meta said it scans from your camera. It reads images only.
 
 **When you'd use it:**
@@ -20194,8 +20164,8 @@
 
 - **Priority:** Normal · **Category:** QR codes and barcodes
 - **Title:** SMS QR Code Generator Free
-- **Meta description:** Make a QR code that opens a ready text message in one click. Free, no sign-up, nothing to install, and everything is made right on your device.
-- **Opening line:** Use this free tool to make a QR code that opens a ready text message. Nothing is sent to a server.
+- **Meta description:** Set a phone number and suggested message for a text-message QR code. Check the draft on the phones your audience is likely to use.
+- **Opening line:** Set a phone number and suggested message for a text-message QR code. Check the draft on the phones your audience is likely to use.
 
 **When you'd use it:**
 
@@ -20226,8 +20196,8 @@
 
 - **Priority:** Normal · **Category:** QR codes and barcodes
 - **Title:** UPC Barcode Generator (UPC-A) Free
-- **Meta description:** Make UPC-A barcodes in one click. Free, no sign-up, nothing to install, and everything is made right on your device.
-- **Opening line:** Use this free tool to make UPC-A barcodes. Nothing is sent to a server.
+- **Meta description:** Create a UPC-A label from an existing product number. Keep any leading zero and verify the printed code with a scanner.
+- **Opening line:** Create a UPC-A label from an existing product number. Keep any leading zero and verify the printed code with a scanner.
 
 **When you'd use it:**
 
@@ -20258,8 +20228,8 @@
 
 - **Priority:** Normal · **Category:** QR codes and barcodes
 - **Title:** URL to QR Code Generator: Free, No Expiry
-- **Meta description:** Turn any link into a QR code in one click. Free, no sign-up, nothing to install, and everything is made right on your device.
-- **Opening line:** Use this free tool to turn any link into a QR code. Nothing is sent to a server.
+- **Meta description:** Make a QR code that opens a web address. Include the full HTTPS link and scan a test print to check the destination.
+- **Opening line:** Make a QR code that opens a web address. Include the full HTTPS link and scan a test print to check the destination.
 
 **When you'd use it:**
 
@@ -20290,8 +20260,8 @@
 
 - **Priority:** Normal · **Category:** QR codes and barcodes
 - **Title:** vCard QR Code Generator: Contact Card QR
-- **Meta description:** Make a QR code that saves your contact card in one click. Free, no sign-up, nothing to install, and everything is made right on your device.
-- **Opening line:** Use this free tool to make a QR code that saves your contact card. Nothing is sent to a server.
+- **Meta description:** Turn your contact details into a scannable vCard. Include the fields you want to share and check how they appear in a phone’s address book.
+- **Opening line:** Turn your contact details into a scannable vCard. Include the fields you want to share and check how they appear in a phone’s address book.
 
 **When you'd use it:**
 
@@ -20322,8 +20292,8 @@
 
 - **Priority:** Normal · **Category:** Text and writing
 - **Title:** Add Line Numbers to Text Online Free
-- **Meta description:** Number each line of text in the format you choose. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to number each line of text in the format you choose. Results appear as you type.
+- **Meta description:** Number a transcript or code sample for review. Pick a starting number and separator, then pad short numbers to align the rows.
+- **Opening line:** Number a transcript or code sample for review. Pick a starting number and separator, then pad short numbers to align the rows.
 
 **When you'd use it:**
 
@@ -20354,8 +20324,8 @@
 
 - **Priority:** Normal · **Category:** Text and writing
 - **Title:** Add Prefix or Suffix to Every Line Online
-- **Meta description:** Add text to the start or end of every line. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to add text to the start or end of every line. Results appear as you type.
+- **Meta description:** Put a fixed string before or after every line. Add “.jpg” to a list of file names and skip the blank rows between groups.
+- **Opening line:** Put a fixed string before or after every line. Add “.jpg” to a list of file names and skip the blank rows between groups.
 
 **When you'd use it:**
 
@@ -20386,8 +20356,8 @@
 
 - **Priority:** Normal · **Category:** Text and writing
 - **Title:** Alternating Caps Generator (aLtErNaTiNg TeXt)
-- **Meta description:** Turn text into aLtErNaTiNg CaPs for memes. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to turn text into aLtErNaTiNg CaPs for memes. Results appear as you type.
+- **Meta description:** Alternate capital and lowercase letters for a playful caption. Paste the result into a chat without applying any font settings.
+- **Opening line:** Alternate capital and lowercase letters for a playful caption. Paste the result into a chat without applying any font settings.
 
 **When you'd use it:**
 
@@ -20418,8 +20388,8 @@
 
 - **Priority:** Normal · **Category:** Text and writing
 - **Title:** Anagram Checker: Are Two Words Anagrams?
-- **Meta description:** Check whether two words or phrases are anagrams. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to check whether two words or phrases are anagrams. Results appear as you type.
+- **Meta description:** Compare two words or phrases to see if they use the same letters in the same quantities. Try “dormitory” and “dirty room”.
+- **Opening line:** Compare two words or phrases to see if they use the same letters in the same quantities. Try “dormitory” and “dirty room”.
 
 **When you'd use it:**
 
@@ -20450,8 +20420,8 @@
 
 - **Priority:** Normal · **Category:** Text and writing
 - **Title:** camelCase Converter: Convert Text to Camel Case
-- **Meta description:** Turn phrases into camelCase for code. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to turn phrases into camelCase for code. Results appear as you type.
+- **Meta description:** Convert one field label per line to camelCase. “Shipping address ID” becomes “shippingAddressId” for use as a property name.
+- **Opening line:** Convert one field label per line to camelCase. “Shipping address ID” becomes “shippingAddressId” for use as a property name.
 
 **When you'd use it:**
 
@@ -20482,8 +20452,8 @@
 
 - **Priority:** Normal · **Category:** Text and writing
 - **Title:** Capitalize First Letter of Each Word Online
-- **Meta description:** Capitalize the first letter of every word. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to capitalize the first letter of every word. Results appear as you type.
+- **Meta description:** Give every word a capital initial, including short words. “day at the beach” becomes “Day At The Beach” for a consistent set of labels.
+- **Opening line:** Give every word a capital initial, including short words. “day at the beach” becomes “Day At The Beach” for a consistent set of labels.
 
 **When you'd use it:**
 
@@ -20514,8 +20484,8 @@
 
 - **Priority:** Normal · **Category:** Text and writing
 - **Title:** Case Converter: Change Text to Upper, Lower or Title
-- **Meta description:** Switch text between upper, lower, title, sentence and other cases. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to switch text between upper, lower, title, sentence and other cases. Results appear as you type.
+- **Meta description:** Fix a draft typed with Caps Lock on or compare title case and sentence case on the same headline. Check names and acronyms after conversion.
+- **Opening line:** Fix a draft typed with Caps Lock on or compare title case and sentence case on the same headline. Check names and acronyms after conversion.
 
 **When you'd use it:**
 
@@ -20546,8 +20516,8 @@
 
 - **Priority:** Normal · **Category:** Text and writing
 - **Title:** Character Counter: Count Letters With & Without Spaces
-- **Meta description:** Count characters with and without spaces, plus letters, digits and UTF-8 bytes. Free and instant, and your text stays in your browser.
-- **Opening line:** Paste your text here to count characters with and without spaces, plus letters, digits and UTF-8 bytes. Results appear as you type.
+- **Meta description:** One emoji can use several bytes. Compare the visible character count with Unicode code points, UTF-16 units and UTF-8 bytes before submitting a form.
+- **Opening line:** One emoji can use several bytes. Compare the visible character count with Unicode code points, UTF-16 units and UTF-8 bytes before submitting a form.
 - **Why the title or meta changed:** Meta said it counts words and lines; the tool counts characters, letters, digits, spaces and bytes.
 
 **When you'd use it:**
@@ -20579,8 +20549,8 @@
 
 - **Priority:** Normal · **Category:** Text and writing
 - **Title:** Extract a Column From Text Online Free
-- **Meta description:** Pull a single column out of text split by spaces, tabs or commas. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to pull a single column out of text split by spaces, tabs or commas. Results appear as you type.
+- **Meta description:** Pull a single field from each line of a simple delimited list. In “red,green,blue”, column 2 is green when the separator is a comma.
+- **Opening line:** Pull a single field from each line of a simple delimited list. In “red,green,blue”, column 2 is green when the separator is a comma.
 
 **When you'd use it:**
 
@@ -20611,8 +20581,8 @@
 
 - **Priority:** Normal · **Category:** Text and writing
 - **Title:** CONSTANT_CASE Converter: Screaming Snake Case
-- **Meta description:** Turn phrases into CONSTANT_CASE for code. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to turn phrases into CONSTANT_CASE for code. Results appear as you type.
+- **Meta description:** Format configuration keys with capitals and underscores. “maxRetryCount” becomes MAX_RETRY_COUNT, one key per line.
+- **Opening line:** Format configuration keys with capitals and underscores. “maxRetryCount” becomes MAX_RETRY_COUNT, one key per line.
 
 **When you'd use it:**
 
@@ -20643,8 +20613,8 @@
 
 - **Priority:** Normal · **Category:** Text and writing
 - **Title:** Count Occurrences of a Word or Character in Text
-- **Meta description:** Count how many times a word or phrase appears in your text. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to count how many times a word or phrase appears in your text. Results appear as you type.
+- **Meta description:** Count occurrences of a word, phrase or character in text. Match case or whole words and check the first eight results in their original context.
+- **Opening line:** Count a word, phrase or character and see the first eight matches in context. Turn on whole words to count “cat” without matching “catalog”.
 
 **When you'd use it:**
 
@@ -20675,8 +20645,8 @@
 
 - **Priority:** Normal · **Category:** Text and writing
 - **Title:** Remove Accents From Text (é to e) Online
-- **Meta description:** Turn é, ñ and ü into plain e, n and u. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to turn é, ñ and ü into plain e, n and u. Results appear as you type.
+- **Meta description:** Prepare names for a system that drops accent marks. “São José” becomes “Sao Jose”. Keep a copy of the original spelling for display.
+- **Opening line:** Prepare names for a system that drops accent marks. “São José” becomes “Sao Jose”. Keep a copy of the original spelling for display.
 
 **When you'd use it:**
 
@@ -20707,8 +20677,8 @@
 
 - **Priority:** Normal · **Category:** Text and writing
 - **Title:** dot.case Converter: Convert Text to Dot Case
-- **Meta description:** Turn phrases into dot.case. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to turn phrases into dot.case. Results appear as you type.
+- **Meta description:** Turn each label into a dotted key for a settings file. “Checkout Button Label” becomes “checkout.button.label”.
+- **Opening line:** Turn each label into a dotted key for a settings file. “Checkout Button Label” becomes “checkout.button.label”.
 
 **When you'd use it:**
 
@@ -20739,8 +20709,8 @@
 
 - **Priority:** Normal · **Category:** Text and writing
 - **Title:** Remove Duplicate Words From Text Online
-- **Meta description:** Remove repeated words from text or a list. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to remove repeated words from text or a list. Results appear as you type.
+- **Meta description:** Clean up a repeated “the the” in a sentence or keep one copy of each word in a list. Check the mode before editing prose.
+- **Opening line:** Clean up a repeated “the the” in a sentence or keep one copy of each word in a list. Check the mode before editing prose.
 
 **When you'd use it:**
 
@@ -20771,8 +20741,8 @@
 
 - **Priority:** Normal · **Category:** Text and writing
 - **Title:** Email Extractor: Extract Emails From Text Free
-- **Meta description:** Pull every email address out of text. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to pull every email address out of text. Results appear as you type.
+- **Meta description:** Collect email addresses from your own registration notes and keep only the first occurrence of each address, even when capitalization varies.
+- **Opening line:** Collect email addresses from your own registration notes and keep only the first occurrence of each address, even when capitalization varies.
 
 **When you'd use it:**
 
@@ -20803,8 +20773,8 @@
 
 - **Priority:** Normal · **Category:** Text and writing
 - **Title:** Filter Lines Containing a Word (Online Grep)
-- **Meta description:** Keep or remove lines that contain a word. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to keep or remove lines that contain a word. Results appear as you type.
+- **Meta description:** Keep only lines containing a search term or remove those lines from the list. Match case to distinguish “US” from “us”.
+- **Opening line:** Keep only lines containing a search term or remove those lines from the list. Match case to distinguish “US” from “us”.
 
 **When you'd use it:**
 
@@ -20835,8 +20805,8 @@
 
 - **Priority:** Normal · **Category:** Text and writing
 - **Title:** Find and Replace Text Online (Regex Supported)
-- **Meta description:** Find and replace words in text, with regex if you need it. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to find and replace words in text, with regex if you need it. Results appear as you type.
+- **Meta description:** Change a name across a draft in one pass. Match whole words to replace “Ann” without also changing “Anne” or “Annual”.
+- **Opening line:** Change a name across a draft in one pass. Match whole words to replace “Ann” without also changing “Anne” or “Annual”.
 
 **When you'd use it:**
 
@@ -20867,8 +20837,8 @@
 
 - **Priority:** Normal · **Category:** Text and writing
 - **Title:** Hashtag Extractor: Pull Hashtags From Text
-- **Meta description:** Pull every hashtag out of a caption or post. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to pull every hashtag out of a caption or post. Results appear as you type.
+- **Meta description:** Make a list of distinct hashtags from draft captions. A tag with different capitalization appears once with its first spelling.
+- **Opening line:** Make a list of distinct hashtags from draft captions. A tag with different capitalization appears once with its first spelling.
 
 **When you'd use it:**
 
@@ -20899,8 +20869,8 @@
 
 - **Priority:** Normal · **Category:** Text and writing
 - **Title:** kebab-case Converter: Convert Text to Kebab Case
-- **Meta description:** Turn phrases into kebab-case. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to turn phrases into kebab-case. Results appear as you type.
+- **Meta description:** Change a heading or variable name to hyphenated lowercase. “Order History” becomes “order-history” for a readable file name.
+- **Opening line:** Change a heading or variable name to hyphenated lowercase. “Order History” becomes “order-history” for a readable file name.
 
 **When you'd use it:**
 
@@ -20931,8 +20901,8 @@
 
 - **Priority:** Normal · **Category:** Text and writing
 - **Title:** Line Ending Converter: CRLF to LF and Back
-- **Meta description:** Switch line endings between Windows (CRLF) and Unix (LF). Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to switch line endings between Windows (CRLF) and Unix (LF). Results appear as you type.
+- **Meta description:** Switch between LF, CRLF and CR line endings. Download the converted text to preserve the selected line endings outside the browser.
+- **Opening line:** Switch between LF, CRLF and CR line endings. Download the converted text to preserve the selected line endings outside the browser.
 
 **When you'd use it:**
 
@@ -20963,8 +20933,8 @@
 
 - **Priority:** Normal · **Category:** Text and writing
 - **Title:** Line Counter: Count Lines in Text Online Free
-- **Meta description:** Count lines, including or skipping blank ones. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to count lines, including or skipping blank ones. Results appear as you type.
+- **Meta description:** Count total, empty and non-empty lines in a list and find the length of its longest line. A final newline adds an empty row.
+- **Opening line:** Count total, empty and non-empty lines in a list and find the length of its longest line. A final newline adds an empty row.
 
 **When you'd use it:**
 
@@ -20995,8 +20965,8 @@
 
 - **Priority:** Normal · **Category:** Text and writing
 - **Title:** Mention Extractor: Pull @Usernames From Text
-- **Meta description:** Pull every @mention out of text. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to pull every @mention out of text. Results appear as you type.
+- **Meta description:** Collect @mentions from a post and check the handles before publishing. Multiple references to the same handle share one line.
+- **Opening line:** Collect @mentions from a post and check the handles before publishing. Multiple references to the same handle share one line.
 
 **When you'd use it:**
 
@@ -21027,8 +20997,8 @@
 
 - **Priority:** Normal · **Category:** Text and writing
 - **Title:** Extract Numbers From Text Online Free
-- **Meta description:** Pull every number out of a block of text. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to pull every number out of a block of text. Results appear as you type.
+- **Meta description:** Pull numbers from mixed notes into a list. Use the decimal setting for prices so an amount like 12.50 stays in one piece.
+- **Opening line:** Pull numbers from mixed notes into a list. Use the decimal setting for prices so an amount like 12.50 stays in one piece.
 
 **When you'd use it:**
 
@@ -21059,8 +21029,8 @@
 
 - **Priority:** Normal · **Category:** Text and writing
 - **Title:** Palindrome Checker: Is It a Palindrome?
-- **Meta description:** Check whether a word or sentence reads the same backwards. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to check whether a word or sentence reads the same backwards. Results appear as you type.
+- **Meta description:** Test whether a word or sentence reads the same backward. “Never odd or even” passes once spaces and capitalization are ignored.
+- **Opening line:** Test whether a word or sentence reads the same backward. “Never odd or even” passes once spaces and capitalization are ignored.
 
 **When you'd use it:**
 
@@ -21091,8 +21061,8 @@
 
 - **Priority:** Normal · **Category:** Text and writing
 - **Title:** PascalCase Converter: Convert Text to Pascal Case
-- **Meta description:** Turn phrases into PascalCase for code. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to turn phrases into PascalCase for code. Results appear as you type.
+- **Meta description:** Turn a component label such as “user profile card” into UserProfileCard. Each input line becomes a separate PascalCase name.
+- **Opening line:** Turn a component label such as “user profile card” into UserProfileCard. Each input line becomes a separate PascalCase name.
 
 **When you'd use it:**
 
@@ -21123,8 +21093,8 @@
 
 - **Priority:** Normal · **Category:** Text and writing
 - **Title:** Phone Number Extractor: Find Numbers in Text
-- **Meta description:** Pull phone numbers out of text. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to pull phone numbers out of text. Results appear as you type.
+- **Meta description:** Pull possible phone numbers out of contact notes. Review the matches for dates and reference numbers before saving them as contacts.
+- **Opening line:** Pull possible phone numbers out of contact notes. Review the matches for dates and reference numbers before saving them as contacts.
 
 **When you'd use it:**
 
@@ -21155,8 +21125,8 @@
 
 - **Priority:** Normal · **Category:** Text and writing
 - **Title:** Remove Punctuation From Text Online Free
-- **Meta description:** Strip commas, periods and other punctuation. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to strip commas, periods and other punctuation. Results appear as you type.
+- **Meta description:** Take commas, periods and other punctuation out of a passage. Keep apostrophes if you need “we’re” and “were” to remain distinct.
+- **Opening line:** Take commas, periods and other punctuation out of a passage. Keep apostrophes if you need “we’re” and “were” to remain distinct.
 
 **When you'd use it:**
 
@@ -21187,8 +21157,8 @@
 
 - **Priority:** Normal · **Category:** Text and writing
 - **Title:** Random Picker: Pick a Random Item From a List
-- **Meta description:** Pick one or more random lines from a list. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to pick one or more random lines from a list. Results appear as you type.
+- **Meta description:** Put each option on its own line and choose how many to draw. Remove duplicate entries first if each name should have one chance.
+- **Opening line:** Put each option on its own line and choose how many to draw. Remove duplicate entries first if each name should have one chance.
 
 **When you'd use it:**
 
@@ -21219,8 +21189,8 @@
 
 - **Priority:** Normal · **Category:** Text and writing
 - **Title:** Reading Time Calculator: How Long to Read Your Text
-- **Meta description:** Estimate how long your text takes to read, and set your own reading speed. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to estimate how long your text takes to read, and set your own reading speed. Results appear as you type.
+- **Meta description:** Estimate the reading time for an article at your own pace. A 600-word draft takes three minutes at 200 words per minute.
+- **Opening line:** Estimate the reading time for an article at your own pace. A 600-word draft takes three minutes at 200 words per minute.
 - **Why the title or meta changed:** Minor wording, kept close to the tool.
 
 **When you'd use it:**
@@ -21252,8 +21222,8 @@
 
 - **Priority:** Normal · **Category:** Text and writing
 - **Title:** Remove All Spaces From Text Online Free
-- **Meta description:** Delete every space from your text. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to delete every space from your text. Results appear as you type.
+- **Meta description:** Join a spaced-out reference code into one string. Choose whether to remove tabs and line breaks along with ordinary spaces.
+- **Opening line:** Join a spaced-out reference code into one string. Choose whether to remove tabs and line breaks along with ordinary spaces.
 
 **When you'd use it:**
 
@@ -21284,8 +21254,8 @@
 
 - **Priority:** Normal · **Category:** Text and writing
 - **Title:** Remove Duplicate Lines: Dedupe Any List Online
-- **Meta description:** Delete repeated lines and keep one copy of each. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to delete repeated lines and keep one copy of each. Results appear as you type.
+- **Meta description:** Keep the first copy of each line in a list. Choose whether a change in case or an extra space at the edge should count as a difference.
+- **Opening line:** Keep the first copy of each line in a list. Choose whether a change in case or an extra space at the edge should count as a difference.
 
 **When you'd use it:**
 
@@ -21316,8 +21286,8 @@
 
 - **Priority:** Normal · **Category:** Text and writing
 - **Title:** Remove Emoji From Text Online Free
-- **Meta description:** Strip every emoji from your text. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to strip every emoji from your text. Results appear as you type.
+- **Meta description:** Clear emoji from a caption before reusing it as plain copy. Read the result once for extra spaces between words or missing context.
+- **Opening line:** Clear emoji from a caption before reusing it as plain copy. Read the result once for extra spaces between words or missing context.
 
 **When you'd use it:**
 
@@ -21348,8 +21318,8 @@
 
 - **Priority:** Normal · **Category:** Text and writing
 - **Title:** Remove Empty Lines: Delete Blank Lines Online
-- **Meta description:** Delete blank lines from text. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to delete blank lines from text. Results appear as you type.
+- **Meta description:** Close gaps in a pasted list. Choose whether a row containing only tabs or spaces should disappear along with completely empty lines.
+- **Opening line:** Close gaps in a pasted list. Choose whether a row containing only tabs or spaces should disappear along with completely empty lines.
 
 **When you'd use it:**
 
@@ -21380,8 +21350,8 @@
 
 - **Priority:** Normal · **Category:** Text and writing
 - **Title:** Remove Extra Spaces From Text Online Free
-- **Meta description:** Collapse double spaces into single ones. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to collapse double spaces into single ones. Results appear as you type.
+- **Meta description:** Tidy up words separated by long runs of spaces after copying a document. Review any columns whose alignment depends on spacing.
+- **Opening line:** Tidy up words separated by long runs of spaces after copying a document. Review any columns whose alignment depends on spacing.
 
 **When you'd use it:**
 
@@ -21412,8 +21382,8 @@
 
 - **Priority:** Normal · **Category:** Text and writing
 - **Title:** Remove HTML Tags: Strip HTML to Plain Text
-- **Meta description:** Strip HTML tags and keep the plain text. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to strip HTML tags and keep the plain text. Results appear as you type.
+- **Meta description:** Turn a snippet of HTML into readable text for a draft. Use the result as plain text and keep the original markup for editing.
+- **Opening line:** Turn a snippet of HTML into readable text for a draft. Use the result as plain text and keep the original markup for editing.
 
 **When you'd use it:**
 
@@ -21444,8 +21414,8 @@
 
 - **Priority:** Normal · **Category:** Text and writing
 - **Title:** Remove Leading Spaces From Each Line Online
-- **Meta description:** Strip spaces and tabs from the start of each line. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to strip spaces and tabs from the start of each line. Results appear as you type.
+- **Meta description:** Move the first word on every line to the left edge. Useful for a list copied from an indented outline with uneven margins.
+- **Opening line:** Move the first word on every line to the left edge. Useful for a list copied from an indented outline with uneven margins.
 
 **When you'd use it:**
 
@@ -21476,8 +21446,8 @@
 
 - **Priority:** Normal · **Category:** Text and writing
 - **Title:** Remove Line Breaks From Text (Fix PDF Copy-Paste)
-- **Meta description:** Join broken lines into clean paragraphs, handy for text copied from PDFs. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to join broken lines into clean paragraphs, handy for text copied from PDFs. Results appear as you type.
+- **Meta description:** Rejoin a paragraph copied from a narrow PDF column. Keep blank lines between paragraphs and choose what goes where each line ended.
+- **Opening line:** Rejoin a paragraph copied from a narrow PDF column. Keep blank lines between paragraphs and choose what goes where each line ended.
 
 **When you'd use it:**
 
@@ -21508,8 +21478,8 @@
 
 - **Priority:** Normal · **Category:** Text and writing
 - **Title:** Remove Line Numbers From Text Online
-- **Meta description:** Strip numbers from the start of each line. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to strip numbers from the start of each line. Results appear as you type.
+- **Meta description:** Strip numbering copied with a list or code sample. Check the first few lines if any of the original entries begin with a number.
+- **Opening line:** Strip numbering copied with a list or code sample. Check the first few lines if any of the original entries begin with a number.
 
 **When you'd use it:**
 
@@ -21540,8 +21510,8 @@
 
 - **Priority:** Normal · **Category:** Text and writing
 - **Title:** Remove Trailing Spaces From Each Line Online
-- **Meta description:** Strip spaces from the end of each line. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to strip spaces from the end of each line. Results appear as you type.
+- **Meta description:** Strip spaces and tabs after the last visible character on each line while preserving intentional indentation at the start.
+- **Opening line:** Strip spaces and tabs after the last visible character on each line while preserving intentional indentation at the start.
 
 **When you'd use it:**
 
@@ -21572,8 +21542,8 @@
 
 - **Priority:** Normal · **Category:** Text and writing
 - **Title:** Remove Repeated Characters From Text Online
-- **Meta description:** Collapse repeated letters like "soooo" into one. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to collapse repeated letters like "soooo" into one. Results appear as you type.
+- **Meta description:** Shorten stretched spellings by limiting consecutive copies of a character. A limit of two turns “coooool” into “cool”.
+- **Opening line:** Shorten stretched spellings by limiting consecutive copies of a character. A limit of two turns “coooool” into “cool”.
 
 **When you'd use it:**
 
@@ -21604,8 +21574,8 @@
 
 - **Priority:** Normal · **Category:** Text and writing
 - **Title:** Reverse Lines: Flip the Order of a List Online
-- **Meta description:** Flip the order of lines so the last comes first. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to flip the order of lines so the last comes first. Results appear as you type.
+- **Meta description:** Read a newest-first log from the beginning. The last line becomes the first while every date and message stays in its original order within the line.
+- **Opening line:** Read a newest-first log from the beginning. The last line becomes the first while every date and message stays in its original order within the line.
 
 **When you'd use it:**
 
@@ -21636,8 +21606,8 @@
 
 - **Priority:** Normal · **Category:** Text and writing
 - **Title:** Shuffle List: Randomize Lines Online Free
-- **Meta description:** Put the lines of a list in random order. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to put the lines of a list in random order. Results appear as you type.
+- **Meta description:** Randomize the order of questions or names. Keep one entry per line so a full name stays together in the shuffled list.
+- **Opening line:** Randomize the order of questions or names. Keep one entry per line so a full name stays together in the shuffled list.
 
 **When you'd use it:**
 
@@ -21668,8 +21638,8 @@
 
 - **Priority:** Normal · **Category:** Text and writing
 - **Title:** Smart Quotes Converter: Straight to Curly Quotes
-- **Meta description:** Turn straight quotes into curly typographer's quotes. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to turn straight quotes into curly typographer's quotes. Results appear as you type.
+- **Meta description:** Turn straight quotation marks and apostrophes into curly ones for typeset prose. Check foot and inch marks in measurements afterward.
+- **Opening line:** Turn straight quotation marks and apostrophes into curly ones for typeset prose. Check foot and inch marks in measurements afterward.
 
 **When you'd use it:**
 
@@ -21700,8 +21670,8 @@
 
 - **Priority:** Normal · **Category:** Text and writing
 - **Title:** snake_case Converter: Convert Text to Snake Case
-- **Meta description:** Turn phrases into snake_case for code. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to turn phrases into snake_case for code. Results appear as you type.
+- **Meta description:** Rename a list of column headings with lowercase words and underscores. “Order Date” and “orderDate” both become order_date.
+- **Opening line:** Rename a list of column headings with lowercase words and underscores. “Order Date” and “orderDate” both become order_date.
 
 **When you'd use it:**
 
@@ -21732,8 +21702,8 @@
 
 - **Priority:** Normal · **Category:** Text and writing
 - **Title:** Sort Lines Alphabetically: Alphabetize a List Online
-- **Meta description:** Sort lines A to Z, Z to A, by length or numerically. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to sort lines A to Z, Z to A, by length or numerically. Results appear as you type.
+- **Meta description:** Sort a list line by line. Choose the order and decide how the sorter should handle empty rows and upper- or lowercase letters.
+- **Opening line:** Sort a list line by line. Choose the order and decide how the sorter should handle empty rows and upper- or lowercase letters.
 
 **When you'd use it:**
 
@@ -21764,8 +21734,8 @@
 
 - **Priority:** Normal · **Category:** Text and writing
 - **Title:** Sort Words Alphabetically Online Free
-- **Meta description:** Sort words in a sentence A to Z. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to sort words in a sentence A to Z. Results appear as you type.
+- **Meta description:** Arrange the words in a passage from A to Z or Z to A. Repeated words sit together so you can spot duplicates at a glance.
+- **Opening line:** Arrange the words in a passage from A to Z or Z to A. Repeated words sit together so you can spot duplicates at a glance.
 
 **When you'd use it:**
 
@@ -21796,8 +21766,8 @@
 
 - **Priority:** Normal · **Category:** Text and writing
 - **Title:** Spaces to Tabs Converter Online Free
-- **Meta description:** Replace leading spaces with tabs. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to replace leading spaces with tabs. Results appear as you type.
+- **Meta description:** Convert groups of spaces into tab characters. Set the group size to match the indentation width in the original document.
+- **Opening line:** Convert groups of spaces into tab characters. Set the group size to match the indentation width in the original document.
 
 **When you'd use it:**
 
@@ -21828,8 +21798,8 @@
 
 - **Priority:** Normal · **Category:** Text and writing
 - **Title:** Words to Minutes: Speech Time Calculator Free
-- **Meta description:** Work out how long a speech takes to say out loud. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to work out how long a speech takes to say out loud. Results appear as you type.
+- **Meta description:** Fit a script to a time slot by setting your speaking pace. At 140 words per minute, 420 words take three minutes before pauses.
+- **Opening line:** Fit a script to a time slot by setting your speaking pace. At 140 words per minute, 420 words take three minutes before pauses.
 
 **When you'd use it:**
 
@@ -21860,8 +21830,8 @@
 
 - **Priority:** Normal · **Category:** Text and writing
 - **Title:** Curly to Straight Quotes Converter Online
-- **Meta description:** Turn curly quotes back into plain straight quotes. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to turn curly quotes back into plain straight quotes. Results appear as you type.
+- **Meta description:** Repair curly quotes picked up when copying code from a document. A quoted JSON key needs the straight double quotes used in plain text.
+- **Opening line:** Repair curly quotes picked up when copying code from a document. A quoted JSON key needs the straight double quotes used in plain text.
 
 **When you'd use it:**
 
@@ -21892,8 +21862,8 @@
 
 - **Priority:** Normal · **Category:** Text and writing
 - **Title:** Tabs to Spaces Converter Online Free
-- **Meta description:** Replace tabs with the number of spaces you pick. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to replace tabs with the number of spaces you pick. Results appear as you type.
+- **Meta description:** Replace every tab with a set number of spaces so a code sample keeps the same indentation in an editor with different tab settings.
+- **Opening line:** Replace every tab with a set number of spaces so a code sample keeps the same indentation in an editor with different tab settings.
 
 **When you'd use it:**
 
@@ -21924,8 +21894,8 @@
 
 - **Priority:** Normal · **Category:** Text and writing
 - **Title:** Text Cleaner: Clean Up Messy Text Online Free
-- **Meta description:** Fix spacing, line breaks, quotes and stray characters in one pass. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to fix spacing, line breaks, quotes and stray characters in one pass. Results appear as you type.
+- **Meta description:** Tidy text copied from a PDF or website by straightening quotes, removing invisible marks and reducing extra spaces and blank lines.
+- **Opening line:** Tidy text copied from a PDF or website by straightening quotes, removing invisible marks and reducing extra spaces and blank lines.
 
 **When you'd use it:**
 
@@ -21956,8 +21926,8 @@
 
 - **Priority:** Normal · **Category:** Text and writing
 - **Title:** Text Repeater: Repeat Text Many Times Online
-- **Meta description:** Repeat a word or line as many times as you like. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to repeat a word or line as many times as you like. Results appear as you type.
+- **Meta description:** Make a test string or repeated list from one line. Set the repeat count and decide whether the copies run together or have a separator.
+- **Opening line:** Make a test string or repeated list from one line. Set the repeat count and decide whether the copies run together or have a separator.
 
 **When you'd use it:**
 
@@ -21988,8 +21958,8 @@
 
 - **Priority:** Normal · **Category:** Text and writing
 - **Title:** Reverse Text Generator: Write Text Backwards
-- **Meta description:** Write text backwards, by letters or by words. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to write text backwards, by letters or by words. Results appear as you type.
+- **Meta description:** Reverse text by character or change the order of words. Check the mode first if you want to read a sentence backward without flipping each word.
+- **Opening line:** Reverse text by character or change the order of words. Check the mode first if you want to read a sentence backward without flipping each word.
 
 **When you'd use it:**
 
@@ -22020,8 +21990,8 @@
 
 - **Priority:** Normal · **Category:** Text and writing
 - **Title:** Text Statistics: Free Text Analyzer Online
-- **Meta description:** See words, unique words, lexical density and average word length in one view. Free and instant, and your text stays in your browser.
-- **Opening line:** Paste your text here to see words, unique words, lexical density and average word length in one view. Results appear as you type.
+- **Meta description:** Compare total and distinct words, average word length and paragraph count across drafts. Repeating “blue” in capitals still gives one distinct word.
+- **Opening line:** Compare total and distinct words, average word length and paragraph count across drafts. Repeating “blue” in capitals still gives one distinct word.
 - **Why the title or meta changed:** Meta promised readability scores, which the tool doesn't list.
 
 **When you'd use it:**
@@ -22053,8 +22023,8 @@
 
 - **Priority:** Normal · **Category:** Text and writing
 - **Title:** Text Template Filler: Simple Mail Merge Online
-- **Meta description:** Fill {{placeholders}} in a template from name and value pairs or JSON. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to fill {{placeholders}} in a template from name and value pairs or JSON. Results appear as you type.
+- **Meta description:** Fill a template such as “Hello {{name}}” with a line like “name = Mira” or a JSON object. Missing values stay visible for review.
+- **Opening line:** Fill a template such as “Hello {{name}}” with a line like “name = Mira” or a JSON object. Missing values stay visible for review.
 - **Why the title or meta changed:** Meta said 'from a list'.
 
 **When you'd use it:**
@@ -22086,8 +22056,8 @@
 
 - **Priority:** Normal · **Category:** Text and writing
 - **Title:** Toggle Case Converter: Invert Upper and Lower Case
-- **Meta description:** Flip the case of every letter in your text. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to flip the case of every letter in your text. Results appear as you type.
+- **Meta description:** Flip the case of every letter to undo an accidental Caps Lock. “hELLO, mIRA!” becomes “Hello, Mira!” with punctuation unchanged.
+- **Opening line:** Flip the case of every letter to undo an accidental Caps Lock. “hELLO, mIRA!” becomes “Hello, Mira!” with punctuation unchanged.
 
 **When you'd use it:**
 
@@ -22118,8 +22088,8 @@
 
 - **Priority:** Normal · **Category:** Text and writing
 - **Title:** Trim Whitespace: Trim Every Line Online Free
-- **Meta description:** Trim spaces from both ends of every line. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to trim spaces from both ends of every line. Results appear as you type.
+- **Meta description:** Clean both ends of every line before comparing two lists. Spaces between words in a name such as “New Delhi” stay in place.
+- **Opening line:** Clean both ends of every line before comparing two lists. Spaces between words in a name such as “New Delhi” stay in place.
 
 **When you'd use it:**
 
@@ -22150,8 +22120,8 @@
 
 - **Priority:** Normal · **Category:** Text and writing
 - **Title:** Unicode Normalizer: NFC, NFD, NFKC, NFKD Online
-- **Meta description:** Normalize text to NFC, NFD, NFKC or NFKD. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to normalize text to NFC, NFD, NFKC or NFKD. Results appear as you type.
+- **Meta description:** Choose a Unicode normalization form to make equivalent spellings compare consistently. Start with NFC for accented words like “café”.
+- **Opening line:** Choose a Unicode normalization form to make equivalent spellings compare consistently. Start with NFC for accented words like “café”.
 
 **When you'd use it:**
 
@@ -22182,8 +22152,8 @@
 
 - **Priority:** Normal · **Category:** Text and writing
 - **Title:** Unique Words: List Distinct Words in Text
-- **Meta description:** List every distinct word in your text. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to list every distinct word in your text. Results appear as you type.
+- **Meta description:** Build a vocabulary list from an article. Each word appears once in order of first use, even if it occurs again with different capitalization.
+- **Opening line:** Build a vocabulary list from an article. Each word appears once in order of first use, even if it occurs again with different capitalization.
 
 **When you'd use it:**
 
@@ -22214,8 +22184,8 @@
 
 - **Priority:** Normal · **Category:** Text and writing
 - **Title:** URL Extractor: Extract Links From Text Online
-- **Meta description:** Pull every URL out of text. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to pull every URL out of text. Results appear as you type.
+- **Meta description:** Find HTTP and HTTPS links in a block of notes. Keep repeats to see every occurrence or remove them to build a reading list.
+- **Opening line:** Find HTTP and HTTPS links in a block of notes. Keep repeats to see every occurrence or remove them to build a reading list.
 
 **When you'd use it:**
 
@@ -22246,8 +22216,8 @@
 
 - **Priority:** Normal · **Category:** Text and writing
 - **Title:** Vowel Counter: Count Vowels & Consonants Online
-- **Meta description:** Count vowels and consonants in any text. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to count vowels and consonants in any text. Results appear as you type.
+- **Meta description:** Count the vowels and consonants in English text. The counter treats Y as a consonant and counts an accented é as E.
+- **Opening line:** Count the vowels and consonants in English text. The counter treats Y as a consonant and counts an accented é as E.
 
 **When you'd use it:**
 
@@ -22278,8 +22248,8 @@
 
 - **Priority:** Normal · **Category:** Text and writing
 - **Title:** Normalize Whitespace & Remove Invisible Characters
-- **Meta description:** Replace odd spaces and invisible characters with normal spaces. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to replace odd spaces and invisible characters with normal spaces. Results appear as you type.
+- **Meta description:** Replace nonbreaking spaces, tabs and other unusual gaps with ordinary spaces. Useful when two phrases look identical but fail to match.
+- **Opening line:** Replace nonbreaking spaces, tabs and other unusual gaps with ordinary spaces. Useful when two phrases look identical but fail to match.
 
 **When you'd use it:**
 
@@ -22310,8 +22280,8 @@
 
 - **Priority:** Normal · **Category:** Text and writing
 - **Title:** Word Scrambler: Shuffle Words in Text Online
-- **Meta description:** Shuffle the words in a sentence or list. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to shuffle the words in a sentence or list. Results appear as you type.
+- **Meta description:** Scramble the words in a sentence for a classroom exercise. Put each sentence on its own line to keep words from different questions apart.
+- **Opening line:** Scramble the words in a sentence for a classroom exercise. Put each sentence on its own line to keep words from different questions apart.
 
 **When you'd use it:**
 
@@ -22342,8 +22312,8 @@
 
 - **Priority:** Normal · **Category:** Text and writing
 - **Title:** Word Wrap Text Online: Wrap Lines at Any Width
-- **Meta description:** Wrap long lines at a set character width. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to wrap long lines at a set character width. Results appear as you type.
+- **Meta description:** Reflow a long paragraph to a chosen line width. Leave long words intact to avoid splitting a URL in the middle.
+- **Opening line:** Reflow a long paragraph to a chosen line width. Leave long words intact to avoid splitting a URL in the middle.
 
 **When you'd use it:**
 
@@ -22374,8 +22344,8 @@
 
 - **Priority:** Normal · **Category:** Unit converters
 - **Title:** Acres to Hectares Converter (1 acre = 0.4047 ha)
-- **Meta description:** 1 acre = 0.4047 hectares. Convert acres to hectares for any value in one step. Free, instant and no sign-up.
-- **Opening line:** 1 acre = 0.4047 hectares.
+- **Meta description:** Convert land area from acres to hectares. Ten acres is about 4.047 hectares. Keep the extra digits when adding several plots.
+- **Opening line:** Convert land area from acres to hectares. Ten acres is about 4.047 hectares. Keep the extra digits when adding several plots.
 
 **When you'd use it:**
 
@@ -22406,8 +22376,8 @@
 
 - **Priority:** Normal · **Category:** Unit converters
 - **Title:** Acres to Sq Ft Converter (1 acre = 43,560 sq ft)
-- **Meta description:** 1 acre = 43,560 square feet. Convert acres to square feet for any value in one step. Free, instant and no sign-up.
-- **Opening line:** 1 acre = 43,560 square feet.
+- **Meta description:** One acre contains 43,560 square feet, regardless of shape. Enter 0.25 for a quarter-acre lot to get 10,890 sq ft.
+- **Opening line:** One acre contains 43,560 square feet, regardless of shape. Enter 0.25 for a quarter-acre lot to get 10,890 sq ft.
 
 **When you'd use it:**
 
@@ -22438,8 +22408,8 @@
 
 - **Priority:** Normal · **Category:** Unit converters
 - **Title:** Angle Converter: Degrees, Radians & Gradians
-- **Meta description:** Convert between degrees, radians and gradians, with every common unit in one place. Free, instant and no sign-up.
-- **Opening line:** Enter your values to convert between degrees, radians and gradians. The answer appears instantly, with a worked example below.
+- **Meta description:** Switch between degrees, radians and smaller angle units. A quarter turn is 90 degrees, π/2 radians or 100 gradians.
+- **Opening line:** Switch between degrees, radians and smaller angle units. A quarter turn is 90 degrees, π/2 radians or 100 gradians.
 
 **When you'd use it:**
 
@@ -22470,8 +22440,8 @@
 
 - **Priority:** Normal · **Category:** Unit converters
 - **Title:** Area Converter: Sq Ft, Sq M, Acres & Hectares
-- **Meta description:** Convert between sq ft, sq m, acres, hectares and local units, with every common unit in one place. Free, instant and no sign-up.
-- **Opening line:** Enter your values to convert between sq ft, sq m, acres, hectares and local units. The answer appears instantly, with a worked example below.
+- **Meta description:** Convert a floor plan, parcel or garden between square units. A 10 m × 10 m plot has an area of 100 m², so enter 100.
+- **Opening line:** Convert a floor plan, parcel or garden between square units. A 10 m × 10 m plot has an area of 100 m², so enter 100.
 
 **When you'd use it:**
 
@@ -22502,8 +22472,8 @@
 
 - **Priority:** Normal · **Category:** Unit converters
 - **Title:** Calories to KJ Converter (1 kcal = 4.184 kJ)
-- **Meta description:** 1 kcal = 4.184 kJ. Convert calories (kcal) to kilojoules for any value in one step. Free, instant and no sign-up.
-- **Opening line:** 1 kcal = 4.184 kJ. 2,000 kcal is 8,368 kJ.
+- **Meta description:** Convert food Calories (kcal) to kilojoules. Multiply by 4.184, so a label showing 250 kcal corresponds to 1,046 kJ.
+- **Opening line:** Convert food Calories (kcal) to kilojoules. Multiply by 4.184, so a label showing 250 kcal corresponds to 1,046 kJ.
 
 **When you'd use it:**
 
@@ -22534,8 +22504,8 @@
 
 - **Priority:** Normal · **Category:** Unit converters
 - **Title:** Celsius to Kelvin Converter (K = °C + 273.15)
-- **Meta description:** K = °C + 273.15. Convert Celsius to Kelvin for any value in one step. Free, instant and no sign-up.
-- **Opening line:** K = °C + 273.15. 25 °C is 298.15 K.
+- **Meta description:** Add 273.15 to a Celsius reading to get kelvin. Water at 20 °C is at 293.15 K. The kelvin symbol takes no degree sign.
+- **Opening line:** Add 273.15 to a Celsius reading to get kelvin. Water at 20 °C is at 293.15 K. The kelvin symbol takes no degree sign.
 
 **When you'd use it:**
 
@@ -22566,8 +22536,8 @@
 
 - **Priority:** Normal · **Category:** Unit converters
 - **Title:** Cooking Converter: Cups, Tbsp, Tsp & ml
-- **Meta description:** Convert cups, tablespoons, teaspoons and ml for recipes, with every common unit in one place. Free, instant and no sign-up.
-- **Opening line:** Enter your values to convert cups, tablespoons, teaspoons and ml for recipes. The answer appears instantly, with a worked example below.
+- **Meta description:** Scale a recipe by converting cups, spoons and millilitres. These are volume measures, so a cup of flour and a cup of oil occupy the same space.
+- **Opening line:** Scale a recipe by converting cups, spoons and millilitres. These are volume measures, so a cup of flour and a cup of oil occupy the same space.
 - **Why the title or meta changed:** Title and meta listed grams. It converts volumes.
 
 **When you'd use it:**
@@ -22599,8 +22569,8 @@
 
 - **Priority:** Normal · **Category:** Unit converters
 - **Title:** Cubic Meters to Cubic Feet (1 m³ = 35.31 ft³)
-- **Meta description:** 1 cubic meter = 35.3147 cubic feet. Convert cubic meters to cubic feet for any value in one step. Free, instant and no sign-up.
-- **Opening line:** 1 cubic meter = 35.3147 cubic feet.
+- **Meta description:** Convert a volume in cubic metres to cubic feet. A box measuring 2 m × 1 m × 0.5 m holds 1 m³, about 35.315 ft³.
+- **Opening line:** Convert a volume in cubic metres to cubic feet. A box measuring 2 m × 1 m × 0.5 m holds 1 m³, about 35.315 ft³.
 
 **When you'd use it:**
 
@@ -22631,8 +22601,8 @@
 
 - **Priority:** Normal · **Category:** Unit converters
 - **Title:** Cups to ML Converter (1 cup = 240 ml)
-- **Meta description:** 1 US cup = 236.6 ml, often rounded to 240 ml. Convert cups to milliliters for recipes for any value in one step. Free, instant and no sign-up.
-- **Opening line:** 1 US cup = 236.6 ml, often rounded to 240 ml. A metric cup is 250 ml.
+- **Meta description:** This converter uses a 240 mL cup, so 1½ cups is 360 mL. If your recipe specifies a 250 mL metric cup, use the cooking converter.
+- **Opening line:** This converter uses a 240 mL cup, so 1½ cups is 360 mL. If your recipe specifies a 250 mL metric cup, use the cooking converter.
 
 **When you'd use it:**
 
@@ -22663,8 +22633,8 @@
 
 - **Priority:** Normal · **Category:** Unit converters
 - **Title:** Data Storage Converter: KB, MB, GB, TB
-- **Meta description:** Convert between bytes, KB, MB, GB and TB, decimal or binary, with every common unit in one place. Free, instant and no sign-up.
-- **Opening line:** Enter your values to convert between bytes, KB, MB, GB and TB, decimal or binary. The answer appears instantly, with a worked example below.
+- **Meta description:** Compare decimal and binary storage sizes. For example, 1 MB is 1,000,000 bytes and 1 MiB is 1,048,576 bytes.
+- **Opening line:** Compare decimal and binary storage sizes. For example, 1 MB is 1,000,000 bytes and 1 MiB is 1,048,576 bytes.
 
 **When you'd use it:**
 
@@ -22695,8 +22665,8 @@
 
 - **Priority:** Normal · **Category:** Unit converters
 - **Title:** Degrees to Radians Converter (× π/180)
-- **Meta description:** Radians = degrees × π ÷ 180. Convert degrees to radians for any value in one step. Free, instant and no sign-up.
-- **Opening line:** Radians = degrees × π ÷ 180. 90° is π/2, about 1.5708 rad.
+- **Meta description:** Multiply degrees by π/180 to get radians. A 60° angle is π/3, approximately 1.0472 radians.
+- **Opening line:** Multiply degrees by π/180 to get radians. A 60° angle is π/3, approximately 1.0472 radians.
 
 **When you'd use it:**
 
@@ -22727,8 +22697,8 @@
 
 - **Priority:** Normal · **Category:** Unit converters
 - **Title:** Energy Converter: Joules, Calories, kWh & BTU
-- **Meta description:** Convert between joules, calories, kWh and BTU, with every common unit in one place. Free, instant and no sign-up.
-- **Opening line:** Enter your values to convert between joules, calories, kWh and BTU. The answer appears instantly, with a worked example below.
+- **Meta description:** Convert an energy total between joules, kilowatt-hours and food Calories. A 1 kW device running for one hour uses 3.6 MJ.
+- **Opening line:** Convert an energy total between joules, kilowatt-hours and food Calories. A 1 kW device running for one hour uses 3.6 MJ.
 
 **When you'd use it:**
 
@@ -22759,8 +22729,8 @@
 
 - **Priority:** Normal · **Category:** Unit converters
 - **Title:** Fahrenheit to Celsius Converter (°F to °C)
-- **Meta description:** °C = (°F − 32) × 5/9. Convert Fahrenheit to Celsius for any value in one step. Free, instant and no sign-up.
-- **Opening line:** °C = (°F − 32) × 5/9. 100 °F is 37.8 °C.
+- **Meta description:** Subtract 32 from Fahrenheit, then divide by 1.8. An oven set to 350 °F is at about 176.7 °C.
+- **Opening line:** Subtract 32 from Fahrenheit, then divide by 1.8. An oven set to 350 °F is at about 176.7 °C.
 
 **When you'd use it:**
 
@@ -22791,8 +22761,8 @@
 
 - **Priority:** Normal · **Category:** Unit converters
 - **Title:** Feet to CM Converter: Height in cm (1 ft = 30.48)
-- **Meta description:** 1 foot = 30.48 cm. Convert feet and inches to centimeters, handy for height for any value in one step. Free, instant and no sign-up.
-- **Opening line:** 1 foot = 30.48 cm. 5 ft 7 in is 170.2 cm.
+- **Meta description:** Convert feet to centimetres with 30.48 cm per foot. For a height of 5 ft 9 in, enter 5.75 to get 175.26 cm.
+- **Opening line:** Convert feet to centimetres with 30.48 cm per foot. For a height of 5 ft 9 in, enter 5.75 to get 175.26 cm.
 
 **When you'd use it:**
 
@@ -22823,8 +22793,8 @@
 
 - **Priority:** Normal · **Category:** Unit converters
 - **Title:** Feet to Meters Converter (1 ft = 0.3048 m)
-- **Meta description:** 1 foot = 0.3048 meters. Convert feet to meters for any value in one step. Free, instant and no sign-up.
-- **Opening line:** 1 foot = 0.3048 meters. To convert feet to meters, multiply by 0.3048.
+- **Meta description:** Enter feet as a decimal. For 5 ft 6 in, use 5.5 feet because six inches is half a foot. The result is 1.6764 m.
+- **Opening line:** Enter feet as a decimal. For 5 ft 6 in, use 5.5 feet because six inches is half a foot. The result is 1.6764 m.
 
 **When you'd use it:**
 
@@ -22855,8 +22825,8 @@
 
 - **Priority:** Normal · **Category:** Unit converters
 - **Title:** Frequency Converter: Hz, kHz, MHz & GHz
-- **Meta description:** Convert between Hz, kHz, MHz, GHz and rpm, with every common unit in one place. Free, instant and no sign-up.
-- **Opening line:** Enter your values to convert between Hz, kHz, MHz, GHz and rpm. The answer appears instantly, with a worked example below.
+- **Meta description:** Convert cycles per second to revolutions per minute or compare Hz, kHz, MHz and GHz. A shaft at 3,000 rpm turns 50 times a second.
+- **Opening line:** Convert cycles per second to revolutions per minute or compare Hz, kHz, MHz and GHz. A shaft at 3,000 rpm turns 50 times a second.
 
 **When you'd use it:**
 
@@ -22887,8 +22857,8 @@
 
 - **Priority:** Normal · **Category:** Unit converters
 - **Title:** Fuel Economy Converter: MPG, km/L & L/100km
-- **Meta description:** Convert between mpg, km/L and L/100 km, with every common unit in one place. Free, instant and no sign-up.
-- **Opening line:** Enter your values to convert between mpg, km/L and L/100 km. The answer appears instantly, with a worked example below.
+- **Meta description:** Compare fuel consumption in L/100 km with US MPG, UK MPG or km/L. Lower L/100 km means you travel farther on the same fuel.
+- **Opening line:** Compare fuel consumption in L/100 km with US MPG, UK MPG or km/L. Lower L/100 km means you travel farther on the same fuel.
 
 **When you'd use it:**
 
@@ -22919,8 +22889,8 @@
 
 - **Priority:** Normal · **Category:** Unit converters
 - **Title:** Gallons to Liters Converter (1 gal = 3.785 L)
-- **Meta description:** 1 US gallon = 3.7854 liters (1 UK gallon = 4.546 L). Convert US or UK gallons to liters for any value in one step. Free, instant and no sign-up.
-- **Opening line:** 1 US gallon = 3.7854 liters (1 UK gallon = 4.546 L).
+- **Meta description:** Enter US liquid gallons to get litres. A five-gallon bucket holds about 18.93 L. An imperial gallon has a different volume.
+- **Opening line:** Enter US liquid gallons to get litres. A five-gallon bucket holds about 18.93 L. An imperial gallon has a different volume.
 
 **When you'd use it:**
 
@@ -22951,8 +22921,8 @@
 
 - **Priority:** Normal · **Category:** Unit converters
 - **Title:** GB to GiB Converter (1 GB = 0.931 GiB)
-- **Meta description:** 1 GB = 0.9313 GiB. Convert GB to GiB and see why drives show less space for any value in one step. Free, instant and no sign-up.
-- **Opening line:** 1 GB = 0.9313 GiB. That is why a 1 TB drive shows about 931 GB in Windows.
+- **Meta description:** Check why a drive advertised as 500 GB appears to have about 465.66 GiB. Both readings describe the same 500 billion bytes.
+- **Opening line:** Check why a drive advertised as 500 GB appears to have about 465.66 GiB. Both readings describe the same 500 billion bytes.
 
 **When you'd use it:**
 
@@ -22983,8 +22953,8 @@
 
 - **Priority:** Normal · **Category:** Unit converters
 - **Title:** GB to MB Converter (1 GB = 1,000 MB)
-- **Meta description:** 1 GB = 1,000 MB in decimal units, or 1,024 MB in binary units. Convert gigabytes to megabytes, decimal or binary. Free and instant.
-- **Opening line:** 1 GB = 1,000 MB in decimal units, or 1,024 MB in binary units.
+- **Meta description:** Multiply gigabytes by 1,000 for megabytes. Enter 2.5 GB to see 2,500 MB alongside the equivalent in MiB and bytes.
+- **Opening line:** Multiply gigabytes by 1,000 for megabytes. Enter 2.5 GB to see 2,500 MB alongside the equivalent in MiB and bytes.
 
 **When you'd use it:**
 
@@ -23004,7 +22974,7 @@
 
 **New FAQs:**
 
-- **How many MB is a 1.5 GB daily data pack?** 1,500 MB in decimal units, or 1,536 MB if your operator counts 1 GB as 1,024 MB.
+- **How many MB is a 1.5 GB daily data pack?** 1,500 MB. In binary units, a separate example is 1.5 GiB, which equals 1,536 MiB.
 - **How many 25 MB attachments fit in 1 GB?** About 40 in decimal units.
 - **How many MB is half a GB?** 500 MB, or 512 MB in binary units.
 
@@ -23015,8 +22985,8 @@
 
 - **Priority:** Normal · **Category:** Unit converters
 - **Title:** Grams to Ounces Converter (1 g = 0.03527 oz)
-- **Meta description:** 1 gram = 0.03527 ounces. Convert grams to ounces for any value in one step. Free, instant and no sign-up.
-- **Opening line:** 1 gram = 0.03527 ounces. To convert grams to ounces, divide by 28.35.
+- **Meta description:** Convert grams to ounces by weight. A 250 g block of butter weighs about 8.82 oz. Fluid ounces measure volume instead.
+- **Opening line:** Convert grams to ounces by weight. A 250 g block of butter weighs about 8.82 oz. Fluid ounces measure volume instead.
 
 **When you'd use it:**
 
@@ -23047,8 +23017,8 @@
 
 - **Priority:** Normal · **Category:** Unit converters
 - **Title:** Grams to Tola Converter (1 Tola = 11.66 g)
-- **Meta description:** 1 tola = 11.6638 grams. Convert grams to tola for gold and silver for any value in one step. Free, instant and no sign-up.
-- **Opening line:** 1 tola = 11.6638 grams. 10 grams of gold is 0.857 tola.
+- **Meta description:** Convert a weight in grams to tola using 11.6638038 grams per tola. Check the weight convention on the receipt before comparing figures.
+- **Opening line:** Convert a weight in grams to tola using 11.6638038 grams per tola. Check the weight convention on the receipt before comparing figures.
 
 **When you'd use it:**
 
@@ -23079,8 +23049,8 @@
 
 - **Priority:** Normal · **Category:** Unit converters
 - **Title:** Guntha to Sq Ft Converter (1 Guntha = 1,089 sq ft)
-- **Meta description:** 1 guntha = 1,089 square feet, and 40 guntha make 1 acre. Convert guntha to square feet and acres for any value in one step. Free, instant and no sign-up.
-- **Opening line:** 1 guntha = 1,089 square feet, and 40 guntha make 1 acre.
+- **Meta description:** This converter uses 40 gunthas per acre, or 1,089 square feet per guntha. A 10-guntha plot covers 10,890 sq ft.
+- **Opening line:** This converter uses 40 gunthas per acre, or 1,089 square feet per guntha. A 10-guntha plot covers 10,890 sq ft.
 
 **When you'd use it:**
 
@@ -23111,8 +23081,8 @@
 
 - **Priority:** Normal · **Category:** Unit converters
 - **Title:** Hectares to Acres Converter (1 ha = 2.471 acres)
-- **Meta description:** 1 hectare = 2.4711 acres. Convert hectares to acres for any value in one step. Free, instant and no sign-up.
-- **Opening line:** 1 hectare = 2.4711 acres.
+- **Meta description:** Convert hectares to acres with about 2.471 acres per hectare. A 100 m by 100 m field covers one hectare.
+- **Opening line:** Convert hectares to acres with about 2.471 acres per hectare. A 100 m by 100 m field covers one hectare.
 
 **When you'd use it:**
 
@@ -23143,8 +23113,8 @@
 
 - **Priority:** Normal · **Category:** Unit converters
 - **Title:** Inches to CM Converter (1 in = 2.54 cm)
-- **Meta description:** 1 inch = 2.54 cm. Convert inches to centimeters for any value in one step. Free, instant and no sign-up.
-- **Opening line:** 1 inch = 2.54 cm. To convert inches to cm, multiply by 2.54.
+- **Meta description:** Multiply inches by 2.54 for centimetres. A 27-inch screen measures 68.58 cm diagonally. Its width depends on the aspect ratio.
+- **Opening line:** Multiply inches by 2.54 for centimetres. A 27-inch screen measures 68.58 cm diagonally. Its width depends on the aspect ratio.
 
 **When you'd use it:**
 
@@ -23175,8 +23145,8 @@
 
 - **Priority:** Normal · **Category:** Unit converters
 - **Title:** Inches to MM Converter (1 in = 25.4 mm)
-- **Meta description:** 1 inch = 25.4 mm. Convert inches to millimeters for any value in one step. Free, instant and no sign-up.
-- **Opening line:** 1 inch = 25.4 mm. To convert inches to mm, multiply by 25.4.
+- **Meta description:** One inch is exactly 25.4 mm. For a drawing marked 3/8 inch, enter 0.375 and check the result of 9.525 mm.
+- **Opening line:** One inch is exactly 25.4 mm. For a drawing marked 3/8 inch, enter 0.375 and check the result of 9.525 mm.
 
 **When you'd use it:**
 
@@ -23207,8 +23177,8 @@
 
 - **Priority:** Normal · **Category:** Unit converters
 - **Title:** Kelvin to Celsius Converter (°C = K − 273.15)
-- **Meta description:** °C = K − 273.15. Convert Kelvin to Celsius for any value in one step. Free, instant and no sign-up.
-- **Opening line:** °C = K − 273.15. 300 K is 26.85 °C.
+- **Meta description:** Subtract 273.15 from kelvin to convert to Celsius. A reading of 300 K corresponds to 26.85 °C.
+- **Opening line:** Subtract 273.15 from kelvin to convert to Celsius. A reading of 300 K corresponds to 26.85 °C.
 
 **When you'd use it:**
 
@@ -23239,8 +23209,8 @@
 
 - **Priority:** Normal · **Category:** Unit converters
 - **Title:** KG to Stone Converter (1 kg = 0.1575 st)
-- **Meta description:** 1 kg = 0.1575 stone. Convert kilograms to stone and pounds for any value in one step. Free, instant and no sign-up.
-- **Opening line:** 1 kg = 0.1575 stone. 70 kg is 11 stone 0.3 lb.
+- **Meta description:** Convert kilograms to stones and pounds. Each stone holds 14 pounds, so 0.5 stone contributes another 7 lb.
+- **Opening line:** Convert kilograms to stones and pounds. Each stone holds 14 pounds, so 0.5 stone contributes another 7 lb.
 
 **When you'd use it:**
 
@@ -23271,8 +23241,8 @@
 
 - **Priority:** Normal · **Category:** Unit converters
 - **Title:** KJ to Calories Converter (1 kJ = 0.239 kcal)
-- **Meta description:** 1 kJ = 0.239 kcal. Convert kilojoules to calories (kcal) for any value in one step. Free, instant and no sign-up.
-- **Opening line:** 1 kJ = 0.239 kcal. 1,000 kJ is 239 kcal.
+- **Meta description:** Divide kilojoules by 4.184 for food Calories. A portion labelled 837 kJ contains about 200 kcal.
+- **Opening line:** Divide kilojoules by 4.184 for food Calories. A portion labelled 837 kJ contains about 200 kcal.
 
 **When you'd use it:**
 
@@ -23303,8 +23273,8 @@
 
 - **Priority:** Normal · **Category:** Unit converters
 - **Title:** KM/H to MPH Converter (1 km/h = 0.6214 mph)
-- **Meta description:** 1 km/h = 0.6214 mph. Convert kilometers per hour to miles per hour for any value in one step. Free, instant and no sign-up.
-- **Opening line:** 1 km/h = 0.6214 mph. 100 km/h is 62.1 mph.
+- **Meta description:** Convert kilometres per hour to miles per hour. A speed of 100 km/h is about 62.14 mph.
+- **Opening line:** Convert kilometres per hour to miles per hour. A speed of 100 km/h is about 62.14 mph.
 
 **When you'd use it:**
 
@@ -23335,8 +23305,8 @@
 
 - **Priority:** Normal · **Category:** Unit converters
 - **Title:** LBS to KG Converter (1 lb = 0.4536 kg)
-- **Meta description:** 1 pound = 0.4536 kg. Convert pounds to kilograms for any value in one step. Free, instant and no sign-up.
-- **Opening line:** 1 pound = 0.4536 kg. To convert lbs to kg, multiply by 0.4536.
+- **Meta description:** Convert pounds to kilograms using 0.45359237 kg per pound. A 50 lb bag weighs about 22.68 kg.
+- **Opening line:** Convert pounds to kilograms using 0.45359237 kg per pound. A 50 lb bag weighs about 22.68 kg.
 
 **When you'd use it:**
 
@@ -23367,8 +23337,8 @@
 
 - **Priority:** Normal · **Category:** Unit converters
 - **Title:** Length Converter: cm, m, Inches, Feet & Miles
-- **Meta description:** Convert between mm, cm, m, km, inches, feet, yards and miles, with every common unit in one place. Free, instant and no sign-up.
-- **Opening line:** Enter your values to convert between mm, cm, m, km, inches, feet, yards and miles. The answer appears instantly, with a worked example below.
+- **Meta description:** Enter a length once and see it in other units alongside your chosen conversion. For a 10K route, choose kilometres and type 10.
+- **Opening line:** Enter a length once and see it in other units alongside your chosen conversion. For a 10K route, choose kilometres and type 10.
 
 **When you'd use it:**
 
@@ -23399,8 +23369,8 @@
 
 - **Priority:** Normal · **Category:** Unit converters
 - **Title:** Liters to Gallons Converter (1 L = 0.2642 gal)
-- **Meta description:** 1 liter = 0.2642 US gallons (0.22 UK gallons). Convert liters to US or UK gallons for any value in one step. Free, instant and no sign-up.
-- **Opening line:** 1 liter = 0.2642 US gallons (0.22 UK gallons).
+- **Meta description:** Convert litres to US liquid gallons. A 50 L tank holds about 13.21 US gallons. The same tank holds fewer imperial gallons.
+- **Opening line:** Convert litres to US liquid gallons. A 50 L tank holds about 13.21 US gallons. The same tank holds fewer imperial gallons.
 
 **When you'd use it:**
 
@@ -23431,8 +23401,8 @@
 
 - **Priority:** Normal · **Category:** Unit converters
 - **Title:** Liters to Quarts Converter (1 L = 1.0567 qt)
-- **Meta description:** 1 liter = 1.0567 US quarts. Convert liters to quarts for any value in one step. Free, instant and no sign-up.
-- **Opening line:** 1 liter = 1.0567 US quarts.
+- **Meta description:** A US liquid quart is a little smaller than a litre. Two litres of stock fill just over 2.11 US quarts.
+- **Opening line:** A US liquid quart is a little smaller than a litre. Two litres of stock fill just over 2.11 US quarts.
 
 **When you'd use it:**
 
@@ -23463,8 +23433,8 @@
 
 - **Priority:** Normal · **Category:** Unit converters
 - **Title:** Meters to Feet Converter (1 m = 3.2808 ft)
-- **Meta description:** 1 meter = 3.2808 feet. Convert meters to feet and inches for any value in one step. Free, instant and no sign-up.
-- **Opening line:** 1 meter = 3.2808 feet. To convert meters to feet, multiply by 3.2808.
+- **Meta description:** Turn metres into feet and check the feet-and-inches reading. A 1.8 m height is about 5 ft 10.87 in.
+- **Opening line:** Turn metres into feet and check the feet-and-inches reading. A 1.8 m height is about 5 ft 10.87 in.
 
 **When you'd use it:**
 
@@ -23495,8 +23465,8 @@
 
 - **Priority:** Normal · **Category:** Unit converters
 - **Title:** Meters to Yards Converter (1 m = 1.0936 yd)
-- **Meta description:** 1 meter = 1.0936 yards. Convert meters to yards for any value in one step. Free, instant and no sign-up.
-- **Opening line:** 1 meter = 1.0936 yards. To convert meters to yards, multiply by 1.0936.
+- **Meta description:** A metre is slightly longer than a yard. Enter the length in metres to see how many yards to order before rounding up.
+- **Opening line:** A metre is slightly longer than a yard. Enter the length in metres to see how many yards to order before rounding up.
 
 **When you'd use it:**
 
@@ -23527,8 +23497,8 @@
 
 - **Priority:** Normal · **Category:** Unit converters
 - **Title:** Miles to KM Converter (1 mi = 1.6093 km)
-- **Meta description:** 1 mile = 1.6093 km. Convert miles to kilometers for any value in one step. Free, instant and no sign-up.
-- **Opening line:** 1 mile = 1.6093 km. To convert miles to km, multiply by 1.6093.
+- **Meta description:** Enter a distance in miles and multiply by 1.609344 to get kilometres. A 10-mile trail covers just over 16.09 km.
+- **Opening line:** Enter a distance in miles and multiply by 1.609344 to get kilometres. A 10-mile trail covers just over 16.09 km.
 
 **When you'd use it:**
 
@@ -23559,8 +23529,8 @@
 
 - **Priority:** Normal · **Category:** Unit converters
 - **Title:** MM to Inches Converter (1 mm = 0.03937 in)
-- **Meta description:** 1 mm = 0.03937 inches. Convert millimeters to inches for any value in one step. Free, instant and no sign-up.
-- **Opening line:** 1 mm = 0.03937 inches. To convert mm to inches, divide by 25.4.
+- **Meta description:** Convert a measured diameter or thickness in millimetres to decimal inches. A 6.35 mm drill bit is exactly a quarter inch.
+- **Opening line:** Convert a measured diameter or thickness in millimetres to decimal inches. A 6.35 mm drill bit is exactly a quarter inch.
 
 **When you'd use it:**
 
@@ -23591,8 +23561,8 @@
 
 - **Priority:** Normal · **Category:** Unit converters
 - **Title:** MPG to L/100km Converter (US & UK MPG)
-- **Meta description:** L/100 km = 235.215 ÷ US mpg. Convert miles per gallon to litres per 100 km for any value in one step. Free, instant and no sign-up.
-- **Opening line:** L/100 km = 235.215 ÷ US mpg. 30 mpg is 7.8 L/100 km.
+- **Meta description:** Convert miles per US gallon to litres per 100 km. At 30 US MPG, a car uses about 7.84 L per 100 km.
+- **Opening line:** Convert miles per US gallon to litres per 100 km. At 30 US MPG, a car uses about 7.84 L per 100 km.
 
 **When you'd use it:**
 
@@ -23623,8 +23593,8 @@
 
 - **Priority:** Normal · **Category:** Unit converters
 - **Title:** MPH to KM/H Converter (1 mph = 1.609 km/h)
-- **Meta description:** 1 mph = 1.6093 km/h. Convert miles per hour to kilometers per hour for any value in one step. Free, instant and no sign-up.
-- **Opening line:** 1 mph = 1.6093 km/h. 60 mph is 96.6 km/h.
+- **Meta description:** Enter miles per hour to see the equivalent in km/h. A 60 mph speedometer reading corresponds to about 96.56 km/h.
+- **Opening line:** Enter miles per hour to see the equivalent in km/h. A 60 mph speedometer reading corresponds to about 96.56 km/h.
 
 **When you'd use it:**
 
@@ -23655,8 +23625,8 @@
 
 - **Priority:** Normal · **Category:** Unit converters
 - **Title:** M/S to KM/H Converter (1 m/s = 3.6 km/h)
-- **Meta description:** 1 m/s = 3.6 km/h. Convert meters per second to km/h for any value in one step. Free, instant and no sign-up.
-- **Opening line:** 1 m/s = 3.6 km/h. To convert m/s to km/h, multiply by 3.6.
+- **Meta description:** Multiply metres per second by 3.6 to get kilometres per hour. A wind speed of 12 m/s equals 43.2 km/h.
+- **Opening line:** Multiply metres per second by 3.6 to get kilometres per hour. A wind speed of 12 m/s equals 43.2 km/h.
 
 **When you'd use it:**
 
@@ -23687,8 +23657,8 @@
 
 - **Priority:** Normal · **Category:** Unit converters
 - **Title:** Ounces to Grams Converter (1 oz = 28.35 g)
-- **Meta description:** 1 ounce = 28.35 grams. Convert ounces to grams for any value in one step. Free, instant and no sign-up.
-- **Opening line:** 1 ounce = 28.35 grams. To convert ounces to grams, multiply by 28.35.
+- **Meta description:** Enter ounces by weight for a recipe or parcel. Eight ounces is about 226.8 g. For liquids measured in fl oz, use a volume converter.
+- **Opening line:** Enter ounces by weight for a recipe or parcel. Eight ounces is about 226.8 g. For liquids measured in fl oz, use a volume converter.
 
 **When you'd use it:**
 
@@ -23719,8 +23689,8 @@
 
 - **Priority:** Normal · **Category:** Unit converters
 - **Title:** OZ to ML Converter (1 fl oz = 29.57 ml)
-- **Meta description:** 1 US fluid ounce = 29.57 ml. Convert fluid ounces to milliliters for any value in one step. Free, instant and no sign-up.
-- **Opening line:** 1 US fluid ounce = 29.57 ml. 8 fl oz is 236.6 ml.
+- **Meta description:** Enter US fluid ounces to get millilitres. A 12 fl oz can holds about 354.88 mL, commonly rounded to 355 mL.
+- **Opening line:** Enter US fluid ounces to get millilitres. A 12 fl oz can holds about 354.88 mL, commonly rounded to 355 mL.
 
 **When you'd use it:**
 
@@ -23751,8 +23721,8 @@
 
 - **Priority:** Normal · **Category:** Unit converters
 - **Title:** Power Converter: Watts, kW & Horsepower
-- **Meta description:** Convert between watts, kilowatts and horsepower, with every common unit in one place. Free, instant and no sign-up.
-- **Opening line:** Enter your values to convert between watts, kilowatts and horsepower. The answer appears instantly, with a worked example below.
+- **Meta description:** Compare ratings in watts, kilowatts, horsepower or BTU per hour. Check whether the label uses mechanical hp or metric PS.
+- **Opening line:** Compare ratings in watts, kilowatts, horsepower or BTU per hour. Check whether the label uses mechanical hp or metric PS.
 
 **When you'd use it:**
 
@@ -23783,8 +23753,8 @@
 
 - **Priority:** Normal · **Category:** Unit converters
 - **Title:** Pressure Converter: PSI, Bar, kPa & ATM
-- **Meta description:** Convert between psi, bar, kPa and atm, with every common unit in one place. Free, instant and no sign-up.
-- **Opening line:** Enter your values to convert between psi, bar, kPa and atm. The answer appears instantly, with a worked example below.
+- **Meta description:** Enter a pressure in bar, psi, kPa or another unit. A gauge reading of 250 kPa is 2.5 bar. The reference pressure stays the same.
+- **Opening line:** Enter a pressure in bar, psi, kPa or another unit. A gauge reading of 250 kPa is 2.5 bar. The reference pressure stays the same.
 
 **When you'd use it:**
 
@@ -23815,8 +23785,8 @@
 
 - **Priority:** Normal · **Category:** Unit converters
 - **Title:** PSI to Bar Converter (1 psi = 0.0689 bar)
-- **Meta description:** 1 psi = 0.06895 bar. Convert psi to bar, handy for tyre pressure for any value in one step. Free, instant and no sign-up.
-- **Opening line:** 1 psi = 0.06895 bar. 32 psi is 2.2 bar.
+- **Meta description:** Convert pounds per square inch to bar. A gauge reading of 32 psi is approximately 2.21 bar.
+- **Opening line:** Convert pounds per square inch to bar. A gauge reading of 32 psi is approximately 2.21 bar.
 
 **When you'd use it:**
 
@@ -23847,8 +23817,8 @@
 
 - **Priority:** Normal · **Category:** Unit converters
 - **Title:** Radians to Degrees Converter (× 180/π)
-- **Meta description:** Degrees = radians × 180 ÷ π. Convert radians to degrees for any value in one step. Free, instant and no sign-up.
-- **Opening line:** Degrees = radians × 180 ÷ π. 1 rad is 57.2958°.
+- **Meta description:** Convert radians to degrees by multiplying by 180/π. Enter 1.5707963 for an angle very close to a quarter turn.
+- **Opening line:** Convert radians to degrees by multiplying by 180/π. Enter 1.5707963 for an angle very close to a quarter turn.
 
 **When you'd use it:**
 
@@ -23879,8 +23849,8 @@
 
 - **Priority:** Normal · **Category:** Unit converters
 - **Title:** Speed Converter: km/h, mph, m/s & Knots
-- **Meta description:** Convert between km/h, mph, m/s and knots, with every common unit in one place. Free, instant and no sign-up.
-- **Opening line:** Enter your values to convert between km/h, mph, m/s and knots. The answer appears instantly, with a worked example below.
+- **Meta description:** Compare a pace in metres per second with a speed in km/h, mph or knots. The Mach estimate assumes sea-level air at 15 °C.
+- **Opening line:** Compare a pace in metres per second with a speed in km/h, mph or knots. The Mach estimate assumes sea-level air at 15 °C.
 
 **When you'd use it:**
 
@@ -23911,8 +23881,8 @@
 
 - **Priority:** Normal · **Category:** Unit converters
 - **Title:** Square Feet to Square Meters (1 ft² = 0.0929 m²)
-- **Meta description:** 1 square foot = 0.0929 square meters. Convert square feet to square meters for any value in one step. Free, instant and no sign-up.
-- **Opening line:** 1 square foot = 0.0929 square meters.
+- **Meta description:** Multiply square feet by 0.09290304 to get square metres. A 1,000 sq ft apartment measures just over 92.9 m².
+- **Opening line:** Multiply square feet by 0.09290304 to get square metres. A 1,000 sq ft apartment measures just over 92.9 m².
 
 **When you'd use it:**
 
@@ -23943,8 +23913,8 @@
 
 - **Priority:** Normal · **Category:** Unit converters
 - **Title:** Temperature Converter: °C, °F & Kelvin
-- **Meta description:** Convert between Celsius, Fahrenheit and Kelvin, with every common unit in one place. Free, instant and no sign-up.
-- **Opening line:** Enter your values to convert between Celsius, Fahrenheit and Kelvin. The answer appears instantly, with a worked example below.
+- **Meta description:** Choose the starting scale and the one you need. At −40, Celsius and Fahrenheit agree. Kelvin puts the same temperature at 233.15 K.
+- **Opening line:** Choose the starting scale and the one you need. At −40, Celsius and Fahrenheit agree. Kelvin puts the same temperature at 233.15 K.
 
 **When you'd use it:**
 
@@ -23975,8 +23945,8 @@
 
 - **Priority:** Normal · **Category:** Unit converters
 - **Title:** Time Converter: Seconds, Minutes, Hours & Days
-- **Meta description:** Convert between seconds, minutes, hours, days and years, with every common unit in one place. Free, instant and no sign-up.
-- **Opening line:** Enter your values to convert between seconds, minutes, hours, days and years. The answer appears instantly, with a worked example below.
+- **Meta description:** Convert a duration from seconds through years. A month here is an average of 30.436875 days. Use a date calculator for a specific month.
+- **Opening line:** Convert a duration from seconds through years. A month here is an average of 30.436875 days. Use a date calculator for a specific month.
 
 **When you'd use it:**
 
@@ -24007,8 +23977,8 @@
 
 - **Priority:** Normal · **Category:** Unit converters
 - **Title:** Volume Converter: ml, Litres, Gallons & Cups
-- **Meta description:** Convert between ml, litres, cups, gallons and cubic units, with every common unit in one place. Free, instant and no sign-up.
-- **Opening line:** Enter your values to convert between ml, litres, cups, gallons and cubic units. The answer appears instantly, with a worked example below.
+- **Meta description:** Compare liquid measures and cubic units. For gallons and fluid ounces, choose US or UK before entering the amount on the label.
+- **Opening line:** Compare liquid measures and cubic units. For gallons and fluid ounces, choose US or UK before entering the amount on the label.
 
 **When you'd use it:**
 
@@ -24039,8 +24009,8 @@
 
 - **Priority:** Normal · **Category:** Unit converters
 - **Title:** Weight Converter: kg, lbs, Grams, Ounces & Stone
-- **Meta description:** Convert between grams, kg, ounces, pounds and stone, with every common unit in one place. Free, instant and no sign-up.
-- **Opening line:** Enter your values to convert between grams, kg, ounces, pounds and stone. The answer appears instantly, with a worked example below.
+- **Meta description:** Convert weight between kilograms, pounds, stones and ounces. Check whether the value uses a standard ounce or a troy ounce.
+- **Opening line:** Convert weight between kilograms, pounds, stones and ounces. Check whether the value uses a standard ounce or a troy ounce.
 
 **When you'd use it:**
 
@@ -24071,8 +24041,8 @@
 
 - **Priority:** Normal · **Category:** Video
 - **Title:** 3GP to MP4 Converter: Free, No Upload
-- **Meta description:** Convert 3GP to MP4. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to convert 3GP to MP4. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Rescue an old phone recording by converting a 3GP video to MP4. Keep the frame size close to the source to avoid magnifying blocky edges.
+- **Opening line:** Rescue an old phone recording by converting a 3GP video to MP4. Keep the frame size close to the source to avoid magnifying blocky edges.
 
 **When you'd use it:**
 
@@ -24103,8 +24073,8 @@
 
 - **Priority:** Normal · **Category:** Video
 - **Title:** Add Audio to Video: Put Music on Video Free
-- **Meta description:** Put a music or voice track on a video. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to put a music or voice track on a video. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Replace the original sound with a voice-over or another recording. Choose whether to stop when the shorter of the two files ends.
+- **Opening line:** Replace the original sound with a voice-over or another recording. Choose whether to stop when the shorter of the two files ends.
 
 **When you'd use it:**
 
@@ -24135,8 +24105,8 @@
 
 - **Priority:** Normal · **Category:** Video
 - **Title:** AVI to MP4 Converter: Free, No Upload
-- **Meta description:** Convert AVI to MP4. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to convert AVI to MP4. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Convert an older AVI recording to MP4. Keep the original dimensions for the first run so you can compare detail without resizing.
+- **Opening line:** Convert an older AVI recording to MP4. Keep the original dimensions for the first run so you can compare detail without resizing.
 
 **When you'd use it:**
 
@@ -24167,8 +24137,8 @@
 
 - **Priority:** Normal · **Category:** Video
 - **Title:** Crop Video Online Free: Any Aspect Ratio
-- **Meta description:** Crop a video to the area or aspect ratio you want. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to crop a video to the area or aspect ratio you want. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Trim the edges of a clip to a target aspect ratio. Watch for titles and faces near the edge when changing a landscape shot to portrait.
+- **Opening line:** Trim the edges of a clip to a target aspect ratio. Watch for titles and faces near the edge when changing a landscape shot to portrait.
 
 **When you'd use it:**
 
@@ -24199,8 +24169,8 @@
 
 - **Priority:** Normal · **Category:** Video
 - **Title:** FLV to MP4 Converter: Free, No Upload
-- **Meta description:** Convert FLV to MP4. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to convert FLV to MP4. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Turn an archived FLV clip into a playable MP4. Compare the first and last few seconds with the source to check the full clip came through.
+- **Opening line:** Turn an archived FLV clip into a playable MP4. Compare the first and last few seconds with the source to check the full clip came through.
 
 **When you'd use it:**
 
@@ -24231,8 +24201,8 @@
 
 - **Priority:** Normal · **Category:** Video
 - **Title:** M4V to MP4 Converter: Free, No Upload
-- **Meta description:** Convert M4V to MP4. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to convert M4V to MP4. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Make an MP4 version of an unprotected M4V recording. Set a maximum height and choose the quality for the output video.
+- **Opening line:** Make an MP4 version of an unprotected M4V recording. Set a maximum height and choose the quality for the output video.
 
 **When you'd use it:**
 
@@ -24263,8 +24233,8 @@
 
 - **Priority:** Normal · **Category:** Video
 - **Title:** MKV to MP4 Converter: Free, No Upload
-- **Meta description:** Convert MKV to MP4. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to convert MKV to MP4. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Create an MP4 from a video in an MKV container. Check the exported audio and any subtitles you need before putting the original away.
+- **Opening line:** Create an MP4 from a video in an MKV container. Check the exported audio and any subtitles you need before putting the original away.
 
 **When you'd use it:**
 
@@ -24295,8 +24265,8 @@
 
 - **Priority:** Normal · **Category:** Video
 - **Title:** MP4 to MOV Converter: Free, No Upload
-- **Meta description:** Convert MP4 to MOV. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to convert MP4 to MOV. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Export an MP4 as a MOV for a video workflow that requires QuickTime files. Check the receiving editor’s codec requirements as well.
+- **Opening line:** Export an MP4 as a MOV for a video workflow that requires QuickTime files. Check the receiving editor’s codec requirements as well.
 
 **When you'd use it:**
 
@@ -24327,8 +24297,8 @@
 
 - **Priority:** Normal · **Category:** Video
 - **Title:** MP4 to WebM Converter: Free, No Upload
-- **Meta description:** Convert MP4 to WebM. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to convert MP4 to WebM. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Make a WebM version of an MP4 for a web page. Compare motion and text at the actual size of the player before choosing the quality.
+- **Opening line:** Make a WebM version of an MP4 for a web page. Compare motion and text at the actual size of the player before choosing the quality.
 
 **When you'd use it:**
 
@@ -24359,8 +24329,8 @@
 
 - **Priority:** Normal · **Category:** Video
 - **Title:** Remove Audio From Video: Mute Video Free
-- **Meta description:** Strip the sound from a video. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to strip the sound from a video. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Remove the audio track from a clip while keeping the video stream intact. Play back the result to confirm the whole clip is silent.
+- **Opening line:** Remove the audio track from a clip while keeping the video stream intact. Play back the result to confirm the whole clip is silent.
 
 **When you'd use it:**
 
@@ -24391,8 +24361,8 @@
 
 - **Priority:** Normal · **Category:** Video
 - **Title:** Reverse Video Online: Play Video Backwards
-- **Meta description:** Play a video backwards. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to play a video backwards. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Play a clip backward and choose what to do with its sound. Try a short shot with a clear beginning and end to preview the effect.
+- **Opening line:** Play a clip backward and choose what to do with its sound. Try a short shot with a clear beginning and end to preview the effect.
 
 **When you'd use it:**
 
@@ -24423,8 +24393,8 @@
 
 - **Priority:** Normal · **Category:** Video
 - **Title:** Video Converter: MP4, MOV, MKV & More, No Upload
-- **Meta description:** Convert between MP4, MOV, WebM, MKV and more. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to convert between MP4, MOV, WebM, MKV and more. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Switch a video between MP4, MOV, WebM, MKV and AVI. Choose a maximum height if the destination needs a smaller frame.
+- **Opening line:** Switch a video between MP4, MOV, WebM, MKV and AVI. Choose a maximum height if the destination needs a smaller frame.
 
 **When you'd use it:**
 
@@ -24455,8 +24425,8 @@
 
 - **Priority:** Normal · **Category:** Video
 - **Title:** Video File Info: Codec, Resolution & Bitrate
-- **Meta description:** See a video's codec, resolution, frame rate and bitrate. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to see a video's codec, resolution, frame rate and bitrate. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Read the duration, frame size, frame rate, codecs and rotation of a video. Check the codec as well as the file extension for playback issues.
+- **Opening line:** Read the duration, frame size, frame rate, codecs and rotation of a video. Check the codec as well as the file extension for playback issues.
 
 **When you'd use it:**
 
@@ -24487,8 +24457,8 @@
 
 - **Priority:** Normal · **Category:** Video
 - **Title:** Merge Videos Online: Join Clips Free, No Upload
-- **Meta description:** Join several video clips into one. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to join several video clips into one. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Arrange video clips in sequence and export one MP4. Check the joins where the source clips switch between different frame sizes.
+- **Opening line:** Arrange video clips in sequence and export one MP4. Check the joins where the source clips switch between different frame sizes.
 
 **When you'd use it:**
 
@@ -24519,8 +24489,8 @@
 
 - **Priority:** Normal · **Category:** Video
 - **Title:** Video Resizer: Resize Video Online Free
-- **Meta description:** Change a video's resolution or aspect ratio. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to change a video's resolution or aspect ratio. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Set a video’s width and height or choose a preset. Check the fit and background settings when changing between portrait and landscape.
+- **Opening line:** Set a video’s width and height or choose a preset. Check the fit and background settings when changing between portrait and landscape.
 
 **When you'd use it:**
 
@@ -24551,8 +24521,8 @@
 
 - **Priority:** Normal · **Category:** Video
 - **Title:** Video Speed Changer: Speed Up or Slow Down Video
-- **Meta description:** Speed up or slow down a video. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to speed up or slow down a video. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Slow a clip to 0.25× or speed it up to 8×. Choose whether to keep the sound and check the pace of any speech after conversion.
+- **Opening line:** Slow a clip to 0.25× or speed it up to 8×. Choose whether to keep the sound and check the pace of any speech after conversion.
 
 **When you'd use it:**
 
@@ -24583,8 +24553,8 @@
 
 - **Priority:** Normal · **Category:** Video
 - **Title:** Video to Frames: Extract Images From Video
-- **Meta description:** Save frames from a video as images. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to save frames from a video as images. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Save still images from a video at a chosen frame rate. Use one frame per second for a quick visual timeline, then increase it for fast action.
+- **Opening line:** Save still images from a video at a chosen frame rate. Use one frame per second for a quick visual timeline, then increase it for fast action.
 
 **When you'd use it:**
 
@@ -24615,8 +24585,8 @@
 
 - **Priority:** Normal · **Category:** Video
 - **Title:** Video to GIF Converter: MP4 to GIF Free
-- **Meta description:** Turn a video clip into a GIF. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to turn a video clip into a GIF. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Turn a short video segment into a looping GIF. Narrow the frame, shorten the duration or reduce frames per second to control file size.
+- **Opening line:** Turn a short video segment into a looping GIF. Narrow the frame, shorten the duration or reduce frames per second to control file size.
 
 **When you'd use it:**
 
@@ -24647,8 +24617,8 @@
 
 - **Priority:** Normal · **Category:** Video
 - **Title:** Video to MP3 Converter: Free, No Upload
-- **Meta description:** Turn any video into an MP3 file. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to turn any video into an MP3 file. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Extract an MP3 or M4A soundtrack from a video using the browser’s FFmpeg engine. Useful when a video will not play in the usual audio converter.
+- **Opening line:** Extract an MP3 or M4A soundtrack from a video using the browser’s FFmpeg engine. Useful when a video will not play in the usual audio converter.
 
 **When you'd use it:**
 
@@ -24679,8 +24649,8 @@
 
 - **Priority:** Normal · **Category:** Video
 - **Title:** Video Trimmer: Cut & Trim Video Online Free
-- **Meta description:** Cut a video down to the part you want. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to cut a video down to the part you want. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Keep the part between two timestamps. Use a fast cut for rough edits or choose precise trimming when the first frame matters.
+- **Opening line:** Keep the part between two timestamps. Use a fast cut for rough edits or choose precise trimming when the first frame matters.
 
 **When you'd use it:**
 
@@ -24711,8 +24681,8 @@
 
 - **Priority:** Normal · **Category:** Video
 - **Title:** WebM to MP4 Converter: Free, No Upload
-- **Meta description:** Convert WebM to MP4. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to convert WebM to MP4. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Turn a WebM screen recording into an MP4 for an editor or upload form. Keep the original height to preserve small text on screen.
+- **Opening line:** Turn a WebM screen recording into an MP4 for an editor or upload form. Keep the original height to preserve small text on screen.
 
 **When you'd use it:**
 
@@ -24743,8 +24713,8 @@
 
 - **Priority:** Normal · **Category:** Video
 - **Title:** WMV to MP4 Converter: Free, No Upload
-- **Meta description:** Convert WMV to MP4. Runs in your browser, so your files never leave your device. Free, no sign-up, no watermark.
-- **Opening line:** Drop your file here to convert WMV to MP4. Everything happens in your browser, so nothing is uploaded.
+- **Meta description:** Convert a Windows Media video to an MP4 for playback on other devices. Check a speaking scene to confirm the picture and sound stay together.
+- **Opening line:** Convert a Windows Media video to an MP4 for playback on other devices. Check a speaking scene to confirm the picture and sound stay together.
 
 **When you'd use it:**
 
@@ -24775,8 +24745,8 @@
 
 - **Priority:** Normal · **Category:** Web and SEO
 - **Title:** Heading Checker: Check H1 to H6 Structure
-- **Meta description:** Check a page's H1 to H6 outline. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to check a page's H1 to H6 outline. Results appear as you type.
+- **Meta description:** Read the H1 through H6 outline of a page in document order. Look for empty headings or a section that skips a level.
+- **Opening line:** Read the H1 through H6 outline of a page in document order. Look for empty headings or a section that skips a level.
 
 **When you'd use it:**
 
@@ -24807,8 +24777,8 @@
 
 - **Priority:** Normal · **Category:** Web and SEO
 - **Title:** Hreflang Tag Generator for Multilingual Sites
-- **Meta description:** Build hreflang tags for multilingual sites. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to build hreflang tags for multilingual sites. Results appear as you type.
+- **Meta description:** Describe language and region versions of a page with hreflang tags or sitemap entries. Include an optional fallback for other visitors.
+- **Opening line:** Describe language and region versions of a page with hreflang tags or sitemap entries. Include an optional fallback for other visitors.
 
 **When you'd use it:**
 
@@ -24839,8 +24809,8 @@
 
 - **Priority:** Normal · **Category:** Web and SEO
 - **Title:** Keyword Density Checker: Free Online Tool
-- **Meta description:** Check how often keywords appear in your text. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to check how often keywords appear in your text. Results appear as you type.
+- **Meta description:** Count a word or phrase and see how often it appears in a draft. Use the result to find awkward repetition while editing.
+- **Opening line:** Count a word or phrase and see how often it appears in a draft. Use the result to find awkward repetition while editing.
 
 **When you'd use it:**
 
@@ -24871,8 +24841,8 @@
 
 - **Priority:** Normal · **Category:** Web and SEO
 - **Title:** Link Extractor: Get All Links From HTML
-- **Meta description:** List every link on a page or in HTML. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to list every link on a page or in HTML. Results appear as you type.
+- **Meta description:** List links from HTML or plain text. Add the source URL to resolve relative paths and see which destinations belong to another site.
+- **Opening line:** List links from HTML or plain text. Add the source URL to resolve relative paths and see which destinations belong to another site.
 
 **When you'd use it:**
 
@@ -24903,8 +24873,8 @@
 
 - **Priority:** Normal · **Category:** Web and SEO
 - **Title:** 301 Redirect Generator: htaccess, Nginx & More
-- **Meta description:** Write 301 redirect rules for Apache, Nginx and Netlify. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to write 301 redirect rules for Apache, Nginx and Netlify. Results appear as you type.
+- **Meta description:** Pair old paths with their new destinations and generate rules for your host. Check both ends of each redirect before applying the file.
+- **Opening line:** Pair old paths with their new destinations and generate rules for your host. Check both ends of each redirect before applying the file.
 
 **When you'd use it:**
 
@@ -24935,8 +24905,8 @@
 
 - **Priority:** Normal · **Category:** Web and SEO
 - **Title:** Schema Markup Generator: JSON-LD Free
-- **Meta description:** Build JSON-LD schema for FAQs, products, articles and more. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to build JSON-LD schema for FAQs, products, articles and more. Results appear as you type.
+- **Meta description:** Create JSON-LD for an article, product, organization or other page type. Check that the details match what visitors can see on the page.
+- **Opening line:** Create JSON-LD for an article, product, organization or other page type. Check that the details match what visitors can see on the page.
 
 **When you'd use it:**
 
@@ -24967,8 +24937,8 @@
 
 - **Priority:** Normal · **Category:** Web and SEO
 - **Title:** XML Sitemap Validator: Check Sitemaps Free
-- **Meta description:** Check an XML sitemap for errors. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to check an XML sitemap for errors. Results appear as you type.
+- **Meta description:** Check sitemap XML for duplicate URLs, malformed dates and structural errors. Review the reported entries before submitting the file.
+- **Opening line:** Check sitemap XML for duplicate URLs, malformed dates and structural errors. Review the reported entries before submitting the file.
 
 **When you'd use it:**
 
@@ -24999,8 +24969,8 @@
 
 - **Priority:** Normal · **Category:** Web and SEO
 - **Title:** URL Slug Generator: Make SEO Friendly Slugs
-- **Meta description:** Turn titles into clean URL slugs. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to turn titles into clean URL slugs. Results appear as you type.
+- **Meta description:** Turn article titles into URL paths with your choice of separator and case. Review the last word if you set a length limit.
+- **Opening line:** Turn article titles into URL paths with your choice of separator and case. Review the last word if you set a length limit.
 
 **When you'd use it:**
 
@@ -25031,8 +25001,8 @@
 
 - **Priority:** Normal · **Category:** Web and SEO
 - **Title:** URL Cleaner: Remove Tracking From Links
-- **Meta description:** Strip tracking junk like utm and fbclid from links. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to strip tracking junk like utm and fbclid from links. Results appear as you type.
+- **Meta description:** Remove tracking parameters such as utm_source and fbclid from a list of links. Check that any filters or product options you need still work.
+- **Opening line:** Remove tracking parameters such as utm_source and fbclid from a list of links. Check that any filters or product options you need still work.
 
 **When you'd use it:**
 
@@ -25063,8 +25033,8 @@
 
 - **Priority:** Normal · **Category:** Web and SEO
 - **Title:** UTM Builder: Campaign URL Generator Free
-- **Meta description:** Build tagged campaign links for Google Analytics. Free and instant, and your text stays in your browser: nothing is sent to a server.
-- **Opening line:** Paste your text here to build tagged campaign links for Google Analytics. Results appear as you type.
+- **Meta description:** Tag a link with a campaign source, medium and name. Keep the spelling consistent across links so reports group the same campaign together.
+- **Opening line:** Tag a link with a campaign source, medium and name. Keep the spelling consistent across links so reports group the same campaign together.
 
 **When you'd use it:**
 

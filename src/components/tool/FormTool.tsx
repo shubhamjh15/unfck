@@ -4,6 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import { I } from "@/components/icons";
 import { Marks } from "@/components/v2/Marks";
 import type { ToolDef } from "@/registry/types";
+import { CaseBar } from "./CaseBar";
+import type { WorkedCase } from "@/registry/worked-cases";
 import type { ToolExample } from "@/registry/content";
 import { defaultOptions, freshDefaults } from "@/runtime/run";
 import { Fields } from "./Fields";
@@ -14,7 +16,7 @@ import { useRun } from "./useRun";
  * The Readout (DESIGN-PLAN §7a, form kind): inputs on the left, the answer on the right in big
  * numerals, then the supporting figures. Live tools recalculate as you type.
  */
-export function FormTool({ tool, example }: { tool: ToolDef; example?: ToolExample }) {
+export function FormTool({ tool, example, cases }: { tool: ToolDef; example?: ToolExample; cases?: WorkedCase[] }) {
   const [values, setValues] = useState<Record<string, unknown>>(() => defaultOptions(tool));
   const r = useRun(tool);
   const live = tool.live !== false;
@@ -26,13 +28,40 @@ export function FormTool({ tool, example }: { tool: ToolDef; example?: ToolExamp
     setValues(v);
   };
 
-  // the page was prerendered on deploy day: move "today" and friends to the visitor's date
+  // Use local calendar dates, including across midnight and after a suspended tab
+  // wakes. Once the user starts editing, only recalculate the result. Reset is
+  // the explicit way to return the fields to the moving defaults.
   useEffect(() => {
-    const moving = (tool.fields ?? []).filter((s) => s.now);
+    const moving = (tool.fields ?? []).filter(s => s.now);
     if (!moving.length) return;
-    const fresh = freshDefaults(tool);
-    setValues((v) => (moving.some((s) => v[s.id] === s.default && fresh[s.id] !== s.default) ? { ...v, ...Object.fromEntries(moving.filter((s) => v[s.id] === s.default).map((s) => [s.id, fresh[s.id]])) } : v));
-  }, [tool]);
+    let day = "";
+    let timer: ReturnType<typeof setTimeout>;
+    const refresh = () => {
+      const now = new Date();
+      const today = now.toDateString();
+      const rolledOver = day !== "" && today !== day;
+      if (today !== day && (!touched || rolledOver)) {
+        const fresh = freshDefaults(tool, now);
+        setValues(v => {
+          if (touched) return { ...v };
+          const changes = moving.filter(s => v[s.id] !== fresh[s.id]);
+          return changes.length || rolledOver
+            ? { ...v, ...Object.fromEntries(changes.map(s => [s.id, fresh[s.id]])) }
+            : v;
+        });
+      }
+      day = today;
+      const midnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+      clearTimeout(timer);
+      timer = setTimeout(refresh, midnight.getTime() - now.getTime() + 50);
+    };
+    refresh();
+    document.addEventListener("visibilitychange", refresh);
+    return () => {
+      clearTimeout(timer);
+      document.removeEventListener("visibilitychange", refresh);
+    };
+  }, [tool, touched]);
 
   useEffect(() => {
     if (!live) return;
@@ -48,6 +77,9 @@ export function FormTool({ tool, example }: { tool: ToolDef; example?: ToolExamp
   const peek = live && (tool.fields?.length ?? 0) > 1;
   return (
     <div className="ws ws--form">
+      {cases && <CaseBar items={cases} current={values}
+        build={item => ({ ...freshDefaults(tool), ...item.values })}
+        apply={v => { r.reset(); set(v); if (!live) r.run({ values: v }, {}); }} />}
       <div className="formtool">
         <form
           className="formtool__fields"
@@ -108,7 +140,7 @@ export function FormTool({ tool, example }: { tool: ToolDef; example?: ToolExamp
             <div className="out-empty">
               <p className="out-empty__h">{live ? "Fill in the fields and the answer appears here." : "Fill in the fields, then press Calculate."}</p>
               <p className="out-empty__p">{tool.description}</p>
-              {example?.input?.values && (
+              {!cases && example?.input?.values && (
                 <button type="button" className="btn btn--ghost btn--sm" onClick={() => {
                     const v = { ...freshDefaults(tool), ...example.input.values };
                     set(v);
