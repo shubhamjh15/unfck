@@ -72,6 +72,7 @@ export const EVERYDAY_GUIDES: Record<string, Guide> = {
   },
 
   "color-contrast-checker": {
+    updated: "2026-12-28",
     title: "Color Contrast Checker: WCAG AA/AAA & APCA",
     description: "Check text and background colours against WCAG 2 AA and AAA, see the APCA score, and get the closest text colour that passes when a pair fails.",
     intro: [

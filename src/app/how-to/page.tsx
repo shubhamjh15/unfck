@@ -42,6 +42,17 @@ export default function HowToHub() {
             </a>
           ))}
         </nav>
+        <section className="hthub__group" aria-labelledby="research-h">
+          <h2 id="research-h" className="hthub__h2">Design and accessibility</h2>
+          <ul className="hthub__list">
+            <li>
+              <Link href="/research/contrast-rounding">
+                <b>Why a 4.50:1 contrast ratio can fail WCAG</b>
+                <span>Compare two colours that round to the same value and download 100,719 test pairs.</span>
+              </Link>
+            </li>
+          </ul>
+        </section>
         {GROUPS.map((g) => (
           <section key={g.id} id={g.id} className="hthub__group" aria-labelledby={`${g.id}-h`}>
             <h2 id={`${g.id}-h`} className="hthub__h2">

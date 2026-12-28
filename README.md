@@ -29,6 +29,10 @@
 
 [Four reproducible file checks](docs/file-conversion-checks.md) cover lost leading zeros, duplicate spreadsheet rows, mixed PDF sizes and a ZIP larger than its inputs. The sample files, expected results and a small Python verification script are included.
 
+## Test WCAG contrast rounding
+
+For a design-system regression test, try [two colours that both display 4.50:1](https://unfck.site/research/contrast-rounding) but give different WCAG results. The [Node.js scan](public/research/contrast/scan.mjs) and [independent Python check](public/research/contrast/verify.py) reproduce 100,719 threshold cases without dependencies.
+
 ## The shelves
 
 <div align="center">

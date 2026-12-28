@@ -345,6 +345,9 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
             {sources.length > 0 && (
               <section aria-labelledby="sources">
                 <h2 id="sources">Sources</h2>
+                {t.id === "color-contrast-checker" && (
+                  <p><Link className="ulink" href="/research/contrast-rounding">Compare near-identical colours and download 100,719 WCAG contrast test pairs</Link></p>
+                )}
                 <ul>
                   {sources.map(s => <li key={s.url}><a className="ulink" href={s.url}>{s.name}</a></li>)}
                 </ul>

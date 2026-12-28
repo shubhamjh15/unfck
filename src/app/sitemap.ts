@@ -21,6 +21,7 @@ const PAGES_UPDATED: Record<string, string> = {
   "/support": "2026-12-27",
   "/sponsor": "2026-12-12",
   "/developers": "2026-12-17",
+  "/research/contrast-rounding": "2026-12-28",
 };
 
 const day = (d: string) => new Date(`${d}T00:00:00Z`);
@@ -38,7 +39,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...TOOLS.map((t) => entry(`/tools/${t.id}`, toolDate(t.id))),
     ...Object.entries(PAGES_UPDATED).map(([p, d]) => entry(p, d)),
     // comparisons move with the date their competitor facts were checked
-    entry("/how-to", HOWTO_UPDATED),
+    entry("/how-to", later(HOWTO_UPDATED, PAGES_UPDATED["/research/contrast-rounding"])),
     ...HOWTOS.map((h) => entry(`/how-to/${h.slug}`, HOWTO_UPDATED)),
     entry("/compare", FACTS_CHECKED),
     ...COMPETITORS.map((c) => entry(`/compare/unfck-vs-${c.slug}`, FACTS_CHECKED)),
