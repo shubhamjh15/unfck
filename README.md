@@ -21,7 +21,7 @@
 - **It runs in your browser tab.** Your files are not uploaded anywhere. There is no application server, no database and no upload endpoint.
 - **No account, no paywall, no watermark.**
 - **782 tools** across 19 shelves, each with a plain-English page on how it works and what it can't do.
-- **Open source.** This repo is the whole site. The engine is also on npm as [`unfck-tools`](#use-it-from-code), so you can run the same tools from code.
+- **Public source and an MIT-licensed SDK.** This repository contains the website. The [SDK](packages/sdk/LICENSE) is available on npm as [`unfck-tools`](#use-it-from-code). See the [licence details](#licence) before reusing other files.
 
 <br>
 
@@ -32,6 +32,25 @@
 ## Test WCAG contrast rounding
 
 For a design-system regression test, try [two colours that both display 4.50:1](https://unfck.site/research/contrast-rounding) but give different WCAG results. The [Node.js scan](public/research/contrast/scan.mjs) and [independent Python check](public/research/contrast/verify.py) reproduce 100,719 threshold cases without dependencies.
+
+### A four-case test for light and dark backgrounds
+
+Increase the blue channel from 119 to 120. Both displayed ratios stay the same to two decimals, and both decisions change. The two columns test different WCAG criteria.
+
+| Text colour | White background · AA large text, 3:1 | Black background · AAA normal text, 7:1 |
+| --- | --- | --- |
+| `#769f77` | 3.001738 · pass | 6.995947 · fail |
+| `#769f78` | 2.999666 · fail | 7.000778 · pass |
+
+Run the [four checks](docs/contrast-neighbours.mjs) with Node.js 20 or later. Add `--scan` to try every single-channel step across 8-bit sRGB. The [Python 3.10+ cross-check](docs/contrast-neighbours.py) uses the published CSV instead. Neither script needs dependencies or network access.
+
+```sh
+node docs/contrast-neighbours.mjs
+node docs/contrast-neighbours.mjs --scan
+python docs/contrast-neighbours.py
+```
+
+Of 50,135,040 distinct steps, 28,849 cross a 3, 4.5 or 7 threshold on white or black without changing the corresponding two-decimal readout. Of those, 4,274 do so on both backgrounds. Each step changes one channel by one and is counted once regardless of direction. These counts describe opaque colours on two solid backgrounds. AI assisted with the analysis and code.
 
 ## The shelves
 
