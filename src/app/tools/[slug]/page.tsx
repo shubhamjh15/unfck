@@ -153,6 +153,7 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
   const sources = methodSources(t.id);
   const toc: [string, string][] = [
     ["about", "About this tool"],
+    ...(t.id === "prime-checker" ? [["prime-activity", "The seating challenge"] as [string, string]] : []),
     ...(c.uses.length ? [["uses", "When you’d use it"] as [string, string]] : []),
     ...(c.example ? [["example", "Example"] as [string, string]] : []),
     ...c.sections.map((sec, k) => [`g${k}`, sec.h] as [string, string]),
@@ -218,7 +219,6 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
                   {lk(p)}
                 </p>
               ))}
-              {t.id === "prime-checker" && <PrimeTiles />}
               {howToForTool(t.id).slice(0, 2).map((h) => (
                 <p key={h.slug} className="aka">
                   <span className="label">Step-by-step guide</span>{" "}
@@ -228,6 +228,7 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
                 </p>
               ))}
             </section>
+            {t.id === "prime-checker" && <PrimeTiles />}
             {c.uses.length > 0 && (
               <section aria-labelledby="uses">
                 <h2 id="uses">When you&rsquo;d use it</h2>

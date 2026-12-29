@@ -20,4 +20,4 @@ const revisions = new Set([
   "compare-pdf", "interleave-pdf", "file-compare",
 ]);
 export const toolUpdated = (id: string): string =>
-  later(GUIDES[id]?.updated ?? TEMPLATE_UPDATED, revisions.has(id) ? "2026-12-29" : TEMPLATE_UPDATED);
+  later(GUIDES[id]?.updated ?? TEMPLATE_UPDATED, (id === "prime-checker" || revisions.has(id)) ? "2026-12-29" : TEMPLATE_UPDATED);
