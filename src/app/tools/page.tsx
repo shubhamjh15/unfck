@@ -105,7 +105,7 @@ export default function ToolsPage() {
           <ul className="shelf">
             {studios.map((t) => (
               <li key={t.id}>
-                <Link href={`/tools/${t.id}`} className="shelf__card">
+                <Link prefetch={false} href={`/tools/${t.id}`} className="shelf__card">
                   <span className="shelf__img">
                     {SHOT[t.id] ? (
                       // eslint-disable-next-line @next/next/no-img-element
@@ -133,7 +133,7 @@ export default function ToolsPage() {
               const list = toolsByCategory(c.id);
               return (
                 <li key={c.id}>
-                  <Link href={`/categories/${c.id}`} data-cat={c.id}>
+                  <Link prefetch={false} href={`/categories/${c.id}`} data-cat={c.id}>
                     <span className="qa__icon" data-cat={c.id}>
                       <Icon size={20} />
                     </span>

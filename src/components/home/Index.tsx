@@ -56,7 +56,7 @@ export function Index({ rows, total }: { rows: IndexRow[]; total: number }) {
         <ol>
           {rows.map((row, i) => (
             <li key={row.id} data-hot={hot === i} onPointerEnter={(e) => e.pointerType === "mouse" && setHot(i)}>
-              <Link href={`/categories/${row.id}`} onFocus={() => setHot(null)}>
+              <Link prefetch={false} href={`/categories/${row.id}`} onFocus={() => setHot(null)}>
                 <span className="ix__name">{row.nav}</span>
                 <sup className="ix__count">{row.count}</sup>
                 <span className="ix__desc">{row.description}</span>

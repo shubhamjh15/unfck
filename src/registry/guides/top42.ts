@@ -201,13 +201,18 @@ export const TOP_GUIDES_42: Record<string, Guide> = {
   },
 
   "excel-sheet-viewer": {
+    updated: "2026-12-29",
     title: "Excel Viewer: Open XLSX Files Online, Free",
     description: "Open and read Excel (.xlsx, .xls) and OpenDocument (.ods) files in your browser without Excel. See any sheet as a table, with the list of sheets and row count.",
     intro: [
       "Drop an .xlsx, .xls, .ods or .csv file and read it as a table right in your browser, with no Excel, no Google account and no upload. The first sheet opens by default, and all sheet names are listed so you can open any other by name. You also see the row count.",
       "Formulas show their last calculated values. Charts, images, macros and most formatting aren't displayed; it's a fast, private way to see the data.",
     ],
-    steps: ["Drop the spreadsheet.", "Read the first sheet, or type another sheet's name.", "Scroll the table (up to 5,000 rows shown)."],
+    steps: [
+      "Choose a workbook and leave the sheet name empty to preview the first tab.",
+      "Read All sheets above the table. For another tab, copy its exact name into Sheet name and run the viewer again.",
+      "The first nonempty row supplies the column names. For larger sheets, use Filter preview rows or Next to search within the first 5,000 nonempty data rows.",
+    ],
     sections: [
       {
         h: "When it's handy",

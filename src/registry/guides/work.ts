@@ -54,6 +54,7 @@ export const WORK_GUIDES: Record<string, Guide> = {
   },
 
   "excel-to-csv": {
+    updated: "2026-12-29",
     title: "Excel to CSV Converter: XLSX, XLS & ODS",
     description: "Convert an .xlsx, .xls or .ods sheet to CSV in your browser. Pick the sheet and the delimiter; formulas export as their calculated values. Nothing is uploaded.",
     intro: [
@@ -62,7 +63,7 @@ export const WORK_GUIDES: Record<string, Guide> = {
     ],
     steps: [
       "Open the .xlsx, .xls or .ods file.",
-      "Type the sheet name if it isn't the first sheet.",
+      "Type the exact worksheet name, including spaces, or leave it empty for the first tab. Check the sheet named in the result before importing the CSV.",
       "Choose the delimiter: comma for most systems, semicolon for European Excel.",
       "Download the CSV.",
     ],
@@ -171,16 +172,18 @@ export const WORK_GUIDES: Record<string, Guide> = {
   },
 
   "unix-timestamp-converter": {
+    updated: "2026-12-29",
     title: "Unix Timestamp Converter: Epoch to Date & Back",
     description: "Convert Unix timestamps in seconds, milliseconds, microseconds or nanoseconds to readable dates, and dates back to timestamps. Units detected automatically.",
     intro: [
-      "Paste a Unix timestamp to see it as a UTC date, a date in your chosen time zone, and how long ago or how far ahead it is. The unit is detected automatically, so 1765000000 (seconds), 1765000000123 (milliseconds), and microsecond or nanosecond values from logs all just work.",
+      "A Unix timestamp describes a single instant. The local column displays that instant in the selected time zone. The UTC column gives you a fixed reference for comparing logs from different machines.",
       "It also works the other way: paste a date like 2026-12-03T10:00:00Z and get its timestamp. Paste up to 500 lines at once to convert a whole column from a log or a database export. Leave the box empty to see the current timestamp.",
     ],
     steps: [
-      "Paste one timestamp or date per line, or leave it empty for now.",
-      "Choose the time zone for the local column.",
-      "Read the detected unit, UTC time, local time and relative time.",
+      "Paste up to 500 nonempty lines, or leave the input empty to see the current time.",
+      "For numeric input, select the unit named by your data source. Use Auto for mixed modern timestamps.",
+      "Choose a time zone for the local display. For a date with a clock time, include Z or an explicit offset to make the instant unambiguous.",
+      "Compare the UTC value and unit. Invalid lines stay visible in the table so you can correct them.",
     ],
     sections: [
       {
@@ -197,7 +200,7 @@ export const WORK_GUIDES: Record<string, Guide> = {
               ],
             },
           },
-          "Values below 100,000,000,000 are read as seconds. The only clash is a millisecond value from before March 1973, which would be read as seconds; for those, multiply by 1000 first or add the unit explicitly in your code.",
+          "Auto uses the number of digits before the decimal point, ignoring leading zeros and the sign. Up to 11 digits means seconds, 12 to 14 means milliseconds, 15 to 17 means microseconds and 18 or more means nanoseconds. Shorter values near 1970 can fit several units. Choose an explicit unit when you know it.",
         ],
       },
       {
@@ -220,7 +223,7 @@ export const WORK_GUIDES: Record<string, Guide> = {
         ],
       },
       {
-        h: "Gotchas",
+        h: "How much precision survives the conversion?",
         body: [
           {
             list: [
@@ -236,8 +239,8 @@ export const WORK_GUIDES: Record<string, Guide> = {
     faq: [
       { q: "What is a Unix timestamp?", a: "The number of seconds since 00:00:00 UTC on 1 January 1970, the Unix epoch. It's the same number everywhere in the world at a given moment." },
       { q: "How do I convert a specific date and time zone to a timestamp?", a: "Type the date with its offset, like 2026-12-03T10:00:00+05:30, or use Date to Unix Timestamp, where you enter the date and any IANA time zone separately." },
-      { q: "Why does my timestamp show a date in 1970?", a: "It's probably in milliseconds or seconds but was read as the other unit by your code. 1765000000 as milliseconds is 21 January 1970, which is the classic sign of a unit mix-up." },
-      { q: "How do I read the exp field in a JWT?", a: "exp is a Unix timestamp in seconds. Paste it here, or paste the whole token into the JWT Decoder, which shows exp, iat and nbf as dates." },
+      { q: "Why does my timestamp show a date in 1970?", a: "A value in seconds read as milliseconds often lands in January 1970. Try 1700000000 as Seconds to see 14 November 2023 in UTC. The same digits read as Milliseconds land on 20 January 1970." },
+      { q: "Are two matching dates proof that two log entries happened at the same instant?", a: "Only to the precision shown. The timestamps 1700000000999000000 and 1700000000999999999 nanoseconds both display 2023-11-14T22:13:20.999Z. Keep the original values to order events inside that millisecond." },
       { q: "How do I convert Excel serial dates?", a: "Excel counts days from 1900, not seconds from 1970. Use the Excel Date Converter for those." },
     ],
   },

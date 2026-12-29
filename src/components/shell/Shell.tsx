@@ -71,12 +71,12 @@ export function Shell({ cats, total, children, crumb, studio: initialStudio = fa
             <I.spark size={19} />
             <span>Home</span>
           </Link>
-          <Link href="/tools/recent" className="sh-item" aria-current={path === "/tools/recent" ? "page" : undefined}>
+          <Link prefetch={false} href="/tools/recent" className="sh-item" aria-current={path === "/tools/recent" ? "page" : undefined}>
             <I.reset size={19} />
             <span>Recent</span>
             {recent.length > 0 && <b className="sh-count">{recent.length}</b>}
           </Link>
-          <Link href="/tools/favorites" className="sh-item" aria-current={path === "/tools/favorites" ? "page" : undefined}>
+          <Link prefetch={false} href="/tools/favorites" className="sh-item" aria-current={path === "/tools/favorites" ? "page" : undefined}>
             <I.check size={19} />
             <span>Favorites</span>
             {favs.length > 0 && <b className="sh-count">{favs.length}</b>}
@@ -89,7 +89,7 @@ export function Shell({ cats, total, children, crumb, studio: initialStudio = fa
               return (
                 <li key={c.id} data-open={isOpen}>
                   <div className="sh-cat">
-                    <Link href={`/categories/${c.id}`} className="sh-item" aria-current={path === `/categories/${c.id}` ? "page" : undefined} title={c.name}>
+                    <Link prefetch={false} href={`/categories/${c.id}`} className="sh-item" aria-current={path === `/categories/${c.id}` ? "page" : undefined} title={c.name}>
                       <Icon size={17} className="sh-ico" aria-hidden="true" />
                       <span>{c.name}</span>
                       <b className="sh-count">{c.count}</b>
@@ -102,13 +102,13 @@ export function Shell({ cats, total, children, crumb, studio: initialStudio = fa
                     <ul className="sh-sub">
                       {c.top.map((t) => (
                         <li key={t.id}>
-                          <Link href={`/tools/${t.id}`} aria-current={path === `/tools/${t.id}` ? "page" : undefined}>
+                          <Link prefetch={false} href={`/tools/${t.id}`} aria-current={path === `/tools/${t.id}` ? "page" : undefined}>
                             {t.name}
                           </Link>
                         </li>
                       ))}
                       <li>
-                        <Link href={`/categories/${c.id}`} className="sh-all">
+                        <Link prefetch={false} href={`/categories/${c.id}`} className="sh-all">
                           All {c.count} →
                         </Link>
                       </li>

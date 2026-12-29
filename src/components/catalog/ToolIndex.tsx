@@ -42,7 +42,7 @@ export function ToolIndex({ groups }: { groups: { id: string; name: string; tool
       {groups.map((g) => (
         <section key={g.id} className="cgroup" data-cat={g.id} aria-labelledby={`cg-${g.id}`}>
           <h2 className="cgroup__h" id={`cg-${g.id}`}>
-            <Link href={`/categories/${g.id}`}>{g.name}</Link>
+            <Link prefetch={false} href={`/categories/${g.id}`}>{g.name}</Link>
             <span className="num">{g.tools.length}</span>
           </h2>
           <ToolRows tools={g.tools} />

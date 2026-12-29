@@ -272,6 +272,26 @@
   margin-top: -6px;
 }
 
+.otable-tools,
+.otable-pages {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.otable-tools {
+  padding: 10px 14px;
+  font-size: var(--t-small);
+  color: var(--text-2);
+}
+.otable-tools .input {
+  flex: 1 1 170px;
+  min-width: 0;
+  max-width: 100%;
+}
+.otable-pages {
+  margin-inline-start: auto;
+}
 .otable-wrap {
   overflow: auto;
   max-height: 60vh;

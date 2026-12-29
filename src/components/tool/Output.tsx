@@ -6,6 +6,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { I } from "@/components/icons";
 import type { OutFile, ToolOutput } from "@/registry/types";
 import { downloadBlob, zipFiles } from "@/runtime/download";
+import { previewRows } from "@/runtime/preview";
 import { bytes } from "@/runtime/format";
 
 export function CopyButton({ text, label = "Copy", className = "btn btn--quiet btn--sm" }: { text: string; label?: string; className?: string }) {
@@ -92,39 +93,59 @@ export function Stats({ stats, noHero = false }: { stats: NonNullable<ToolOutput
 }
 
 export function Table({ table }: { table: NonNullable<ToolOutput["table"]> }) {
-  const MAX = 1000;
+  const [filter, setFilter] = useState({ table, query: "", page: 0 });
+  // Do not carry an old filter into a different result or keep previous files in memory.
+  if (filter.table !== table) setFilter({ table, query: "", page: 0 });
+  const view = useMemo(() => previewRows(table.rows, filter.query, filter.page), [table, filter]);
+  const resetScroll = useRef<HTMLDivElement>(null);
+  const change = (query: string, page = 0) => {
+    if (resetScroll.current) resetScroll.current.scrollTop = 0;
+    setFilter({ table, query, page });
+  };
   return (
-    <div className="otable-wrap" tabIndex={0} role="region" aria-label="Result table">
-      <table className="otable">
-        {table.columns.length > 0 && (
-          <thead>
-            <tr>
-              {table.columns.map((c, k) => (
-                <th key={k} scope="col">
-                  {c}
-                </th>
-              ))}
-            </tr>
-          </thead>
-        )}
-        <tbody>
-          {table.rows.slice(0, MAX).map((r, k) => (
-            <tr key={k}>
-              {r.map((c, j) => (
-                <td key={j} data-num={typeof c === "number" || undefined}>
-                  {String(c)}
-                </td>
-              ))}
-            </tr>
-          ))}
-        </tbody>
-      </table>
-      {table.rows.length > MAX && (
-        <p className="out-placeholder">
-          Showing {MAX.toLocaleString()} of {table.rows.length.toLocaleString()} rows. Download or copy the output for everything.
-        </p>
+    <>
+      {table.rows.length > 25 && (
+        <div className="otable-tools">
+          <input type="search" className="input" aria-label="Filter preview rows" placeholder="Filter preview rows" autoComplete="off"
+            value={filter.query} onChange={e => change(e.target.value)} />
+          <span role="status" className="num">
+            {view.count ? `${view.start.toLocaleString()}–${view.end.toLocaleString()} of ${view.count.toLocaleString()}` : "No matching rows"}
+          </span>
+          {view.pages > 1 && (
+            <div className="otable-pages">
+              <button type="button" className="btn btn--ghost btn--sm" disabled={!view.current} onClick={() => change(filter.query, view.current - 1)}>Previous</button>
+              <button type="button" className="btn btn--ghost btn--sm" disabled={view.current + 1 >= view.pages} onClick={() => change(filter.query, view.current + 1)}>Next</button>
+            </div>
+          )}
+        </div>
       )}
-    </div>
+      <div className="otable-wrap" ref={resetScroll} tabIndex={0} role="region" aria-label="Result table">
+        <table className="otable">
+          {table.columns.length > 0 && (
+            <thead>
+              <tr>
+                {table.columns.map((c, k) => (
+                  <th key={k} scope="col">
+                    {c}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+          )}
+          <tbody>
+            {view.visible.map((r, k) => (
+              <tr key={k}>
+                {r.map((c, j) => (
+                  <td key={j} data-num={typeof c === "number" || undefined}>
+                    {String(c)}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </>
   );
 }
 

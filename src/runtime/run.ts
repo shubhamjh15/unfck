@@ -23,6 +23,8 @@ export const LARGE_FILE_WARN = 1024 * 1024 * 1024; // 1 GB
 
 export async function validateFiles(tool: ToolDef, files: File[]): Promise<void> {
   const min = tool.minFiles ?? 1;
+  if (tool.maxFiles !== undefined && files.length > tool.maxFiles)
+    throw new ToolError(min === tool.maxFiles ? `Choose exactly ${min} files. Remove the extras and try again.` : `Choose up to ${tool.maxFiles} files.`);
   if (files.length < min) throw new ToolError(min === 1 ? "Choose a file first." : `Choose at least ${min} files.`);
   if (!tool.multiple && files.length > 1) throw new ToolError("This tool takes one file at a time.");
   for (const f of files) {

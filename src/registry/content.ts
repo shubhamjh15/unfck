@@ -1,3 +1,4 @@
+import { fileOutcome } from "./file-outcome";
 import { SAMPLE_EXERCISES } from "./sample-exercises";
 import { CATEGORY_MAP } from "./categories";
 import { COPY } from "./copy";
@@ -42,6 +43,22 @@ export interface ToolContent {
 const list = (a: string[]) => (a.length <= 1 ? a.join("") : `${a.slice(0, -1).join(", ")} and ${a[a.length - 1]}`);
 const sameText = (x: string) => x.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 const fmt = (f: string) => (f.length <= 5 ? f.toUpperCase() : f);
+
+const storageNotes: Record<string, string> = {
+  "online-whiteboard": "Autosave starts on. This browser can reopen your board, including images, after you close the tab. Turn off autosave on shared devices and clear saved site data before leaving.",
+  "pdf-editor": "The editor works on a local copy of the PDF. If you choose to remember a signature, it can appear again in this browser. Turn off that setting and clear saved data on shared devices.",
+  "invoice-generator": "The invoice is prepared on this device. Autosave and Remember my details can retain a draft or your business details in this browser. Check both settings on a shared device.",
+  "color-studio": "Saved swatches stay in this browser. Copy the color codes before clearing saved site data if you want to keep the palette.",
+  "online-ruler": "Calibration is saved in this browser. Recalibrate after changing the display or zoom, especially on a shared device.",
+  "online-protractor": "The tool runs on this device. The ruler and protractor share a workspace that can remember ruler calibration in this browser.",
+  "pomodoro-timer": "The browser remembers your timer settings, including the lengths of focus sessions and breaks.",
+  "spreadsheet-duplicate-finder": "The comparisons run locally. The preview can show personal data from the selected columns. The downloaded row index contains only numbers, and stays on your device after the tab closes.",
+  "sum-calculator": "The numbers stay in this browser during the calculation. The column preview can show the original amounts, so check what is visible before sharing your screen.",
+  "remove-background": "The first run can download a model into your browser. Your image is processed on this device. Save the result before closing the tab.",
+  "screen-recorder": "The recording is made in this browser. Choose a tab or window carefully, hide private messages and stop sharing when you finish. A downloaded recording stays on the device.",
+  "webcam-recorder": "The browser asks for permission to capture media. Check what is in the frame before you record. Downloaded recordings stay on your device.",
+  "voice-recorder": "Audio is recorded in this browser with microphone permission. A downloaded recording stays on your device. Review your browser’s site permissions if you want to revoke access.",
+};
 
 export function toolContent(t: ToolDef): ToolContent {
   const cat = CATEGORY_MAP[t.category];
@@ -91,18 +108,22 @@ export function toolContent(t: ToolDef): ToolContent {
   }
 
   const facts: [string, string][] = [];
-  const ins = t.inputFormats.filter((f) => !["values"].includes(f));
-  if (ins.length) facts.push(["Input", ins.includes("any") ? "Any file" : ins.map(fmt).join(", ")]);
-  if (t.outputFormats.length) facts.push(["Output", t.outputFormats.map(fmt).join(", ")]);
+  if (t.kind === "file") {
+    const { input, output, count } = fileOutcome(t);
+    facts.push(["Input", input], ["Output", output], ["Files per run", count]);
+  } else {
+    const ins = t.inputFormats.filter(f => f !== "values");
+    if (ins.length) facts.push(["Input", ins.includes("any") ? "Any file" : ins.map(fmt).join(", ")]);
+    if (t.outputFormats.length) facts.push(["Output", t.outputFormats.map(fmt).join(", ")]);
+  }
   facts.push(["Category", cat.name]);
-  if (t.kind === "file") facts.push(["Files per run", (t.minFiles ?? 1) > 1 ? "At least " + t.minFiles : t.multiple ? "One or more" : "One"]);
   if (t.kind === "text" || t.kind === "text2") facts.push(["Run", t.live ? "As you type, or manually for large inputs" : "Run button or Ctrl + Enter"]);
   if (t.kind === "form" && !t.component) facts.push(["Result", t.live === false ? "Press Calculate" : "Updates as you type"]);
   facts.push(["Price", "Free without an account"]);
 
-  const privacy = t.kind === "file"
-    ? "The browser reads your files on this device. If you download the result, that copy stays in your downloads after you close this tab."
-    : "Processing runs in this browser. The tool link points to a blank workspace or its default example and does not include the values you enter.";
+  const privacy = storageNotes[t.id] ?? (t.kind === "file"
+    ? "Your browser reads the selected files on this device. Downloads remain on the device after the tab closes."
+    : "This tool runs in your browser. The page address does not include your input.");
 
   // hand-written questions only, near-duplicates dropped
   const own = [...(v2?.faq ?? []), ...(guide?.faq ?? []), ...(t.faq ?? [])];

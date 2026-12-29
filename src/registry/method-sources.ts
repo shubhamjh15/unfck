@@ -7,6 +7,14 @@ function cite(ids: string, name: string, url: string) {
 }
 
 cite("prime-checker", "Wolfram MathWorld on the definition of a prime number", "https://mathworld.wolfram.com/PrimeNumber.html");
+cite("date-to-timestamp unix-timestamp-converter date-format-converter", "MDN on Unix milliseconds, UTC and local date handling", "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date");
+cite("timezone-converter date-to-timestamp unix-timestamp-converter", "IANA time zone data and rules for clock changes", "https://www.iana.org/time-zones");
+cite("date-calculator business-days-calculator", "Microsoft’s WORKDAY examples with holiday dates", "https://support.microsoft.com/en-us/excel/functions/workday-function");
+cite("spreadsheet-duplicate-finder csv-duplicate-remover", "Microsoft’s instructions for reviewing duplicate values in Excel", "https://support.microsoft.com/en-us/excel/find-and-remove-duplicates");
+cite("sum-calculator excel-to-csv csv-to-excel", "Microsoft’s text import guide for decimal and thousands separators", "https://support.microsoft.com/en-us/excel/text-import-wizard");
+cite("excel-to-json excel-to-csv csv-to-excel excel-sheet-viewer", "Microsoft on preserving leading zeros and long numbers in Excel", "https://support.microsoft.com/en-gb/excel/keeping-leading-zeros-and-large-numbers");
+cite("spreadsheet-formula-viewer", "Microsoft on switching between formulas and displayed values", "https://support.microsoft.com/en-us/excel/display-or-hide-formulas");
+cite("csv-row-counter csv-merger csv-to-json json-to-csv spreadsheet-duplicate-finder", "CSV records, quoted fields and embedded line breaks in RFC 4180", "https://www.rfc-editor.org/rfc/rfc4180#section-2");
 cite("date-calculator", "US Naval Observatory rules for Gregorian leap years", "https://aa.usno.navy.mil/faq/leap_years");
 cite("date-calculator week-number-calculator", "ISO 8601 calendar dates and week numbers", "https://www.iso.org/iso-8601-date-and-time-format.html");
 cite("mb-to-gb gb-to-mb gb-to-gib data-storage-converter", "NIST definitions of decimal and binary prefixes", "https://pml.nist.gov/cuu/Units/binary.html");

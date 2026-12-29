@@ -31,7 +31,7 @@ export default function CategoriesPage() {
             const list = toolsByCategory(c.id);
             return (
               <li key={c.id} className="crow">
-                <Link href={`/categories/${c.id}`} className="crow__link">
+                <Link prefetch={false} href={`/categories/${c.id}`} className="crow__link">
                   <span className="crow__name crow__name--cat">
                     {Icon ? <Icon size={20} /> : null}
                     {c.name}

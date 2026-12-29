@@ -7,7 +7,7 @@ const DESC = "UNFCK processes files inside your browser, so nothing is uploaded 
 export const metadata: Metadata = pageMeta({ title: "Privacy policy: your files never leave your device", description: DESC, path: "/privacy" });
 
 const STORED: [string, string][] = [
-  ["Saved and recently used tools", "Tool names only, so the search palette and the tools list can show them."],
+  ["Saved and recently used tools", "Tool identifiers and recent-use times let the search palette and tools list show your history. This list excludes your inputs."],
   ["Ruler calibration and Pomodoro settings", "Only after you save or change them."],
   ["Invoice drafts and your business details", "Only if you turn on autosave or press \u201cRemember my details\u201d."],
   ["Signatures and colour palettes", "The PDF editor can remember signatures when you turn that option on. Colour Studio saves swatches you choose to keep."],

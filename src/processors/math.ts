@@ -19,30 +19,95 @@ export function numbers(s: string): number[] {
   return numberTokens(s).map(Number);
 }
 
-// Pasted amounts often differ by several orders of magnitude. Align ordinary
-// decimal places before adding so a small adjustment survives cancellation.
-function listTotal(parts: string[]): string {
+/** An export is a column, so a misplaced separator should be an error on
+ * that line, never a second number. Keep the original for reconciliation. */
+function amountColumn(raw: string, comma: boolean) {
+  const rows: { line: number; raw: string; value: string }[] = [];
+  const decimal = comma ? "," : ".";
+  const grouping = comma ? "." : ",";
+  for (const [i, line] of raw.split(/\r\n?|\n/).entries()) {
+    if (!line.trim()) continue;
+    const fail = () => new ToolError(`Line ${i + 1} needs one amount like ${comma ? "1.234,56" : "1,234.56"}. Check the grouping and decimal mark.`);
+    let value = line.trim().replace(/[\u00a0\u202f]/g, " ").replace(/[\u2212\u2013]/g, "-");
+    const negative = value.startsWith("(") && value.endsWith(")");
+    if (negative) value = value.slice(1, -1).trim();
+    const match = /^([+-]?)\s*([$€£¥₹]?)\s*([+-]?)\s*([\d., ]+?)\s*([$€£¥₹]?)$/.exec(value);
+    if (!match) throw fail();
+    const [, before, prefix, after, numeric, suffix] = match;
+    if (prefix && suffix || before && after || negative && (before || after)) throw fail();
+    const [whole, fraction, extra] = numeric.split(decimal);
+    if (extra !== undefined || (fraction !== undefined && !/^\d+$/.test(fraction))) throw fail();
+    if (!whole && !fraction) throw fail();
+    if (whole.includes(grouping) && whole.includes(" ")) throw fail();
+    const grouped = whole.replaceAll(grouping, " ");
+    // Standard groups of three or the South Asian 12 34 567 pattern.
+    if (whole && !/^(?:\d+|\d{1,3}(?: \d{3})+|\d{1,2}(?: \d{2})+ \d{3})$/.test(grouped)) throw fail();
+    const sign = negative || (before || after) === "-" ? "-" : "";
+    const plain = sign + (grouped.replaceAll(" ", "") || "0") + (fraction ? "." + fraction : "");
+    rows.push({ line: i + 1, raw: line.trim(), value: plain });
+  }
+  if (!rows.length) throw new ToolError("Paste a column of amounts, one per line.");
+  return rows;
+}
+
+/** Expand scientific notation without rounding a small entry away when
+ * another term is much larger. Keep exponent and precision work bounded. */
+function plainDecimal(token: string) {
+  const m = /^([+-]?)(\d*)(?:\.(\d*))?(?:e([+-]?\d+))?$/i.exec(token);
+  if (!m || !(m[2] || m[3])) throw new ToolError(`“${token}” is not a decimal number.`);
+  const [, sign, integer, fraction = "", exp = "0"] = m;
+  const digits = integer + fraction;
+  const point = integer.length + Number(exp);
+  if (digits.length - point > 100) throw new ToolError("Use at most 100 decimal places per entry.");
+  if (point > 1000) throw new ToolError("Use at most 1,000 digits before the decimal point.");
+  return (sign === "-" ? "-" : "") + (point <= 0 ? "0." + "0".repeat(-point) + digits
+    : point >= digits.length ? digits.padEnd(point, "0") : digits.slice(0, point) + "." + digits.slice(point));
+}
+
+function sumInput(raw: string, layout: unknown) {
+  const symbols = new Set(raw.match(/[$€£¥₹]/g));
+  if (symbols.size > 1) throw new ToolError("The amounts have different currency symbols. Add each currency separately.");
+  const column = layout === "column" || layout === "decimal";
+  if (!column && raw.includes("%")) throw new ToolError("Remove the percent sign and check which values should be added.");
+  const rows = column ? amountColumn(raw, layout === "decimal") : undefined;
+  const parts = rows?.map(r => r.value) ?? numberTokens(raw).map(plainDecimal);
   let places = 0;
   for (const p of parts) {
-    if (!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(p)) {
-      const n = parts.reduce((total, token) => total + Number(token), 0);
-      if (!Number.isFinite(n)) throw new ToolError("The total is outside the numeric range.");
-      return n.toLocaleString("en-US", { maximumSignificantDigits: 15 });
-    }
     const point = p.indexOf(".");
     if (point >= 0) places = Math.max(places, p.length - point - 1);
+    if ((point < 0 ? p.length : point) > 1001) throw new ToolError("Use at most 1,000 digits before the decimal point.");
   }
   if (places > 100) throw new ToolError("Use at most 100 decimal places per entry.");
-  let total = 0n;
-  for (const p of parts) {
+  const format = (value: bigint) => {
+    const digits = (value < 0n ? -value : value).toString().padStart(places + 1, "0");
+    const integer = places ? digits.slice(0, -places) : digits;
+    const fraction = places ? digits.slice(-places).replace(/0+$/, "") : "";
+    return (value < 0n ? "-" : "") + BigInt(integer).toLocaleString("en-US") + (fraction ? "." + fraction : "");
+  };
+  let positive = 0n, negative = 0n;
+  const table = rows && rows.length <= 200 ? {
+    columns: ["Line", "Original", "Amount", "Running total"], rows: [] as (number | string)[][],
+  } : undefined;
+  for (const [i, p] of parts.entries()) {
     const [whole, fraction = ""] = p.split(".");
-    total += BigInt(whole + fraction.padEnd(places, "0"));
+    const value = BigInt(whole + fraction.padEnd(places, "0"));
+    if (value < 0n) negative += value;
+    else positive += value;
+    if (rows && table) table.rows.push([rows[i].line, rows[i].raw, format(value), format(positive + negative)]);
   }
-  const digits = (total < 0n ? -total : total).toString().padStart(places + 1, "0");
-  const integer = places ? digits.slice(0, -places) : digits;
-  const fraction = places ? digits.slice(-places).replace(/0+$/, "") : "";
-  return (total < 0n ? "-" : "") + BigInt(integer).toLocaleString("en-US") + (fraction ? "." + fraction : "");
+  const stats = [S("Sum", format(positive + negative)), S("Count", String(parts.length))];
+  const notes: string[] = [];
+  const warnings: string[] = [];
+  if (rows) {
+    stats.push(S("Positive total", format(positive)), S("Negative total", format(negative)));
+    notes.push("Results use a decimal point and commas for thousands. Parentheses count as a minus sign.");
+    if (!table) notes.push("All amounts are included. The line-by-line table appears for up to 200 entries.");
+  } else if (!raw.includes(";") && /\d,\d/.test(raw)) {
+    warnings.push("Commas separate values in List mode. If a comma belongs inside an amount, choose one of the column formats and check the count.");
+  }
+  return { stats, table, notes: notes.length ? notes : undefined, warnings: warnings.length ? warnings : undefined };
 }
+
 const sorted = (a: number[]) => a.slice().sort((x, y) => x - y);
 const mean = (a: number[]) => a.reduce((s, x) => s + x, 0) / a.length;
 function median(a: number[]) {
@@ -585,15 +650,7 @@ export const processors: EngineModule = {
     if (sw === 0) throw new ToolError("The weights add up to zero.");
     return { stats: [S("Weighted average", g(swx / sw)), S("Total weight", g(sw))] };
   },
-  "sum-calculator": (i) => {
-    const raw = T(i);
-    const parts = numberTokens(raw);
-    const grouped = !raw.includes(";") && /\b\d{1,3},\d{3}\b/.test(raw);
-    return {
-      stats: [S("Sum", listTotal(parts)), S("Count", String(parts.length))],
-      ...(grouped ? { warnings: ["Commas separate values here. If you meant a thousands separator, remove it and check the count."] } : {}),
-    };
-  },
+  "sum-calculator": (i, o) => sumInput(T(i), o.layout),
   "z-score-calculator": ({ values: v = {} }) => {
     const x = num(v, "x", "Value"), m = num(v, "mean", "Mean"), sd = num(v, "sd", "Standard deviation", { allowZero: false });
     const z = (x - m) / sd;

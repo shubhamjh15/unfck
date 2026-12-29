@@ -207,6 +207,7 @@ export function Fields({ specs, values, onChange, idPrefix, layout = "panel" }: 
                 data-num={isNum || undefined}
                 aria-required={s.required || undefined}
                 type={type}
+                step={s.type === "datetime" ? s.step : undefined}
                 inputMode={isNum ? "decimal" : undefined}
                 value={String(v ?? "")}
                 placeholder={s.placeholder}

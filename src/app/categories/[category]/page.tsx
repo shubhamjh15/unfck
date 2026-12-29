@@ -82,7 +82,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
             <ul className="cpage__rel">
               {get(h.start).map((t) => (
                 <li key={t.id}>
-                  <Link href={`/tools/${t.id}`} className="ulink">
+                  <Link prefetch={false} href={`/tools/${t.id}`} className="ulink">
                     {t.name}
                   </Link>
                 </li>
@@ -107,7 +107,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
             <h2 className="cpage__h2" id="project">{job[0]}</h2>
             <p className="cpage__lede">{job[1]}</p>
             <ul className="cpage__rel cpage__job">
-              {get(job.slice(2)).map(t => <li key={t.id}><Link className="ulink" href={`/tools/${t.id}`}>{t.name}</Link></li>)}
+              {get(job.slice(2)).map(t => <li key={t.id}><Link prefetch={false} className="ulink" href={`/tools/${t.id}`}>{t.name}</Link></li>)}
             </ul>
           </section>
         )}
@@ -115,7 +115,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
           <section className="cpage__sec" aria-labelledby="walkthroughs">
             <h2 className="cpage__h2" id="walkthroughs">Step-by-step guides</h2>
             <ul className="cpage__guides">
-              {guides.map(g => <li key={g.slug}><Link className="ulink" href={`/how-to/${g.slug}`}>{g.h1}</Link></li>)}
+              {guides.map(g => <li key={g.slug}><Link prefetch={false} className="ulink" href={`/how-to/${g.slug}`}>{g.h1}</Link></li>)}
             </ul>
           </section>
         )}
@@ -142,7 +142,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
             <ul className="cpage__rel">
               {related.map((r) => (
                 <li key={r}>
-                  <Link href={`/categories/${r}`} className="ulink">
+                  <Link prefetch={false} href={`/categories/${r}`} className="ulink">
                     {CATEGORY_MAP[r].name}
                   </Link>
                 </li>

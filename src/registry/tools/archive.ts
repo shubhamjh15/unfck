@@ -128,7 +128,7 @@ export const archiveTools: ToolDef[] = [
   }),
   fl("file-compare", "Binary File Compare", "Check if two files are identical, with SHA-256 hashes and the first differing byte.", {
     processor: "compare",
-    minFiles: 2,
+    minFiles: 2, maxFiles: 2,
     outputFormats: [],
     options: [],
     keywords: ["compare files", "binary compare", "are files identical", "file diff", "checksum compare"],

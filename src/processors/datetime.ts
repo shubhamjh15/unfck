@@ -55,6 +55,7 @@ function parseHolidays(s: unknown) {
   for (const part of String(s ?? "").split(/[\n,;]+/)) {
     const t = part.trim();
     if (!t) continue;
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(t)) throw new ToolError(`Enter each holiday as YYYY-MM-DD. Check “${t}”.`);
     set.add(ymd(t, "holiday"));
   }
   return set;
@@ -91,13 +92,31 @@ function isoWeek(ms: number) {
 const dayOfYear = (ms: number) => Math.floor((ms - Date.UTC(new Date(ms).getUTCFullYear(), 0, 1)) / DAY) + 1;
 
 /* timestamps */
-function detectUnit(n: number): ["s" | "ms" | "us" | "ns", number] {
-  const a = Math.abs(n);
-  if (a >= 1e17) return ["ns", n / 1e6];
-  if (a >= 1e14) return ["us", n / 1e3];
-  if (a >= 1e11) return ["ms", n];
-  return ["s", n * 1000];
+const unixUnits = { s: 3, ms: 0, us: -3, ns: -6 } as const;
+type UnixUnit = keyof typeof unixUnits;
+
+/** Drop only digits smaller than a millisecond. Converting the input to Number
+ * first can change the last millisecond of 19-digit timestamps. */
+function unixValue(raw: string, choice?: unknown) {
+  const negative = raw.startsWith("-");
+  const [whole, fraction = ""] = raw.replace(/^[+-]/, "").replace(/^0+(?=\d)/, "").split(".");
+  const auto = whole.length >= 18 ? "ns" : whole.length >= 15 ? "us" : whole.length >= 12 ? "ms" : "s";
+  const unit: UnixUnit = choice === "s" || choice === "ms" || choice === "us" || choice === "ns" ? choice : auto;
+  const point = whole.length + unixUnits[unit];
+  const digits = whole + fraction;
+  const ms = point <= 0 ? 0 : Number(digits.padEnd(point, "0").slice(0, point));
+  const truncated = /[1-9]/.test(digits.slice(Math.max(0, point)));
+  // The millisecond containing -1 ns starts at -1 ms.
+  return { unit, ms: negative ? -ms - Number(truncated) : ms, truncated };
 }
+
+/** Browsers can silently change February 30 into March 1. */
+function readDate(s: string) {
+  const m = /^(\d{4})-(\d{1,2})-(\d{1,2})(?!\d)/.exec(s);
+  if (m && (+m[2] < 1 || +m[2] > 12 || +m[3] < 1 || +m[3] > dim(+m[1], +m[2] - 1))) return NaN;
+  return Date.parse(s);
+}
+
 function relative(ms: number, now = Date.now()) {
   const diff = ms - now;
   const abs = Math.abs(diff);
@@ -116,21 +135,45 @@ function relative(ms: number, now = Date.now()) {
 function fmtIn(ms: number, tz: string, opts: Intl.DateTimeFormatOptions = {}) {
   return new Intl.DateTimeFormat("en-GB", { timeZone: tz, year: "numeric", month: "short", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false, weekday: "short", ...opts }).format(ms);
 }
-/** Offset of `tz` at instant `ms`, in minutes. */
-function tzOffset(ms: number, tz: string) {
-  const p = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: tz, hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit" }).formatToParts(ms).map((x) => [x.type, x.value]));
-  const asUTC = Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour % 24, +p.minute, +p.second);
-  return Math.round((asUTC - Math.floor(ms / 1000) * 1000) / 60000);
+function localParts(ms: number, tz: string) {
+  return Object.fromEntries(new Intl.DateTimeFormat("en-US", {
+    timeZone: tz, hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit",
+    hour: "2-digit", minute: "2-digit", second: "2-digit", era: "short",
+  }).formatToParts(ms).map((x) => [x.type, x.value]));
 }
-const offStr = (min: number) => `UTC${min >= 0 ? "+" : "-"}${pad(Math.floor(Math.abs(min) / 60))}:${pad(Math.abs(min) % 60)}`;
-/** Wall-clock "YYYY-MM-DDTHH:mm" in zone -> instant ms. */
-function zonedToInstant(local: string, tz: string) {
-  const m = /^(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2})(?::(\d{2}))?/.exec(local.trim());
-  if (!m) throw new ToolError("Enter a date and time like 2026-12-03 14:30.");
-  const guess = Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5], +(m[6] ?? 0));
-  let t = guess - tzOffset(guess, tz) * 60000;
-  t = guess - tzOffset(t, tz) * 60000; // second pass settles DST edges
-  return t;
+
+/** Civil offsets have historically included seconds. Only round for display. */
+function offsetMs(ms: number, tz: string) {
+  const p = localParts(ms, tz);
+  const asUTC = new Date(0);
+  asUTC.setUTCFullYear(p.era === "BC" ? 1 - Number(p.year) : Number(p.year), +p.month - 1, +p.day);
+  asUTC.setUTCHours(+p.hour % 24, +p.minute, +p.second);
+  return asUTC.getTime() - Math.floor(ms / 1000) * 1000;
+}
+const tzOffset = (ms: number, tz: string) => offsetMs(ms, tz) / 60000;
+function offStr(min: number) {
+  const s = Math.round(Math.abs(min) * 60);
+  return `UTC${min >= 0 ? "+" : "-"}${pad(s / 3600)}:${pad(s / 60 % 60)}${s % 60 ? ":" + pad(s % 60) : ""}`;
+}
+
+/** Try the offsets on both sides of a clock change and keep only exact
+ * matches. Skipped times have no match and repeated times have two. */
+function zonedToInstant(local: string, tz: string, occurrence?: unknown) {
+  const m = /^(\d{4}-\d{2}-\d{2})[T ](\d{2}):(\d{2})(?::(\d{2})(?:\.(\d{1,3}))?)?$/.exec(local.trim());
+  if (!m || +m[2] > 23 || +m[3] > 59 || +(m[4] ?? 0) > 59)
+    throw new ToolError("Enter a local date and time like 2026-12-03 14:30. Choose the time zone separately.");
+  const guess = ymd(m[1]) + (+m[2] * 3600 + +m[3] * 60 + +(m[4] ?? 0)) * 1000 + Number((m[5] ?? "").padEnd(3, "0"));
+  const offsets = new Set([-1.5, 0, 1.5].map(d => offsetMs(guess + d * DAY, tz)));
+  const matches = [...offsets].map(offset => guess - offset)
+    .filter(ms => ms + offsetMs(ms, tz) === guess).sort((a, b) => a - b);
+  const label = local.replace("T", " ");
+  if (matches.length === 0) throw new ToolError(`${label} does not exist in ${tz}. The clock skipped this time. Choose a time before or after the change.`);
+  if (matches.length === 1) return { ms: matches[0], notes: undefined };
+  const [earlier, later] = matches;
+  const detail = `${label} occurs twice in ${tz}. Earlier is ${offStr(tzOffset(earlier, tz))} and later is ${offStr(tzOffset(later, tz))}.`;
+  if (occurrence !== "earlier" && occurrence !== "later")
+    throw new ToolError(`${detail} Select Earlier or Later under “When a time repeats”.`);
+  return { ms: occurrence === "earlier" ? earlier : later, notes: [`${detail} Using the ${occurrence} occurrence.`] };
 }
 /* Abbreviations people use, by zone: [standard, its offset in minutes, summer]. Browsers disagree
  * (Kolkata is "IST" in one and "GMT+5:30" in the next), so these are ours. */
@@ -235,12 +278,16 @@ const fromJD = (jd: number) => (jd - 2440587.5) * DAY;
 function allFormats(ms: number, tz: string) {
   const d = new Date(ms);
   const off = tzOffset(ms, tz);
-  const p = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: tz, hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit" }).formatToParts(ms).map((x) => [x.type, x.value]));
-  const local = `${p.year}-${p.month}-${p.day}T${p.hour}:${p.minute}:${p.second}`;
+  const p = localParts(ms, tz);
+  const local = new Date(ms + Math.round(off * 60000));
+  const localISO = Number.isNaN(local.getTime()) ? d.toISOString() : local.toISOString().replace(/(?:\.000)?Z$/, "") + (off === 0 ? "Z" : offStr(off).slice(3));
+  // The numeric offsets in these formats cannot express historical seconds.
+  const useUtc = !Number.isInteger(off) || p.era === "BC" || Number(p.year) < 1000 || Number(p.year) > 9999;
+  const rfc = useUtc ? d.toUTCString().replace("GMT", "+0000") : `${fmtIn(ms, tz, { weekday: "short" }).split(",")[0]}, ${p.day} ${MO[+p.month - 1].slice(0, 3)} ${p.year} ${p.hour}:${p.minute}:${p.second} ${offStr(off).slice(3).replace(":", "")}`;
   return [
     ["ISO 8601 (UTC)", d.toISOString()],
-    ["ISO 8601 (zone)", `${local}${off === 0 ? "Z" : offStr(off).slice(3)}`],
-    ["RFC 2822", `${fmtIn(ms, tz, { weekday: "short" }).split(",")[0]}, ${p.day} ${MO[+p.month - 1].slice(0, 3)} ${p.year} ${p.hour}:${p.minute}:${p.second} ${offStr(off).slice(3).replace(":", "")}`],
+    ["ISO 8601 (zone)", useUtc ? d.toISOString() : localISO],
+    ["RFC 2822", rfc],
     ["HTTP date", d.toUTCString()],
     ["SQL DATETIME", `${p.year}-${p.month}-${p.day} ${p.hour}:${p.minute}:${p.second}`],
     ["Unix seconds", String(Math.floor(ms / 1000))],
@@ -320,39 +367,44 @@ export const processors: EngineModule = {
     }
     const rows: (string | number)[][] = [];
     let single: number | null = null;
-    for (const l of lines.slice(0, 500)) {
+    if (lines.length > 500) throw new ToolError(`You entered ${lines.length} values. Split them into batches of up to 500 lines.`);
+    let lostPrecision = false;
+    for (const l of lines) {
       let ms: number, unit: string;
-      if (/^-?\d+(\.\d+)?$/.test(l)) {
-        const [u, v] = detectUnit(+l);
-        ms = v;
-        unit = u;
+      if (/^[+-]?\d+(\.\d+)?$/.test(l)) {
+        const parsed = unixValue(l, o.unit);
+        ms = parsed.ms;
+        unit = parsed.unit;
+        lostPrecision ||= parsed.truncated;
       } else {
-        ms = Date.parse(l);
+        ms = readDate(l);
         unit = "date";
         if (Number.isNaN(ms)) {
-          rows.push([l, "not a timestamp or date", "", "", ""]);
+          rows.push([l, "invalid date or timestamp", "", "", ""]);
           continue;
         }
       }
-      if (Math.abs(ms) > 8.64e15) {
+      if (!Number.isFinite(ms) || Math.abs(ms) > 8.64e15) {
         rows.push([l, "out of range", "", "", ""]);
         continue;
       }
       single = ms;
       rows.push([l, unit, new Date(ms).toISOString(), fmtIn(ms, tz), unit === "date" ? String(Math.floor(ms / 1000)) : relative(ms)]);
     }
+    const notes = lostPrecision ? ["The dates show the millisecond containing each timestamp. Smaller fractions are omitted."] : undefined;
     if (lines.length === 1 && single !== null) {
       const f = allFormats(single, tz);
-      return { text: f.map(([k, v]) => `${k.padEnd(20)} ${v}`).join("\n"), stats: [{ label: "Detected unit", value: String(rows[0][1]) }, ...f.slice(0, 6).map(([label, value]) => ({ label, value }))] };
+      const label = o.unit && o.unit !== "auto" && rows[0][1] !== "date" ? "Input unit" : "Detected unit";
+      return { notes, text: f.map(([k, v]) => `${k.padEnd(20)} ${v}`).join("\n"), stats: [{ label, value: String(rows[0][1]) }, ...f.slice(0, 7).map(([label, value]) => ({ label, value }))] };
     }
-    return { table: { columns: ["Input", "Unit", "UTC (ISO)", `Local (${tz})`, "Unix s / relative"], rows }, text: rows.map((r) => `${r[0]}\t${r[2]}`).join("\n") };
+    return { notes, table: { columns: ["Input", "Unit", "UTC (ISO)", `Local (${tz})`, "Unix s / relative"], rows }, text: rows.map((r) => `${r[0]}\t${r[2] || r[1]}`).join("\n") };
   },
   toTimestamp(i) {
     const v = i.values ?? {};
     const tz = String(v.timezone || "UTC");
     if (!validTz(tz)) throw new ToolError(`Unknown time zone \u201c${tz}\u201d.`);
-    const ms = zonedToInstant(String(v.datetime ?? ""), tz);
-    return { stats: [{ label: "Unix seconds", value: String(Math.floor(ms / 1000)) }, { label: "Unix milliseconds", value: String(ms) }, { label: "UTC", value: new Date(ms).toISOString() }, { label: "Offset used", value: offStr(tzOffset(ms, tz)) }] };
+    const { ms, notes } = zonedToInstant(String(v.datetime ?? ""), tz, v.occurrence);
+    return { notes, stats: [{ label: "Unix seconds", value: String(Math.floor(ms / 1000)) }, { label: "Unix milliseconds", value: String(ms) }, { label: "UTC", value: new Date(ms).toISOString() }, { label: "Offset used", value: offStr(tzOffset(ms, tz)) }] };
   },
   diff(i) {
     const v = i.values ?? {};
@@ -398,6 +450,8 @@ export const processors: EngineModule = {
     const anchor = Date.UTC(yy, mm, Math.min(d.getUTCDate(), dim(yy, mm)));
     const offset = D + W * (v.business ? 5 : 7);
     if (![D, W, offset].every(n => Math.abs(n) <= 3652500)) throw rangeError();
+    const holidays = v.business ? parseHolidays(v.holidays) : new Set<number>();
+    const skipped: string[] = [];
     let res = anchor;
     if (v.business && offset) {
       const dir = Math.sign(offset);
@@ -411,11 +465,19 @@ export const processors: EngineModule = {
         res += dir * DAY;
         if (![0, 6].includes(new Date(res).getUTCDay())) left--;
       }
+      // Extending the range by one working day can include another closure.
+      for (const h of [...holidays].sort((a, b) => dir * (a - b))) {
+        if ((h - res) * dir > 0) break;
+        if ((h - anchor) * dir <= 0 || [0, 6].includes(new Date(h).getUTCDay())) continue;
+        skipped.push(iso(h));
+        do { res += dir * DAY; } while ([0, 6].includes(new Date(res).getUTCDay()));
+      }
     } else {
       res += offset * DAY;
     }
     if (res < Date.UTC(100, 0, 1) || res >= Date.UTC(10000, 0, 1)) throw rangeError();
-    return { text: iso(res), stats: [{ label: "Result", value: longDate(res) }, { label: "ISO", value: iso(res) }, { label: "Days from start", value: Math.round((res - a) / DAY).toLocaleString("en-US") }, { label: "ISO week", value: `W${isoWeek(res).week}` }] };
+    const notes = skipped.length ? [`Holidays skipped after the calendar adjustment: ${skipped.join(", ")}.`] : undefined;
+    return { text: iso(res), notes, stats: [{ label: "Result", value: longDate(res) }, { label: "ISO", value: iso(res) }, { label: "Days from start", value: Math.round((res - a) / DAY).toLocaleString("en-US") }, { label: "ISO week", value: `W${isoWeek(res).week}` }] };
   },
   business(i) {
     const v = i.values ?? {};
@@ -470,12 +532,12 @@ export const processors: EngineModule = {
     const from = String(v.from || "UTC");
     const targets = String(v.to || "UTC").split(/[\n,]+/).map((s) => s.trim()).filter(Boolean);
     for (const z of [from, ...targets]) if (!validTz(z)) throw new ToolError(`Unknown time zone \u201c${z}\u201d. Use IANA names like Europe/London or Asia/Kolkata.`);
-    const ms = zonedToInstant(String(v.datetime ?? ""), from);
+    const { ms, notes } = zonedToInstant(String(v.datetime ?? ""), from, v.occurrence);
     const rows = [from, ...targets].map((z) => {
       const off = tzOffset(ms, z);
       return [z, fmtIn(ms, z), offStr(off), zoneAbbr(z, off)];
     });
-    return { table: { columns: ["Time zone", "Local time", "Offset", "Abbr."], rows }, text: rows.map((r) => `${r[0]}: ${r[1]} (${r[2]})`).join("\n") };
+    return { notes, table: { columns: ["Time zone", "Local time", "Offset", "Abbr."], rows }, text: rows.map((r) => `${r[0]}: ${r[1]} (${r[2]})`).join("\n") };
   },
   duration(i) {
     const raw = String(i.text ?? "").trim();
@@ -522,9 +584,9 @@ export const processors: EngineModule = {
     if (!validTz(tz)) throw new ToolError(`Unknown time zone \u201c${tz}\u201d.`);
     const t = String(i.text ?? "").trim();
     if (!t) throw new ToolError("Enter a date or timestamp.");
-    let ms = /^-?\d{9,}(\.\d+)?$/.test(t) ? detectUnit(+t)[1] : Date.parse(t);
+    const ms = /^-?\d{9,}(\.\d+)?$/.test(t) ? unixValue(t).ms : readDate(t);
     if (Number.isNaN(ms)) throw new ToolError(`\u201c${t}\u201d isn't a date I can read. Try ISO 8601 (2026-12-03T14:30:00Z), RFC 2822 or a Unix timestamp.`);
-    ms = Math.round(ms);
+    if (Math.abs(ms) > 8.64e15) throw new ToolError("Timestamp out of range.");
     const f = allFormats(ms, tz);
     return { text: f.map(([k, v]) => `${k.padEnd(20)} ${v}`).join("\n"), table: { columns: ["Format", "Value"], rows: f } };
   },

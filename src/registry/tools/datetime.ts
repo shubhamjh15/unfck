@@ -4,6 +4,9 @@ import type { ToolDef } from "../types";
 const form = family("datetime", "datetime", "form", { live: true });
 const txt = family("datetime", "datetime", "text", { live: true });
 const tz = opt.text("timezone", "Time zone (IANA, empty = yours)", "", { placeholder: "Europe/London, America/New_York, Asia/Kolkata\u2026" });
+const occurrence = opt.select("occurrence", "When a time repeats", [
+  ["ask", "Ask me which one"], ["earlier", "Earlier · before the change"], ["later", "Later · after the change"],
+]);
 const ZONES = "Pacific/Honolulu, America/Los_Angeles, America/Denver, America/Chicago, America/New_York, America/Sao_Paulo, Europe/London, Europe/Paris, Europe/Istanbul, Asia/Dubai, Asia/Kolkata, Asia/Singapore, Asia/Tokyo, Australia/Sydney, Pacific/Auckland";
 
 export const datetimeTools: ToolDef[] = [
@@ -18,9 +21,12 @@ export const datetimeTools: ToolDef[] = [
   }),
   txt("unix-timestamp-converter", "Unix Timestamp Converter", "Convert Unix timestamps (seconds, ms, \u00b5s or ns, auto-detected) to dates and back. Batch friendly.", {
     processor: "timestamp",
-    options: [tz],
+    options: [opt.select("unit", "Numeric input unit", [
+      ["auto", "Auto · guess for each line"], ["s", "Seconds"], ["ms", "Milliseconds"],
+      ["us", "Microseconds"], ["ns", "Nanoseconds"],
+    ], "auto", { help: "Choose the unit from your data source for dates close to 1970. Dates with a time zone ignore this setting." }), tz],
     placeholder: "1765000000\n1765000000123\n2026-12-03T10:00:00Z",
-    inputLabel: "Timestamps or dates (one per line; empty = now)",
+    inputLabel: "Timestamps or dates (up to 500 lines, empty = now)",
     isFeatured: true,
     keywords: ["unix timestamp", "epoch converter", "timestamp to date", "date to timestamp", "epoch time", "unix time", "milliseconds to date"],
     aliases: ["epoch converter", "timestamp converter", "unix time converter", "epoch to date"],
@@ -29,7 +35,7 @@ export const datetimeTools: ToolDef[] = [
   }),
   form("date-to-timestamp", "Date to Unix Timestamp", "Turn a date and time in any time zone into Unix seconds and milliseconds.", {
     processor: "toTimestamp",
-    fields: [opt.datetimeNow("datetime", "Date and time", "todayT12:00", { required: true }), opt.text("timezone", "Time zone", "UTC")],
+    fields: [opt.datetimeNow("datetime", "Date and time", "todayT12:00", { required: true, step: 1 }), opt.text("timezone", "Time zone", "UTC"), occurrence],
     keywords: ["date to timestamp", "date to epoch", "convert date to unix time"],
     aliases: ["date to epoch converter"],
     about: "Interprets the wall-clock time in the zone you give (handling daylight saving) and returns the exact instant.",
@@ -46,7 +52,8 @@ export const datetimeTools: ToolDef[] = [
   }),
   form("date-calculator", "Date Calculator (Add / Subtract)", "Add or subtract years, months, weeks and days, or working days, from a date.", {
     processor: "add",
-    fields: [opt.dateNow("date", "Start date", "today", { required: true }), opt.select("op", "Operation", [["add", "Add"], ["subtract", "Subtract"]]), opt.num("years", "Years", 0), opt.num("months", "Months", 0), opt.num("weeks", "Weeks", 0), opt.num("days", "Days", 30), opt.check("business", "Count business days only (Mon\u2013Fri)", false, { help: "Years and months move first. Each week then counts as five weekdays. Holidays are included." })],
+    fields: [opt.dateNow("date", "Start date", "today", { required: true }), opt.select("op", "Operation", [["add", "Add"], ["subtract", "Subtract"]]), opt.num("years", "Years", 0), opt.num("months", "Months", 0), opt.num("weeks", "Weeks", 0), opt.num("days", "Days", 30), opt.check("business", "Count business days only (Mon\u2013Fri)", false, { help: "Years and months move first. Each week then counts as five weekdays. Add any dates to skip below." }),
+      opt.area("holidays", "Holidays to skip (optional)", "", { placeholder: "2026-12-25\n2027-01-01", help: "Enter one YYYY-MM-DD per line. Only weekdays after the calendar adjustment count.", showIf: { id: "business", is: "true" } })],
     keywords: ["add days to date", "date calculator", "subtract days", "date plus days", "90 days from today", "deadline calculator"],
     aliases: ["add days calculator", "days from date", "date adder", "date add", "add days to date", "add weeks to date", "add months to date", "add years to date", "add months calculator", "date plus months"],
     about: "Month arithmetic clamps to the end of the month (31 January + 1 month = 28 or 29 February), matching how calendars and contracts work. Business-day mode skips Saturdays and Sundays.",
@@ -79,7 +86,7 @@ export const datetimeTools: ToolDef[] = [
   form("timezone-converter", "Time Zone Converter", "Convert a time between any time zones, with daylight saving handled automatically.", {
     processor: "timezone",
     isFeatured: true,
-    fields: [opt.datetimeNow("datetime", "Date and time", "todayT09:00", { required: true }), opt.text("from", "From time zone", "America/New_York"), opt.area("to", "To time zones (comma or line separated)", ZONES)],
+    fields: [opt.datetimeNow("datetime", "Date and time", "todayT09:00", { required: true, step: 1 }), opt.text("from", "From time zone", "America/New_York"), opt.area("to", "To time zones (comma or line separated)", ZONES), occurrence],
     keywords: ["time zone converter", "timezone converter", "world clock", "meeting planner", "est to ist", "utc converter", "pst to est"],
     aliases: ["time converter", "convert time zones", "world time converter"],
     about: "Uses your browser's IANA time-zone database, so daylight-saving changes are exact for the date you pick. Enter any IANA zone such as Europe/Berlin, Asia/Kolkata or Australia/Sydney.",

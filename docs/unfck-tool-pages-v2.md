@@ -90,8 +90,8 @@
 
 - **Priority:** High · **Category:** Date and time
 - **Title:** Date Calculator to Add or Subtract Days and Months
-- **Meta description:** Add or subtract days, weeks, months and years from a date. Compare calendar days with weekdays and see how month ends and leap days are handled.
-- **Opening line:** Add or subtract days, weeks, months or years. Try January 31 plus one month, or switch to weekdays to see how a weekend moves your deadline.
+- **Meta description:** Add or subtract calendar days, months or business days. Enter your own holidays, check the weekday and see which closures moved the result.
+- **Opening line:** Choose a start date and add or subtract days, weeks, months or years. To count working days, switch on business days and enter any weekday closures.
 
 **When you'd use it:**
 
@@ -104,7 +104,7 @@
 
 **Tips and common mistakes:**
 
-- Business-day mode skips Saturdays and Sundays only. Add public holidays yourself.
+- No holiday calendar is preloaded. Enter the day your workplace closes, which can differ from the date of the holiday itself.
 - Adding a month to 31 January gives 28 February, or 29 February in a leap year.
 - Contracts differ on whether the first day counts. Check the wording before you rely on a date.
 
@@ -112,7 +112,7 @@
 
 - **What date is 90 days from 16 December 2026?** 16 March 2027.
 - **Does it count the start day?** No. Adding 1 day to a Monday gives Tuesday, so the start date counts as day 0.
-- **How do I work out a Net 30 due date?** Enter the invoice date, choose Add and enter 30 days.
+- **How do I work out a Net 30 due date?** If the agreement means 30 calendar days after the invoice date, choose Add, enter 30 days and leave business days off. Check whether the agreement moves weekend due dates.
 - **How many weeks are in 6 months?** About 26 weeks. The exact count depends on which months they are.
 
 **Continue with:** [Business Days Calculator](https://unfck.site/tools/business-days-calculator), [Days Between Dates Calculator](https://unfck.site/tools/date-difference-calculator), [Days Until Calculator](https://unfck.site/tools/days-until-calculator), [Age Calculator](https://unfck.site/tools/age-calculator)
@@ -508,10 +508,10 @@
 
 - **Priority:** High · **Category:** Math and statistics
 - **Title:** Sum Calculator for Lists, Decimals and Negative Numbers
-- **Meta description:** Add a column of numbers, decimals or negative amounts. Check the number of entries and try a sample receipt with a refund to verify the total.
-- **Opening line:** Paste a column of numbers to get the sum and the item count. Enter refunds as negative amounts and check the count for extra rows.
+- **Meta description:** Add a list or a spreadsheet column. Choose how to read 1,250, see positive and negative subtotals and find the row where your running total changes.
+- **Opening line:** Paste a list to get its sum and count. For bank statements, choose the column format that matches your decimal mark to see each row’s effect on the balance.
 
-**About (replace the current one):** Sum Calculator adds up a list of numbers you paste, and shows the total and how many numbers there were.
+**About (replace the current one):** A receipt total can look right even if you missed one item and counted another twice. Compare the count with the original, then check the running total at the first line where the amounts disagree.
 
 **When you'd use it:**
 
@@ -523,14 +523,14 @@
 
 **Tips and common mistakes:**
 
-- Commas separate numbers here, so 1,250 counts as 1 and 250. Remove thousands separators first.
-- Paste a spreadsheet column straight in. Each cell lands on its own line.
-- Check that the count matches the number of items you expected, so nothing was missed.
+- If you copied both the amounts and a final SUM row, remove that last row before adding.
+- Select a single column. Copying the date column beside the amounts also pastes a tab into each line.
+- Blank rows are ignored in column mode. A zero still counts as an entry.
 
 **New FAQs:**
 
-- **Can I paste a column from Excel or Google Sheets?** Yes. Copy the cells and paste them. Each value goes on its own line.
-- **Why is my total wrong when I paste 1,250?** Commas separate numbers here, so 1,250 is read as 1 and 250. Remove the thousands separators first.
+- **Can I paste a column from Excel or Google Sheets?** Yes. Select the numeric cells without the heading and choose the matching column format. Compare the last running total with SUM over the same range.
+- **Why is my total wrong when I paste 1,250?** List mode adds 1 and 250 to give 251. Column · 1,234.56 reads 1,250 as twelve hundred and fifty. Column · 1.234,56 reads it as 1.25. The Count tells you whether the input split.
 - **Can I get the average too?** Divide the sum by the count shown, or use Average Calculator.
 
 **Continue with:** [Average Calculator](https://unfck.site/tools/average-calculator), [Statistics Calculator](https://unfck.site/tools/statistics-calculator), [Percentage Calculator](https://unfck.site/tools/percentage-calculator), [Split Bill Calculator](https://unfck.site/tools/split-bill-calculator)
@@ -962,7 +962,7 @@
 ## Time Zone Converter (/tools/timezone-converter)
 
 - **Priority:** High · **Category:** Date and time
-- **Title:** Time Zone Converter: IST, EST, PST, GMT & More
+- **Title:** Time Zone Converter for Meetings Across Cities
 - **Meta description:** Set the meeting date as well as the time. Cities can switch daylight saving on different weekends, so the gap can change from one week to the next.
 - **Opening line:** Set the meeting date as well as the time. Cities can switch daylight saving on different weekends, so the gap can change from one week to the next.
 
@@ -978,12 +978,12 @@
 
 - Use full zone names such as Asia/Kolkata or Europe/London. Abbreviations like IST, CST and BST mean different things in different countries.
 - Always set the real date. Daylight saving moves the clocks in spring and autumn.
-- Write both times in invites, such as "3 pm London (8:30 pm India)".
+- Include the date and both cities in an invite. A 3 pm London call is at 8:30 pm in India in January and 7:30 pm in July.
 - India has no daylight saving, so its gap with the UK changes between 4 hours 30 minutes and 5 hours 30 minutes during the year.
 
 **New FAQs:**
 
-- **What time is 9 am New York in India?** 6:30 pm in India while New York is on summer time (March to November), and 7:30 pm in winter.
+- **What time is 9 am in New York in India?** 9 am in New York is 6:30 pm in India when New York uses UTC−04:00, and 7:30 pm when it uses UTC−05:00. Enter the meeting date to check which applies.
 - **What is the time difference between India and the UK?** 5 hours 30 minutes in winter and 4 hours 30 minutes when the UK is on summer time.
 - **Which time zone name do I use for India?** Asia/Kolkata.
 - **Why can IST mean different things?** Abbreviations get reused. IST can be India, Irish or Israel Standard Time, so use the full zone name to avoid mistakes.
@@ -7670,8 +7670,8 @@
 
 **Tips and common mistakes:**
 
-- Switch between sheets using the sheet names listed above the table.
-- Only the first 5,000 rows show. Use the sheet extractor to get the full data as CSV.
+- Read the list of available sheets, copy the tab name into Sheet name and run the viewer again. A spelling error stops the preview.
+- Filter preview rows searches across all pages of the preview. The limit is 5,000 nonempty data rows, so check the total before ruling out a match.
 - Formulas show their last saved results, which is what the sender saw.
 - Use the formula viewer if you need to see the formulas themselves.
 
@@ -7679,7 +7679,7 @@
 
 - **Is it safe to open a spreadsheet from an unknown sender here?** It is safer than opening it in Excel, because macros are not run. Still treat any links or instructions inside the file with care.
 - **Can I open a spreadsheet on my phone?** Yes. Open this page in your phone's browser and pick the file from your downloads.
-- **How do I see a sheet with more than 5,000 rows?** Extract the sheet to CSV with the Excel sheet extractor, then open the CSV in the CSV viewer or a spreadsheet app.
+- **How do I see a sheet with more than 5,000 rows?** Export that tab with Excel to CSV. Open the downloaded CSV in a spreadsheet program to see the rows after the preview ends.
 
 **Continue with:** [Extract Sheets From Excel](https://unfck.site/tools/excel-sheet-extractor), [Excel Formula Viewer](https://unfck.site/tools/spreadsheet-formula-viewer), [Excel File Info](https://unfck.site/tools/spreadsheet-info), [Excel to CSV Converter](https://unfck.site/tools/excel-to-csv)
 **Related tools:** [CSV Viewer](https://unfck.site/tools/csv-viewer), [Merge Excel Files](https://unfck.site/tools/excel-sheet-merger), [Excel to JSON Converter](https://unfck.site/tools/excel-to-json), [PDF to Excel Converter](https://unfck.site/tools/pdf-to-excel)
@@ -7732,7 +7732,7 @@
 
 **Tips and common mistakes:**
 
-- Name the sheet you want if the data is not on the first tab.
+- Copy the exact worksheet name to export that tab. A missing tab produces an error so you can correct the selection.
 - Turn off type detection to keep IDs, phone numbers and pin codes as strings with their leading zeros.
 - Make sure the first row has clean, unique headers. They become the JSON keys.
 - If dates come out as numbers like 46096, they are Excel date serials. 46096 is 15 March 2026. Format dates as text in Excel first to get readable dates.
@@ -8102,9 +8102,9 @@
 ## Find Duplicates in Excel (/tools/spreadsheet-duplicate-finder)
 
 - **Priority:** Normal · **Category:** CSV, JSON and spreadsheets
-- **Title:** Find Duplicates in Excel Online Free
-- **Meta description:** Find repeated records without changing the workbook. Compare whole rows or select key columns, then review the matching row numbers.
-- **Opening line:** Find repeated records without changing the workbook. Compare whole rows or select key columns, then review the matching row numbers.
+- **Title:** Find Duplicate Rows in Excel and CSV by Column
+- **Meta description:** Find matching rows in an Excel, ODS or CSV file. Check one or more columns and download the original row numbers without copying private cell values.
+- **Opening line:** Choose a workbook tab or open a CSV. Compare whole rows or just the columns you select, then download the row numbers for review.
 
 **When you'd use it:**
 
@@ -8117,16 +8117,16 @@
 **Tips and common mistakes:**
 
 - Choose one key column, like phone, email or invoice number, to find repeats even when other details differ.
-- Row numbers match the spreadsheet, with the header as row 1, so you can jump straight to each duplicate.
-- Only the first sheet is checked. Move the sheet you need to the front, or extract it first.
-- Case and extra spaces are ignored, so "Asha " and "asha" count as the same.
-- Decide which copy to keep by looking at both rows, then delete by hand or use the duplicate remover.
+- Blank rows still occupy their original positions. A match on rows 5 and 7 stays on 5 and 7 even if row 6 is empty.
+- For a sheet without headings, turn off the heading option and use column numbers. Column B is 2.
+- Surrounding spaces are trimmed. Turn on Match letter case if two product IDs can differ only by capitalization.
+- The downloaded CSV omits the original values. Keep the workbook open to check the rows it lists.
 
 **New FAQs:**
 
-- **How do I check for duplicate payments?** Pick the transaction ID, UTR or invoice number column as the key. Any group shown is the same payment entered more than once.
-- **Can I find people who registered twice with slightly different names?** Compare on phone or email instead of name. Different spellings of a name will not match, but the same phone number will.
-- **Does it change my file?** No. It only lists the duplicates. Your file stays exactly as it was.
+- **How do I check for duplicate payments?** Compare a transaction reference and inspect the full rows in the original. A repeated reference can also be a correction, a refund or two items on one invoice. Check the amount, date and status before changing a record.
+- **Can I match registrations with different spellings of a name?** Compare the email or phone column. A match is a reason to check the two registrations. Family members may share an address or phone number.
+- **Does it change my file?** No. The report lists a group number, the original row number and the size of the group. It leaves any edits to you.
 
 **Continue with:** [Remove Duplicates From CSV](https://unfck.site/tools/csv-duplicate-remover), [Excel Viewer](https://unfck.site/tools/excel-sheet-viewer), [Excel File Info](https://unfck.site/tools/spreadsheet-info), [Extract Sheets From Excel](https://unfck.site/tools/excel-sheet-extractor)
 **Related tools:** [Clean CSV Columns](https://unfck.site/tools/csv-column-cleaner), [Remove Duplicate Lines](https://unfck.site/tools/remove-duplicate-lines), [Sort CSV by Column](https://unfck.site/tools/csv-sorter), [Duplicate File Finder](https://unfck.site/tools/duplicate-file-checker)
@@ -8150,15 +8150,15 @@
 **Tips and common mistakes:**
 
 - Press Ctrl+F in your browser and search for #REF! or #DIV/0! to find broken formulas fast.
-- Search for a function name, like VLOOKUP, to see every place it is used.
+- Use Filter preview rows for a function such as VLOOKUP. When the formula count exceeds 5,000, a match can fall outside the preview.
 - Compare the formula list with the cells in the sheet. A cell in a column of formulas that has none may be a typed-over value.
 - The cached value is what Excel last calculated, so recalculate and save in Excel first if the numbers look stale.
-- Use your browser's find to search for a sheet name and see every formula that points to it.
+- Search for a sheet name followed by an exclamation mark to spot direct references. Names with spaces may appear in single quotes.
 
 **New FAQs:**
 
 - **How do I find hard-coded numbers in a column of formulas?** Look for gaps in the cell addresses for that column. A cell that should hold a formula but is missing from the list has a typed value instead.
-- **Can I see which cells depend on another sheet?** Search for the sheet name followed by ! in your browser. Every formula that reads from that sheet will be highlighted.
+- **Can I see which cells depend on another sheet?** Look for a reference such as Sales!B4 in the visible formulas. A formula can also get its sheet name from another cell, so a text search cannot find every dependency.
 - **Does it show Google Sheets formulas?** Yes, once the sheet is downloaded as .xlsx from Google Sheets. Most formulas come through as they appear there.
 
 **Continue with:** [Excel File Info](https://unfck.site/tools/spreadsheet-info), [Excel Viewer](https://unfck.site/tools/excel-sheet-viewer), [Find Duplicates in Excel](https://unfck.site/tools/spreadsheet-duplicate-finder), [Extract Sheets From Excel](https://unfck.site/tools/excel-sheet-extractor)
@@ -8969,8 +8969,8 @@
 
 - **Priority:** Normal · **Category:** Date and time
 - **Title:** Date to Unix Timestamp Converter Online
-- **Meta description:** Choose the time zone where an event occurs, then enter its local date and time. Copy the Unix value in seconds or milliseconds.
-- **Opening line:** Choose the time zone where an event occurs, then enter its local date and time. Copy the Unix value in seconds or milliseconds.
+- **Meta description:** Convert a local date and time to Unix seconds and milliseconds. Check the UTC offset and pick the correct occurrence when clocks go back.
+- **Opening line:** Enter the time shown on the local clock and the city where it happened. Check the UTC offset before copying the timestamp in seconds or milliseconds.
 
 **When you'd use it:**
 
@@ -8985,13 +8985,13 @@
 
 - Midnight on 1 January 2027 in IST is 1798741800. The same clock time in UTC is 1798761600, 19,800 seconds (5.5 hours) later.
 - Pick Asia/Kolkata as the zone when the event is set by Indian time. IST has no daylight saving, so it never shifts in the year.
-- JavaScript Date.now() uses milliseconds. Most servers, JWTs and databases use seconds.
-- For a deadline like the end of the financial year, use 23:59:59 on 31 March. That is 1806517799 for 2027 in IST.
+- JavaScript Date.now() returns milliseconds. If the field expects whole seconds, copy the Unix seconds result instead.
+- 23:59:59 on 31 March 2027 in Asia/Kolkata is 1806517799. The next second starts April in India, while the UTC calendar still says March.
 
 **New FAQs:**
 
 - **How do I make a timestamp for "tomorrow at 9 AM"?** Pick tomorrow's date, set the time to 09:00, choose your time zone, and copy the seconds value. Use milliseconds if your code is in JavaScript.
-- **Why does my app show the event 5:30 hours early or late?** The timestamp was made in one zone and read as another. Make the timestamp in the zone the event is set in, and let the app convert it for each user.
+- **Why does my app show the event five and a half hours early?** A time in India entered as UTC is five and a half hours late. The reverse error makes it early. Compare the UTC line with the clock on the original event before changing any numbers.
 - **Can I convert a timestamp back to a date?** Yes. Use the Unix timestamp converter to turn seconds or milliseconds back into a readable date in any zone.
 
 **Continue with:** [Unix Timestamp Converter](https://unfck.site/tools/unix-timestamp-converter), [Date Format Converter](https://unfck.site/tools/date-format-converter), [Time Zone Converter](https://unfck.site/tools/timezone-converter), [JWT Decoder](https://unfck.site/tools/jwt-decoder)
@@ -9162,8 +9162,8 @@
 
 - **Priority:** Normal · **Category:** Date and time
 - **Title:** Unix Timestamp Converter: Epoch to Date & Back
-- **Meta description:** Paste one Unix timestamp per line. The converter detects seconds, milliseconds, microseconds or nanoseconds and shows the corresponding dates.
-- **Opening line:** Paste one Unix timestamp per line. The converter detects seconds, milliseconds, microseconds or nanoseconds and shows the corresponding dates.
+- **Meta description:** Convert Unix timestamps to dates in UTC and a local time zone. Check the unit yourself or auto-detect seconds, milliseconds, microseconds and nanoseconds.
+- **Opening line:** Paste one timestamp or date per line. Auto estimates each numeric unit from its length. If the dates look wrong, set the unit from your export.
 
 **When you'd use it:**
 
@@ -9179,11 +9179,11 @@
 - Leave the input empty to see the current timestamp.
 - Paste up to 500 timestamps, one per line, to convert a whole log column at once.
 - Choose Asia/Kolkata to read times in IST. 1800000000 is 15 January 2027, 1:30 PM IST.
-- A 13 digit number is usually milliseconds, like from JavaScript. A 10 digit number is seconds. The tool detects both.
+- Copy long timestamps as text. A spreadsheet may already have rounded the final digits before you paste them.
 
 **New FAQs:**
 
-- **What is the year 2038 problem?** Old systems that store timestamps in a signed 32 bit number run out at 2147483647, which is 19 January 2038, 8:44 AM IST. After that they wrap to 1901. Modern 64 bit systems don't have this limit.
+- **What is the year 2038 problem?** A signed 32-bit field can hold at most 2,147,483,647 whole seconds after the epoch. That ends at 03:14:07 UTC on 19 January 2038. Software still using that field needs a wider representation.
 - **Why do two servers show different times for the same timestamp?** The timestamp is the same moment everywhere. Each server shows it in its own time zone. Pick one zone here, like UTC or IST, to compare them fairly.
 - **Do timestamps include leap seconds?** No. Unix time treats every day as exactly 86,400 seconds and ignores leap seconds, which keeps the maths simple.
 

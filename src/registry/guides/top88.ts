@@ -180,15 +180,16 @@ export const TOP_GUIDES_88: Record<string, Guide> = {
   },
 
   "spreadsheet-formula-viewer": {
+    updated: "2026-12-29",
     title: "Spreadsheet Formula Viewer: List Every Formula",
     description: "List every formula in an Excel or ODS workbook with its sheet, cell address and last calculated value. Audit models, find broken references and document logic.",
     intro: [
       "Inheriting someone else's spreadsheet model means figuring out what's calculated, and how. Clicking cell by cell, or toggling Show Formulas sheet by sheet, doesn't scale for a workbook with hundreds of formulas.",
-      "Drop the workbook and get a table of every formula across all sheets: sheet name, cell address, the formula itself (=SUM(B2:B13)) and the value it last calculated, as saved in the file. Up to 5,000 formulas are listed, with a total count.",
+      "The count covers the workbook. The preview lists up to 5,000 formulas with the sheet, cell address and saved value. A saved result can be stale if you edited inputs without recalculating.",
     ],
     steps: [
       "Drop the .xlsx, .xls or .ods file.",
-      "Scan the table, or search the page for a function name, a sheet name or #REF!.",
+      "Search the preview for a function or a reference such as Budget!C6. Check the total count to see whether every formula is visible.",
     ],
     sections: [
       {
@@ -224,16 +225,18 @@ export const TOP_GUIDES_88: Record<string, Guide> = {
   },
 
   "spreadsheet-duplicate-finder": {
+    updated: "2026-12-29",
     title: "Spreadsheet Duplicate Finder (Excel & CSV)",
     description: "Find duplicate rows in an Excel, ODS or CSV file without changing it: groups of matching rows with their row numbers. Compare all or chosen columns.",
     intro: [
-      "Before deleting duplicates, you often want to see them first: which customers appear twice, which invoice numbers repeat, whether the “duplicates” are really the same record. Excel's Remove Duplicates deletes straight away and only tells you how many it removed.",
-      "Drop a spreadsheet or CSV, optionally choose the columns to compare (such as email), and get each group of duplicate rows with their spreadsheet row numbers, so you can find them in Excel. Matching ignores case and surrounding spaces. The file itself isn't changed.",
+      "Two rows can refer to the same order but differ in the shipping address. Comparing every cell misses that pair. Start with the order ID, then inspect the lines on the original sheet.",
+      "Choose one sheet per run. The preview shows up to 500 groups. The CSV row index includes every group without exporting the cell values.",
     ],
     steps: [
-      "Drop an .xlsx, .xls, .ods or .csv file, or paste CSV. For workbooks, the first sheet is checked.",
-      "Optionally enter the columns to compare: email, or name, city.",
-      "Read the duplicate groups and their row numbers, and fix them in your spreadsheet.",
+      "Choose an Excel, ODS, CSV or TSV file. For a workbook, enter the exact tab name or leave it blank for the first tab.",
+      "If the first nonempty row contains data, switch off the heading option. For example, entries on rows 1 and 2 can then form a pair.",
+      "Enter headings or column numbers separated by commas, such as Email, City or 2, 4. Leave the field empty to compare the whole row.",
+      "Select Find duplicates. Review the original row numbers and download the CSV index if you need to work through a longer list.",
     ],
     sections: [
       {
@@ -243,8 +246,8 @@ export const TOP_GUIDES_88: Record<string, Guide> = {
             list: [
               "**Duplicate groups:** how many sets of matching rows there are.",
               "**Rows involved:** the total number of rows in those groups.",
-              "**Row numbers** use spreadsheet numbering (the header is row 1), so “3, 9” means rows 3 and 9 in Excel.",
-              "**Matching:** case and leading or trailing spaces are ignored, so “Ana@x.com ” and “ana@x.com” count as the same.",
+              "**Row numbers** keep the gaps in the original sheet. In a CSV, one quoted cell can span two lines in a text editor and still count as one spreadsheet row.",
+              "**Matching** trims spaces from each end. By default Ana and ANA match. Turn on Match letter case to keep them separate. A gap inside a name still matters.",
             ],
           },
           "To remove the duplicates from a CSV, keeping the first of each, use the CSV Duplicate Row Remover. For a quick look at the whole file, use the CSV Viewer.",
@@ -261,9 +264,9 @@ export const TOP_GUIDES_88: Record<string, Guide> = {
     faq: [
       { q: "How do I find duplicates in Excel without deleting them?", a: "Drop the file here. Duplicate rows are grouped with their row numbers and nothing is changed. In Excel, Conditional Formatting → Duplicate Values highlights them in one column." },
       { q: "Can I find duplicates based on one column?", a: "Yes. Enter the column name or number, such as email. Rows with the same value there are grouped, even if other columns differ." },
-      { q: "Is matching case-sensitive?", a: "No. Case and surrounding spaces are ignored, so near-identical entries are caught." },
-      { q: "Which sheet is checked?", a: "The first sheet of a workbook. To check another sheet, export it with the Excel Sheet Extractor and drop that CSV." },
-      { q: "How do I remove the duplicates afterwards?", a: "Use Excel's Data → Remove Duplicates, or the CSV Duplicate Row Remover, which keeps the first occurrence of each." },
+      { q: "Why are two rows with missing emails left out?", a: "When you compare Email alone, a blank email gives you no identifying value. The default skips such rows. Turn off Skip rows when all selected fields are blank to group rows with missing keys. Completely empty rows are always ignored." },
+      { q: "Which sheet is checked?", a: "The exact tab named in Workbook sheet, or the first tab if you leave it empty. The report names the tab it checked. To look for repeats between tabs, combine the rows into one sheet first." },
+      { q: "Why are there three rows involved but only two repeats?", a: "For a group on rows 2, 7 and 9, all three rows share the same comparison value. If you keep the first, the other two are repeats. The report never chooses which row you should keep." },
       { q: "Is my file uploaded?", a: "No. It's analysed in your browser." },
     ],
   },

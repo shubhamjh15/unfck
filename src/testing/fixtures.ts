@@ -1,3 +1,4 @@
+import { sampleType } from "@/registry/file-samples";
 /**
  * Test fixtures generated at runtime (no binary blobs in the repo).
  * Every fixture is a real, valid file of its type.
@@ -265,47 +266,15 @@ export async function tiffFile(w = 20, h = 10): Promise<File> {
   return new File([UTIF.encodeImage(rgba, w, h)], "fixture.tiff", { type: "image/tiff" });
 }
 
-/** A short real video recorded from an animated canvas (+ a tone) with MediaRecorder. */
-export async function videoFile(seconds = 1.2, w = 320, h = 240, withAudio = true, name = "fixture.webm"): Promise<File> {
-  const c = document.createElement("canvas");
-  c.width = w;
-  c.height = h;
-  const x = c.getContext("2d")!;
-  const vs = c.captureStream(30);
-  let ac: AudioContext | null = null;
-  const tracks = [...vs.getVideoTracks()];
-  if (withAudio) {
-    ac = new AudioContext();
-    const o = ac.createOscillator();
-    const d = ac.createMediaStreamDestination();
-    o.connect(d);
-    o.start();
-    tracks.push(...d.stream.getAudioTracks());
-  }
-  const mime = ["video/webm;codecs=vp8,opus", "video/webm"].find((t) => MediaRecorder.isTypeSupported(t)) ?? "";
-  const rec = new MediaRecorder(new MediaStream(tracks), mime ? { mimeType: mime } : undefined);
-  const chunks: Blob[] = [];
-  rec.ondataavailable = (e) => e.data.size && chunks.push(e.data);
-  const done = new Promise<void>((r) => (rec.onstop = () => r()));
-  rec.start(100);
-  const t0 = performance.now();
-  await new Promise<void>((res) => {
-    const tick = () => {
-      const t = (performance.now() - t0) / 1000;
-      x.fillStyle = `hsl(${(t * 120) % 360},70%,50%)`;
-      x.fillRect(0, 0, w, h);
-      x.fillStyle = "#fff";
-      x.fillRect((t * 200) % w, h / 3, 40, 40);
-      if (t < seconds) requestAnimationFrame(tick);
-      else res();
-    };
-    tick();
-  });
-  rec.stop();
-  await done;
-  vs.getTracks().forEach((t) => t.stop());
-  await ac?.close();
-  return new File(chunks, name, { type: "video/webm" });
+/** Use the same verified counter sample as the public exercise. Recording a
+ * new clip on a background tab can yield no frames or a suspended audio track. */
+export async function videoFile(ext = "webm"): Promise<File> {
+  const name = `counter.${ext}`;
+  const response = await fetch(`/samples/v1/${name}`);
+  if (!response.ok) throw new Error(`${name} is missing`);
+  const data = await response.blob();
+  if (!data.size) throw new Error(`${name} is empty`);
+  return new File([data], name, {type: sampleType(name)});
 }
 
 /** A real HEIC photo (heic2any's MIT-licensed demo image), served from /selftest for the browser suite. */

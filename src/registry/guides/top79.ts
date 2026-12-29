@@ -272,6 +272,7 @@ export const TOP_GUIDES_79: Record<string, Guide> = {
   },
 
   "date-calculator": {
+    updated: "2026-12-29",
     title: "Date Calculator: Add or Subtract Days, Weeks & Months",
     description: "Add or subtract years, months, weeks, days or business days from any date. Month ends handled (Jan 31 + 1 month = Feb 28). Shows weekday and ISO week.",
     intro: [
@@ -279,14 +280,14 @@ export const TOP_GUIDES_79: Record<string, Guide> = {
       "Enter a start date, choose Add or Subtract, and set any combination of years, months, weeks and days. Or count business days only, Monday to Friday. The result shows the date, its weekday, the ISO date, the number of calendar days from the start, and the ISO week number.",
     ],
     steps: [
-      "Pick the start date (today by default).",
-      "Choose Add or Subtract.",
-      "Enter years, months, weeks and/or days.",
-      "Tick “Count business days only” to skip weekends, then read the result.",
+      "Choose the start date and whether to add or subtract.",
+      "Enter the amounts. Years and months move first, followed by weeks and days.",
+      "For working days, enable Count business days only. Enter weekday closures in Holidays to skip. Leave the list empty to skip weekends alone.",
+      "Read the weekday and ISO date. Days from start includes every calendar day crossed.",
     ],
     sections: [
       {
-        h: "Examples (real output)",
+        h: "How the same start date can give two deadlines",
         body: [
           {
             table: {
@@ -296,7 +297,8 @@ export const TOP_GUIDES_79: Record<string, Guide> = {
                 ["11 Dec 2026", "− 6 weeks", "Friday, 30 Oct 2026", "42 days earlier"],
                 ["31 Jan 2026", "+ 1 month", "Saturday, 28 Feb 2026", "Clamped to the last day of February"],
                 ["29 Feb 2024", "+ 1 year", "Friday, 28 Feb 2025", "2025 has no 29 February"],
-                ["Fri 11 Dec 2026", "+ 10 business days", "Friday, 25 Dec 2026", "Weekends skipped; public holidays aren't"],
+                ["Fri 11 Dec 2026", "+ 10 business days", "Friday, 25 Dec 2026", "No dates on the holiday list"],
+                ["Fri 11 Dec 2026", "+ 10 business days", "Monday, 28 Dec 2026", "25 December entered as a closure"],
               ],
             },
           },
@@ -309,7 +311,7 @@ export const TOP_GUIDES_79: Record<string, Guide> = {
             list: [
               "**Months clamp to the month's end.** 31 January + 1 month is 28 February (29 in a leap year), not 3 March. That matches how contracts, subscriptions and calendar apps count.",
               "**Order of operations** matters. Years and months move together first. Weeks and days then count from that date. Set Days to 0 when you only want a month.",
-              "**Business days** count Monday through Friday, including holidays. One workweek is five weekdays. Start on Friday 31 January 2025, add one month and one business day, and the month ends on Friday 28 February. The extra day takes you to Monday 3 March.",
+              "**Business days** count Monday through Friday minus any holidays you enter. One workweek means five working days. From Friday 31 January 2025, adding one month lands on Friday 28 February. Add one working day to reach Monday 3 March. If that Monday appears in your list, the result moves to Tuesday 4 March.",
               "**Days from start** counts calendar days, which helps with “within 30 days” style deadlines.",
             ],
           },
@@ -326,7 +328,7 @@ export const TOP_GUIDES_79: Record<string, Guide> = {
     faq: [
       { q: "What date is 30 days from today?", a: "Enter today's date (the default), choose Add and 30 days. For example, 30 days after 11 December 2026 is Sunday, 10 January 2027." },
       { q: "How do I add months to a date?", a: "Enter the number of months and choose Add. If the target month is shorter, the date clamps to its last day: 31 January + 1 month = 28 or 29 February. In Excel, EDATE(date, months) does the same." },
-      { q: "How do I add business days to a date?", a: "Tick “Count business days only” and enter the number of days. Saturdays and Sundays are skipped. Public holidays aren't, so add a day for each holiday in the period, or use Excel's WORKDAY with a holiday list." },
+      { q: "How do I add business days and skip public holidays?", a: "Turn on Count business days only. Paste the closure dates as YYYY-MM-DD, one per line. A weekend date or a duplicate does not add another day. The result lists the weekday closures it actually crossed." },
       { q: "How do I subtract days from a date?", a: "Choose Subtract and enter the days, weeks, months or years. For example, 6 weeks before 11 December 2026 is Friday, 30 October 2026." },
       { q: "What happens on 29 February?", a: "Adding a year to 29 February 2024 gives 28 February 2025, because 2025 has no leap day. Adding four years gives 29 February 2028." },
       { q: "What is the ISO week number shown?", a: "The week of the year under ISO 8601: weeks start on Monday, and week 1 contains the first Thursday of the year. Early January dates can belong to week 52 or 53 of the previous year." },

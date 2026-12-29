@@ -145,6 +145,7 @@ export const EVERYDAY_GUIDES: Record<string, Guide> = {
   },
 
   "timezone-converter": {
+    updated: "2026-12-29",
     title: "Time Zone Converter: Meeting Times, DST-Exact",
     description: "Convert a date and time from one time zone to many at once, with daylight saving applied for that exact date. Uses your browser's IANA time-zone data.",
     intro: [
@@ -152,10 +153,10 @@ export const EVERYDAY_GUIDES: Record<string, Guide> = {
       "Conversions use your browser's IANA time-zone database, the same data your phone and calendar use. Daylight saving is applied for the exact date you choose, which matters: for a few weeks each year, Europe and North America change their clocks on different dates and the usual gap between them shifts by an hour.",
     ],
     steps: [
-      "Set the date and time of the meeting or event.",
-      "Enter the zone that time is in, as an IANA name such as America/New_York or Asia/Kolkata.",
-      "List the zones to convert to, separated by commas or new lines. A starter list covers the main business hubs.",
-      "Read the table: local time, UTC offset and abbreviation for each zone.",
+      "Enter the date and the time at the location where the meeting starts.",
+      "In From time zone, enter a region and city such as America/New_York.",
+      "If the time occurs twice, choose the earlier or later reading using the offset in the invite.",
+      "Enter destinations separated by commas or new lines. Check the weekday as well as the time in each result.",
     ],
     sections: [
       {
@@ -180,7 +181,7 @@ export const EVERYDAY_GUIDES: Record<string, Guide> = {
         ],
       },
       {
-        h: "The daylight-saving gaps that break meetings",
+        h: "Why a recurring meeting can move by an hour",
         body: [
           "The US moves its clocks forward on the second Sunday of March and back on the first Sunday of November. The EU and UK change on the last Sunday of March and the last Sunday of October. So for about three weeks in March and one week around the start of November, New York is 4 hours behind London instead of 5. A recurring 9:00 New York meeting lands at 13:00 in London during those weeks, not 14:00.",
           "The southern hemisphere runs the opposite way: when Europe springs forward, Sydney falls back, so the London–Sydney gap swings between 9 and 11 hours across the year. India, China, Japan and most of Africa and South America don't use daylight saving at all.",
@@ -189,7 +190,7 @@ export const EVERYDAY_GUIDES: Record<string, Guide> = {
     ],
     faq: [
       { q: "How do I find a meeting time that works in several countries?", a: "Enter a candidate time and list every attendee's zone. Aim for a slot that lands between about 08:00 and 18:00 local time for everyone; for US and India teams that usually means early morning in the US and evening in India." },
-      { q: "Does it handle daylight saving automatically?", a: "Yes, for the exact date you enter. Converting a date in July gives summer offsets; the same time in January gives winter offsets." },
+      { q: "Why does my weekly New York call change time in London?", a: "The two cities change clocks on different weekends. A 9 am New York meeting fell at 1 pm in London on 14 March 2025 and 2 pm on 4 April. Try both dates above before changing a recurring invite." },
       { q: "What's the difference between GMT and UTC?", a: "For scheduling they're the same time. UTC is the precise scientific standard; GMT is also the name of the UK's winter time zone, and the UK switches to BST (UTC+1) in summer, so “London time” isn't always GMT." },
       { q: "How do I convert a Unix timestamp to my time zone?", a: "Use the Unix Timestamp Converter, which turns seconds or milliseconds since 1970 into a readable date in any zone." },
       { q: "How do I count the days or working days to a deadline?", a: "The Date Difference Calculator gives the exact days, weeks and months between two dates, and the Business Days Calculator counts only working days, skipping weekends." },

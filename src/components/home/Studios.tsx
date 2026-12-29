@@ -28,7 +28,7 @@ export function Studios() {
       <ul className="sd__grid">
         {STUDIOS.map((s, i) => (
           <li key={s.id} className={`sd__item sd__item--${s.span}`}>
-            <Link href={`/tools/${s.id}`} className="sd__link">
+            <Link prefetch={false} href={`/tools/${s.id}`} className="sd__link">
               <span className="sd__img">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={`/showcase/${s.img}.webp`} width={1280} height={786} alt={`${s.name}, running in the browser`} loading="lazy" decoding="async" />

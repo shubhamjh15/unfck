@@ -92,7 +92,7 @@ export function Versus({ c }: { c: Competitor }) {
         <h2 id="them">When {c.name} is the better pick</h2>
         <p>{c.chooseThem}</p>
         <p>
-          <Link href={`/alternatives/${c.slug}`} className="ulink">
+          <Link prefetch={false} href={`/alternatives/${c.slug}`} className="ulink">
             See every {c.name} alternative
           </Link>
         </p>
@@ -106,7 +106,7 @@ export function Versus({ c }: { c: Competitor }) {
             .filter(Boolean)
             .map((t) => (
               <li key={t.id}>
-                <Link href={`/tools/${t.id}`}>
+                <Link prefetch={false} href={`/tools/${t.id}`}>
                   <b>{t.name}</b>
                   <span>{t.description}</span>
                   <I.arrow size={18} />

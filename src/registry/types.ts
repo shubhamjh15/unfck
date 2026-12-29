@@ -128,6 +128,7 @@ export interface ToolDef {
   accept?: string; // file input accept attr
   multiple?: boolean;
   minFiles?: number;
+  maxFiles?: number;
   /** text kind: labels/placeholders */
   inputLabel?: string;
   input2Label?: string;

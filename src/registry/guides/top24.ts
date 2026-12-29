@@ -126,13 +126,18 @@ export const TOP_GUIDES_24: Record<string, Guide> = {
   },
 
   "sum-calculator": {
+    updated: "2026-12-29",
     title: "Sum Calculator Online: Add Up a List of Numbers",
     description: "Paste a list of numbers from anywhere (a spreadsheet, a receipt, a PDF) and get the total and the count instantly. Spaces, commas or new lines all work.",
     intro: [
       "Paste or type numbers separated by spaces, commas or new lines and get their total and how many there are. Decimals and negative numbers are fine, so you can add up expenses, scores, invoices, measurements or a column copied from a spreadsheet or PDF.",
       "If something in the list isn't a number, the calculator tells you which item so you can fix it.",
     ],
-    steps: ["Paste or type the numbers.", "Read the sum and the count.", "Fix any item it flags as not a number."],
+    steps: [
+      "Choose List for separate numbers. For one amount per line, choose the column format that uses the same decimal mark as your data.",
+      "Paste the entries without the heading, subtotal or final total. In a column, parentheses around an amount make it negative.",
+      "Check Count and Sum. With up to 200 column entries, use the line numbers to compare each running total with your statement.",
+    ],
     sections: [
       {
         h: "Reconcile a receipt before you split it",
@@ -143,18 +148,18 @@ export const TOP_GUIDES_24: Record<string, Guide> = {
             ["12.50 8.75 3.25 -2", 4, "22.50", "Matches the receipt"],
             ["12.50 8.75 3.25 -2 22.50", 5, "45.00", "The total was counted twice"],
           ] } },
-          "Ordinary decimals are aligned by place value before addition. Scientific notation uses floating-point arithmetic, so very small adjustments can disappear next to large numbers.",
+          "The calculator lines up the decimal places before adding. For example, 1e20 plus 0.01 minus 1e20 leaves exactly 0.01. In List mode, 1e20 means a 1 followed by twenty zeros.",
         ],
       },
       {
-        h: "Tips for pasting",
+        h: "Check the first row that disagrees",
         body: [
           {
             list: [
-              "Remove currency symbols and units ($, €, kg) first; the Number Extractor can pull just the numbers out of messy text.",
-              "A comma normally separates values. Write 1200 for twelve hundred. Check the Count alongside the total to catch accidental splits.",
-              "For decimal commas, separate the entries with semicolons. For example, 12,50; 4,25 adds two amounts and gives 16.75.",
-              "Negative numbers (refunds, losses) are subtracted automatically: 100, -30, 20 sums to 90. Type the minus as an ordinary hyphen.",
+              "If the statement includes an opening balance, enter it as the first amount. Leave it out to find the net change alone.",
+              "For an opening balance of 1,200.00, a payment of (35.50) and a deposit of 8.25, the running totals should be 1,200, 1,164.50 and 1,172.75.",
+              "Column mode accepts a single currency symbol such as €, £, ₹, ¥ or $. Convert different currencies separately before adding them.",
+              "For a column exported with decimal commas, pick Column · 1.234,56. Results always use a point for decimals.",
             ],
           },
         ],
@@ -168,9 +173,9 @@ export const TOP_GUIDES_24: Record<string, Guide> = {
       },
     ],
     faq: [
-      { q: "How do I add up a column of numbers?", a: "Copy the column and paste it here. The total and count appear instantly." },
-      { q: "Why does it say something isn't a number?", a: "There's a letter, symbol or currency sign in the list. The message shows which item to fix." },
-      { q: "Can I add negative numbers and decimals?", a: "Yes, both work." },
+      { q: "How do I add up a column with refunds in parentheses?", a: "Choose a column format and keep the parentheses. With the decimal point format, 40.00 and (2.50) give 37.50. A minus sign inside the parentheses would mark the same refund twice, so the tool asks you to correct it." },
+      { q: "Why does a line fail even though it looks numeric?", a: "Check for a copied header, two amounts on the same line or a thousands separator in the wrong place. In column mode the line number includes any blank lines above the entry." },
+      { q: "What if I have more than 200 amounts?", a: "The count, sum and subtotals include the whole column. The running total table is limited to columns with 200 or fewer entries. Split a longer statement into small groups to check individual rows." },
       { q: "Is there a limit to how many numbers?", a: "Beyond 2 MiB of text the editor switches to a Run button. Large lists also use more memory, so check the count against the rows you pasted." },
       { q: "Is my data sent anywhere?", a: "No, the sum is calculated in your browser." },
     ],

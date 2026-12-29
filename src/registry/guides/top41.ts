@@ -44,13 +44,18 @@ export const TOP_GUIDES_41: Record<string, Guide> = {
   },
 
   "excel-to-json": {
+    updated: "2026-12-29",
     title: "Excel to JSON Converter: XLSX to JSON Array",
     description: "Convert an Excel sheet (.xlsx, .xls, .ods or CSV) to a JSON array of objects using the header row as keys, with numbers and true/false detected. No upload.",
     intro: [
       "Drop a spreadsheet and get its first sheet (or a sheet you name) as a JSON array of objects: the header row becomes the keys and every following row becomes an object. Numbers and true/false values are detected so they come out as real JSON numbers and booleans, not strings.",
       "It reads .xlsx, .xls, .ods and .csv with SheetJS in your browser. Formulas export as their last calculated value; charts, images and formatting aren't carried over.",
     ],
-    steps: ["Drop the spreadsheet.", "Enter a sheet name if it isn't the first sheet.", "Copy the JSON or download the .json file."],
+    steps: [
+      "Open your workbook. Enter the exact tab name or leave it empty for the first worksheet.",
+      "Check which row supplies the property names. Compare an identifier and a date with the source sheet to catch unwanted type changes.",
+      "Check the sheet name and record count, then copy the JSON or download the file.",
+    ],
     sections: [
       {
         h: "Example",

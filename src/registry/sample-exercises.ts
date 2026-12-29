@@ -1,6 +1,106 @@
 /** These checks use the bundled public/samples/v1 files.
  * PDF to Word and PDF to Excel have longer exercises in guides/office. */
 export const SAMPLE_EXERCISES: Record<string, [title: string, check: string]> = {
+  "3gp-to-mp4": [
+    "Keep a small frame at its original size",
+    "Use Keep original on the 320 × 240 sample. A correct conversion leaves the two digits square and the moving marker fully visible. Selecting a larger display size cannot recover detail missing from an old phone recording.",
+  ],
+  "add-audio-to-video": [
+    "Which stream determines the end?",
+    "The sample pairs a 1.5-second counter with a longer WAV sweep. Leave Stop at the shorter of the two on. The result should end near the last numbered frame. Check for an AAC track in Video Info.",
+  ],
+  "avi-to-mp4": [
+    "Tell the video codec apart from the extension",
+    "The sample AVI uses MPEG-4 Part 2 video and MP3 audio. The MP4 download should list H.264 and AAC. Look at the moving bar near the bottom too. It should travel from left to right without stretching the digits.",
+  ],
+  "crop-video": [
+    "What a square crop takes away",
+    "Choose a square crop for the 320 × 240 sample. The result should be 240 × 240. A centered crop removes 40 pixels on either side. The numbers stay visible but the marker briefly disappears near the edges.",
+  ],
+  "flv-to-mp4": [
+    "Check the beginning and end of an FLV recording",
+    "Convert the small FLV. The first half-second has an orange marker and the last half-second has a purple one. Check both ends of the MP4 and confirm that a soundtrack remains. Old recordings sometimes open but end early.",
+  ],
+  "m4v-to-mp4": [
+    "Test a file you can already play",
+    "Convert the unprotected M4V sample and compare its 320 × 240 frame with the result. If the sample works and a purchased video fails, check whether the source plays outside its original app and whether it is protected.",
+  ],
+  "mkv-to-mp4": [
+    "Check the tracks you need",
+    "Convert the Matroska counter and inspect the MP4. The sample has one video stream and one audio stream. If your own MKV includes more languages or subtitles, check the downloaded tracks before discarding the original.",
+  ],
+  "mov-to-mp4": [
+    "What changes when the MOV already contains H.264?",
+    "The QuickTime sample contains H.264 video and AAC audio. Convert it and check the MP4 in Video Info. Both codec names should remain the same even though the container changed. The file sizes can differ because this tool encodes a fresh copy.",
+  ],
+  "mp4-to-mov": [
+    "Will an editor accept this MOV?",
+    "The sample MP4 becomes a QuickTime file with H.264 video and AAC audio. Check those track names before sending it to an editor who requested ProRes. The MOV extension alone cannot tell you which codec is inside.",
+  ],
+  "mp4-to-webm": [
+    "Check a WebM before embedding it",
+    "Make a WebM from the MP4. The source uses H.264 and AAC. The new file should report VP8 and Vorbis and keep the 4:3 picture. Try it in the browser where you plan to embed the video.",
+  ],
+  "mute-video": [
+    "Check that the soundtrack is gone",
+    "The counter carries a quiet test tone. Run Mute and inspect the download in Video Info. The 320 × 240 picture should remain and the audio track should be absent. This check works even with your speakers muted.",
+  ],
+  "reverse-video": [
+    "Confirm the video actually runs backwards",
+    "In the original, the marker starts orange on the left and ends purple on the right. The reversed clip should begin with 45, move left and finish on 01. Its length should stay close to 1.5 seconds.",
+  ],
+  "rotate-video": [
+    "Check which edge moves to the left",
+    "Choose a 90° clockwise turn. The 320 × 240 frame becomes 240 × 320. The narrow track from the bottom of the sample should appear on the left, with the marker travelling down.",
+  ],
+  "video-compressor": [
+    "Why a tiny clip can get bigger",
+    "Run the 45-frame counter at Balanced quality, then try the smallest setting. Compare the two byte counts. With only 1.5 seconds of simple shapes, audio and container overhead can outweigh any savings. For an upload limit, compare the actual download size with the limit.",
+  ],
+  "video-converter": [
+    "Check the container and the tracks",
+    "Convert the counter to MP4 and then to WebM. Use Video Info on each download. Look for H.264 with AAC in the MP4 and VP8 with Vorbis in the WebM. The frame size should stay at 320 × 240.",
+  ],
+  "video-info": [
+    "Read the tracks of a known file",
+    "The WebM sample holds 45 numbered frames at 30 frames per second. Look for a 320 × 240 picture, VP8 video and Opus audio. The reported duration can be slightly longer than 1.5 seconds because the audio has extra padding.",
+  ],
+  "video-merger": [
+    "Find the join between two counters",
+    "The two files contain the same short counter in different containers. Join them and watch for 45 changing back to 01 around the midpoint. A roughly three-second result with two complete passes confirms both clips made it in.",
+  ],
+  "video-resizer": [
+    "Resize a 4:3 picture without stretching it",
+    "Use the custom size and enter 160 for the width. Leave height at zero so the tool calculates it. The download should be 160 × 120, exactly half the original width and height.",
+  ],
+  "video-speed-changer": [
+    "How long should a 2× clip last?",
+    "The counter takes about 1.5 seconds to move from 01 to 45. At double speed the same motion should finish in roughly three quarters of a second. Check the duration as well as the player speed setting.",
+  ],
+  "video-to-frames": [
+    "Use the counter as a sampling check",
+    "Set the extraction rate to two images per second. The 1.5-second sample should produce about three images in the ZIP. Compare the frame numbers. Consecutive images should be roughly fifteen original frames apart.",
+  ],
+  "video-to-gif": [
+    "Spot the frames that disappear",
+    "The original counter runs at 30 frames per second. Try a one-second GIF at 10 fps and a width of 160 pixels. Expect a 160 × 120 image with gaps between the numbers. A lower frame rate drops intermediate pictures.",
+  ],
+  "video-to-mp3": [
+    "Check for audio before choosing a bitrate",
+    "The sample soundtrack is a single low-volume test tone. Convert to MP3 and open the result in Audio Info. The duration should be close to 1.5 seconds. Raising the bitrate cannot add missing channels to the original.",
+  ],
+  "video-trimmer": [
+    "Cut out the middle fifteen frames",
+    "Choose precise mode. Enter 0.5 seconds for the start and 1 second for the end. Look for the teal marker on frames 16 through 30. The orange opening and purple ending make an early or late cut easy to spot.",
+  ],
+  "webm-to-mp4": [
+    "Check for a silent conversion",
+    "The sample uses VP8 video and an Opus audio track with a quiet test tone. After conversion, use Video Info to look for H.264 and AAC. A visible counter alone would only confirm that the picture survived.",
+  ],
+  "wmv-to-mp4": [
+    "Check a Windows Media soundtrack",
+    "The sample pairs WMV2 video with Windows Media Audio. Convert it and check the audio codec in the new file. It should read AAC. Use the numbered frames to check that the last purple marker is still visible.",
+  ],
   "add-blank-pages-to-pdf": [
     "Make room for a handwritten note",
     "The sample print order ends with “Final review” on page 4. Add one blank at the end and check for five pages. For duplex printing, try adding the blank after page 1 instead. The colour proof now starts on page 3, on the front of the next sheet.",

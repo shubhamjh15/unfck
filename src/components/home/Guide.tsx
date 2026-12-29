@@ -112,7 +112,7 @@ export function Guide({ total, shelves }: { total: number; shelves: number }) {
             <ul>
               {t.tools.map(([id, name]) => (
                 <li key={id}>
-                  <Link href={`/tools/${id}`}>{name}</Link>
+                  <Link prefetch={false} href={`/tools/${id}`}>{name}</Link>
                 </li>
               ))}
             </ul>
@@ -147,7 +147,7 @@ export function Guide({ total, shelves }: { total: number; shelves: number }) {
       <div className="gd__how">
         <h2 className="gd__h2">Find the right way to do a job</h2>
         <p className="gd__dev">
-          Start with the <Link href="/how-to">step-by-step guides</Link> for instructions by device. To choose between file tools, <Link href="/compare">compare supported formats, limits and where the work runs</Link>. You can also try the same print order in <Link href="/tools/pdf-to-word">Word</Link> and <Link href="/tools/pdf-to-excel">Excel</Link> to see which parts you can edit.
+          Start with the <Link href="/how-to">step-by-step guides</Link> for instructions by device. To choose between file tools, <Link href="/compare">compare supported formats, limits and where the work runs</Link>. You can also try the same print order in <Link prefetch={false} href="/tools/pdf-to-word">Word</Link> and <Link prefetch={false} href="/tools/pdf-to-excel">Excel</Link> to see which parts you can edit.
         </p>
       </div>
       <div className="gd__how">

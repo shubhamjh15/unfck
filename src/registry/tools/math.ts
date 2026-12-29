@@ -24,7 +24,15 @@ export const mathTools: ToolDef[] = [
   list("percentile-calculator", "Percentile Calculator", "The value at any percentile, and the percentile rank of a value.", { options: [opt.num("p", "Percentile", 90, { min: 0, max: 100 }), opt.text("value", "Rank this value (optional)")], keywords: ["percentile", "percentile rank"], related: ["quartile-calculator"] }),
   list("mean-absolute-deviation-calculator", "Mean Absolute Deviation Calculator", "Average distance of each value from the mean.", { keywords: ["mad"], related: ["standard-deviation-calculator"] }),
   list("weighted-average-calculator", "Weighted Average Calculator", "Average where some values count more than others.", { inputLabel: "Value and weight per line", placeholder: "85 0.3\n92 0.5\n78 0.2", keywords: ["weighted mean", "grade weights"], related: ["average-calculator", "gpa-calculator"] }),
-  list("sum-calculator", "Sum Calculator", "Add up a list of numbers pasted from anywhere.", { keywords: ["add numbers", "total"], aliases: ["add list of numbers"], related: ["average-calculator"] }),
+  list("sum-calculator", "Sum Calculator", "Add a list or a column of amounts and check the running total.", {
+    options: [opt.select("layout", "Number format", [
+      ["list", "List · separate with spaces or commas"],
+      ["column", "Column · 1,234.56"],
+      ["decimal", "Column · 1.234,56"],
+    ], "list", { help: "For amounts with thousands separators or decimal commas, pick the matching column format and paste one per line." })],
+    keywords: ["add numbers", "total", "running total", "add a column", "decimal comma", "sum a list of numbers"],
+    aliases: ["add list of numbers"], related: ["average-calculator"],
+  }),
   m("z-score-calculator", "Z-Score Calculator", "Z-score and normal-distribution probabilities for a value.", { fields: [n("x", "Value (x)", 85), n("mean", "Mean (\u03bc)", 70), n("sd", "Standard deviation (\u03c3)", 10)], keywords: ["z score", "standard score", "normal distribution"], related: ["standard-deviation-calculator"] }),
   m("probability-calculator", "Probability Calculator", "Probability of A and B, A or B, and neither for independent events.", { fields: [n("pa", "P(A)", 0.5), n("pb", "P(B)", 0.3)], keywords: ["probability", "independent events"], related: ["combination-calculator"] }),
   m("fraction-calculator", "Fraction Calculator", "Add, subtract, multiply and divide fractions and mixed numbers.", { fields: [t("a", "First fraction", "1/2"), opt.select("op", "Operation", [["+", "+"], ["-", "\u2212"], ["*", "\u00d7"], ["/", "\u00f7"]]), t("b", "Second fraction", "1 1/3")], keywords: ["fractions", "mixed numbers"], related: ["fraction-simplifier", "decimal-to-fraction"] }),

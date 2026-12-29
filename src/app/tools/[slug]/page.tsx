@@ -10,6 +10,7 @@ import { makeLinkify } from "@/components/tool/linkify";
 import { mentionedTools, plainText } from "@/registry/linker";
 import { AppShell } from "@/components/shell/AppShell";
 import { ToolHeader } from "@/components/shell/ToolHeader";
+import { fileOutcome } from "@/registry/file-outcome";
 import { WORKED_CASES } from "@/registry/worked-cases";
 import ToolRunner from "@/components/tool/ToolRunner";
 import { ContinueWith } from "@/components/tool/ContinueWith";
@@ -34,11 +35,9 @@ export const dynamicParams = false;
 
 /** The quiet line under the tool name: what goes in, what comes out, where it runs. */
 function metaLine(t: ToolDef) {
-  const f = (a: string[]) => (a.length > 3 ? `${a.slice(0, 3).join(", ")} +${a.length - 3}` : a.join(", ")).toUpperCase();
-  const outs = t.outputFormats.filter((x) => x !== "info");
   if (t.kind === "file") {
-    const io = !t.outputFormats.length ? `${f(t.inputFormats)} in, same format out` : !outs.length ? `${f(t.inputFormats)} → Report` : `${f(t.inputFormats)} → ${f(outs)}`;
-    return `${io} · runs in this tab, nothing uploaded`;
+    const { input, output } = fileOutcome(t, true);
+    return `${input} → ${output} · runs in this tab`;
   }
   if (t.kind === "form") return t.live === false ? "Press Calculate · runs in this tab" : "Answers as you type · runs in this tab";
   if (t.kind === "generate") return "Generated in this tab";

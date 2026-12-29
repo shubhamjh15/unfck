@@ -26,15 +26,31 @@ export const WORKED_CASES: Record<string, WorkedCase[]> = {
     form("97", {n:"97"}, "Yes ✓", "Try arranging 97 tiles. Only a single row or a single column uses them all with no gaps."),
     form("121", {n:"121"}, "11^2", "Eleven rows of eleven tiles make a square. The repeated factor appears as an exponent."),
   ],
+  "date-to-timestamp": [
+    form("First 01:30", {datetime:"2024-11-03T01:30",timezone:"America/New_York",occurrence:"earlier"}, "1730611800", "New York clocks showed 01:30 twice. The first time was 05:30 UTC, while daylight saving was still in effect."),
+    form("Second 01:30", {datetime:"2024-11-03T01:30",timezone:"America/New_York",occurrence:"later"}, "1730615400", "The second 01:30 was 06:30 UTC. The two clock readings look identical, but the timestamps differ by 3,600 seconds."),
+  ],
+  "unix-timestamp-converter": [
+    text("Milliseconds", "86400000", "1970-01-02T00:00:00.000Z", "A day contains 86,400,000 milliseconds. This is exactly one day after the Unix epoch.", {unit:"ms",timezone:"UTC"}),
+    text("Seconds", "86400000", "1972-09-27T00:00:00.000Z", "The same digits in seconds put you 1,000 days after the epoch. Check the field definition in your log.", {unit:"s",timezone:"UTC"}),
+    text("One nanosecond before", "-1", "1969-12-31T23:59:59.999Z", "The last nanosecond of 1969 is inside its last millisecond. A display limited to milliseconds cannot show the finer digits.", {unit:"ns",timezone:"UTC"}),
+  ],
+  "timezone-converter": [
+    form("London in March", {datetime:"2025-03-14T09:00",from:"America/New_York",to:"Europe/London"}, "Europe/London: Fri, 14 Mar 2025, 13:00:00 (UTC+00:00)", "On March 14, New York had already moved its clocks forward and London had yet to change. A 9 am call reached London at 1 pm."),
+    form("London in April", {datetime:"2025-04-04T09:00",from:"America/New_York",to:"Europe/London"}, "Europe/London: Fri, 04 Apr 2025, 14:00:00 (UTC+01:00)", "Three weeks later, the same 9 am call reached London an hour later by the local clock."),
+  ],
   "date-calculator": [
     form("+1 month", week, "2025-02-28", "January 31 moves to February 28 because February has no 31st in 2025."),
     form("+30 days", {...week, months:0, days:30}, "2025-03-02", "From the same Friday, 30 calendar days take you two days past the end of February."),
     form("+1 month & 1 weekday", {...week, days:1, business:true}, "2025-03-03", "The calendar month ends on Friday. The next weekday is Monday, March 3."),
+    form("Skip a closure", {...week, date:"2026-12-24", months:0, days:1, business:true, holidays:"2026-12-25"}, "2026-12-28", "Friday is on the holiday list. Saturday and Sunday are already excluded, so the first working day is Monday."),
   ],
   "sum-calculator": [
     text("Receipt", "12.50\n8.75\n3.25\n-2.00", "22.5", "Four entries include a discount of 2.00. Adding the printed total too would double the bill."),
     text("Decimal commas", "12,50; 4,25", "16.75", "A semicolon separates the two amounts, leaving each comma to mark the decimal part."),
-    text("Thousands", "1,250", "251", "The count is two. Delete the comma to enter a single amount of twelve hundred and fifty."),
+    text("Two numbers", "1,250", "251", "List mode sees the comma as a separator. Check the count, then compare the same input as one amount."),
+    text("One amount", "1,250", "1,250", "Column mode reads one thousand two hundred and fifty. The count drops from two to one.", {layout:"column"}),
+    text("Refund", "1.250,50\n(14,95)\n0,45", "1,236", "The comma marks cents. The second row takes 14.95 off the running total and the last row adds 45 cents.", {layout:"decimal"}),
   ],
   "count-occurrences": [
     text("All matches", cats, "4", "The first three words match, and the beginning of “category” also counts.", {find:"cat"}),

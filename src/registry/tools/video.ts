@@ -27,7 +27,7 @@ const conv = (from: string, to: string) =>
   });
 
 export const videoTools: ToolDef[] = [
-  vd("video-compressor", "Video Compressor", "Shrink MP4, MOV and other videos by quality or to an exact target size (e.g. under 10 MB for Discord).", {
+  vd("video-compressor", "Video Compressor", "Compress MP4, MOV and other videos by quality or target file size. Check the result against your upload limit.", {
     processor: "compress",
     isFeatured: true,
     options: [
@@ -49,6 +49,7 @@ export const videoTools: ToolDef[] = [
     processor: "convert",
     multiple: true,
     isFeatured: true,
+    outputFormats: ["mp4", "webm", "mov", "mkv", "avi"],
     options: [opt.select("format", "Convert to", [["mp4", "MP4 (H.264)"], ["webm", "WebM (VP8)"], ["mov", "MOV"], ["mkv", "MKV"], ["avi", "AVI"]]), quality, height],
     keywords: ["video converter", "convert video", "mp4 converter", "mov to mp4", "webm converter"],
     aliases: ["online video converter", "convert to mp4", "video format converter"],
@@ -144,7 +145,7 @@ export const videoTools: ToolDef[] = [
   vd("add-audio-to-video", "Add Audio to Video", "Replace a video's soundtrack with an audio file (music or voice-over).", {
     processor: "replaceAudio",
     multiple: true,
-    minFiles: 2,
+    minFiles: 2, maxFiles: 2,
     accept: `${VID},audio/*,.mp3,.wav,.m4a,.aac,.ogg,.flac`,
     options: [opt.check("shortest", "Stop at the shorter of the two", true)],
     keywords: ["add audio to video", "add music to video", "replace audio", "voice over video", "put song on video"],

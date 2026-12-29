@@ -61,7 +61,7 @@ export default function HowToHub() {
             <ul className="hthub__list">
               {HOWTOS.filter((h) => groupOf(h.tool) === g.id).map((h) => (
                 <li key={h.slug}>
-                  <Link href={`/how-to/${h.slug}`}>
+                  <Link prefetch={false} href={`/how-to/${h.slug}`}>
                     <b>{h.h1}</b>
                     <span>{h.description}</span>
                   </Link>

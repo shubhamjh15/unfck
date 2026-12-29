@@ -69,13 +69,19 @@ export const TOP_GUIDES_36: Record<string, Guide> = {
   },
 
   "date-to-timestamp": {
+    updated: "2026-12-29",
     title: "Date to Unix Timestamp: Epoch Seconds and ms",
     description: "Convert a date and time in any time zone to a Unix timestamp in seconds and milliseconds, with daylight saving handled. Code examples for JS, Python and SQL.",
     intro: [
       "Enter a date and time and choose its time zone, and get the Unix timestamp (seconds since 1 January 1970 UTC) and the same in milliseconds. 11 December 2026 at 12:00 UTC is 1796990400. The wall-clock time is interpreted in the zone you pick, including daylight saving, so the result is the exact instant.",
       "To go the other way, from a timestamp to a readable date, use the Unix Timestamp Converter.",
     ],
-    steps: ["Pick the date and time.", "Choose the time zone the time is in.", "Copy the timestamp in seconds or milliseconds."],
+    steps: [
+      "Enter the local date and time, including seconds if they matter.",
+      "Enter an IANA zone such as America/New_York or Asia/Kolkata. The initial zone is UTC.",
+      "If that clock reading occurs twice, choose Earlier or Later to match the offset in the original record.",
+      "Compare UTC and Offset used, then copy Unix seconds or Unix milliseconds.",
+    ],
     sections: [
       {
         h: "Landmark timestamps",
@@ -115,9 +121,9 @@ export const TOP_GUIDES_36: Record<string, Guide> = {
     ],
     faq: [
       { q: "What is a Unix timestamp?", a: "The number of seconds since 00:00:00 UTC on 1 January 1970, ignoring leap seconds. It's the same everywhere, regardless of time zone." },
-      { q: "Seconds or milliseconds?", a: "Most APIs and databases use seconds (10 digits today); JavaScript and Java use milliseconds (13 digits)." },
-      { q: "Why does my timestamp differ by hours?", a: "The time was interpreted in a different zone. Choose the zone the time was actually in." },
-      { q: "How does daylight saving affect it?", a: "The tool applies the zone's offset for that date, so summer and winter times convert correctly." },
+      { q: "Should I use seconds or milliseconds?", a: "Use the unit specified by the receiving field. JavaScript new Date(number) expects milliseconds. For 1 January 2025 at midnight UTC that is 1735689600000. A field in seconds needs 1735689600." },
+      { q: "Why is my local time missing?", a: "Some clock changes skip over a whole interval. New York advanced from 01:59 to 03:00 on 10 March 2024. There is no timestamp for 02:30 in that zone on that date. Check the event record before picking another time." },
+      { q: "Why are there two timestamps for 1:30 am?", a: "When New York turned the clock back on 3 November 2024, 01:30 occurred at 05:30 UTC and again at 06:30 UTC. An offset of UTC−04:00 identifies the first. UTC−05:00 identifies the second." },
       { q: "Can it handle dates before 1970?", a: "Yes, they give negative timestamps." },
     ],
   },

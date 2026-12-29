@@ -2,6 +2,8 @@ import type { ToolDef } from "./types";
 
 /** Read-only exercise files built by scripts/sample-files.mjs. Only fetch on request. */
 const sampleMap: Record<string, string[]> = {
+  "add-audio-to-video": ["counter.mp4", "sweep.wav"],
+  "video-merger": ["counter.webm", "counter.mp4"],
   "avif-compressor": ["proof.avif"],
   "merge-pdf": ["order.pdf","revision.pdf"],
   "compare-pdf": ["order.pdf","revision.pdf"],
@@ -39,6 +41,7 @@ const skip = new Set([
 export function samplesFor(t: ToolDef): string[] {
   if (t.kind !== "file" || t.component || skip.has(t.id)) return [];
   if (sampleMap[t.id]) return sampleMap[t.id];
+  if (t.engine === "video") return [`counter.${t.params?.to ? t.inputFormats[0] : "webm"}`];
   const accept = t.accept ?? "";
   if (accept.startsWith(".pdf")) return ["order.pdf"];
   if (accept.startsWith(".docx")) return ["notes.docx"];
@@ -56,6 +59,8 @@ export function samplesFor(t: ToolDef): string[] {
   return [];
 }
 const mime: Record<string,string> = {
+  webm:"video/webm", mp4:"video/mp4", mov:"video/quicktime", mkv:"video/x-matroska", avi:"video/x-msvideo",
+  m4v:"video/x-m4v", "3gp":"video/3gpp", wmv:"video/x-ms-wmv", flv:"video/x-flv",
   pdf:"application/pdf",jpg:"image/jpeg",png:"image/png",webp:"image/webp",svg:"image/svg+xml",avif:"image/avif",tiff:"image/tiff",
   csv:"text/csv",rtf:"application/rtf",docx:"application/vnd.openxmlformats-officedocument.wordprocessingml.document",
   xlsx:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",wav:"audio/wav",gz:"application/gzip",zip:"application/zip",

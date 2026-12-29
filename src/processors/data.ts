@@ -186,11 +186,16 @@ async function readBook(f: File) {
     throw new ToolError(`Couldn't read \u201c${f.name}\u201d as a spreadsheet: ${(e as Error).message}`);
   }
 }
+function chooseSheet(names: string[], selected?: string) {
+  if (!names.length) throw new ToolError("This workbook has no sheets.");
+  if (!selected) return names[0];
+  if (names.includes(selected)) return selected;
+  throw new ToolError(`Sheet “${selected}” was not found. Available sheets include ${names.slice(0, 10).join(", ")}.`);
+}
 async function sheetRows(f: File, sheet?: string): Promise<{ rows: Row[]; name: string; names: string[] }> {
   const X = await xlsx();
   const wb = await readBook(f);
-  const name = sheet && wb.SheetNames.includes(sheet) ? sheet : wb.SheetNames[0];
-  if (!name) throw new ToolError("This workbook has no sheets.");
+  const name = chooseSheet(wb.SheetNames, sheet);
   const rows = X.utils.sheet_to_json<Row>(wb.Sheets[name], { header: 1, raw: false, defval: "", blankrows: false }) as Row[];
   return { rows, name, names: wb.SheetNames };
 }
@@ -216,6 +221,87 @@ const fileOf = (i: ToolInput) => {
 
 async function rowsFrom(i: ToolInput, o: Record<string, any>) {
   return (await parseCsv(await sourceText(i), o)).rows;
+}
+
+interface LocatedRow { number: number; values: Row }
+
+/** CSV rows are records, including blank ones. A newline inside a quoted cell
+ * does not increment a spreadsheet's row number. SheetJS object mode retains
+ * the original worksheet row index even if the used range starts below A1. */
+async function locatedRows(f: File, selected: string): Promise<{ rows: LocatedRow[]; source: string }> {
+  if (!/\.(xlsx|xls|ods)$/i.test(f.name)) {
+    if (selected) throw new ToolError("Text files have no worksheet tabs. Clear the workbook sheet field to read this file.");
+    const text = decodeText(await f.arrayBuffer());
+    if (!text.trim()) throw new ToolError("The file is empty. Choose a file with data rows.");
+    const { rows } = await parseCsv(text, { skipEmpty: false, delimiter: /\.tsv$/i.test(f.name) ? "\t" : "auto" });
+    return { rows: rows.map((values, i) => ({ number: i + 1, values })), source: "CSV and text row numbers count records, including blank rows. A line break inside quoted text stays in the same record." };
+  }
+  const X = await xlsx();
+  const wb = await readBook(f);
+  const name = chooseSheet(wb.SheetNames, selected);
+  const sheet = wb.Sheets[name];
+  if (!sheet?.["!ref"]) throw new ToolError(`Sheet “${name}” is empty.`);
+  const cols = X.utils.decode_range(sheet["!ref"]).e.c + 1;
+  const keys = Array.from({length: cols}, (_, i) => X.utils.encode_col(i));
+  const raw = X.utils.sheet_to_json<Record<string, string> & { __rowNum__: number }>(sheet, { header: "A", raw: false, blankrows: false });
+  const rows = raw.map(r => ({ number: r.__rowNum__ + 1, values: keys.map(key => String(r[key] ?? "")) }));
+  return { rows, source: `Checked the displayed values on sheet “${name}”. Row numbers refer to that sheet, including gaps.${wb.SheetNames.length > 1 ? " Other sheets were not compared." : ""}` };
+}
+
+function duplicateColumns(header: Row, spec: string, hasHeader: boolean) {
+  if (!spec.trim()) return null;
+  return spec.split(",").map(part => {
+    const key = part.trim();
+    if (!key || (!hasHeader && !/^\d+$/.test(key)))
+      throw new ToolError("Use column numbers starting at 1, separated by commas, or leave the entire field blank.");
+    if (!/^\d+$/.test(key) && header.filter(h => h.trim().toLowerCase() === key.toLowerCase()).length > 1)
+      throw new ToolError(`The heading “${key}” appears more than once. Enter the column number instead.`);
+    return colIndex(header, key);
+  });
+}
+
+async function findDuplicates(f: File, opts: Record<string, unknown>): Promise<ToolOutput> {
+  const { rows, source } = await locatedRows(f, String(opts.sheet ?? ""));
+  const entries = rows.filter(r => r.values.some(c => c.trim()));
+  const hasHeader = opts.header !== false;
+  if (entries.length <= Number(hasHeader)) throw new ToolError("No data rows to compare. Check the sheet and the heading setting.");
+  const header = hasHeader ? entries[0].values : Array.from({length: entries.reduce((m, r) => Math.max(m, r.values.length), 0)}, (_, i) => String(i + 1));
+  const cols = duplicateColumns(header, String(opts.columns ?? ""), hasHeader);
+  const grouped = new Map<string, { rows: number[]; value: string }>();
+  let skipped = 0;
+  for (let i = Number(hasHeader); i < entries.length; i++) {
+    const {values, number} = entries[i];
+    const raw = cols ? cols.map(c => values[c] ?? "") : values;
+    const cells = raw.map(c => opts.caseSensitive ? c.trim() : c.trim().toLowerCase());
+    if (opts.skipBlankKeys !== false && !cells.some(Boolean)) { skipped++; continue; }
+    // A missing trailing cell and a trailing empty field look the same in the grid.
+    if (!cols) while (cells.at(-1) === "") cells.pop();
+    const key = JSON.stringify(cells);
+    const existing = grouped.get(key);
+    if (existing) existing.rows.push(number);
+    else grouped.set(key, { rows: [number], value: raw.join(" | ") });
+  }
+  const groups = [...grouped.values()].filter(group => group.rows.length > 1);
+  const involved = groups.reduce((n, group) => n + group.rows.length, 0);
+  const notes = [source];
+  if (skipped) notes.push(`Skipped ${skipped} ${skipped === 1 ? "row" : "rows"} with blank comparison fields.`);
+  if (groups.length > 500) notes.push(`Previewing 500 of ${groups.length} groups. The CSV includes all groups.`);
+  if (groups.length) notes.push("The CSV contains group and row numbers and the size of each group. It leaves out cell contents. Review the original rows before removing any.");
+  else notes.push("No duplicates found using these settings. The original file is unchanged.");
+  const files = groups.length ? [{
+    name: "duplicate-rows.csv",
+    blob: new Blob(["Group,Row,Group size\r\n", ...groups.map((group, i) => group.rows.map(n => `${i + 1},${n},${group.rows.length}\r\n`).join(""))], {type: "text/csv;charset=utf-8"}),
+  }] : undefined;
+  return {
+    stats: [
+      { label: "Duplicate groups", value: String(groups.length) },
+      { label: "Rows involved", value: String(involved) },
+      { label: "Rows compared", value: String(entries.length - Number(hasHeader) - skipped) },
+      { label: "Repeats after first", value: String(involved - groups.length) },
+    ],
+    table: { columns: ["Original rows", "Comparison values from first row"], rows: groups.slice(0, 500).map(g => [g.rows.join(", "), g.value]) },
+    files, notes,
+  };
 }
 
 /* ---------- table text (markdown / html) ---------- */
@@ -588,7 +674,7 @@ export const processors: EngineModule = {
     const f = fileOf(i);
     const { rows, name, names } = await sheetRows(f, o.sheet ? String(o.sheet) : undefined);
     const text = await toCsv(rows, delimOf(o, "outDelimiter") || ",");
-    return { text, table: tableOut(rows), files: [{ name: `${base(f.name)}${names.length > 1 ? "-" + name : ""}.csv`, blob: new Blob(["\ufeff" + text], { type: "text/csv;charset=utf-8" }) }], stats: [{ label: "Sheet", value: name }, { label: "Sheets in file", value: names.join(", ") }], notes: ["Formulas are exported as their last calculated values."] };
+    return { text, table: tableOut(rows), files: [{ name: `${base(f.name)}${names.length > 1 ? "-" + name : ""}.csv`, blob: new Blob(["\ufeff" + text], { type: "text/csv;charset=utf-8" }) }], stats: [{ label: "Sheet", value: name }, { label: "Sheets in file", value: names.join(", ") }], notes: ["The export uses saved formula results. Recalculate and save your workbook first if those values are missing or out of date.", ...(rows.length > 501 ? ["The preview shows 500 data rows. The CSV includes all nonempty rows."] : [])] };
   },
   "excel-to-json": async (i, o) => {
     const f = fileOf(i);
@@ -611,7 +697,7 @@ export const processors: EngineModule = {
   "excel-sheet-viewer": async (i, o) => {
     const f = fileOf(i);
     const { rows, name, names } = await sheetRows(f, o.sheet ? String(o.sheet) : undefined);
-    return { table: tableOut(rows, 5000), stats: [{ label: "Sheet", value: name }, { label: "All sheets", value: names.join(", ") }, { label: "Rows", value: String(Math.max(0, rows.length - 1)) }] };
+    return { table: tableOut(rows, 5000), notes: rows.length > 5001 ? [`Previewing the first 5,000 of ${(rows.length - 1).toLocaleString("en-US")} nonempty data rows. Use Excel to CSV for the full sheet.`] : undefined, stats: [{ label: "Sheet", value: name }, { label: "All sheets", value: names.join(", ") }, { label: "Rows", value: String(Math.max(0, rows.length - 1)) }] };
   },
   "excel-sheet-extractor": async (i) => {
     const f = fileOf(i);
@@ -674,23 +760,9 @@ export const processors: EngineModule = {
       const ws = wb.Sheets[n] as any;
       for (const k of Object.keys(ws)) if (!k.startsWith("!") && ws[k]?.f) rows.push([n, k, "=" + ws[k].f, String(ws[k].w ?? ws[k].v ?? "")]);
     }
-    return { table: { columns: ["Sheet", "Cell", "Formula", "Cached value"], rows: rows.slice(0, 5000) }, stats: [{ label: "Formulas", value: String(rows.length) }] };
+    return { table: { columns: ["Sheet", "Cell", "Formula", "Cached value"], rows: rows.slice(0, 5000) }, notes: rows.length > 5000 ? [`Showing 5,000 of ${rows.length.toLocaleString("en-US")} formulas. The count covers every sheet.`] : undefined, stats: [{ label: "Formulas", value: String(rows.length) }] };
   },
-  "spreadsheet-duplicate-finder": async (i, o) => {
-    const f = i.files?.[0];
-    let rows: Row[];
-    if (f && /\.(xlsx|xls|ods)$/i.test(f.name)) rows = (await sheetRows(f)).rows;
-    else rows = await rowsFrom(i, o);
-    const [h, ...b] = rows;
-    const keyCols = String(o.columns ?? "").trim() ? colList(h, String(o.columns)) : null;
-    const groups = new Map<string, number[]>();
-    b.forEach((r, k) => {
-      const key = JSON.stringify(keyCols ? keyCols.map((c) => r[c]?.trim().toLowerCase()) : r.map((c) => c.trim().toLowerCase()));
-      groups.set(key, [...(groups.get(key) ?? []), k + 2]);
-    });
-    const dups = [...groups.values()].filter((g) => g.length > 1);
-    return { stats: [{ label: "Duplicate groups", value: String(dups.length) }, { label: "Rows involved", value: String(dups.reduce((n, g) => n + g.length, 0)) }], table: { columns: ["Rows (spreadsheet numbering)", "Values"], rows: dups.slice(0, 500).map((g) => [g.join(", "), b[g[0] - 2].join(" | ")]) } };
-  },
+  "spreadsheet-duplicate-finder": async (i, o) => findDuplicates(fileOf(i), o),
   "csv-row-counter": async (i, o) => {
     const rows = await rowsFrom(i, o);
     return { stats: [{ label: "Data rows", value: Math.max(0, rows.length - 1).toLocaleString("en-US") }, { label: "Columns", value: String(rows[0]?.length ?? 0) }, { label: "Cells", value: (Math.max(0, rows.length - 1) * (rows[0]?.length ?? 0)).toLocaleString("en-US") }] };

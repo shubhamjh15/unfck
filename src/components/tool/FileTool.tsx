@@ -99,7 +99,7 @@ export function FileTool({ tool }: { tool: ToolDef }) {
   useEffect(() => () => pending.current?.abort(), []);
   const r = useRun(tool);
   const multiple = !!tool.multiple;
-  const ordered = multiple && /merge|join|combine|sequence|collage|to-pdf|to-gif|to-video|stack|concat/.test(tool.id);
+  const ordered = multiple && /interleave|compare-pdf|merge|join|combine|sequence|collage|to-pdf|to-gif|to-video|stack|concat/.test(tool.id);
   const hasOpts = !!tool.options?.length;
 
   const add = useCallback(
@@ -110,7 +110,7 @@ export function FileTool({ tool }: { tool: ToolDef }) {
       setSampleState("idle");
       track("file_selected", { tool: tool.id, count: arr.length });
       r.reset();
-      setFiles((prev) => (multiple ? [...prev, ...arr] : arr.slice(0, 1)));
+      setFiles((prev) => (multiple ? [...prev, ...arr] : arr));
     },
     [multiple, r, tool.id],
   );
@@ -163,12 +163,14 @@ export function FileTool({ tool }: { tool: ToolDef }) {
   useEffect(() => () => setLastOutput(null), []);
 
   const total = files.reduce((s, f) => s + f.size, 0);
-  const move = (k: number, d: -1 | 1) =>
+  const move = (k: number, d: -1 | 1) => {
+    r.reset();
     setFiles((fs) => {
       const n = fs.slice();
       [n[k], n[k + d]] = [n[k + d], n[k]];
       return n;
     });
+  };
   const remove = (k: number) => {
     setFiles((fs) => fs.filter((_x, j) => j !== k));
     r.reset();
@@ -224,6 +226,8 @@ export function FileTool({ tool }: { tool: ToolDef }) {
   };
   const minFiles = tool.minFiles ?? 1;
   const short = multiple && files.length < minFiles;
+  const maxFiles = multiple ? tool.maxFiles : 1;
+  const excess = maxFiles !== undefined && files.length > maxFiles ? files.length - maxFiles : 0;
   const label = processing ? "Working…" : done ? "Run again" : runLabel(tool, files.length);
 
   const fileInput = (
@@ -290,7 +294,7 @@ export function FileTool({ tool }: { tool: ToolDef }) {
             {sampleState === "error" && <p role="alert">Couldn’t load the sample. Check your connection or choose a local file.</p>}
             <p className="bed__formats label">
               {acceptLabel(tool.accept)}
-              {multiple ? " · several at once" : ""}
+              {tool.maxFiles === minFiles ? ` · exactly ${minFiles} files` : multiple ? " · several at once" : ""}
             </p>
           </div>
           {fileInput}
@@ -299,7 +303,7 @@ export function FileTool({ tool }: { tool: ToolDef }) {
     );
 
   const runBtn = (
-    <button type="button" className={`btn ${done ? "btn--ghost" : "btn--primary"} btn--lg btn--run`} disabled={processing || short} data-busy={processing || undefined} onClick={() => r.run({ files }, opts)}>
+    <button type="button" className={`btn ${done ? "btn--ghost" : "btn--primary"} btn--lg btn--run`} disabled={processing || short || excess > 0} data-busy={processing || undefined} onClick={() => r.run({ files }, opts)}>
       <span>{label}</span>
       {!processing && <I.arrow size={18} className="arrow" />}
     </button>
@@ -314,7 +318,7 @@ export function FileTool({ tool }: { tool: ToolDef }) {
               <h2 className="sr-only" id={`${tool.id}-res`}>
                 Result
               </h2>
-              <OutputExtras out={r.output!} inputSize={files.length === 1 ? files[0].size : undefined} input={files.length === 1 ? files[0] : undefined} />
+              <OutputExtras out={r.output!} inputSize={files.length === 1 && !r.output!.table ? files[0].size : undefined} input={files.length === 1 ? files[0] : undefined} />
               {r.output!.text && !r.output!.table && (
                 <pre className="out-code out-code--block" tabIndex={0}>
                   {r.output!.text}
@@ -339,10 +343,11 @@ export function FileTool({ tool }: { tool: ToolDef }) {
               <div className="files__bar">
                 <span>
                   {plural(files.length, "file")} · {bytes(total)}
-                  {short ? <span className="files__need"> · add at least {minFiles}</span> : ""}
+                  {short && <span className="files__need" role="status"> · add {plural(minFiles - files.length, "more file")}</span>}
+                  {excess > 0 && <span className="files__need" role="alert"> · remove {plural(excess, "file")} to continue</span>}
                 </span>
                 <span className="files__acts">
-                  <button type="button" className="btn btn--quiet btn--sm" onClick={() => inputRef.current?.click()} disabled={processing}>
+                  <button type="button" className="btn btn--quiet btn--sm" onClick={() => inputRef.current?.click()} disabled={processing || (multiple && maxFiles !== undefined && files.length >= maxFiles)}>
                     <I.plus size={16} /> {multiple ? "Add files" : "Replace"}
                   </button>
                   <button type="button" className="btn btn--quiet btn--sm" disabled={processing} onClick={clear}>
@@ -383,7 +388,7 @@ export function FileTool({ tool }: { tool: ToolDef }) {
           {hasOpts && (
             <>
               <h2 className="panel__title label">Settings</h2>
-              <Fields idPrefix={tool.id} specs={tool.options!} values={opts} onChange={(k, v) => setOpts((o) => ({ ...o, [k]: v }))} />
+              <Fields idPrefix={tool.id} specs={tool.options!} values={opts} onChange={(k, v) => { if (done) r.reset(); setOpts((o) => ({ ...o, [k]: v })); }} />
             </>
           )}
           <div className="panel__run">
@@ -433,8 +438,9 @@ const AGENT: [RegExp, string][] = [
  * Primary action label: a verb, never a product name. A conversion names its target
  * ("Convert to DOCX"); "Image Compressor" becomes "Compress image" (or "Compress 3 images").
  */
-function runLabel(tool: { name: string; inputFormats: string[]; outputFormats: string[]; multiple?: boolean }, n: number) {
+function runLabel(tool: { id: string; name: string; inputFormats: string[]; outputFormats: string[]; multiple?: boolean }, n: number) {
   const out = tool.outputFormats.length === 1 ? tool.outputFormats[0] : "";
+  if (tool.id === "spreadsheet-duplicate-finder") return "Find duplicates";
   if (out && out !== "info" && !tool.inputFormats.includes(out)) return `Convert to ${out.toUpperCase()}`;
   const words = tool.name.split(" ");
   const last = words[words.length - 1];
