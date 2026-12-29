@@ -97,10 +97,12 @@ export const WORKED_CASES: Record<string, WorkedCase[]> = {
     text("Separate cases", "May may may June", "may\t2", "Case sensitivity separates the capitalized month from the two lowercase entries.", {caseSensitive:true,skipStop:false}),
   ],
   "paragraph-counter": [
-    text("New line", "First line.\nStill the same paragraph.", "1", "A single line break keeps these lines in one paragraph."),
-    text("Blank line", "First paragraph.\n\nSecond paragraph.", "2", "A blank line between the sentences starts a second paragraph."),
+    text("Wrapped lines", "First line.\nStill the same paragraph.", "1", "One line break leaves both sentences in the same paragraph. The table has one row with six words.", {breaks:"blank"}),
+    text("Hard returns", "First line.\nStill the same paragraph.", "2", "Using every line break splits the same six words into paragraphs of two and four words.", {breaks:"line"}),
+    text("Blank line", "First paragraph.\n\nSecond paragraph.", "2", "A blank line between the sentences starts a second paragraph.", {breaks:"blank"}),
   ],
   "sentence-counter": [
+    text("Title and decimal", "Dr. Rao walked 3.5 km. Then it rained.", "2", "The title and decimal both contain a full stop. The first sentence ends after km."),
     text("One sentence", "Ready, steady, go!", "1", "Commas separate the three words but leave them in a single sentence."),
     text("Three sentences", "Ready? Steady. Go!", "3", "The same words now end in three separate punctuation marks."),
   ],

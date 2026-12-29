@@ -26,13 +26,18 @@ export const textTools: ToolDef[] = [
     aliases: ["count characters no spaces", "chars excluding spaces"],
     related: ["character-counter", "word-counter"],
   }),
-  t("sentence-counter", "Sentence Counter", "Count sentences and the average words per sentence.", {
+  t("sentence-counter", "Sentence Counter", "See each sentence, its word count, and the average and longest sentence lengths.", {
     keywords: ["sentences", "average sentence length"],
     aliases: ["count sentences"],
-    limitations: ["Common abbreviations (Dr., Mr., e.g., p.m.) and initials are recognised. A rarer abbreviation followed by a capitalised word can still be counted as a sentence end."],
+    limitations: ["A fragment can count as a sentence. Check the preview near initials, abbreviations and quoted speech. Boundaries can vary with browser language support."],
     related: ["word-counter", "paragraph-counter"],
   }),
-  t("paragraph-counter", "Paragraph Counter", "Count paragraphs separated by blank lines.", { keywords: ["paragraphs"], aliases: ["count paragraphs"], related: ["sentence-counter", "word-counter"] }),
+  t("paragraph-counter", "Paragraph Counter", "Count paragraphs and see the words and sentences in each one.", {
+    options: [opt.select("breaks", "Start a new paragraph at", [["blank", "A blank line"], ["line", "Every line break"]], "blank")],
+    keywords: ["paragraphs", "paragraph length", "words per paragraph", "sentences per paragraph"],
+    aliases: ["count paragraphs"], related: ["sentence-counter", "word-counter", "line-counter"],
+    limitations: ["The counter uses line breaks. It cannot judge whether the sentences develop a single idea."],
+  }),
   t("line-counter", "Line Counter", "Count total, empty and non-empty lines and the longest line.", { keywords: ["lines", "rows"], aliases: ["count lines", "number of lines"], related: ["word-counter", "remove-empty-lines"] }),
   t("reading-time-calculator", "Reading Time Calculator", "Estimate how long a text takes to read.", {
     options: [opt.num("wpm", "Reading speed", 238, { unit: "words/min", min: 50, max: 1000 })],

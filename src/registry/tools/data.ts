@@ -5,7 +5,7 @@ const csvIn = { textAccept: ".csv,.tsv,.txt,text/csv", inputLabel: "CSV", placeh
 const c = family("data", "data", "text", { ...csvIn });
 const j = family("data", "data", "text", { processingMode: "local-parser", textAccept: ".json", inputLabel: "JSON" });
 const j2 = family("data", "data", "text2", { processingMode: "local-parser" });
-const x = family("data", "data", "file", { accept: ".xlsx,.xls,.ods,.csv", processingMode: "local-parser", inputFormats: ["xlsx", "xls", "ods"] });
+const x = family("data", "data", "file", { accept: ".xlsx,.xls,.ods,.csv", processingMode: "local-parser", inputFormats: ["xlsx", "xls", "ods", "csv"] });
 const f = family("data", "data", "file", { processingMode: "local-parser" });
 
 const delim = opt.select("delimiter", "Input delimiter", [["auto", "Detect"], [",", "Comma"], [";", "Semicolon"], ["tab", "Tab"], ["|", "Pipe"]]);

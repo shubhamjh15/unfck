@@ -376,9 +376,9 @@
 ## Sentence Counter (/tools/sentence-counter)
 
 - **Priority:** High · **Category:** Text and writing
-- **Title:** Sentence Counter: Count Sentences in Text Online
-- **Meta description:** Estimate the number of sentences and words per sentence in a draft. Common titles such as “Dr.” stay with the name that follows.
-- **Opening line:** Estimate the number of sentences and words per sentence in a draft. Common titles such as “Dr.” stay with the name that follows.
+- **Title:** Sentence Counter with Words per Sentence
+- **Meta description:** Count sentences and see the words in each one, the average and the longest sentence. Check how the counter read abbreviations, quotes and line breaks.
+- **Opening line:** See where each sentence starts and ends. The table shows its words, plus the average and longest sentence lengths above it.
 
 **When you'd use it:**
 
@@ -390,15 +390,15 @@
 
 **Tips and common mistakes:**
 
-- An average of 15 to 20 words per sentence reads easily for most people.
-- Mix short and long sentences. A page where every sentence is the same length sounds flat.
-- Bullet points without full stops may run together into one sentence. Add punctuation if you need an exact count.
+- Look at the longest sentence first. If it asks the reader to do two different things, try making each instruction a sentence.
+- Compare the first words of each preview row with the start of each sentence in your draft.
+- If a list has one item per line and little punctuation, use Paragraph Counter with Every line break to count entries.
 
 **New FAQs:**
 
 - **Do questions and exclamations count as sentences?** Yes. A sentence ending in ? or ! counts the same as one ending in a full stop.
-- **Why don't "Mr." or "3.5" split my sentence?** It recognises abbreviations, initials and decimals, so they don't create false sentence breaks.
-- **How many sentences is a 300-word essay?** About 15 to 20, at 15 to 20 words per sentence.
+- **Why can “Dr.” and “3.5” stay inside one sentence?** In “Dr. Rao walked 3.5 km.” the first dot belongs to a title and the second to a number. The stop after km ends the sentence. Check the preview for uncommon abbreviations.
+- **Can I tell how many sentences I have from the word count?** Only if you also know the average. A 300-word passage with an average of 15 words per sentence has 20 sentences. Paste the draft to count the actual boundaries.
 - **What is a run-on sentence?** Two complete sentences joined without the right punctuation, such as "I was tired I went home."
 
 **Continue with:** [Word Counter](https://unfck.site/tools/word-counter), [Paragraph Counter](https://unfck.site/tools/paragraph-counter), [Reading Time Calculator](https://unfck.site/tools/reading-time-calculator), [Text Statistics](https://unfck.site/tools/text-statistics)
@@ -407,37 +407,37 @@
 ## Paragraph Counter (/tools/paragraph-counter)
 
 - **Priority:** High · **Category:** Text and writing
-- **Title:** Paragraph Counter: Count Paragraphs Online Free
-- **Meta description:** Separate paragraphs with a blank line to count them. A single line break inside an address keeps the whole address in one paragraph.
-- **Opening line:** Separate paragraphs with a blank line to count them. A single line break inside an address keeps the whole address in one paragraph.
-- **Why the title or meta changed:** Meta said it also counts sentences and words.
+- **Title:** Paragraph Counter with Word and Sentence Counts
+- **Meta description:** Count paragraphs, words and sentences per paragraph. Choose blank lines or every line break, then check the preview against your original text.
+- **Opening line:** Paste your draft to see how many paragraphs it has and the word and sentence count for each one.
+- **Why the title or meta changed:** The counter now shows a breakdown for each paragraph and can split on single line breaks.
 
 **When you'd use it:**
 
-- Checking an essay has the five paragraphs a brief asks for: introduction, three body paragraphs and a conclusion.
-- Trimming a cover letter to 3 or 4 paragraphs.
-- Making sure blog paragraphs stay short for people reading on phones.
-- Counting answers or list entries separated by blank lines.
-- Comparing the structure of two drafts.
+- Checking a five-paragraph assignment before you submit it.
+- Finding the paragraph that takes up most of a cover letter.
+- Checking whether a PDF export kept the breaks between sections.
+- Counting a list with one entry per line.
+- Seeing whether two short paragraphs became one when you pasted a draft.
 
 **How to use it (replace):**
 
-1. Paste your text or type it into the box.
-2. Read the paragraph count. Each block separated by a blank line counts as one paragraph.
-3. If the count looks too low, check for paragraphs split by a single line break and add a blank line between them.
-4. Use Word Counter on the same text if you also need words and sentences.
+1. Paste the part of your draft you want to check. Leave out the title if it should not count.
+2. Choose A blank line for blocks separated by an empty line. Choose Every line break for a list or a document with one return after each paragraph.
+3. Check the first few preview rows against the original. If each row ends in the middle of a sentence, switch back to A blank line.
+4. Read the words and sentences for each paragraph. The totals include the whole text even when only the first 1,000 rows are shown.
 
 **Tips and common mistakes:**
 
-- Text copied from some websites and PDFs uses single line breaks instead of blank lines. Fix it with Line Break Converter first.
-- On screens, 2 to 4 sentences per paragraph reads well.
-- A one-line paragraph works for emphasis, but several in a row read like a list.
+- A line that wraps as you narrow the browser window is still part of the same paragraph.
+- A blank line that contains only spaces or tabs still separates two paragraphs.
+- Two paragraphs of 20 and 180 words average 100 words. The individual rows show the difference the average hides.
 
 **New FAQs:**
 
-- **How many paragraphs is a 500-word essay?** Usually 4 to 6.
-- **How many paragraphs should a cover letter have?** 3 or 4 is the usual advice: an opening, one or two paragraphs on your fit, and a close.
-- **Why are my PDF paragraphs counted as one?** Text copied from a PDF often loses its blank lines. Add a blank line between paragraphs, or fix the breaks with Line Break Converter.
+- **How many paragraphs is a 500-word essay?** Word count alone cannot tell you. For a brief that requires five paragraphs, a 70-word opening, three sections of 120 words and a 70-word conclusion total 500. Check the actual breaks in your draft.
+- **Is this a paragraph or just a line?** Under the default setting, two lines with no blank line between them count as one paragraph. In your writing, look at the idea they express. A short paragraph can be complete in one sentence.
+- **Why did my PDF turn into one paragraph?** A PDF can put a return after every printed line but leave no empty line between paragraphs. Restore a blank line at each real paragraph break. Counting every return would give you the number of printed lines instead.
 
 **Continue with:** [Word Counter](https://unfck.site/tools/word-counter), [Sentence Counter](https://unfck.site/tools/sentence-counter), [Line Counter](https://unfck.site/tools/line-counter), [Text Statistics](https://unfck.site/tools/text-statistics)
 **Related tools:** [Remove Line Breaks From Text](https://unfck.site/tools/remove-line-breaks), [Line Ending Converter](https://unfck.site/tools/line-break-converter), [Reading Time Calculator](https://unfck.site/tools/reading-time-calculator), [Character Counter](https://unfck.site/tools/character-counter)

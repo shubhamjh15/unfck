@@ -135,7 +135,7 @@ export function FileTool({ tool }: { tool: ToolDef }) {
 
   // a file dropped on the catalogue or home arrives here pre-loaded
   useEffect(() => {
-    const h = takeHandoff();
+    const h = takeHandoff(tool.id);
     if (h?.length) add(h);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);

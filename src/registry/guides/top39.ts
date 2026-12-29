@@ -163,40 +163,45 @@ export const TOP_GUIDES_39: Record<string, Guide> = {
   },
 
   "paragraph-counter": {
-    title: "Paragraph Counter: Count Paragraphs in Text",
-    description: "Count the paragraphs in any text, separated by blank lines. For essays, articles and submission limits. Paste and see the count instantly, privately.",
+    updated: "2026-12-29",
+    title: "Paragraph Counter with Word and Sentence Counts",
+    description: "Count paragraphs, compare their lengths and check the words and sentences in each one. Split pasted text at blank lines or every line break.",
     intro: [
-      "Paste text and see how many paragraphs it has. A paragraph is a block of text separated from the next by a blank line, the way most editors, Markdown and plain-text documents mark them.",
-      "Useful for essay and application requirements (\"5 paragraphs\", \"no more than 3 paragraphs\"), checking article structure, or splitting content evenly.",
+      "A paragraph break can disappear when you copy text between apps. This counter shows the start of each block so you can check whether anything got joined or split.",
+      "By default, a single return keeps an address or a wrapped sentence together. Switch to Every line break when each line in the original is a separate entry.",
     ],
-    steps: ["Paste the text.", "Read the paragraph count."],
+    steps: [
+      "Paste the draft without any headings you want to exclude.",
+      "Choose whether a new paragraph starts at a blank line or every line break.",
+      "Check the rows, then read the length of the paragraph you want to edit.",
+    ],
     sections: [
       {
-        h: "If the count looks wrong",
+        h: "Why the same text can give two counts",
         body: [
           {
             list: [
-              "Text copied from Word or Google Docs sometimes loses blank lines between paragraphs, so they merge into one. Add blank lines between paragraphs, or count in Word (Review → Word Count shows paragraphs).",
-              "Text copied from a PDF often has a line break on every line; clean it with Remove Line Breaks first.",
-              "Lists and headings each count as a paragraph if separated by blank lines.",
+              "A shipping address with a name, street and town on separate lines gives one block in the default mode and three in Every line break.",
+              "A pasted essay with one hard return after each paragraph needs Every line break. If the count is still too high, check for a return at the end of every printed line.",
+              "Neither mode adds empty paragraphs for repeated returns. A heading counts if it occupies its own block.",
             ],
           },
-          "For words, characters and sentences as well, use the Word Counter or Sentence Counter. To estimate how long the text takes to read aloud, the Speaking Time Calculator.",
+          "For example, try Wrapped lines and Hard returns above. Both use the same six words. Only the boundary setting changes. Line Counter shows two non-empty lines in both cases.",
         ],
       },
       {
-        h: "How long is a paragraph?",
+        h: "How long is this paragraph?",
         body: [
-          "For school essays, 100–200 words (5–8 sentences) is typical; for web writing, 40–80 words keeps text readable on phones. A 5-paragraph essay is an introduction, three body paragraphs and a conclusion.",
+          "Read the Words and Sentences columns on its row. To check a length limit, compare that number with the limit in your brief. To revise the paragraph, look for the first sentence that switches to a new claim or a new example. That is a useful place to try a break.",
         ],
       },
     ],
     faq: [
-      { q: "How are paragraphs counted?", a: "Blocks of text separated by at least one blank line." },
-      { q: "Does a single line break start a new paragraph?", a: "No. Use a blank line between paragraphs." },
-      { q: "How many words are in a paragraph?", a: "Commonly 100–200 in essays and 40–80 online." },
-      { q: "Can Word count paragraphs?", a: "Yes: Review → Word Count shows paragraphs." },
-      { q: "Is my text saved?", a: "No, it's counted in your browser." },
+      { q: "Do headings and lists count as paragraphs?", a: "A heading separated by blank lines gets its own row. A three-item list without blank lines has one row by default or three in Every line break mode." },
+      { q: "Does a single line break start a new paragraph?", a: "Only in Every line break mode. Changing the width of the text box never adds a return to the text." },
+      { q: "How many words are in one paragraph?", a: "Paste just that paragraph and read Words, or locate the paragraph in the preview table. A hyphenated expression such as well-known counts as one word. Open Sentence Counter to see which sentence accounts for most of the paragraph." },
+      { q: "Why might Microsoft Word give a different count?", a: "Word can use the paragraph marks stored in a document. Pasting as plain text can turn those marks and manual line breaks into identical returns. Check the Word Count dialog against both settings here." },
+      { q: "Does a shortened preview leave words out of the total?", a: "No. The counter uses the full input. A preview can end with an ellipsis after 140 characters, and the table displays up to 1,000 paragraphs." },
     ],
   },
 

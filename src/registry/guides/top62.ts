@@ -289,6 +289,7 @@ export const TOP_GUIDES_62: Record<string, Guide> = {
   },
 
   "knots-to-kmh": {
+    updated: "2026-12-29",
     title: "Knots to km/h Converter (1 kn = 1.852 km/h)",
     description: "Convert knots to kilometres per hour instantly: 1 knot = 1.852 km/h exactly. Includes the reverse conversion, a quick reference table and knots to mph.",
     intro: [
@@ -342,7 +343,7 @@ export const TOP_GUIDES_62: Record<string, Guide> = {
     faq: [
       { q: "How many km/h is 1 knot?", a: "Exactly 1.852 km/h. A knot is one nautical mile per hour, and the international nautical mile is defined as 1,852 metres." },
       { q: "How do I convert knots to km/h?", a: "Multiply by 1.852. For example, 25 knots × 1.852 = 46.3 km/h. To go back, divide km/h by 1.852, or multiply by about 0.54." },
-      { q: "How fast is 30 knots in km/h?", a: "30 knots = 55.56 km/h, or about 34.5 mph. That is a typical cruising speed for a fast ferry, or a strong gale-force wind." },
+      { q: "How far is 30 knots in kilometres?", a: "A speed alone cannot tell you the distance. At 30 knots you cover 55.56 km in an hour. For 20 minutes, multiply 55.56 by 20/60 to get 18.52 km. This assumes a constant speed over the ground." },
       { q: "Is a knot faster than a mph?", a: "Yes. 1 knot = 1.151 mph, because a nautical mile (1,852 m) is longer than a statute mile (1,609.344 m). So 20 knots is about 23 mph." },
       { q: "Why do planes and ships use knots instead of km/h?", a: "Because a nautical mile is tied to the Earth's latitude, one minute of latitude, which makes chart navigation simple. International aviation and maritime rules standardised on knots and nautical miles, so pilots, sailors and weather services use them everywhere." },
       { q: "How fast is 100 knots in km/h?", a: "100 knots = 185.2 km/h, or about 115 mph. Wind at that speed is well into hurricane strength; for a light aircraft, it is a typical cruising speed." },

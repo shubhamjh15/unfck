@@ -3,13 +3,14 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { I } from "@/components/icons";
-import { accepts, lastOutput, setHandoff } from "@/runtime/handoff";
+import { handoffFiles, lastOutput, setHandoff } from "@/runtime/handoff";
 
 export interface NextTool {
   id: string;
   name: string;
   description: string;
   accept?: string;
+  maxFiles?: number;
 }
 
 /**
@@ -25,20 +26,21 @@ export function ContinueWith({ tools }: { tools: NextTool[] }) {
     return () => removeEventListener("unfck:output", on);
   }, []);
   if (!tools.length) return null;
+  const transferable = tools.some(t => handoffFiles(t, ready).length);
   return (
     <nav className="next" aria-labelledby="next-h">
       <div className="next__head">
         <h2 className="next__title" id="next-h">
           Continue with
         </h2>
-        {ready?.length ? <p className="next__hint">Your result goes with you: it opens in the next tool, still on this device.</p> : null}
+        {transferable && <p className="next__hint">Links marked with a file open your result in this tab. The file stays on your device.</p>}
       </div>
       <ul className="next__list">
         {tools.map((t) => {
-          const carry = ready?.filter((f) => accepts(t.accept, f)) ?? [];
+          const carry = handoffFiles(t, ready);
           return (
             <li key={t.id}>
-              <Link href={`/tools/${t.id}`} prefetch={false} onClick={() => carry.length && setHandoff(carry)} className="next__link">
+              <Link href={`/tools/${t.id}`} prefetch={false} onNavigate={() => setHandoff(carry, t.id)} className="next__link">
                 <span className="next__name">
                   {t.name}
                   {carry.length ? <span className="next__carry label">+ {carry.length === 1 ? "your file" : `${carry.length} files`}</span> : null}

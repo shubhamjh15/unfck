@@ -11,6 +11,8 @@ export const toCatalogItem = (t: ToolDef): CatalogItem => ({
   keywords: t.keywords,
   aliases: t.aliases,
   formats: [...new Set([...t.inputFormats, ...t.outputFormats].filter((f) => !["text", "values", "any"].includes(f)))],
+  picker: t.component ? undefined : t.kind === "file" ? {accept:t.accept ?? "*/*"} :
+    t.kind === "text" || t.kind === "text2" ? {text:true, accept:t.textAccept} : undefined,
   featured: t.isFeatured,
   addedAt: t.addedAt,
 });

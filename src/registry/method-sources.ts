@@ -18,7 +18,11 @@ cite("csv-row-counter csv-merger csv-to-json json-to-csv spreadsheet-duplicate-f
 cite("date-calculator", "US Naval Observatory rules for Gregorian leap years", "https://aa.usno.navy.mil/faq/leap_years");
 cite("date-calculator week-number-calculator", "ISO 8601 calendar dates and week numbers", "https://www.iso.org/iso-8601-date-and-time-format.html");
 cite("mb-to-gb gb-to-mb gb-to-gib data-storage-converter", "NIST definitions of decimal and binary prefixes", "https://pml.nist.gov/cuu/Units/binary.html");
-cite("word-counter character-counter character-counter-no-spaces text-statistics", "Unicode text boundaries for words and grapheme clusters", "https://www.unicode.org/reports/tr29/");
+cite("paragraph-counter", "Purdue OWL on choosing paragraph breaks by topic", "https://owl.purdue.edu/owl/general_writing/academic_writing/paragraphs_and_paragraphing/index.html");
+cite("paragraph-counter word-counter", "Microsoft Word on counting selected text and paragraphs", "https://support.microsoft.com/en-au/word/training/show-word-count");
+cite("sentence-counter paragraph-counter", "MDN on how Intl.Segmenter finds sentences and words", "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/Segmenter");
+cite("knots-to-kmh", "NOAA on the difference between a nautical mile and a knot", "https://oceanservice.noaa.gov/facts/nautical-mile-knot.html");
+cite("word-counter character-counter character-counter-no-spaces text-statistics sentence-counter paragraph-counter", "Unicode text boundaries for words, sentences and grapheme clusters", "https://www.unicode.org/reports/tr29/");
 cite("color-contrast-checker", "W3C guidance on non-text contrast in WCAG 2.2", "https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast");
 cite("color-contrast-checker color-studio", "W3C guidance on minimum contrast in WCAG 2.2", "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum");
 cite("qr-code-generator url-qr-code-generator qr-code-reader", "DENSO WAVE guide to the blank margin around a QR code", "https://www.qrcode.com/en/howto/code.html");

@@ -4,15 +4,13 @@ import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { loadCatalog } from "@/components/app/useSearch";
 import { I } from "@/components/icons";
-import { ToolSearch, type CatalogItem } from "@/registry/search";
+import type { CatalogItem } from "@/registry/search";
 import { bytes } from "@/runtime/format";
-import { setHandoff } from "@/runtime/handoff";
+import { fileChoices, fileKind, setHandoff } from "@/runtime/handoff";
 import { sniff } from "@/runtime/sniff";
 
 /** format chips, tinted with the accent of the shelf that handles them */
 const KINDS: [string, string][] = [["PDF", "pdf"], ["JPG", "image"], ["PNG", "image"], ["HEIC", "image"], ["MP4", "video"], ["MP3", "audio"], ["DOCX", "document"], ["XLSX", "data"], ["CSV", "data"], ["JSON", "developer"], ["ZIP", "files"], ["SVG", "image"]];
-const ALIAS: Record<string, string> = { jpg: "jpg jpeg image", png: "png image", webp: "webp image", gif: "gif", heic: "heic", mp4: "mp4 video", webm: "webm video", mov: "mov video", wav: "wav audio", mp3: "mp3 audio", ogg: "ogg audio", flac: "flac audio", m4a: "m4a audio", txt: "text", gz: "gzip", svg: "svg", zip: "zip", pdf: "pdf", csv: "csv", json: "json", xml: "xml", xlsx: "excel xlsx", docx: "docx word", md: "markdown" };
-
 /** Drop / choose / paste any file: it's identified locally and the fitting tools appear. */
 export function UniversalDrop() {
   const router = useRouter();
@@ -21,17 +19,26 @@ export function UniversalDrop() {
   const [fits, setFits] = useState<CatalogItem[]>([]);
   const [over, setOver] = useState(false);
   const input = useRef<HTMLInputElement>(null);
+  const choice = useRef(0);
+  const [choosing, setChoosing] = useState(false);
 
   const handle = useCallback(async (f?: File | null) => {
     if (!f) return;
-    const s = await sniff(f);
-    const ext = (s?.ext === "zip" && /\.(docx|xlsx|epub|odt|ods)$/i.test(f.name) ? f.name.split(".").pop()! : s?.ext ?? f.name.split(".").pop() ?? "").toLowerCase();
+    const token = ++choice.current;
     setFile(f);
-    setKind(s?.label ?? (f.type || "File"));
-    const eng = new ToolSearch(await loadCatalog());
-    const q = ALIAS[ext] ?? ext;
-    const hits = eng.search(q, 80).filter((t) => t.formats.includes(ext) || t.name.toLowerCase().startsWith(ext) || t.name.toLowerCase().includes(` ${ext}`));
-    setFits((hits.length ? hits : eng.search(q, 16)).sort((a, b) => Number(b.featured) - Number(a.featured)).slice(0, 16));
+    setKind(f.type || "File");
+    setChoosing(true);
+    setFits([]);
+    try {
+      const [s, items] = await Promise.all([sniff(f), loadCatalog()]);
+      if (choice.current !== token) return;
+      setKind(fileKind(f, s).label);
+      setFits(fileChoices(items, f, s));
+    } catch {
+      if (choice.current === token) setFits([]);
+    } finally {
+      if (choice.current === token) setChoosing(false);
+    }
   }, []);
 
   useEffect(() => {
@@ -49,7 +56,7 @@ export function UniversalDrop() {
   }, [handle]);
 
   const open = (id: string) => {
-    if (file) setHandoff([file]);
+    if (file) setHandoff([file], id);
     router.push(`/tools/${id}`);
   };
 
@@ -104,11 +111,11 @@ export function UniversalDrop() {
                 {kind} · {bytes(file.size)} · identified on your device
               </small>
             </span>
-            <button type="button" className="btn btn--quiet btn--sm" onClick={() => { setFile(null); setFits([]); }}>
+            <button type="button" className="btn btn--quiet btn--sm" onClick={() => { choice.current++; setFile(null); setFits([]); }}>
               <I.close size={15} /> Clear
             </button>
           </div>
-          <p className="ud__pick">Pick a tool. Your file opens in it, ready to go:</p>
+          <p className="ud__pick">{choosing ? "Finding tools…" : fits.length ? "Choose a tool to open this file." : "No matching tools loaded. Try another file or use search."}</p>
           <ul className="ud__fits">
             {fits.map((t) => (
               <li key={t.id}>
@@ -121,7 +128,7 @@ export function UniversalDrop() {
           </ul>
         </div>
       )}
-      <input ref={input} type="file" hidden aria-label="Choose a file" onChange={(e) => handle(e.target.files?.[0])} />
+      <input ref={input} type="file" hidden aria-label="Choose a file" onChange={(e) => { handle(e.target.files?.[0]); e.target.value = ""; }} />
     </div>
   );
 }

@@ -1,51 +1,47 @@
 import { ToolError, type EngineModule, type ToolInput, type ToolOutput } from "@/registry/types";
 
+import { graphemes, words } from "./text-metrics";
+export { words } from "./text-metrics";
+
 /* ---------- helpers ---------- */
 const T = (i: ToolInput) => i.text ?? "";
 const out = (text: string, extra: Partial<ToolOutput> = {}): ToolOutput => ({ text, ...extra });
 const lines = (s: string) => (s === "" ? [] : s.split(/\r\n|\r|\n/));
 const nl = (s: string) => (s.includes("\r\n") ? "\r\n" : "\n");
 
-/**
- * Words as word processors count them: Unicode word segmentation, with
- * hyphenated compounds (well-known, e-mail, twenty-one) kept as one word the
- * way Microsoft Word and Google Docs count them. Returns the original text of
- * each word (hyphens intact).
- */
-export function words(s: string): string[] {
-  const Seg = (Intl as any).Segmenter;
-  if (Seg) {
-    // same-length swap: "_" joins letters in Unicode segmentation, "-" does not
-    const joined = s.replace(/(?<=[\p{L}\p{N}])[-\u2010\u2011](?=[\p{L}\p{N}])/gu, "_");
-    const seg = new Seg(undefined, { granularity: "word" });
-    const r: string[] = [];
-    for (const p of seg.segment(joined)) if (p.isWordLike) r.push(s.slice(p.index, p.index + p.segment.length));
-    return r;
+const sentenceSegmenter = typeof Intl.Segmenter === "function" ? new Intl.Segmenter(undefined, {granularity: "sentence"}) : undefined;
+const ABBR = /(?:^|[\s(])(?:mr|mrs|ms|mx|dr|prof|sr|jr|st|vs|e\.g|i\.e|approx|dept|fig|vol|pp|ch|est|jan|feb|mar|apr|jun|jul|aug|sep|sept|oct|nov|dec)\.$/i;
+const paragraphs = (s: string, eachLine = false) =>
+  s.replace(/\r\n?|\u2028/g, "\n").replace(/\u2029/g, "\n\n")
+    .split(eachLine ? /\n/ : /\n(?:[^\S\n]*\n)+/).filter((p) => p.trim());
+
+// Treat a single line wrap as a space while segmenting. Using a one-to-one
+// replacement means every boundary still maps back to the original excerpt.
+function splitBlock(block: string): string[] {
+  const original = block.trim();
+  const flat = original.replace(/\n/g, " ");
+  const spans: string[] = [];
+  if (sentenceSegmenter) {
+    for (const {segment, index} of sentenceSegmenter.segment(flat)) {
+      spans.push(original.slice(index, index + segment.length).trim());
+    }
+  } else {
+    spans.push(...original.split(/(?<=[.!?…।！？。])\s+|(?<=[！？。])(?=\S)/u));
   }
-  return s.match(/[\p{L}\p{N}'\u2019_-]+/gu) ?? [];
-}
-/** a full stop after these is an abbreviation, not a sentence end */
-const ABBR = /(?:^|[\s(])(?:mr|mrs|ms|mx|dr|prof|sr|jr|st|vs|e\.g|i\.e|a\.m|p\.m|approx|inc|ltd|corp|dept|fig|vol|pp|ch|est|jan|feb|mar|apr|jun|jul|aug|sep|sept|oct|nov|dec)\.$/i;
-export const sentences = (s: string) => {
-  const t = s.trim();
-  if (!t) return [];
-  const parts = t.split(/(?<=[.!?\u2026])\s+(?=[^\s])/u);
   const out: string[] = [];
-  for (const p of parts) {
+  for (const p of spans) {
     const prev = out[out.length - 1];
-    // keep "Dr. Smith", "J. K. Rowling" and "3 p.m. today" together
-    if (prev !== undefined && (ABBR.test(prev) || /(?:^|\s)\p{Lu}\.$/u.test(prev) || /^\p{Ll}/u.test(p))) out[out.length - 1] = `${prev} ${p}`;
+    // "Dr. Rao" and "J. K. Rowling" are not three short sentences. A time
+    // can also end a sentence ("3 p.m. We left.") so do not always merge it.
+    if (prev && (ABBR.test(prev) || /(?:^|\s)\p{Lu}\.$/u.test(prev) ||
+        (/\b[ap]\.m\.\s*$/i.test(prev) && /^\p{Ll}/u.test(p)))) out[out.length - 1] += ` ${p}`;
     else out.push(p);
   }
   return out.filter((x) => /[\p{L}\p{N}]/u.test(x));
-};
-const paragraphs = (s: string) => s.split(/(?:\r?\n\s*){2,}/).filter((p) => p.trim());
+}
+export const sentences = (s: string): string[] => paragraphs(s).flatMap(splitBlock);
+
 const chars = (s: string) => Array.from(s);
-const graphemes = (s: string): string[] => {
-  const Seg = (Intl as any).Segmenter;
-  if (Seg) return Array.from(new Seg(undefined, { granularity: "grapheme" }).segment(s), (x: any) => x.segment);
-  return chars(s);
-};
 const fmt = (n: number) => n.toLocaleString("en-US");
 const dur = (minutes: number) => {
   const total = Math.round(minutes * 60);
@@ -171,6 +167,44 @@ const FONT_STYLES: [string, (s: string) => string][] = [
 ];
 
 /* ---------- processors ---------- */
+const DETAIL_ROWS = 1000;
+function countBreakdown(text: string, byParagraph: boolean, eachLine = false): ToolOutput {
+  const parts = byParagraph ? paragraphs(text, eachLine) : sentences(text);
+  const rows: (string | number)[][] = [];
+  let wordCount = 0, sentenceCount = 0, longest = 0, hasExcerpt = false;
+  for (let i = 0; i < parts.length; i++) {
+    const part = parts[i].trim();
+    const length = words(part).length;
+    const count = byParagraph ? splitBlock(part).length : 1;
+    wordCount += length;
+    sentenceCount += count;
+    longest = Math.max(longest, length);
+    if (i >= DETAIL_ROWS) continue;
+    // Limit per-cell memory and avoid cutting through an emoji or accent.
+    const excerpt = part.replace(/\s+/g, " ");
+    const chars = excerpt.length > 140 ? graphemes(excerpt) : [];
+    const preview = chars.length > 140 ? chars.slice(0, 140).join("") + "…" : excerpt;
+    hasExcerpt ||= preview !== excerpt;
+    rows.push(byParagraph ? [i + 1, length, count, preview] : [i + 1, length, preview]);
+  }
+  const average = parts.length ? (wordCount / parts.length).toFixed(1) : "0.0";
+  const notes: string[] = [];
+  if (parts.length > DETAIL_ROWS) notes.push(`Totals include all ${fmt(parts.length)} ${byParagraph ? "paragraphs" : "sentences"}. The table shows the first ${fmt(DETAIL_ROWS)}.`);
+  if (hasExcerpt) notes.push("An ellipsis marks a shortened preview. Counts include the full text.");
+  return {
+    stats: byParagraph ? [
+      {label:"Paragraphs", value:fmt(parts.length)}, {label:"Words", value:fmt(wordCount)},
+      {label:"Sentences", value:fmt(sentenceCount)}, {label:"Average words per paragraph", value:average},
+      {label:"Longest paragraph (words)", value:fmt(longest)},
+    ] : [
+      {label:"Sentences", value:fmt(parts.length)}, {label:"Average words per sentence", value:average},
+      {label:"Words", value:fmt(wordCount)}, {label:"Longest sentence (words)", value:fmt(longest)},
+    ],
+    table: { columns: byParagraph ? ["Paragraph","Words","Sentences","Preview"] : ["Sentence","Words","Preview"], rows },
+    notes,
+  };
+}
+
 export const processors: EngineModule = {
   "word-counter": (i) => {
     const s = T(i);
@@ -212,12 +246,8 @@ export const processors: EngineModule = {
       ],
     };
   },
-  "sentence-counter": (i) => {
-    const s = sentences(T(i));
-    const avg = s.length ? words(T(i)).length / s.length : 0;
-    return { stats: [{ label: "Sentences", value: fmt(s.length) }, { label: "Average words per sentence", value: avg.toFixed(1) }] };
-  },
-  "paragraph-counter": (i) => ({ stats: [{ label: "Paragraphs", value: fmt(paragraphs(T(i)).length) }] }),
+  "sentence-counter": (i) => countBreakdown(T(i), false),
+  "paragraph-counter": (i, o) => countBreakdown(T(i), true, o.breaks === "line"),
   "line-counter": (i) => {
     const l = lines(T(i));
     return {

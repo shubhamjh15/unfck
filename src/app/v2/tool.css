@@ -2126,3 +2126,37 @@
 .tiles__row { display: grid; align-content: space-between; gap: 8px; font-size: .94rem; color: var(--text); }
 .tiles__row svg { width: 100%; height: auto; color: var(--text); }
 .tiles__row span { font-size: .875rem; color: var(--text-2); font-variant-numeric: tabular-nums; }
+
+/* Adjacent tasks that visitors often call by the same name. */
+.task-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  margin: calc(-1 * var(--s-3)) 0 var(--s-5);
+  font: 600 .875rem/1.4 var(--f-text);
+}
+.task-links > :is(span, a) {
+  align-content: center;
+  min-height: 38px;
+  padding: 6px 12px;
+  border-radius: var(--radius);
+  border: 1px solid var(--line-2);
+  color: var(--text-2);
+  text-decoration: none;
+}
+.task-links > span[aria-current] {
+  background-color: color-mix(in srgb, var(--text) 8%, transparent);
+  border-color: var(--text-3);
+  color: var(--text);
+}
+.task-links > a:is(:hover,:focus-visible) {
+  border-color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  color: var(--text);
+}
+@media (max-width: 520px) {
+  .task-links { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .task-links > :is(span, a) { min-height: 44px; padding: 5px 7px; text-align: center; font-size: .8125rem; }
+}

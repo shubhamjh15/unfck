@@ -5,7 +5,8 @@ import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { SearchResults } from "@/components/app/SearchResults";
 import { loadCatalog, useCatalog, useSearchBox } from "@/components/app/useSearch";
-import { ToolSearch, type CatalogItem } from "@/registry/search";
+import { fileChoices, fileKind, setHandoff } from "@/runtime/handoff";
+import type { CatalogItem } from "@/registry/search";
 import { bytes } from "@/runtime/format";
 import { sniff } from "@/runtime/sniff";
 
@@ -79,7 +80,9 @@ export function Hero({ total }: { total: number }) {
   const [demo, setDemo] = useState(0);
   const [typed, setTyped] = useState("");
   const [user, setUser] = useState(false);
-  const [file, setFile] = useState<{ name: string; size: number; kind: string; ext: string } | null>(null);
+  const [file, setFile] = useState<{ source: File; kind: string } | null>(null);
+  const choice = useRef(0);
+  const [choosing, setChoosing] = useState(false);
   const [fits, setFits] = useState<CatalogItem[]>([]);
   const [over, setOver] = useState(false);
   const fileInput = useRef<HTMLInputElement>(null);
@@ -97,21 +100,28 @@ export function Hero({ total }: { total: number }) {
 
   /* ---------- canvas ---------- */
   useEffect(() => {
-    const c = canvas.current!;
-    const g = c.getContext("2d")!;
+    const c = canvas.current;
+    if (!c || !wrap.current || typeof ResizeObserver === "undefined" || typeof IntersectionObserver === "undefined") return;
+    const g = c.getContext("2d");
+    if (!g) return;
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const coarse = matchMedia("(pointer: coarse)").matches;
     let W = 0, H = 0, raf = 0, visible = true;
     let ready = false;
     let alive = true; // fonts/timers can resolve after unmount (client navigation away)
     const mask = document.createElement("canvas");
-    const mg = mask.getContext("2d", { willReadFrequently: true })!;
+    const mg = mask.getContext("2d", { willReadFrequently: true });
+    if (!mg) return;
 
     const layout = () => {
       if (!alive || !wrap.current) return;
       const r = wrap.current.getBoundingClientRect();
       W = r.width;
       H = r.height;
+      // Chrome can place a tab in a zero-width viewport. Canvas reads at
+      // that size throw, even while the search and file inputs remain usable.
+      // ResizeObserver rebuilds the dots once a real layout is available.
+      if (W < 1 || H < 1) return;
       const dpr = Math.min(2, devicePixelRatio || 1);
       c.width = W * dpr;
       c.height = H * dpr;
@@ -139,7 +149,14 @@ export function Hero({ total }: { total: number }) {
         const lh = fs * 0.84;
         lines.forEach((t, j) => mg.fillText(t, cx, cy + fs * 0.04 + (j - (lines.length - 1) / 2) * lh));
       } else fileGlyph(mg, cx, cy, H * 0.3);
-      const data = mg.getImageData(0, 0, mask.width, mask.height).data;
+      let data: Uint8ClampedArray;
+      try {
+        data = mg.getImageData(0, 0, mask.width, mask.height).data;
+      } catch {
+        // Browsers can also disable pixel reads. Skip the decoration only.
+        dots.current = [];
+        return;
+      }
       const old = dots.current;
       // phones: the first word appears already formed. The dot-by-dot fade-in
       // costs ~60 frames of work on a slow CPU right while the page hydrates.
@@ -168,6 +185,7 @@ export function Hero({ total }: { total: number }) {
     });
     const frame = () => {
       raf = 0;
+      if (!alive || W < 1 || H < 1) return;
       g.clearRect(0, 0, W, H);
       const { x: px, y: py } = pointer.current;
       const R = coarse ? 0 : 150;
@@ -240,7 +258,7 @@ export function Hero({ total }: { total: number }) {
       if (visible && !reduce && moving) raf = requestAnimationFrame(frame);
     };
     const wake = () => {
-      if (!raf && visible) raf = requestAnimationFrame(frame);
+      if (alive && !raf && visible && W >= 1 && H >= 1) raf = requestAnimationFrame(frame);
     };
     wakeRef.current = wake;
 
@@ -336,19 +354,21 @@ export function Hero({ total }: { total: number }) {
   const handle = useCallback(
     async (f?: File) => {
       if (!f) return;
-      const s = await sniff(f);
-      const ext = (s?.ext ?? f.name.split(".").pop() ?? "file").toLowerCase().slice(0, 5);
-      setFile({ name: f.name, size: f.size, kind: s?.label ?? (f.type || "File"), ext });
-      setLabel(ext.toUpperCase());
+      const token = ++choice.current;
+      setFile({source:f, kind:f.type || "File"});
+      setFits([]);
+      setChoosing(true);
       try {
-        const eng = new ToolSearch(await loadCatalog());
-        const alias: Record<string, string> = { jpg: "jpg jpeg", mp4: "mp4 video", webm: "webm video", wav: "wav audio", mp3: "mp3 audio", txt: "text", gz: "gzip" };
-        const q = alias[ext] ?? ext;
-        const hits = eng.search(q, 60).filter((t) => t.formats.includes(ext) || t.name.toLowerCase().includes(ext));
-        const ranked = (hits.length ? hits : eng.search(q, 12)).sort((a, b) => Number(b.featured) - Number(a.featured));
-        setFits(ranked.slice(0, 12));
+        const [s, items] = await Promise.all([sniff(f), loadCatalog()]);
+        if (choice.current !== token) return;
+        const {ext, label} = fileKind(f,s);
+        setFile({source:f, kind:label});
+        setLabel((ext || "file").slice(0, 5).toUpperCase());
+        setFits(fileChoices(items,f,s,12));
       } catch {
-        setFits([]);
+        if (choice.current === token) setFits([]);
+      } finally {
+        if (choice.current === token) setChoosing(false);
       }
     },
     [setLabel],
@@ -464,12 +484,13 @@ export function Hero({ total }: { total: number }) {
         ) : (
           <div className="h-fits" aria-live="polite">
             <p className="h-file">
-              <b>{file.name}</b> · {file.kind} · {bytes(file.size)} · <span>read on your device, not uploaded</span>
+              <b>{file.source.name}</b> · {file.kind} · {bytes(file.source.size)} · <span>read on your device, not uploaded</span>
             </p>
+            {!fits.length && <p>{choosing ? "Finding tools…" : "No matching tools loaded. Try another file or use search."}</p>}
             <ul>
               {fits.map((t, k) => (
                 <li key={t.id} style={{ animationDelay: `${k * 45}ms` }}>
-                  <Link href={`/tools/${t.id}`}>{t.name}</Link>
+                  <Link href={`/tools/${t.id}`} prefetch={false} onNavigate={() => setHandoff([file.source], t.id)}>{t.name}</Link>
                 </li>
               ))}
             </ul>
@@ -477,6 +498,7 @@ export function Hero({ total }: { total: number }) {
               type="button"
               className="h-again"
               onClick={() => {
+                choice.current++;
                 setFile(null);
                 setFits([]);
                 setLabel(null);
@@ -487,7 +509,7 @@ export function Hero({ total }: { total: number }) {
           </div>
         )}
       </div>
-      <input ref={fileInput} type="file" hidden onChange={(e) => handle(e.target.files?.[0])} />
+      <input ref={fileInput} type="file" hidden onChange={(e) => { handle(e.target.files?.[0]); e.target.value = ""; }} />
     </section>
   );
 }

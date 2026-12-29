@@ -1,12 +1,14 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { words, graphemes } from "@/processors/text-metrics";
 import { I } from "@/components/icons";
 import type { ToolDef } from "@/registry/types";
 import { CaseBar } from "./CaseBar";
 import type { WorkedCase } from "@/registry/worked-cases";
 import type { ToolExample } from "@/registry/content";
 import { downloadText } from "@/runtime/download";
+import { MAX_TEXT_BYTES, TEXT_ACCEPT, takeHandoff } from "@/runtime/handoff";
 import { bytes } from "@/runtime/format";
 import { defaultOptions } from "@/runtime/run";
 import { Fields } from "./Fields";
@@ -18,24 +20,31 @@ const LIVE_LIMIT = 2 * 1024 * 1024;
 const enc = typeof TextEncoder !== "undefined" ? new TextEncoder() : null;
 /** Pane status bar (DESIGN-PLAN §7a, text kind): characters, words, lines, bytes. */
 function Status({ s, extra }: { s: string; extra?: React.ReactNode }) {
-  const big = s.length > 2_000_000;
-  const lines = s ? s.split(/\r\n|\r|\n/).length : 0;
-  const words = big ? null : (s.match(/\S+/g) ?? []).length;
+  // Use the same segmentation as the counter tools. For a large paste,
+  // keep the input responsive and leave full counts to the tool output.
+  const { lines, wordCount, characters, size } = useMemo(() => ({
+    lines: s ? s.split(/\r\n|\r|\n/).length : 0,
+    wordCount: s.length <= 16000 ? words(s).length : null,
+    characters: s.length <= 16000 ? graphemes(s).length : null,
+    size: s.length <= 2_000_000 && enc ? bytes(enc.encode(s).length) : null,
+  }), [s]);
   const n = (x: number) => x.toLocaleString("en-US");
   return (
     <div className="pane__foot">
-      <span>
-        <b>{n(s.length)}</b> {s.length === 1 ? "char" : "chars"}
-      </span>
-      {words !== null && (
+      {characters !== null && (
         <span>
-          <b>{n(words)}</b> {words === 1 ? "word" : "words"}
+          <b>{n(characters)}</b> {characters === 1 ? "char" : "chars"}
+        </span>
+      )}
+      {wordCount !== null && (
+        <span>
+          <b>{n(wordCount)}</b> {wordCount === 1 ? "word" : "words"}
         </span>
       )}
       <span>
         <b>{n(lines)}</b> {lines === 1 ? "line" : "lines"}
       </span>
-      {!big && enc && <span>{bytes(enc.encode(s).length)}</span>}
+      {size !== null && <span>{size}</span>}
       {extra ? <span className="pane__foot-end">{extra}</span> : null}
     </div>
   );
@@ -82,12 +91,12 @@ function InputPane({ id, label, value, onChange, placeholder, accept, onRun, onE
             type="file"
             hidden
             aria-label="Open a text file"
-            accept={accept ?? ".txt,text/*,.json,.csv,.md,.xml,.html,.yaml,.yml,.toml,.sql,.js,.ts,.css,.log"}
+            accept={accept ?? TEXT_ACCEPT}
             onChange={async (e) => {
               const f = e.target.files?.[0];
               e.target.value = "";
               if (!f) return;
-              if (f.size > 50 * 1024 * 1024) {
+              if (f.size > MAX_TEXT_BYTES) {
                 setFileErr(`${f.name} is ${bytes(f.size)}; text tools work best under 50 MB.`);
                 return;
               }
@@ -129,6 +138,14 @@ const CODE_ENGINES = new Set(["dev", "encode", "hash", "data", "web"]);
 export function TextTool({ tool, example, cases }: { tool: ToolDef; example?: ToolExample; cases?: WorkedCase[] }) {
   const [text, setText] = useState("");
   const [text2, setText2] = useState("");
+  const [readError, setReadError] = useState(false);
+  useEffect(() => {
+    const file = takeHandoff(tool.id)?.[0];
+    if (!file) return;
+    if (file.size > MAX_TEXT_BYTES) { setReadError(true); return; }
+    // Don't overwrite edits made while a large local file was being read.
+    file.text().then(s => setText(current => current || s), () => setReadError(true));
+  }, [tool.id]);
   const [opts, setOpts] = useState<Record<string, unknown>>(() => defaultOptions(tool));
   const r = useRun(tool);
   const two = tool.kind === "text2";
@@ -210,7 +227,7 @@ export function TextTool({ tool, example, cases }: { tool: ToolDef; example?: To
                 <OutputExtras out={{ ...out, table: undefined, text: undefined }} quietStats />
               </>
             ) : hasExtras ? (
-              <OutputExtras out={out} quietStats={!!out.text || !!out.table?.rows.length}>
+              <OutputExtras out={out} quietStats={!!out.text || (!!out.table?.rows.length && tool.id !== "paragraph-counter" && tool.id !== "sentence-counter")}>
                 {out.text !== undefined && out.text !== "" && !out.diff && <pre className="out-code" tabIndex={0}>{out.text}</pre>}
               </OutputExtras>
             ) : (
@@ -247,6 +264,7 @@ export function TextTool({ tool, example, cases }: { tool: ToolDef; example?: To
           setOpts(v.opts);
           if (!tool.live && v.text) r.run({ text: v.text }, v.opts);
         }} />}
+      {readError && <p className="msg msg--error" role="alert">The selected file could not be read. Open a text file under 50 MB or paste the text.</p>}
       {(hasOpts || !live) && (
         <div className="instr" role="group" aria-label="Options">
           {hasOpts && <Fields idPrefix={tool.id} specs={tool.options!} values={opts} onChange={(k, v) => setOpts((o) => ({ ...o, [k]: v }))} layout="row" />}

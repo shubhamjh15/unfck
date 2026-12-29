@@ -9,6 +9,7 @@ import { GuideBlocks } from "@/components/tool/GuideBlocks";
 import { makeLinkify } from "@/components/tool/linkify";
 import { mentionedTools, plainText } from "@/registry/linker";
 import { AppShell } from "@/components/shell/AppShell";
+import { TaskLinks } from "@/components/tool/TaskLinks";
 import { ToolHeader } from "@/components/shell/ToolHeader";
 import { fileOutcome } from "@/registry/file-outcome";
 import { WORKED_CASES } from "@/registry/worked-cases";
@@ -193,12 +194,13 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
         {!studio && (
           <div className="tp__work">
             <ToolHeader id={t.id} name={h1} description={lead} meta={metaLine(t)} />
+            <TaskLinks id={t.id} />
             <ToolRunner tool={t} cases={WORKED_CASES[t.id]} example={c.example ? { input: c.example.input, opts: c.example.opts } : undefined} />
           </div>
         )}
         {!studio && next.length > 0 && (
           <div className="tp__next">
-            <ContinueWith tools={next.map((x) => ({ id: x.id, name: x.name, description: x.description, accept: x.kind === "file" ? x.accept : undefined }))} />
+            <ContinueWith tools={next.map((x) => ({ id: x.id, name: x.name, description: x.description, accept: x.kind === "file" && !x.component ? x.accept ?? "*/*" : undefined, maxFiles: x.multiple ? x.maxFiles : 1 }))} />
           </div>
         )}
         <div className="guide">

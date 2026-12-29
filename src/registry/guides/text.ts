@@ -141,33 +141,34 @@ export const TEXT_GUIDES: Record<string, Guide> = {
   },
 
   "sentence-counter": {
-    title: "Sentence Counter: Count Sentences & Average Length",
-    description: "Paste text to count sentences and see the average words per sentence. Handles Dr., e.g., p.m. and initials correctly. Free, instant, nothing uploaded.",
+    updated: "2026-12-29",
+    title: "Sentence Counter with Words per Sentence",
+    description: "See a sentence-by-sentence breakdown of your draft and check words, average length and the longest sentence. Review quotes, abbreviations and line breaks.",
     intro: [
-      "Paste your text to get the number of sentences and the average number of words per sentence. Both update as you type.",
-      "A sentence ends at a full stop, question mark, exclamation mark or ellipsis followed by a space. Common abbreviations (Dr., Mr., Mrs., e.g., i.e., p.m.), initials such as “J. K. Rowling”, and a full stop followed by a lowercase word don't end a sentence. So “Dr. Smith arrived at 3 p.m. today.” counts as one sentence, not three.",
+      "Try “Dr. Rao left. We stayed a while! Why?” The three rows contain three, four and one word. Eight words divided by three gives an average of 2.7 after rounding.",
+      "The counter uses your browser’s sentence boundaries where available and checks common titles and initials. A blank line also starts a new block. The preview lets you check whether a full stop ended a sentence or belonged to an abbreviation.",
     ],
     steps: [
-      "Paste or type your text.",
-      "Read the sentence count and the average words per sentence.",
-      "If the average is high, look for long sentences to split. Then paste the revised text to compare.",
+      "Paste a passage or choose the example.",
+      "Read the count and longest sentence length above the table.",
+      "Check the first words of any unexpected row, especially after names, dates and quoted speech.",
     ],
     sections: [
       {
-        h: "What's a good average sentence length?",
+        h: "What the average hides",
         body: [
-          "For general readers, plain-English guides such as the Plain English Campaign recommend an average of 15 to 20 words per sentence. Variety matters too: a mix of short and longer sentences reads better than uniform ones.",
+          "Two drafts can each have 30 words and three sentences. The number to watch depends on which sentence carries the most work.",
           {
             table: {
-              columns: ["Average words per sentence", "How it usually reads"],
+              columns: ["Words in each sentence", "Average", "Longest sentence"],
               rows: [
-                ["Under 10", "Punchy; can feel choppy over a long text"],
-                ["15–20", "Clear for most audiences"],
-                ["20–25", "Fine for expert readers; heavy for the general public"],
-                ["Over 25", "Hard going; split the longest sentences"],
+                ["10, 10, 10", "10 words", "10 words"],
+                ["3, 4, 23", "10 words", "23 words"],
+                ["3, 4, 11, 12 after one split", "7.5 words", "12 words"],
               ],
             },
           },
+          "If a long sentence contains both a condition and a separate instruction, try giving the instruction its own sentence. Read the revision aloud before deciding whether to keep the split.",
         ],
       },
       {
@@ -185,16 +186,16 @@ export const TEXT_GUIDES: Record<string, Guide> = {
               ],
             },
           },
-          "Decimal numbers never split a sentence, because a sentence break needs a space after the punctuation.",
+          "A full stop in 3.5 sits between digits. In contrast, the period after the closing word of a quotation can end a sentence even when a closing quote follows it. A title or list item without punctuation can still count as a segment. Use the rows to check close calls.",
         ],
       },
     ],
     faq: [
-      { q: "How do I count sentences in Google Docs or Word?", a: "Google Docs doesn't show a sentence count. Word can, in its readability statistics: turn on File → Options → Proofing → “Show readability statistics”, then run a spelling and grammar check. Pasting the text here is quicker." },
-      { q: "Does a line break end a sentence?", a: "No. Only sentence-ending punctuation followed by a space does. A heading or list item without a full stop is joined to the sentence after it, and the last piece of text counts as a sentence even without closing punctuation." },
-      { q: "How many sentences are in a paragraph?", a: "Typically 3 to 5 in essays and articles, and often 1 to 3 on the web, where short paragraphs are easier to scan. There's no fixed rule." },
-      { q: "How long should a sentence be?", a: "Aim for an average of 15 to 20 words and keep most sentences under 25. If a sentence needs a second reading, split it." },
-      { q: "Can I count words and paragraphs or estimate reading time too?", a: "Yes. The Word Counter gives the word count, the Paragraph Counter counts paragraphs separated by blank lines, and the Reading Time Calculator estimates how long the text takes to read." },
+      { q: "How do I count the sentences in part of a document?", a: "Select only the passage you need, copy it and paste it here. Leave out footnotes and headings if the brief excludes them. Check the first and last rows for partial sentences. If the brief also limits characters, paste the same selection into Word Counter." },
+      { q: "Does a line break end a sentence?", a: "A single line break acts like a space. Use Line Counter to check how many returns survived a paste. A blank line separates two blocks, so two headings separated by a blank line can count as two sentences even without final punctuation." },
+      { q: "How can I see sentences per paragraph?", a: "Open Paragraph Counter. It shows the sentence count beside each paragraph. A single short sentence can form a complete paragraph." },
+      { q: "Does a longer sentence mean the grammar is wrong?", a: "No. Length is a count, not a grammar test. A sentence with a clear subject and one action can be easy to follow even if it contains a long name." },
+      { q: "Why does a sentence look cut off in the preview?", a: "Long rows show the first 140 characters. The word count covers the entire sentence. Beyond 1,000 sentences the table stops, while the totals continue to include the rest." },
     ],
   },
 };
