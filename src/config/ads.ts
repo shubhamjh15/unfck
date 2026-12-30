@@ -14,7 +14,7 @@
 const preview = process.env.NEXT_PUBLIC_ADS_PREVIEW ?? "";
 
 export const ADS = {
-  live: true,
+  live: false || Boolean(preview),
   network: "Adsterra",
   networkPrivacy: "https://adsterra.com/privacy-policy/",
   /** Host that serves the ad frames. NEXT_PUBLIC_ADS_PREVIEW points it at a local stand-in for tests. */
