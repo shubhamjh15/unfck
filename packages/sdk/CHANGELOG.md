@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.0
+
+- New: `unfck mcp` runs the tools as a local MCP server, so Claude, Cursor, VS Code and other AI apps can use them on your files. Three tools (`search_tools`, `describe_tool`, `run_tool`) instead of 762, to keep the model's context free. Output never overwrites a file, and `--root <folder>` limits it to one folder.
+
 ## 0.3.0
 
 Results that were wrong or silently changed your data:

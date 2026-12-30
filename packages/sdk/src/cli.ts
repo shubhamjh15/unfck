@@ -26,6 +26,7 @@ Usage
   unfck list [words...] [--category <id>] [--json]
   unfck info <tool> [--json]
   unfck serve [--port 8787] [--host 127.0.0.1] [--token <secret>]
+  unfck mcp [--root <folder>]          connect Claude, Cursor and other AI apps
   unfck browser install
 
 Run a tool
@@ -61,7 +62,7 @@ interface Parsed {
 
 const camel = (s: string) => s.replace(/-([a-z0-9])/g, (_, c: string) => c.toUpperCase());
 const kebab = (s: string) => s.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`);
-const FLAGS_WITH_VALUE = new Set(["out", "o", "text", "text2", "options", "runtime", "timeout", "category", "port", "host", "token", "concurrency", "max-body", "cors"]);
+const FLAGS_WITH_VALUE = new Set(["out", "o", "text", "text2", "options", "runtime", "timeout", "category", "port", "host", "token", "concurrency", "max-body", "cors", "root"]);
 const BOOL_FLAGS = new Set(["force", "stdout", "json", "quiet", "q", "help", "h", "version", "v"]);
 
 function parse(argv: string[], tool: Tool | null): Parsed {
@@ -303,6 +304,11 @@ async function main(argv: string[]) {
     const { serve } = await import("./serve");
     const p = parse(rest, null);
     return serve({ port: p.flags.port ? Number(p.flags.port) : undefined, host: p.flags.host as string | undefined, token: p.flags.token as string | undefined, concurrency: p.flags.concurrency ? Number(p.flags.concurrency) : undefined, maxBodyMB: p.flags["max-body"] ? Number(p.flags["max-body"]) : undefined, cors: p.flags.cors as string | undefined, quiet: !!p.flags.quiet, version: VERSION });
+  }
+  if (cmd === "mcp") {
+    const { mcp } = await import("./mcp");
+    const p = parse(rest, null);
+    return mcp({ version: VERSION, root: p.flags.root as string | undefined });
   }
   return cmdRun(cmd, rest);
 }

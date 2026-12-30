@@ -1,0 +1,24 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.shubhamjh15/unfck",
+  "title": "UNFCK",
+  "description": "762 PDF, image, audio, video, text, data and calculator tools that run on your own computer.",
+  "version": "0.4.0",
+  "websiteUrl": "https://unfck.site/developers",
+  "repository": {
+    "url": "https://github.com/shubhamjh15/unfck",
+    "source": "github",
+    "subfolder": "packages/sdk"
+  },
+  "packages": [
+    {
+      "registryType": "npm",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "identifier": "unfck-tools",
+      "version": "0.4.0",
+      "runtimeHint": "npx",
+      "transport": { "type": "stdio" },
+      "packageArguments": [{ "type": "positional", "value": "mcp" }]
+    }
+  ]
+}

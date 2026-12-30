@@ -1,7 +1,8 @@
 {
   "name": "unfck-tools",
-  "version": "0.3.0",
-  "description": "700+ PDF, image, audio, video, text, data and developer tools from unfck.site as a Node library, a CLI and a local HTTP API. Everything runs on your machine; nothing is uploaded.",
+  "version": "0.4.0",
+  "mcpName": "io.github.shubhamjh15/unfck",
+  "description": "762 PDF, image, audio, video, text, data and developer tools from unfck.site as a Node library, a CLI, an MCP server and a local HTTP API. Everything runs on your machine; nothing is uploaded.",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -37,6 +38,9 @@
   },
   "keywords": [
     "pdf",
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
     "image",
     "convert",
     "compress",

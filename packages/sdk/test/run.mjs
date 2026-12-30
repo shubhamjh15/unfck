@@ -13,6 +13,7 @@ const steps = [
   ["api", ["--test", "--test-timeout=120000", "test/api.test.mjs"]],
   ["cli", ["--test", "--test-timeout=120000", "test/cli.test.mjs"]],
   ["serve", ["--test", "--test-timeout=120000", "test/serve.test.mjs"]],
+  ["mcp", ["--test", "--test-timeout=120000", "test/mcp.test.mjs"]],
   ["e2e (every tool)", ["test/e2e.mjs"]],
 ];
 let failed = 0;

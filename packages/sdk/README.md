@@ -193,6 +193,35 @@ Every failure is an `UnfckError` with a `code`:
 | `TIMEOUT`, `ABORTED` | stopped by `timeout` or `signal` |
 | `INTERNAL` | a bug: please [report it](https://github.com/shubhamjh15/unfck/issues) |
 
+## Use it from an AI app (MCP)
+
+`unfck mcp` is a local [Model Context Protocol](https://modelcontextprotocol.io) server. Your AI app starts it on your computer and can then run any of the 762 tools on your files: "merge these three PDFs", "get this photo under 50 KB", "turn this CSV into JSON".
+
+Claude Code:
+
+```sh
+claude mcp add unfck -- npx -y unfck-tools mcp
+```
+
+Claude Desktop, Cursor and most other apps take this in their MCP settings (VS Code calls the outer key `servers`):
+
+```json
+{
+  "mcpServers": {
+    "unfck": {
+      "command": "npx",
+      "args": ["-y", "unfck-tools", "mcp"]
+    }
+  }
+}
+```
+
+The model sees three tools, not 762, so its context stays free: `search_tools` finds a tool, `describe_tool` lists its options and `run_tool` runs it.
+
+- Output files go next to the first input file, or to the folder the model names. An existing file is never overwritten.
+- Add `"--root", "/path/to/folder"` to the arguments to limit the server to one folder, for reading and for writing.
+- The tools run on your computer. What the model sees is up to your AI app: text results, file names and paths go back to it, and file contents only when a tool's result is that text.
+
 ## Local HTTP API
 
 For workflow tools (n8n, Make, Zapier, cron jobs) and other languages:
