@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { AppShell } from "@/components/shell/AppShell";
 import { JsonLd } from "@/components/JsonLd";
-import { AdSlot } from "@/components/v2/AdSlot";
+import { AdPop, AdSlot } from "@/components/v2/AdSlot";
 import { breadcrumb, collectionPage, graph } from "@/config/schema";
 import { pageMeta } from "@/config/seo";
 import { HOWTOS } from "@/registry/howto";
@@ -73,6 +73,7 @@ export default function HowToHub() {
         ))}
         <AdSlot kind="banner" flush />
       </main>
+      <AdPop />
     </AppShell>
   );
 }

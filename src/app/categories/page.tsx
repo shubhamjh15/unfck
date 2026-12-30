@@ -4,7 +4,7 @@ import { pageMeta } from "@/config/seo";
 import { AppShell } from "@/components/shell/AppShell";
 import { CAT_ICON, I } from "@/components/icons";
 import { JsonLd } from "@/components/JsonLd";
-import { AdSlot } from "@/components/v2/AdSlot";
+import { AdPop, AdSlot } from "@/components/v2/AdSlot";
 import { breadcrumb, collectionPage, graph } from "@/config/schema";
 import { ACTIVE_CATEGORIES, TOOLS, toolsByCategory } from "@/registry";
 import "../v2/catalog.css";
@@ -47,6 +47,7 @@ export default function CategoriesPage() {
         </ul>
         <AdSlot kind="banner" flush />
       </main>
+      <AdPop />
     </AppShell>
   );
 }

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Versus, versusFaq } from "@/components/compare/Versus";
 import { JsonLd } from "@/components/JsonLd";
-import { AdSlot } from "@/components/v2/AdSlot";
+import { AdPop, AdSlot } from "@/components/v2/AdSlot";
 import { AppShell } from "@/components/shell/AppShell";
 import { ORG_ID } from "@/config/schema";
 import { fitDescription, fitTitle, pageMeta } from "@/config/seo";
@@ -45,6 +45,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
         <Versus c={c} />
         <AdSlot kind="banner" flush />
       </main>
+      <AdPop />
     </AppShell>
   );
 }

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { AdSlot } from "@/components/v2/AdSlot";
+import { AdPop, AdSlot } from "@/components/v2/AdSlot";
 import { notFound } from "next/navigation";
 import { I } from "@/components/icons";
 import { JsonLd } from "@/components/JsonLd";
@@ -129,6 +129,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
               {k === 0 && <AdSlot kind="banner" />}
             </section>
           ))}
+          {(h.extra ?? []).length > 0 && <AdSlot kind="box" more />}
           {(h.extra ?? []).map((e, k) => (
             <section key={k} className="ht__sec" aria-labelledby={`x${k}`}>
               <h2 id={`x${k}`}>{e.h}</h2>
@@ -191,6 +192,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
           </div>
         </article>
       </main>
+      <AdPop />
     </AppShell>
   );
 }

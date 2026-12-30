@@ -8,7 +8,7 @@ import { breadcrumb, collectionPage, graph } from "@/config/schema";
 import { AppShell } from "@/components/shell/AppShell";
 import { MyTools } from "@/components/shell/MyTools";
 import { SponsorStage } from "@/components/shell/Sponsors";
-import { AdSlot } from "@/components/v2/AdSlot";
+import { AdPop, AdSlot } from "@/components/v2/AdSlot";
 import { UniversalDrop } from "@/components/shell/UniversalDrop";
 import { MOST_NEEDED } from "@/config/sponsors";
 import { ACTIVE_CATEGORIES, TOOLS, TOOL_MAP, toolsByCategory } from "@/registry";
@@ -185,6 +185,7 @@ export default function ToolsPage() {
         </section>
         <AdSlot kind="banner" more flush />
       </main>
+      <AdPop />
     </AppShell>
   );
 }

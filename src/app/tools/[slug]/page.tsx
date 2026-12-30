@@ -15,6 +15,7 @@ import { ToolHeader } from "@/components/shell/ToolHeader";
 import { fileOutcome } from "@/registry/file-outcome";
 import { WORKED_CASES } from "@/registry/worked-cases";
 import ToolRunner from "@/components/tool/ToolRunner";
+import { holdStyle } from "@/components/tool/custom/hold";
 import { ContinueWith } from "@/components/tool/ContinueWith";
 import { Toc } from "@/components/tool/Toc";
 import { SAMPLE_EXERCISES } from "@/registry/sample-exercises";
@@ -194,18 +195,19 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
       )}
       <Wrap id={studio ? undefined : "main"} className={`tp${studio ? " tp--after" : ""}`} data-kind={t.kind}>
         {!studio && (
-          <div className="tp__work">
+          <div className="tp__work" style={holdStyle(t.id)}>
             <ToolHeader id={t.id} name={h1} description={lead} meta={metaLine(t)} />
             <TaskLinks id={t.id} />
             <ToolRunner tool={t} cases={WORKED_CASES[t.id]} example={c.example ? { input: c.example.input, opts: c.example.opts } : undefined} />
           </div>
         )}
+        {!studio && <AdSlot kind="banner" />}
         {!studio && next.length > 0 && (
           <div className="tp__next">
             <ContinueWith tools={next.map((x) => ({ id: x.id, name: x.name, description: x.description, accept: x.kind === "file" && !x.component ? x.accept ?? "*/*" : undefined, maxFiles: x.multiple ? x.maxFiles : 1 }))} />
           </div>
         )}
-        <AdSlot kind="banner" />
+        {studio && <AdSlot kind="banner" />}
         <div className="guide">
           <Toc items={toc} />
           <article className="guide__body">
@@ -230,6 +232,7 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
                 </p>
               ))}
             </section>
+            <AdSlot kind="box" more />
             {t.id === "prime-checker" && <PrimeTiles />}
             {c.uses.length > 0 && (
               <section aria-labelledby="uses">

@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import { Catalog } from "@/components/catalog/Catalog";
 import { ToolRows } from "@/components/catalog/ToolIndex";
 import { JsonLd } from "@/components/JsonLd";
-import { AdSlot } from "@/components/v2/AdSlot";
+import { AdPop, AdSlot } from "@/components/v2/AdSlot";
 import { breadcrumb, collectionPage, graph } from "@/config/schema";
 import { AppShell } from "@/components/shell/AppShell";
 import { ACTIVE_CATEGORIES, CATEGORIES, CATEGORY_MAP, TOOL_MAP, toolsByCategory } from "@/registry";
@@ -154,6 +154,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
         )}
         <AdSlot kind="banner" more flush />
       </main>
+      <AdPop />
     </AppShell>
   );
 }

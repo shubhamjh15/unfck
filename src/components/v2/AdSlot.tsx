@@ -31,6 +31,7 @@ let memory: "on" | "off" | null = null; // the choice still holds for this visit
 function choice(): Choice {
   // our own test runs must never count as ad views; the network bans automated traffic
   if (navigator.webdriver && !ADS.preview) return "off";
+  if (!needsConsent()) return "on"; // the choice is only offered, and only kept, where consent is required
   let v: string | null = memory;
   try {
     v = localStorage.getItem(KEY) ?? memory;
@@ -38,7 +39,7 @@ function choice(): Choice {
     /* storage blocked */
   }
   if (v === "on" || v === "off") return v;
-  return needsConsent() ? "ask" : "on";
+  return "ask";
 }
 function choose(v: "on" | "off") {
   memory = v;
@@ -90,18 +91,13 @@ function Slot({ kind, more, flush }: SlotProps) {
     addEventListener("message", hear);
     return () => removeEventListener("message", hear);
   }, []);
-  // no room for a real size, ads turned off, or the banner above is already asking
+  // no room for a real size, ads declined, or the banner above is already asking
   if (state === "off" || size === "none" || (state === "ask" && (more || kind === "box"))) return null;
   const [w, h] = (size ?? "0x0").split("x").map(Number);
   return (
     <aside className={`ad ad--${kind}${flush ? " ad--flush" : ""}`} aria-label={blocked ? "Support UNFCK" : "Advertisement"}>
       <div className="ad__top">
         <span>{blocked ? "Keep UNFCK free" : "Advertisement"}</span>
-        {state === "on" && (
-          <button type="button" onClick={() => choose("off")}>
-            Turn ads off
-          </button>
-        )}
       </div>
       <div className="ad__box" ref={box}>
         {state === "ask" && (
@@ -158,8 +154,8 @@ function popSize(): AdSize | null {
 }
 
 /**
- * The one ad that opens by itself on a tool page: a card in the corner, or a slim bar on small screens.
- * It never covers the page (Google marks down pop-ups that do). It appears only once an ad has really loaded,
+ * The one ad that opens by itself: a card in the corner, or a slim bar on small screens.
+ * It never covers the page (Google marks down pop-ups that do). It appears only once an ad has really loaded and its corner is free,
  * leaves as soon as someone starts using the tool or scrolls another ad under it, and once closed stays closed for the visit.
  */
 export function AdPop() {
@@ -183,8 +179,11 @@ function Pop() {
     }
     if (opened >= POP_MAX) return;
     const wait = setTimeout(() => setSize(popSize()), POP_WAIT);
+    let loaded = false;
+    let up = false;
     const leave = () => {
       clearTimeout(wait);
+      loaded = up = false;
       setSize(null);
       setShown(false);
     };
@@ -199,20 +198,28 @@ function Pop() {
         return r.bottom > a.top && r.top < a.bottom && r.right > a.left && r.left < a.right;
       });
     };
+    // loaded while another ad sits in its corner: it waits, and opens once that ad has scrolled away
     const moved = () => {
-      if (overlaps()) leave();
+      if (!loaded) return;
+      if (overlaps()) {
+        if (up) leave();
+        return;
+      }
+      if (up) return;
+      up = true;
+      setShown(true);
+      try {
+        sessionStorage.setItem(POP, String(opened + 1));
+      } catch {
+        /* storage full */
+      }
     };
     const hear = (e: MessageEvent) => {
       if (!frame.current || e.source !== frame.current.contentWindow) return;
       if (e.data === "unfck-ad:blocked") leave();
       if (e.data === "unfck-ad:loaded") {
-        if (overlaps()) return leave();
-        setShown(true);
-        try {
-          sessionStorage.setItem(POP, String(opened + 1));
-        } catch {
-          /* storage full */
-        }
+        loaded = true;
+        moved();
       }
     };
     const events = ["pointerdown", "keydown", "drop", "paste"] as const;
@@ -255,10 +262,10 @@ function Pop() {
   );
 }
 
-/** The same choice on the privacy page, so it can be changed later. */
+/** The same choice on the privacy page: consent has to be as easy to take back as to give. */
 export function AdChoice() {
   const state = useAdChoice();
-  if (!ADS.live || state === "wait") return null;
+  if (!ADS.live || state === "wait" || !needsConsent()) return null;
   return (
     <div className="info__clear">
       <button type="button" className="btn btn--ghost" onClick={() => choose(state === "on" ? "off" : "on")}>

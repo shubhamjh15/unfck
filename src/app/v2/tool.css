@@ -2160,3 +2160,8 @@
   .task-links { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
   .task-links > :is(span, a) { min-height: 44px; padding: 5px 7px; text-align: center; font-size: .8125rem; }
 }
+
+/* room for a tool that is still loading (heights in components/tool/custom/hold.ts) */
+.tp__hold { min-height: var(--hold-s, 0); }
+@media (min-width: 640px) { .tp__hold { min-height: var(--hold-m, 0); } }
+@media (min-width: 1100px) { .tp__hold { min-height: var(--hold-l, 0); } }

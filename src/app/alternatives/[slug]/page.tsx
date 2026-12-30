@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { I } from "@/components/icons";
 import { JsonLd } from "@/components/JsonLd";
-import { AdSlot } from "@/components/v2/AdSlot";
+import { AdPop, AdSlot } from "@/components/v2/AdSlot";
 import { AppShell } from "@/components/shell/AppShell";
 import { ORG_ID } from "@/config/schema";
 import { fitDescription, fitTitle, pageMeta } from "@/config/seo";
@@ -153,6 +153,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
         </article>
         <AdSlot kind="banner" flush />
       </main>
+      <AdPop />
     </AppShell>
   );
 }

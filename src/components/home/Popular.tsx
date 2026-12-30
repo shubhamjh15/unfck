@@ -1,3 +1,4 @@
+import { AdSlot } from "@/components/v2/AdSlot";
 import Link from "next/link";
 import { TOOL_MAP } from "@/registry";
 import { seoFor } from "@/registry/seo";
@@ -33,36 +34,48 @@ export function Popular() {
         </h2>
         <p className="ix__lede">Open a tool and start with your own file or text. Everything runs in the browser.</p>
       </div>
-      <ul className="pop__list">
-        {tools.map((t) => (
-          <li key={t.id}>
-            <Link href={`/tools/${t.id}`} prefetch={false}>
-              <span className="pop__name">{listName(seoFor(t.id)?.h1 ?? t.name, t.name)}</span>
-              <span className="pop__arrow" aria-hidden="true">
-                →
-              </span>
-            </Link>
-          </li>
-        ))}
-      </ul>
-      {SHELVES.map((s) => (
-        <div key={s.id} className="pop__more">
-          <h2 className="pop__h">{s.h}</h2>
-          <p className="ix__lede">{s.line}</p>
-          <ul className="pop__list">
-            {s.ids.filter((id) => !shown.has(id)).map((id) => TOOL_MAP[id]).filter(Boolean).map((t) => (
-              <li key={t.id}>
-                <Link href={`/tools/${t.id}`} prefetch={false}>
-                  <span className="pop__name">{listName(seoFor(t.id)?.h1 ?? t.name, t.name)}</span>
-                  <span className="pop__arrow" aria-hidden="true">
-                    →
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
+      <div className="hm-side">
+        <ul className="pop__list">
+          {tools.map((t) => (
+            <li key={t.id}>
+              <Link href={`/tools/${t.id}`} prefetch={false}>
+                <span className="pop__name">{listName(seoFor(t.id)?.h1 ?? t.name, t.name)}</span>
+                <span className="pop__arrow" aria-hidden="true">
+                  →
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <div className="hm-side__ad">
+          <AdSlot kind="box" more />
         </div>
-      ))}
+      </div>
+      <div className="hm-side pop__shelves">
+        <div>
+          {SHELVES.map((s) => (
+            <div key={s.id} className="pop__more">
+              <h2 className="pop__h">{s.h}</h2>
+              <p className="ix__lede">{s.line}</p>
+              <ul className="pop__list">
+                {s.ids.filter((id) => !shown.has(id)).map((id) => TOOL_MAP[id]).filter(Boolean).map((t) => (
+                  <li key={t.id}>
+                    <Link href={`/tools/${t.id}`} prefetch={false}>
+                      <span className="pop__name">{listName(seoFor(t.id)?.h1 ?? t.name, t.name)}</span>
+                      <span className="pop__arrow" aria-hidden="true">
+                        →
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+        <div className="hm-side__ad">
+          <AdSlot kind="box" more />
+        </div>
+      </div>
     </div>
   );
 }

@@ -15,6 +15,7 @@ import { Receipt } from "@/components/home/Receipt";
 import { Studios } from "@/components/home/Studios";
 import { JsonLd } from "@/components/JsonLd";
 import { ORG_ID, WEBSITE_ID , FOUNDER_ID, founderPerson } from "@/config/schema";
+import { AdSlot } from "@/components/v2/AdSlot";
 import { SITE, supportExternal, supportHref } from "@/config/site";
 import { ACTIVE_CATEGORIES, TOOLS, toolsByCategory } from "@/registry";
 import { hubV2 } from "@/registry/copy-v2";
@@ -98,6 +99,8 @@ export default function Home() {
           <Evidence />
         </section>
 
+        <AdSlot kind="banner" />
+
         <section className="ch ch--sd" aria-labelledby="c3">
           <Studios />
         </section>
@@ -105,6 +108,8 @@ export default function Home() {
         <section className="ch ch--ix" aria-labelledby="c4">
           <Index rows={rows} total={total} />
         </section>
+
+        <AdSlot kind="banner" more />
 
         <section className="ch ch--gd" aria-labelledby="cg">
           <Guide total={total} shelves={rows.length} />
@@ -114,16 +119,21 @@ export default function Home() {
           <h2 id="cq" className="ix__h">
             Questions
           </h2>
-          <dl>
-            {FAQ.map((f) => (
-              <div key={f.q}>
-                <dt>
-                  <h3>{f.q}</h3>
-                </dt>
-                <dd>{f.a}</dd>
-              </div>
-            ))}
-          </dl>
+          <div className="hm-side">
+            <dl>
+              {FAQ.map((f) => (
+                <div key={f.q}>
+                  <dt>
+                    <h3>{f.q}</h3>
+                  </dt>
+                  <dd>{f.a}</dd>
+                </div>
+              ))}
+            </dl>
+            <div className="hm-side__ad">
+              <AdSlot kind="box" more />
+            </div>
+          </div>
         </section>
 
         <section className="ch ch--fp" aria-labelledby="c5">

@@ -30,20 +30,6 @@
   max-width: 300px;
   margin-inline: 0;
 }
-.ad__top button {
-  min-height: 24px;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--text-3);
-  font: inherit;
-  text-decoration: underline;
-  text-underline-offset: 0.18em;
-  cursor: pointer;
-}
-.ad__top button:hover {
-  color: var(--text);
-}
 .ad__box {
   display: grid;
   place-items: center;
