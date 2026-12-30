@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { ADS, type AdSize } from "@/config/ads";
+import { SITE, supportExternal, supportHref } from "@/config/site";
+import { I } from "@/components/icons";
 import "@/app/v2/ads.css";
 
 const KEY = "unfck:ads";
@@ -52,12 +54,20 @@ function useAdChoice() {
   return useSyncExternalStore<Choice>(subscribe, choice, () => "wait");
 }
 
-/** One labelled ad, always outside the tool. The space is reserved, so nothing moves when it loads. */
-export function AdSlot({ kind }: { kind: "banner" | "box" }) {
-  return ADS.live ? <Slot kind={kind} /> : null;
+interface SlotProps {
+  kind: "banner" | "box";
+  /** a further ad on the same page: the first one asks for consent and carries the note */
+  more?: boolean;
+  /** the page already pads its content */
+  flush?: boolean;
 }
 
-function Slot({ kind }: { kind: "banner" | "box" }) {
+/** One labelled ad, always outside the tool. The space is reserved, so nothing moves when it loads. */
+export function AdSlot(props: SlotProps) {
+  return ADS.live ? <Slot {...props} /> : null;
+}
+
+function Slot({ kind, more, flush }: SlotProps) {
   const state = useAdChoice();
   const box = useRef<HTMLDivElement>(null);
   const [size, setSize] = useState<AdSize | "none" | null>(null); // null until measured
@@ -67,13 +77,26 @@ function Slot({ kind }: { kind: "banner" | "box" }) {
     // ad sizes are fixed: pick the one that fits, never scale it
     setSize(kind === "box" ? (w >= 300 ? "300x250" : "none") : w >= 728 ? "728x90" : w >= 320 ? "320x50" : "none");
   }, [kind, state]);
+  // the frame says "ready" as it opens and "blocked" if the ad code fails; an ad blocker leaves it silent
+  const frame = useRef<HTMLIFrameElement>(null);
+  const ready = useRef(false);
+  const [blocked, setBlocked] = useState(false);
+  useEffect(() => {
+    const hear = (e: MessageEvent) => {
+      if (!frame.current || e.source !== frame.current.contentWindow) return;
+      if (e.data === "unfck-ad:ready") ready.current = true;
+      if (e.data === "unfck-ad:blocked") setBlocked(true);
+    };
+    addEventListener("message", hear);
+    return () => removeEventListener("message", hear);
+  }, []);
   // no room for a real size, ads turned off, or the banner above is already asking
-  if (state === "off" || size === "none" || (state === "ask" && kind === "box")) return null;
+  if (state === "off" || size === "none" || (state === "ask" && (more || kind === "box"))) return null;
   const [w, h] = (size ?? "0x0").split("x").map(Number);
   return (
-    <aside className={`ad ad--${kind}`} aria-label="Advertisement">
+    <aside className={`ad ad--${kind}${flush ? " ad--flush" : ""}`} aria-label={blocked ? "Support UNFCK" : "Advertisement"}>
       <div className="ad__top">
-        <span>Advertisement</span>
+        <span>{blocked ? "Keep UNFCK free" : "Advertisement"}</span>
         {state === "on" && (
           <button type="button" onClick={() => choose("off")}>
             Turn ads off
@@ -94,8 +117,18 @@ function Slot({ kind }: { kind: "banner" | "box" }) {
             </div>
           </div>
         )}
-        {state === "on" && size && (
+        {state === "on" && blocked && (
+          <p className="ad__thanks">
+            No ad here right now.{" "}
+            <a href={supportHref()} {...(supportExternal() ? { target: "_blank", rel: "noopener" } : {})}>
+              {SITE.supportLabel}
+            </a>
+          </p>
+        )}
+        {state === "on" && size && !blocked && (
           <iframe
+            ref={frame}
+            onLoad={() => setTimeout(() => !ready.current && setBlocked(true), 1500)}
             title="Advertisement"
             src={`${ADS.frame}/${size}`}
             width={w}
@@ -106,11 +139,102 @@ function Slot({ kind }: { kind: "banner" | "box" }) {
           />
         )}
       </div>
-      {state !== "ask" && (
-        <p className="ad__note">
+      {state !== "ask" && !more && (
+        <p className="ad__note" data-blank={blocked || undefined}>
           Shown by {ADS.network}, which may use cookies. It can&rsquo;t see your files. <a href="/privacy#ads">How ads work here</a>
         </p>
       )}
+    </aside>
+  );
+}
+
+const POP = "unfck:adpop"; // this visit only: how many times it opened, or "closed"
+const POP_WAIT = 2500;
+const POP_MAX = 3;
+
+function popSize(): AdSize | null {
+  if (innerHeight < 600 || innerWidth < 320) return null;
+  return innerWidth >= 1100 ? "300x250" : innerWidth >= 760 ? "728x90" : "320x50";
+}
+
+/**
+ * The one ad that opens by itself on a tool page: a card in the corner, or a slim bar on small screens.
+ * It never covers the page (Google marks down pop-ups that do). It appears only once an ad has really loaded,
+ * leaves as soon as someone starts using the tool, and once closed stays closed for the visit.
+ */
+export function AdPop() {
+  return ADS.live ? <Pop /> : null;
+}
+
+function Pop() {
+  const state = useAdChoice();
+  const frame = useRef<HTMLIFrameElement>(null);
+  const [size, setSize] = useState<AdSize | null>(null);
+  const [shown, setShown] = useState(false);
+  useEffect(() => {
+    if (state !== "on") return;
+    let opened = 0;
+    try {
+      const v = sessionStorage.getItem(POP);
+      if (v === "closed") return;
+      opened = Number(v) || 0;
+    } catch {
+      return; // it could not remember being closed, so it never opens
+    }
+    if (opened >= POP_MAX) return;
+    const wait = setTimeout(() => setSize(popSize()), POP_WAIT);
+    const leave = () => {
+      clearTimeout(wait);
+      setSize(null);
+      setShown(false);
+    };
+    const working = (e: Event) => {
+      if (e.target instanceof Element && e.target.closest(".tp__work")) leave();
+    };
+    const hear = (e: MessageEvent) => {
+      if (!frame.current || e.source !== frame.current.contentWindow) return;
+      if (e.data === "unfck-ad:blocked") leave();
+      if (e.data === "unfck-ad:loaded") {
+        setShown(true);
+        try {
+          sessionStorage.setItem(POP, String(opened + 1));
+        } catch {
+          /* storage full */
+        }
+      }
+    };
+    const events = ["pointerdown", "keydown", "drop", "paste"] as const;
+    events.forEach((n) => document.addEventListener(n, working, true));
+    addEventListener("message", hear);
+    return () => {
+      leave();
+      events.forEach((n) => document.removeEventListener(n, working, true));
+      removeEventListener("message", hear);
+    };
+  }, [state]);
+  if (!size) return null;
+  const [w, h] = size.split("x").map(Number);
+  return (
+    <aside className="adpop" data-size={size} data-shown={shown || undefined} aria-label="Advertisement" inert={!shown}>
+      <div className="adpop__top">
+        <span>Advertisement</span>
+        <button
+          type="button"
+          onClick={() => {
+            setSize(null);
+            setShown(false);
+            try {
+              sessionStorage.setItem(POP, "closed");
+            } catch {
+              /* storage blocked */
+            }
+          }}
+        >
+          Close
+          <I.close size={16} />
+        </button>
+      </div>
+      <iframe ref={frame} title="Advertisement" src={`${ADS.frame}/${size}`} width={w} height={h} sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" />
     </aside>
   );
 }

@@ -19,8 +19,19 @@ for (const [key, w, h] of UNITS)
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
 <title>Advertisement</title>
 <style>html,body{margin:0;overflow:hidden;background:transparent}</style>
+<script>
+  // ours, not part of the ad tag: tells the page whether the ad code could load, so a blocked ad never leaves a blank box
+  (function () {
+    var say = function (s) { parent.postMessage("unfck-ad:" + s, "*"); };
+    var bad = false;
+    addEventListener("error", function (e) { if (e.target && e.target.src === "${HOST}/${key}") { bad = true; say("blocked"); } }, true);
+    addEventListener("load", function () { if (!bad) say("loaded"); });
+    say("ready");
+  })();
+</script>
 </head>
 <body>
 <script>
@@ -42,6 +53,7 @@ writeFileSync(
   `/*
   X-Robots-Tag: noindex
   X-Content-Type-Options: nosniff
+  Cache-Control: public, max-age=300, no-transform
   Permissions-Policy: camera=(), microphone=(), geolocation=(), display-capture=(), payment=(), usb=()
   Content-Security-Policy: frame-ancestors https://unfck.site
 `,

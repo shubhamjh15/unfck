@@ -3,6 +3,7 @@ import Link from "next/link";
 import { I } from "@/components/icons";
 import { AppShell } from "@/components/shell/AppShell";
 import { JsonLd } from "@/components/JsonLd";
+import { AdSlot } from "@/components/v2/AdSlot";
 import { breadcrumb, collectionPage, graph } from "@/config/schema";
 import { pageMeta } from "@/config/seo";
 import { COMPETITORS, FACTS_CHECKED, FACTS_CHECKED_LABEL } from "@/registry/compare";
@@ -43,6 +44,7 @@ export default function CompareHub() {
             ))}
           </ul>
         </article>
+        <AdSlot kind="banner" flush />
       </main>
     </AppShell>
   );

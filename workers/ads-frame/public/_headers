@@ -1,5 +1,6 @@
 /*
   X-Robots-Tag: noindex
   X-Content-Type-Options: nosniff
+  Cache-Control: public, max-age=300, no-transform
   Permissions-Policy: camera=(), microphone=(), geolocation=(), display-capture=(), payment=(), usb=()
   Content-Security-Policy: frame-ancestors https://unfck.site

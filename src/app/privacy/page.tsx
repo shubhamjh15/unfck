@@ -13,7 +13,7 @@ const STORED: [string, string][] = [
   ["Ruler calibration and Pomodoro settings", "Only after you save or change them."],
   ["Invoice drafts and your business details", "Only if you turn on autosave or press \u201cRemember my details\u201d."],
   ["Signatures and colour palettes", "The PDF editor can remember signatures when you turn that option on. Colour Studio saves swatches you choose to keep."],
-  ...(ADS.live ? [["Your ad choice", "Whether you turned ads on or off, so we don\u2019t ask again."] as [string, string]] : []),
+  ...(ADS.live ? [["Your ad choice", "Whether you turned ads on or off, so we don\u2019t ask again. Until you close the tab, also whether you closed the corner ad."] as [string, string]] : []),
   ["Whiteboard", "Autosave starts on. Your board can still be here when you return in the same browser. Use the Autosave in this browser switch in the whiteboard to turn it off."],
 ];
 
@@ -51,7 +51,7 @@ export default function Privacy() {
       {ADS.live ? (
         <>
           <p>
-            Tool pages and how-to guides carry up to two labelled ads, below the tool and never inside it. They come from {ADS.network}. When an ad loads, {ADS.network} and its advertisers receive ordinary connection details such as your network address, browser and the site you are on. They may set cookies or similar identifiers and use them to choose and measure ads. That is covered by <a href={ADS.networkPrivacy}>{ADS.network}&rsquo;s privacy policy</a>.
+            Pages carry a few labelled ads, up to four on a tool page, below the tool and never inside it. One more can open in the corner of a tool page: it leaves when you start using the tool, and if you close it, it stays closed for the rest of your visit. They come from {ADS.network}. When an ad loads, {ADS.network} and its advertisers receive ordinary connection details such as your network address, browser and the site you are on. They may set cookies or similar identifiers and use them to choose and measure ads. That is covered by <a href={ADS.networkPrivacy}>{ADS.network}&rsquo;s privacy policy</a>.
           </p>
           <p>
             The ads run on a separate address (ads.unfck.site) in closed-off frames. They cannot read this page, the files you open, what you type or anything saved here. In Europe no ad loads until you allow it. Everywhere, you can turn ads off and every tool keeps working.

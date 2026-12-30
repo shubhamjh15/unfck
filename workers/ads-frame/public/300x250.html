@@ -3,8 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
 <title>Advertisement</title>
 <style>html,body{margin:0;overflow:hidden;background:transparent}</style>
+<script>
+  // ours, not part of the ad tag: tells the page whether the ad code could load, so a blocked ad never leaves a blank box
+  (function () {
+    var say = function (s) { parent.postMessage("unfck-ad:" + s, "*"); };
+    var bad = false;
+    addEventListener("error", function (e) { if (e.target && e.target.src === "https://bauval.org/22/31414b5b32cbf1742d5cd90dfc7da6d8") { bad = true; say("blocked"); } }, true);
+    addEventListener("load", function () { if (!bad) say("loaded"); });
+    say("ready");
+  })();
+</script>
 </head>
 <body>
 <script>

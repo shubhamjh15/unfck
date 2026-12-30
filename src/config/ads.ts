@@ -7,14 +7,15 @@
  *
  * Adsterra's publisher terms (4.7) need their written consent for a frame. Their support gave it in the
  * account chat on 30 December 2026, for these three sizes on ads.unfck.site, shown only on unfck.site.
- * Two ads per page at most: a banner below the tool (or a guide's first method) and a box deep in the
- * guide. Never inside a tool, no pop-ups, nothing that follows the reader.
+ * Up to four on a tool page, three in a guide, two on a category, one on the other listing pages, none on
+ * the home page. Never inside a tool. One more can open in the corner of a tool page (AdPop): it never
+ * covers the page, leaves when the tool is used, and stays closed once closed.
  * Set `live` to false and redeploy to take every ad, and the text about them, off the site.
  */
 const preview = process.env.NEXT_PUBLIC_ADS_PREVIEW ?? "";
 
 export const ADS = {
-  live: false || Boolean(preview),
+  live: true,
   network: "Adsterra",
   networkPrivacy: "https://adsterra.com/privacy-policy/",
   /** Host that serves the ad frames. NEXT_PUBLIC_ADS_PREVIEW points it at a local stand-in for tests. */

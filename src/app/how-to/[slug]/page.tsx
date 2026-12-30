@@ -160,6 +160,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
               ))}
             </ul>
           </section>
+          <AdSlot kind="banner" more flush />
           <section className="ht__sec" aria-labelledby="tools">
             <h2 id="tools">Related free tools</h2>
             <ul className="vs__tools">

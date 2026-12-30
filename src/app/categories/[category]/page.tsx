@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { Catalog } from "@/components/catalog/Catalog";
 import { ToolRows } from "@/components/catalog/ToolIndex";
 import { JsonLd } from "@/components/JsonLd";
+import { AdSlot } from "@/components/v2/AdSlot";
 import { breadcrumb, collectionPage, graph } from "@/config/schema";
 import { AppShell } from "@/components/shell/AppShell";
 import { ACTIVE_CATEGORIES, CATEGORIES, CATEGORY_MAP, TOOL_MAP, toolsByCategory } from "@/registry";
@@ -102,6 +103,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
             <ToolRows tools={list} />
           )}
         </Catalog>
+        <AdSlot kind="banner" flush />
         {job && (
           <section className="cpage__sec" aria-labelledby="project">
             <h2 className="cpage__h2" id="project">{job[0]}</h2>
@@ -150,6 +152,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
             </ul>
           </section>
         )}
+        <AdSlot kind="banner" more flush />
       </main>
     </AppShell>
   );

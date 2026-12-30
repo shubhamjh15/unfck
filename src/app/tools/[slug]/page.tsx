@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { fitDescription, fitTitle, pageMeta } from "@/config/seo";
 import Link from "next/link";
-import { AdSlot } from "@/components/v2/AdSlot";
+import { AdPop, AdSlot } from "@/components/v2/AdSlot";
 import { notFound } from "next/navigation";
 import { I } from "@/components/icons";
 import { JsonLd } from "@/components/JsonLd";
@@ -307,6 +307,7 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
                 {GuideBlocks({ body: sec.body, lk })}
               </section>
             ))}
+            <AdSlot kind="box" more />
             <section aria-labelledby="how">
               <h2 id="how">How to use it</h2>
               <ol className="steps">
@@ -398,8 +399,11 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
           </article>
           <SponsorNote seed={TOOLS.indexOf(t)} total={TOOLS.length} />
         </div>
+        <AdSlot kind="banner" more />
       </Wrap>
       </MainOrFragment>
+      {/* not in a studio: its tools fill the whole window */}
+      {!studio && <AdPop />}
     </AppShell>
   );
 }

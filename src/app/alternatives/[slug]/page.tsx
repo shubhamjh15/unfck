@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { I } from "@/components/icons";
 import { JsonLd } from "@/components/JsonLd";
+import { AdSlot } from "@/components/v2/AdSlot";
 import { AppShell } from "@/components/shell/AppShell";
 import { ORG_ID } from "@/config/schema";
 import { fitDescription, fitTitle, pageMeta } from "@/config/seo";
@@ -150,6 +151,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
             Facts about each service come from its own website, checked in {FACTS_CHECKED_LABEL}. Plans change; follow the source links to confirm. Spotted something out of date? <Link href="/contact">Tell us</Link>.
           </p>
         </article>
+        <AdSlot kind="banner" flush />
       </main>
     </AppShell>
   );
