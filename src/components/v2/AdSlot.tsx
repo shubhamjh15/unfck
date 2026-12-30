@@ -160,7 +160,7 @@ function popSize(): AdSize | null {
 /**
  * The one ad that opens by itself on a tool page: a card in the corner, or a slim bar on small screens.
  * It never covers the page (Google marks down pop-ups that do). It appears only once an ad has really loaded,
- * leaves as soon as someone starts using the tool, and once closed stays closed for the visit.
+ * leaves as soon as someone starts using the tool or scrolls another ad under it, and once closed stays closed for the visit.
  */
 export function AdPop() {
   return ADS.live ? <Pop /> : null;
@@ -191,10 +191,22 @@ function Pop() {
     const working = (e: Event) => {
       if (e.target instanceof Element && e.target.closest(".tp__work")) leave();
     };
+    // one ad must never sit on top of another
+    const overlaps = () => {
+      const a = frame.current?.parentElement?.getBoundingClientRect();
+      return !!a && [...document.querySelectorAll(".ad__box")].some((x) => {
+        const r = x.getBoundingClientRect();
+        return r.bottom > a.top && r.top < a.bottom && r.right > a.left && r.left < a.right;
+      });
+    };
+    const moved = () => {
+      if (overlaps()) leave();
+    };
     const hear = (e: MessageEvent) => {
       if (!frame.current || e.source !== frame.current.contentWindow) return;
       if (e.data === "unfck-ad:blocked") leave();
       if (e.data === "unfck-ad:loaded") {
+        if (overlaps()) return leave();
         setShown(true);
         try {
           sessionStorage.setItem(POP, String(opened + 1));
@@ -206,8 +218,12 @@ function Pop() {
     const events = ["pointerdown", "keydown", "drop", "paste"] as const;
     events.forEach((n) => document.addEventListener(n, working, true));
     addEventListener("message", hear);
+    addEventListener("scroll", moved, { passive: true });
+    addEventListener("resize", moved);
     return () => {
       leave();
+      removeEventListener("scroll", moved);
+      removeEventListener("resize", moved);
       events.forEach((n) => document.removeEventListener(n, working, true));
       removeEventListener("message", hear);
     };
