@@ -1,5 +1,7 @@
 # unfck-tools
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-shubhamjh15-unfck-6e1ccccd/badge.svg)](https://www.tensorblock.co/mcp/servers/github-shubhamjh15-unfck-6e1ccccd)
+
 The 762 tools from [unfck.site](https://unfck.site) for your code, your terminal and your workflows: PDF, image, audio, video, text, data, developer tools, generators and calculators.
 
 Everything runs on your machine. No API key, no account, no upload, no usage limit.
