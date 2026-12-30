@@ -19,8 +19,7 @@ export type EventName =
   | "processing_cancelled"
   | "download_clicked"
   | "related_tool_clicked"
-  | "support_clicked"
-  | "sponsor_clicked";
+  | "support_clicked";
 
 type SafeProps = Record<string, string | number | boolean>;
 

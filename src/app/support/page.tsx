@@ -6,7 +6,7 @@ import { InfoPage } from "@/components/shell/InfoPage";
 import { SITE, supportExternal, supportHref } from "@/config/site";
 import { TOOLS } from "@/registry";
 
-const DESC = "Help improve UNFCK by reporting a result we can reproduce, suggesting a missing feature, sharing a useful tool or sponsoring the site.";
+const DESC = "Help improve UNFCK by reporting a result we can reproduce, suggesting a missing feature or sharing a useful tool.";
 export const metadata: Metadata = pageMeta({ title: `Support UNFCK: keep ${TOOLS.length} free tools free`, description: DESC, path: "/support" });
 
 export default function Support() {
@@ -23,10 +23,6 @@ export default function Support() {
           <p>The tip link is being set up. Sharing UNFCK with someone who pays for basic tools helps just as much.</p>
         )}
       </div>
-      <h2>Sponsor UNFCK</h2>
-      <p>
-        Companies can support the site through labelled placements on the dashboard, home page and beside tool guides. <Link href="/sponsor">How sponsoring works</Link>.
-      </p>
       <h2>Report a result we can reproduce</h2>
       <p>Tell us which tool you opened, which settings you used, what you expected and what happened instead. Include your browser and device if the problem appears only on one screen.</p>
       <p>Try a sample file first. For example, if <Link href="/tools/pdf-to-excel">PDF to Excel</Link> loses a leading zero, mention the sample order and cell A2. That lets us investigate without seeing a real statement or invoice.</p>

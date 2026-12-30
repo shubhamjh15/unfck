@@ -15,10 +15,6 @@ export const SITE = {
    */
   supportUrl: "https://buymeacoffee.com/shubham115",
   supportLabel: "Buy me a coffee",
-  /** Where sponsors should reach you. */
-  sponsorEmail: "sponsor@unfck.site",
-  /** Open sponsor slots send people here to DM you directly. */
-  sponsorLinkedIn: "https://www.linkedin.com/in/shubham175/",
   /** Public source code, shown on /about. Leave empty to hide. */
   repoUrl: "https://github.com/shubhamjh15/unfck",
   /** The person behind UNFCK: credited on guides and in structured data (E-E-A-T). */

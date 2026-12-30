@@ -35,7 +35,7 @@ const FIX: Record<string, Partial<{ title: string; lead: string; open: string; m
   "qr-code-reader": { title: "QR Code Scanner Online: Scan a QR Code From an Image", lead: "Read a QR code from a photo or screenshot" },
   "markdown-table-generator": { lead: "Make an empty Markdown table with the rows and columns you need" },
   "html-table-generator": { lead: "Make accessible HTML table markup with a header row and caption" },
-  // laps, best/worst splits and CSV export; no full-screen mode, and the site has sponsor slots, so no "no ads"
+  // laps, best/worst splits and CSV export; no full-screen mode, and the site shows ads, so no "no ads"
   stopwatch: { title: "Online Stopwatch With Laps & Split Times, Free", lead: "Time anything with laps, best and worst splits highlighted and CSV export" },
   // browser memory caps files at about 2 GB, so "no limit" isn't true
   "mp4-to-mp3": { title: "MP4 to MP3 Converter: Free, No Upload, No Sign-up" },

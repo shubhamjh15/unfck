@@ -5,7 +5,7 @@ import "@/app/v2/info.css";
 
 type Schema = { path: string; description: string; type?: "WebPage" | "AboutPage" | "ContactPage"; name?: string };
 
-/** Read-mode page (about, privacy, terms, contact, support, sponsor): one editorial column. */
+/** Read-mode page (about, privacy, terms, contact, support): one editorial column. */
 export function InfoPage({ title, lede, crumb, schema, children }: { title: string; lede?: React.ReactNode; crumb: string; schema?: Schema; children: React.ReactNode }) {
   return (
     <AppShell crumb={<ol className="crumbs"><li aria-current="page">{crumb}</li></ol>}>

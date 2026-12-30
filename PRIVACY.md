@@ -41,4 +41,3 @@ Pages carry a few labelled ads, up to five on a tool page, below the tool and ne
 
 The ads run on a separate address (ads.unfck.site) in closed-off frames. They cannot read the page, the files you open, what you type or anything saved on unfck.site. In Europe no ad loads until you allow it, and you can change that choice on the privacy page at any time. Every tool works either way. Details: [unfck.site/privacy](https://unfck.site/privacy#ads).
 
-Sponsors shown on the site are plain links: they never receive information about you or your files.

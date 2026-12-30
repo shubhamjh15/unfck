@@ -7,10 +7,10 @@ import { JsonLd } from "@/components/JsonLd";
 import { breadcrumb, collectionPage, graph } from "@/config/schema";
 import { AppShell } from "@/components/shell/AppShell";
 import { MyTools } from "@/components/shell/MyTools";
-import { SponsorStage } from "@/components/shell/Sponsors";
+import { CoffeeCard } from "@/components/v2/Coffee";
 import { AdPop, AdSlot } from "@/components/v2/AdSlot";
 import { UniversalDrop } from "@/components/shell/UniversalDrop";
-import { MOST_NEEDED } from "@/config/sponsors";
+import { MOST_NEEDED } from "@/config/featured";
 import { ACTIVE_CATEGORIES, TOOLS, TOOL_MAP, toolsByCategory } from "@/registry";
 
 export const metadata: Metadata = pageMeta({
@@ -150,8 +150,7 @@ export default function ToolsPage() {
           </ul>
         </section>
 
-        {/* after the tools: visitors come for a tool, and an open slot above them reads as an unfinished page */}
-        <SponsorStage total={TOOLS.length} />
+        <CoffeeCard total={TOOLS.length} />
         </DashboardSearch>
 
         {/* the full list as plain links, in the static HTML: the search above filters on the client */}

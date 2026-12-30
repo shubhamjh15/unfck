@@ -318,7 +318,7 @@ npm run dev          # http://localhost:3210
 
 ```
 src/
-  app/          routes: home, tool pages, shelves, developers, sponsor
+  app/          routes: home, tool pages, shelves, developers
   components/   shell, generic tool runners, studios, custom interactive tools
   registry/     every tool as data: one definition drives the page, search, SEO and tests
   processors/   the engines: one lazily-loaded module per engine (pdf, image, media, text...)
@@ -359,8 +359,6 @@ UNFCK has no paywall. Labelled ads help pay for it. If it saved you an afternoon
 <a href="https://buymeacoffee.com/shubham115"><img src="docs/readme/coffee.svg" alt="Buy me a coffee" width="330"></a>
 
 </div>
-
-Want your name on the site? There are sponsor slots: **[unfck.site/sponsor](https://unfck.site/sponsor)**.
 
 <br>
 

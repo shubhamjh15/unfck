@@ -4,15 +4,15 @@ import { InfoPage } from "@/components/shell/InfoPage";
 import { SITE } from "@/config/site";
 import { I } from "@/components/icons";
 
-const DESC = "Report a bug, suggest a new tool or ask about sponsoring UNFCK. Every message is read by a person, and every tool comes with a template.";
-export const metadata: Metadata = pageMeta({ title: "Contact UNFCK: bugs, tool ideas and sponsorship", description: DESC, path: "/contact" });
+const DESC = "Report a bug or suggest a new tool for UNFCK. Every message is read by a person, and every tool comes with a template.";
+export const metadata: Metadata = pageMeta({ title: "Contact UNFCK: report a bug or suggest a tool", description: DESC, path: "/contact" });
 
 const bug = `mailto:${SITE.email}?subject=${encodeURIComponent("Bug report")}&body=${encodeURIComponent("Tool:\nWhat I did:\nWhat happened:\nWhat I expected:\nBrowser and device:\n\n(Please don't attach private files.)")}`;
 const idea = `mailto:${SITE.email}?subject=${encodeURIComponent("Tool suggestion")}&body=${encodeURIComponent("The tool I want:\nWhat I'd use it for:\nWhere I currently pay for it (if anywhere):")}`;
 
 export default function Contact() {
   return (
-    <InfoPage schema={{ type: "ContactPage", name: "Contact UNFCK", path: "/contact", description: DESC }} crumb="Contact" title="Contact" lede="Found a bug, want a tool that doesn't exist yet, or want to sponsor? We read everything.">
+    <InfoPage schema={{ type: "ContactPage", name: "Contact UNFCK", path: "/contact", description: DESC }} crumb="Contact" title="Contact" lede="Found a bug, or want a tool that doesn't exist yet? We read everything.">
       <ul className="info__rows">
         <li>
           <a href={bug}>
@@ -25,13 +25,6 @@ export default function Contact() {
           <a href={idea}>
             <b>Suggest a tool</b>
             <span>Paying for something basic? Tell us and we&apos;ll try to build it, free.</span>
-            <I.arrow size={18} />
-          </a>
-        </li>
-        <li>
-          <a href="/sponsor">
-            <b>Sponsorship</b>
-            <span>A plain footer credit on every page. How it works and how to start.</span>
             <I.arrow size={18} />
           </a>
         </li>

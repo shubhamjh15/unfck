@@ -21,7 +21,7 @@ import { Toc } from "@/components/tool/Toc";
 import { SAMPLE_EXERCISES } from "@/registry/sample-exercises";
 import { methodSources } from "@/registry/method-sources";
 import { howToForTool } from "@/registry/howto";
-import { SponsorNote } from "@/components/v2/SponsorWall";
+import { CoffeeNote } from "@/components/v2/Coffee";
 import { LinkThis } from "@/components/tool/LinkThis";
 import { ORG_ID, WEBSITE_ID } from "@/config/schema";
 import { SITE } from "@/config/site";
@@ -400,7 +400,7 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
             )}
             <LinkThis url={`${SITE.url}/tools/${t.id}`} name={h1} />
           </article>
-          <SponsorNote seed={TOOLS.indexOf(t)} total={TOOLS.length} />
+          <CoffeeNote total={TOOLS.length} />
         </div>
         <AdSlot kind="banner" more />
       </Wrap>

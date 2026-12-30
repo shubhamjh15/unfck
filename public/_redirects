@@ -1,3 +1,5 @@
+# the sponsor page was removed (30 Dec 2026)
+/sponsor      /support    301
 # Permanent (301) versions of Cloudflare's default 307s for trailing slashes, so Google
 # consolidates those duplicates for good: /tools/, /how-to/x/, /compare/x/ and every other
 # one- or two-segment path with a trailing slash goes to the clean URL in one hop.

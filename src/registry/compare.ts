@@ -226,7 +226,7 @@ export const COMPETITOR_MAP = Object.fromEntries(COMPETITORS.map((c) => [c.slug,
 /** UNFCK's own row, stated the same way (true of every tool today). */
 export const UNFCK_FACTS = {
   free: "Every tool is free with no daily, hourly or per-file caps; the only limit is your device's memory.",
-  paid: "None. Kept free by tips and clearly labelled sponsors.",
+  paid: "None. Kept free by tips and labelled ads outside the tools.",
   account: "No account, no sign-up, no trial.",
   uploads: "Files are processed in your browser and never uploaded. (Pages report anonymous visit counts to Cloudflare Web Analytics.)",
   desktop: "Nothing to install; works in any modern browser on desktop and phone.",

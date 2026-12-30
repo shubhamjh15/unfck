@@ -1,4 +1,4 @@
-import { MOST_NEEDED } from "@/config/sponsors";
+import { MOST_NEEDED } from "@/config/featured";
 import { ACTIVE_CATEGORIES, TOOLS, TOOL_MAP, toolsByCategory } from "@/registry";
 
 export interface NavCat {

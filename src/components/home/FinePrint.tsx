@@ -16,7 +16,7 @@ const CLAUSES = [
 ];
 
 const NOTES = [
-  { q: "Why is it free?", a: "The work happens on your device, so there are no servers processing files and almost nothing to pay for. Static hosting is cheap; donations and a few clearly marked sponsors cover it." },
+  { q: "Why is it free?", a: "The work happens on your device, so there are no servers processing files and almost nothing to pay for. Static hosting is cheap; coffees from visitors and clearly labelled ads cover it." },
   { q: "What if a tool fails?", a: "It says why in plain words and what to try instead. Every tool is tested in a real browser before it ships." },
   { q: "Is there a size limit?", a: "Only your device's memory. Tools warn you before a file is too big to handle." },
 ];

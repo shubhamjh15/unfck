@@ -26,7 +26,6 @@ export default function About() {
         <li>A new workspace for every kind of tool: file tools show the real before and after sizes, text tools show live counts, and calculators give the answer in large figures.</li>
         <li>&ldquo;Continue with&rdquo;: after a result, open the next tool and your file goes with it, still on your device.</li>
         <li>Search everything with <kbd>Ctrl</kbd> <kbd>K</kbd> from any page, and a single list of all {TOOLS.length} tools.</li>
-        <li>Labelled sponsor placements help fund the tools. <Link href="/sponsor">See where they appear</Link>.</li>
       </ul>
       <h2>How it works</h2>
       <p>
@@ -40,7 +39,7 @@ export default function About() {
       <p>Browser tests check results such as file formats, page counts, durations and extracted text. Worked examples also let you repeat a test. In the <Link href="/tools/date-calculator">Date Calculator</Link>, compare adding one month to January 31 with adding 30 days. In the <Link href="/tools/sum-calculator">Sum Calculator</Link>, check how a comma changes the number of entries.</p>
       <h2>How it stays free</h2>
       <p>
-        Processing on your device keeps hosting costs down. Voluntary contributions, labelled sponsorship placements{ADS.live ? <> and <Link href="/privacy#ads">labelled ads</Link> below the tools</> : null} help fund the site. <Link href="/support">Here are ways to help.</Link>
+        Processing on your device keeps hosting costs down. {ADS.live ? <>Coffees from visitors and <Link href="/privacy#ads">labelled ads</Link> outside the tools pay for the site.</> : <>Coffees from visitors pay for the site.</>} <Link href="/support">Here are ways to help.</Link>
       </p>
       <h2 id="founder">Who makes it</h2>
       <p>

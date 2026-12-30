@@ -425,7 +425,7 @@ export const TOP_GUIDES_1: Record<string, Guide> = {
   },
 
   "scientific-calculator": {
-    title: "Scientific Calculator Online: Free, No Ads",
+    title: "Scientific Calculator Online: Free, No Sign-up",
     description: "A free online scientific calculator: sin, cos, tan, log, ln, square roots, powers, factorials, π and e, in degrees or radians. Type whole expressions.",
     intro: [
       "Type an expression the way you'd write it, like sqrt(2) * sin(45) + 3^2 − 5!, and see the answer instantly. Switch between degrees and radians for trigonometry, and put several calculations on separate lines to work through a problem step by step: each line gets its own result.",

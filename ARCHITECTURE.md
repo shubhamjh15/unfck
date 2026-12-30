@@ -18,7 +18,7 @@ UNFCK is a static site. Every tool runs in the visitor's browser tab; there is n
 src/
   app/                    routes: landing (/), dashboard (/tools), tool pages, categories, selftest
   components/
-    shell/                app shell: sidebar, top bar, dashboard widgets (drop zone, sponsors, recent/favorites)
+    shell/                app shell: sidebar, top bar, dashboard widgets (drop zone, recent/favorites)
     tool/                 generic tool runners: TextTool, FileTool, FormTool, GenerateTool, Output
     studio/               studio framework + studio-class tools (Screenshot Studio, Photo Editor,
                           PDF Organizer/Editor, Code to Image, Meme, Invoice, Audio Editor)

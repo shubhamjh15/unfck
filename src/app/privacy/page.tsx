@@ -61,7 +61,7 @@ export default function Privacy() {
       ) : (
         <p>No advertising trackers, no fingerprinting, no cross-site cookies.</p>
       )}
-      <p>Sponsorship links take you to a different site when you select them. The destination handles that visit under its own privacy policy.</p>
+      <p>Links to other sites take you there when you select them. The destination handles that visit under its own privacy policy.</p>
       <h2>Visitor statistics</h2>
       <p>
         Cloudflare Web Analytics provides aggregate traffic and performance information, such as page views and load times. Its browser script sends a timing report. The analytics code does not need the contents of files selected in a tool. See <a href="https://developers.cloudflare.com/web-analytics/about/">Cloudflare’s Web Analytics documentation</a> for details.

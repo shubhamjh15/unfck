@@ -13,7 +13,7 @@ interface Props {
   category?: string;
   placeholder?: string;
   categories: { id: string; short: string }[];
-  /** content above the search box (headline, sponsor stage) */
+  /** content above the search box (headline) */
   lead?: React.ReactNode;
   /** content beside the search box (drop zone) */
   below?: React.ReactNode;

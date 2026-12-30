@@ -1,5 +1,5 @@
 import { SITE } from "@/config/site";
-import { MOST_NEEDED } from "@/config/sponsors";
+import { MOST_NEEDED } from "@/config/featured";
 import { ACTIVE_CATEGORIES, TOOLS, toolsByCategory } from "@/registry";
 import type { ToolDef } from "@/registry/types";
 import { COMPETITORS, FACTS_CHECKED_LABEL } from "@/registry/compare";
