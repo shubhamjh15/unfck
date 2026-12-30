@@ -14,12 +14,12 @@ const IN_NODE = SDK.filter((t) => (nodeTools.tools as string[]).includes(t.id)).
 const INTERACTIVE = TOOLS.filter((t) => t.kind === "custom" && !SDK_ADAPTERS[t.id]).length;
 const README = `${SITE.repoUrl}/tree/main/packages/sdk#readme`;
 
-const DESC = `Use ${SDK.length} UNFCK tools from Node, the terminal or a local HTTP API with the free unfck-tools npm package. Files stay on your machine: no API key, no limits.`;
-export const metadata: Metadata = pageMeta({ title: "UNFCK for developers: npm package, CLI and local API", description: DESC, path: "/developers" });
+const DESC = `Use ${SDK.length} UNFCK tools from Node, the terminal, an AI app (MCP) or a local HTTP API with the free unfck-tools npm package. Files stay on your machine: no API key, no limits.`;
+export const metadata: Metadata = pageMeta({ title: "UNFCK for developers: npm package, CLI, MCP and API", description: DESC, path: "/developers" });
 
 export default function Developers() {
   return (
-    <InfoPage schema={{ name: "UNFCK for developers", path: "/developers", description: DESC }} crumb="Developers" title="Every tool, in your code." lede={`The unfck-tools package runs ${SDK.length} of these tools from your terminal, your Node code or a local HTTP API. On your machine, with no key and no limits.`}>
+    <InfoPage schema={{ name: "UNFCK for developers", path: "/developers", description: DESC }} crumb="Developers" title="Every tool, in your code." lede={`The unfck-tools package runs ${SDK.length} of these tools from your terminal, your Node code, your AI app or a local HTTP API. On your machine, with no key and no limits.`}>
       <h2>Install</h2>
       <pre tabIndex={0}>
         <code>npm install unfck-tools</code>
@@ -52,6 +52,25 @@ const { text } = await run("json-formatter", {
 });`}</code>
       </pre>
       <p>Files can be paths, buffers or Blobs, and outputs come back as bytes. Options are checked before anything runs: an unknown option, or a value the tool doesn&apos;t offer, fails with a message listing the allowed values.</p>
+
+      <h2 id="mcp">From Claude, Cursor and other AI apps</h2>
+      <pre tabIndex={0}>
+        <code>{`# Claude Code
+claude mcp add unfck -- npx -y unfck-tools mcp
+
+# Claude Desktop, Cursor and others: add to their MCP settings
+{
+  "mcpServers": {
+    "unfck": {
+      "command": "npx",
+      "args": ["-y", "unfck-tools", "mcp"]
+    }
+  }
+}`}</code>
+      </pre>
+      <p>
+        A local MCP server: ask your assistant to merge three PDFs or get a photo under 50 KB, and it runs the tool on your computer. It never overwrites a file, and <code style={{ whiteSpace: "nowrap" }}>--root</code> limits it to one folder. Your AI app sees the file names and any text a tool returns.
+      </p>
 
       <h2>From any language or workflow tool</h2>
       <pre tabIndex={0}>

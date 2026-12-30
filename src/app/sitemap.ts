@@ -19,7 +19,7 @@ const PAGES_UPDATED: Record<string, string> = {
   "/terms": "2026-12-30",
   "/contact": "2026-12-30",
   "/support": "2026-12-30",
-  "/developers": "2026-12-17",
+  "/developers": "2026-12-31",
   "/research/contrast-rounding": "2026-12-28",
 };
 
