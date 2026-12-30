@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { I } from "@/components/icons";
 import { Marks } from "@/components/v2/Marks";
+import { ADS } from "@/config/ads";
 import { SITE, supportExternal, supportHref } from "@/config/site";
 import { SPONSOR_SLOTS, STANDARD_SLOTS, type Sponsor } from "@/config/sponsors";
 import "@/app/v2/sponsors.css";
@@ -61,7 +62,7 @@ export function SponsorWall({ total, variant = "full", headingId = "kept-free" }
           Kept free by
         </h2>
         <p className="spw__note">
-          The only ads on UNFCK. Plain links: no trackers, no pop-ups, never inside a tool. <Link href="/sponsor">How sponsoring works</Link>
+          {ADS.live ? "Sponsors are plain links:" : "The only ads on UNFCK. Plain links:"} no trackers, no pop-ups, never inside a tool. <Link href="/sponsor">How sponsoring works</Link>
         </p>
       </header>
       <Marks className="spw__board" live>

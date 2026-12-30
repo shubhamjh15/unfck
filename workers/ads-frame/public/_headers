@@ -1,0 +1,5 @@
+/*
+  X-Robots-Tag: noindex
+  X-Content-Type-Options: nosniff
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), display-capture=(), payment=(), usb=()
+  Content-Security-Policy: frame-ancestors https://unfck.site

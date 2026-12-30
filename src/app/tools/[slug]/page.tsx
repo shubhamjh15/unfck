@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { fitDescription, fitTitle, pageMeta } from "@/config/seo";
 import Link from "next/link";
+import { AdSlot } from "@/components/v2/AdSlot";
 import { notFound } from "next/navigation";
 import { I } from "@/components/icons";
 import { JsonLd } from "@/components/JsonLd";
@@ -204,6 +205,7 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
             <ContinueWith tools={next.map((x) => ({ id: x.id, name: x.name, description: x.description, accept: x.kind === "file" && !x.component ? x.accept ?? "*/*" : undefined, maxFiles: x.multiple ? x.maxFiles : 1 }))} />
           </div>
         )}
+        <AdSlot kind="banner" />
         <div className="guide">
           <Toc items={toc} />
           <article className="guide__body">
@@ -364,6 +366,7 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
                 </Link>
               </p>
             </section>
+            <AdSlot kind="box" />
             <section aria-labelledby="faq">
               <h2 id="faq">Questions</h2>
               <dl className="faq">

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { AdSlot } from "@/components/v2/AdSlot";
 import { notFound } from "next/navigation";
 import { I } from "@/components/icons";
 import { JsonLd } from "@/components/JsonLd";
@@ -106,7 +107,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
               </li>
             </ol>
           </nav>
-          {h.methods.map((m) => (
+          {h.methods.map((m, k) => (
             <section key={m.id} className="ht__sec" aria-labelledby={m.id}>
               <h2 id={m.id}>{m.h}</h2>
               {m.intro && <p>{m.intro}</p>}
@@ -125,6 +126,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
                 </p>
               )}
               {m.id === "any" && <div className="ht__inline">{cta}</div>}
+              {k === 0 && <AdSlot kind="banner" />}
             </section>
           ))}
           {(h.extra ?? []).map((e, k) => (
@@ -133,6 +135,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
               {GuideBlocks({ body: e.body })}
             </section>
           ))}
+          <AdSlot kind="box" />
           <section className="ht__sec" aria-labelledby="faq">
             <h2 id="faq">Questions</h2>
             <dl className="ht__faq">

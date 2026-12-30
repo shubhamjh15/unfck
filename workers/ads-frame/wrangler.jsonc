@@ -1,0 +1,10 @@
+{
+  // ads.unfck.site: the only place the ad network's code runs. A separate origin, so it can never read
+  // files or saved drafts on unfck.site. Adsterra agreed to this in writing (src/config/ads.ts).
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "unfck-ads-frame",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "routes": [{ "pattern": "ads.unfck.site", "custom_domain": true }],
+  "assets": { "directory": "./public", "html_handling": "auto-trailing-slash" }
+}

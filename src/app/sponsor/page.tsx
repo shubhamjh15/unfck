@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import { pageMeta } from "@/config/seo";
 import { I } from "@/components/icons";
 import { InfoPage } from "@/components/shell/InfoPage";
+import { ADS } from "@/config/ads";
 import { SITE } from "@/config/site";
 import { SPONSORS } from "@/config/sponsors";
 import { TOOLS } from "@/registry";
 
-const DESC = `Sponsor UNFCK: clearly labelled slots on the dashboard, the home page and all ${TOOLS.length} free tool pages. No tracking, no pop-ups, no visitor data.`;
+const DESC = `Sponsor UNFCK: clearly labelled slots on the dashboard, the home page and all ${TOOLS.length} free tool pages. ${ADS.live ? "Plain links, no pop-ups, no visitor data." : "No tracking, no pop-ups, no visitor data."}`;
 export const metadata: Metadata = pageMeta({ title: "Sponsor UNFCK: a quiet credit on every page", description: DESC, path: "/sponsor" });
 
 export default function Sponsor() {

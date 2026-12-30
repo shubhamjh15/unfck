@@ -37,4 +37,8 @@ Clear them any time from your browser settings (or the Privacy page). Nothing he
 
 ## Analytics and ads
 
-No advertising trackers, no fingerprinting, no cross-site cookies. Sponsors shown on the dashboard are plain links: they never receive information about you or your files.
+Tool pages and how-to guides carry up to two labelled ads, below the tool and never inside it. They come from [Adsterra](https://adsterra.com/privacy-policy/). When an ad loads, Adsterra and its advertisers receive ordinary connection details such as your IP address and browser type, and may set cookies or similar identifiers.
+
+The ads run on a separate address (ads.unfck.site) in closed-off frames. They cannot read the page, the files you open, what you type or anything saved on unfck.site. In Europe no ad loads until you allow it. Everywhere, you can turn ads off and every tool keeps working. Details: [unfck.site/privacy](https://unfck.site/privacy#ads).
+
+Sponsors shown on the site are plain links: they never receive information about you or your files.

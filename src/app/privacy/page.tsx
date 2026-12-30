@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { pageMeta } from "@/config/seo";
+import { AdChoice } from "@/components/v2/AdSlot";
+import { ADS } from "@/config/ads";
 import { ClearData } from "@/components/shell/ClearData";
 import { InfoPage } from "@/components/shell/InfoPage";
 
@@ -11,6 +13,7 @@ const STORED: [string, string][] = [
   ["Ruler calibration and Pomodoro settings", "Only after you save or change them."],
   ["Invoice drafts and your business details", "Only if you turn on autosave or press \u201cRemember my details\u201d."],
   ["Signatures and colour palettes", "The PDF editor can remember signatures when you turn that option on. Colour Studio saves swatches you choose to keep."],
+  ...(ADS.live ? [["Your ad choice", "Whether you turned ads on or off, so we don\u2019t ask again."] as [string, string]] : []),
   ["Whiteboard", "Autosave starts on. Your board can still be here when you return in the same browser. Use the Autosave in this browser switch in the whiteboard to turn it off."],
 ];
 
@@ -44,8 +47,21 @@ export default function Privacy() {
         ))}
       </dl>
       <ClearData />
-      <h2>Tracking and ads</h2>
-      <p>No advertising trackers, no fingerprinting, no cross-site cookies. Sponsorship links take you to a different site when you select them. The destination handles that visit under its own privacy policy.</p>
+      <h2 id="ads">Tracking and ads</h2>
+      {ADS.live ? (
+        <>
+          <p>
+            Tool pages and how-to guides carry up to two labelled ads, below the tool and never inside it. They come from {ADS.network}. When an ad loads, {ADS.network} and its advertisers receive ordinary connection details such as your network address, browser and the site you are on. They may set cookies or similar identifiers and use them to choose and measure ads. That is covered by <a href={ADS.networkPrivacy}>{ADS.network}&rsquo;s privacy policy</a>.
+          </p>
+          <p>
+            The ads run on a separate address (ads.unfck.site) in closed-off frames. They cannot read this page, the files you open, what you type or anything saved here. In Europe no ad loads until you allow it. Everywhere, you can turn ads off and every tool keeps working.
+          </p>
+          <AdChoice />
+        </>
+      ) : (
+        <p>No advertising trackers, no fingerprinting, no cross-site cookies.</p>
+      )}
+      <p>Sponsorship links take you to a different site when you select them. The destination handles that visit under its own privacy policy.</p>
       <h2>Visitor statistics</h2>
       <p>
         Cloudflare Web Analytics provides aggregate traffic and performance information, such as page views and load times. Its browser script sends a timing report. The analytics code does not need the contents of files selected in a tool. See <a href="https://developers.cloudflare.com/web-analytics/about/">Cloudflare’s Web Analytics documentation</a> for details.

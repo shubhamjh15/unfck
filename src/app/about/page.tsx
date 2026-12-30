@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import { pageMeta } from "@/config/seo";
 import Link from "next/link";
+import { ADS } from "@/config/ads";
 import { InfoPage } from "@/components/shell/InfoPage";
 import { JsonLd } from "@/components/JsonLd";
 import { founderPerson } from "@/config/schema";
 import { SITE } from "@/config/site";
 import { ACTIVE_CATEGORIES, TOOLS } from "@/registry";
 
-const DESC = `Why UNFCK exists, how ${TOOLS.length} browser tools work without servers or uploads, and how the site stays free without ads tracking you.`;
+const DESC = `Why UNFCK exists, how ${TOOLS.length} browser tools work without servers or uploads, and how the site stays free${ADS.live ? "" : " without ads tracking you"}.`;
 export const metadata: Metadata = pageMeta({ title: "About UNFCK: free tools that never upload your files", description: DESC, path: "/about" });
 
 export default function About() {
@@ -39,7 +40,7 @@ export default function About() {
       <p>Browser tests check results such as file formats, page counts, durations and extracted text. Worked examples also let you repeat a test. In the <Link href="/tools/date-calculator">Date Calculator</Link>, compare adding one month to January 31 with adding 30 days. In the <Link href="/tools/sum-calculator">Sum Calculator</Link>, check how a comma changes the number of entries.</p>
       <h2>How it stays free</h2>
       <p>
-        Processing on your device keeps hosting costs down. Voluntary contributions and labelled sponsorship placements help fund the site. <Link href="/support">Here are ways to help.</Link>
+        Processing on your device keeps hosting costs down. Voluntary contributions, labelled sponsorship placements{ADS.live ? <> and <Link href="/privacy#ads">labelled ads</Link> below the tools</> : null} help fund the site. <Link href="/support">Here are ways to help.</Link>
       </p>
       <h2 id="founder">Who makes it</h2>
       <p>

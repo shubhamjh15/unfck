@@ -352,7 +352,7 @@ Tools process files inside your browser tab. Nothing in the tool pipeline sends 
 
 ## Keep it free
 
-UNFCK has no paywall and no ad trackers. If it saved you an afternoon, a coffee helps the new tools keep coming.
+UNFCK has no paywall, and the few labelled ads can be turned off. If it saved you an afternoon, a coffee helps the new tools keep coming.
 
 <div align="center">
 
