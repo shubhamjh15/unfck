@@ -309,6 +309,15 @@ export async function mcp({ version, root }: { version: string; root?: string })
     if (!ctrl.signal.aborted) send({ id, ...answer }); // nothing is sent for a cancelled request
   };
 
+  // Once a browser tool has run, Playwright's own SIGTERM and SIGHUP handlers close the browser but
+  // leave this process running, so stopping has to be done here.
+  const stop = () => {
+    for (const c of running.values()) c.abort();
+    setTimeout(() => process.exit(0), 3000).unref();
+    void client.close().finally(() => process.exit(0));
+  };
+  for (const sig of ["SIGINT", "SIGTERM", "SIGHUP"] as const) process.once(sig, stop);
+
   if (process.stdin.isTTY) process.stderr.write("unfck mcp is waiting for an AI app on stdin. Setup: https://unfck.site/developers#mcp\n");
   for await (const line of createInterface({ input: process.stdin, crlfDelay: Infinity })) {
     if (!line.trim()) continue;

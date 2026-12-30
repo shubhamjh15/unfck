@@ -189,6 +189,16 @@ test("a cancelled request gets no answer, and closing stdin ends the server", as
   assert.equal(await Promise.race([gone, wait(8000).then(() => "still running")]), 0);
 });
 
+// Windows has no SIGTERM to catch: kill() ends the process there and then
+test("a stop signal ends the server after a browser tool has run", { skip: process.platform === "win32" }, async () => {
+  const s = start();
+  const r = await s.call("run_tool", { tool: "qr-code-generator", ...(await qrInput(s)), output_dir: join(tmp, "stop") });
+  assert.equal(r.isError, false, r.text);
+  const gone = new Promise((ok) => s.proc.on("exit", ok));
+  s.proc.kill("SIGTERM");
+  assert.equal(await Promise.race([gone, wait(8000).then(() => "still running")]), 0);
+});
+
 test("server.json matches the package", () => {
   const pj = read("../package.json");
   const sj = read("../server.json");
