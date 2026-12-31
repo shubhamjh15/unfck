@@ -29,3 +29,14 @@ packages/extension/dist/
 packages/extension/dist-firefox/
 packages/extension/*.zip
 packages/extension/store/out/
+
+# planning notes: kept on disk, not in the public repo (Google ranked them above the site)
+/DESIGN-PLAN.md
+/PROJECT_PROGRESS.md
+/prd.txt
+/docs/unfck-tool-pages-v2.md
+/docs/seo-plan-review.md
+/docs/seo-playbook-audit.md
+/docs/ux-audit.md
+/docs/critique-log.md
+.wrangler/
