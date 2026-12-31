@@ -60,7 +60,7 @@ export function Receipt() {
 
   const count = PLANS.filter((p) => on[p.id]).length;
   return (
-    <div className="rc">
+    <div className="rcpt">
       <div className="rc__copy">
         <h2 id="c1" className="rc__h">
           You&apos;ve been paying rent on <em>basic&nbsp;tools.</em>

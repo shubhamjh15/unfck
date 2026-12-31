@@ -27,7 +27,7 @@ export function Popular() {
   const shown = new Set(POPULAR);
   const tools = [...new Set(POPULAR)].map((id) => TOOL_MAP[id]).filter(Boolean);
   return (
-    <div className="pop">
+    <div className="qp">
       <div className="ix__head">
         <h2 id="c0" className="ix__h">
           Quick <em>picks.</em>
@@ -35,12 +35,12 @@ export function Popular() {
         <p className="ix__lede">Open a tool and start with your own file or text. Everything runs in the browser.</p>
       </div>
       <div className="hm-side">
-        <ul className="pop__list">
+        <ul className="qp__list">
           {tools.map((t) => (
             <li key={t.id}>
               <Link href={`/tools/${t.id}`} prefetch={false}>
-                <span className="pop__name">{listName(seoFor(t.id)?.h1 ?? t.name, t.name)}</span>
-                <span className="pop__arrow" aria-hidden="true">
+                <span className="qp__name">{listName(seoFor(t.id)?.h1 ?? t.name, t.name)}</span>
+                <span className="qp__arrow" aria-hidden="true">
                   →
                 </span>
               </Link>
@@ -51,18 +51,18 @@ export function Popular() {
           <AdSlot kind="box" more />
         </div>
       </div>
-      <div className="hm-side pop__shelves">
+      <div className="hm-side qp__shelves">
         <div>
           {SHELVES.map((s) => (
-            <div key={s.id} className="pop__more">
-              <h2 className="pop__h">{s.h}</h2>
+            <div key={s.id} className="qp__more">
+              <h2 className="qp__h">{s.h}</h2>
               <p className="ix__lede">{s.line}</p>
-              <ul className="pop__list">
+              <ul className="qp__list">
                 {s.ids.filter((id) => !shown.has(id)).map((id) => TOOL_MAP[id]).filter(Boolean).map((t) => (
                   <li key={t.id}>
                     <Link href={`/tools/${t.id}`} prefetch={false}>
-                      <span className="pop__name">{listName(seoFor(t.id)?.h1 ?? t.name, t.name)}</span>
-                      <span className="pop__arrow" aria-hidden="true">
+                      <span className="qp__name">{listName(seoFor(t.id)?.h1 ?? t.name, t.name)}</span>
+                      <span className="qp__arrow" aria-hidden="true">
                         →
                       </span>
                     </Link>
