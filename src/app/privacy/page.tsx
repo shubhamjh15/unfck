@@ -24,6 +24,7 @@ export default function Privacy() {
       <p>The browser reads your input for local processing. UNFCK does not upload your input files for conversion. Closing the page releases its working memory. Downloads, items on the clipboard and locally saved drafts can remain after the tab closes.</p>
       <h2>Network requests</h2>
       <p>Tools download code and assets when needed. For example, video tools can fetch FFmpeg from jsDelivr and the portrait background remover can fetch model files from Hugging Face. Choosing a sample loads a file from this site. A download request exposes ordinary connection information such as the network address to the provider. The selected document or picture is processed locally.</p>
+      <p>The homepage loads a score badge from VerifiedDR when you approach the listings. VerifiedDR receives ordinary connection information, including your IP address. The badge request omits the referring URL and does not include your files.</p>
       <h2 id="check">Check it yourself</h2>
       <p>You don&apos;t have to take our word for it. Two ways to see that a file stays with you:</p>
       <ol>
